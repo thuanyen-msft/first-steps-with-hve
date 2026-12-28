@@ -352,7 +352,7 @@
         ];
         ['P', 'I', 'R', 'F'].forEach(function (letter, i) {
           var cx = 268 + i * 60;
-          out.push(k.circle(cx, 88, 12, STATUS[i]), k.text(cx, 92.5, letter, i < 2 ? 'sc-on-accent sc-middle' : 'sc-small sc-middle'));
+          out.push(k.circle(cx, 88, 12, STATUS[i]), k.text(cx, 92.5, letter, i < 2 ? 'sc-on-ok sc-middle' : 'sc-small sc-middle'));
         });
         out.push(
           k.rect(252, 118, 214, 128, 'sc-chip', 10),

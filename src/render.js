@@ -360,6 +360,20 @@
     return fig;
   }
 
+  /* A short reason stays on the page as one muted line; a long one folds into a "Why?" disclosure. */
+  var WHY_INLINE_MAX = 220;
+
+  function renderWhy(text) {
+    var s = t(text);
+    if (s.length <= WHY_INLINE_MAX) {
+      return el('p', { class: 'why' }, [el('strong', { class: 'why-label' }, ui('why') + '. '), inline(s)]);
+    }
+    return el('details', { class: 'why' }, [
+      el('summary', { class: 'why-summary' }, ui('whyToggle')),
+      el('p', { class: 'why-body' }, inline(s))
+    ]);
+  }
+
   function renderTable(b) {
     var labels = (b.head || []).map(function (c) { return t(c); });
     var thead = el('thead', { role: 'rowgroup' }, el('tr', { role: 'row' }, (b.head || []).map(function (c) {
@@ -372,7 +386,9 @@
           : el('td', { role: 'cell', 'data-label': labels[i] || null }, inline(t(c)));
       }));
     }));
-    return el('div', { class: 'table-wrap', tabindex: '0', role: 'region', 'aria-label': b.label ? t(b.label) : null }, el('table', { role: 'table' }, [thead, tbody]));
+    return el('div', {
+      class: 'table-wrap', role: 'region', 'aria-label': b.label ? t(b.label) : ui('tableLabel')
+    }, el('table', { role: 'table' }, [thead, tbody]));
   }
 
   function renderBlock(b) {
@@ -437,7 +453,7 @@
 
     var body = el('div', { class: 'step-body' });
     if (step.summary) body.appendChild(el('p', { class: 'step-summary' }, inline(t(step.summary))));
-    if (step.why) body.appendChild(renderCallout({ kind: 'why', title: HVE.ui.why, text: step.why }));
+    if (step.why) body.appendChild(renderWhy(step.why));
     (step.blocks || []).forEach(function (b) { append(body, renderBlock(b)); });
 
     var toggle = el('button', { type: 'button', class: 'btn btn-primary step-toggle', 'aria-pressed': 'false' }, [

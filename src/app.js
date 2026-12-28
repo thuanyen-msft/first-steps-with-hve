@@ -47,18 +47,96 @@
     });
   }
 
-  /* Theme ----------------------------------------------------------------- */
+  /* Appearance ------------------------------------------------------------ */
+
+  function currentAppearanceValue(group) {
+    var a = HVE.store.appearance();
+    if (group === 'theme') return a.theme || 'system';
+    return a[group];
+  }
 
   function applyTheme() {
-    var theme = HVE.store.effectiveTheme();
-    doc.documentElement.setAttribute('data-theme', theme);
-    var btn = $('#btn-theme');
-    if (btn) {
-      var toLight = theme === 'dark';
-      btn.setAttribute('aria-label', R.ui(toLight ? 'themeSwitchToLight' : 'themeSwitchToDark'));
-      btn.title = R.ui(toLight ? 'themeSwitchToLight' : 'themeSwitchToDark');
-      btn.firstChild.textContent = toLight ? '☀' : '☾';
-    }
+    var a = HVE.store.appearance();
+    var html = doc.documentElement;
+    html.setAttribute('data-theme', HVE.store.effectiveTheme());
+    html.setAttribute('data-contrast', a.contrast);
+    html.setAttribute('data-accent', a.accent);
+    html.style.setProperty('--cm-shadow-depth', String(a.depthValue));
+    $$('[data-appearance-group]').forEach(function (b) {
+      var on = b.getAttribute('data-appearance-value') === currentAppearanceValue(b.getAttribute('data-appearance-group'));
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function appearanceGroup(label, group, items, pick, kind) {
+    var wrap = R.el('div', { class: 'appearance-group' }, [R.el('p', { class: 'appearance-label', id: 'appearance-label-' + group }, label)]);
+    var list = R.el('div', {
+      class: kind === 'swatch' ? 'swatches' : 'segment', role: 'group', 'aria-labelledby': 'appearance-label-' + group
+    });
+    items.forEach(function (it) {
+      var b = R.el('button', {
+        type: 'button', class: kind === 'swatch' ? 'swatch swatch-' + it.key : 'segment-btn', id: 'btn-' + group + '-' + it.key,
+        'data-appearance-group': group, 'data-appearance-value': it.key,
+        'aria-pressed': it.key === currentAppearanceValue(group) ? 'true' : 'false',
+        'aria-label': kind === 'swatch' ? it.label : null, title: kind === 'swatch' ? it.label : null
+      }, kind === 'swatch' ? R.el('span', { class: 'swatch-check', 'aria-hidden': 'true' }) : it.label);
+      b.addEventListener('click', function () { pick(it.key); });
+      list.appendChild(b);
+    });
+    wrap.appendChild(list);
+    return wrap;
+  }
+
+  function buildAppearance() {
+    var S = HVE.store;
+    var trigger = R.el('button', {
+      type: 'button', class: 'icon-btn', id: 'btn-appearance', 'aria-controls': 'appearance-menu',
+      'aria-expanded': 'false', 'aria-haspopup': 'dialog', 'aria-label': R.ui('appearance'), title: R.ui('appearance')
+    }, [R.el('span', { 'aria-hidden': 'true' }, '◐')]);
+    var menu = R.el('div', {
+      class: 'appearance-menu', id: 'appearance-menu', role: 'dialog', 'aria-label': R.ui('appearance'), hidden: true
+    }, [
+      appearanceGroup(R.ui('theme'), 'theme', [
+        { key: 'system', label: R.ui('themeSystem') }, { key: 'light', label: R.ui('themeLight') }, { key: 'dark', label: R.ui('themeDark') }
+      ], function (k) { S.setTheme(k === 'system' ? null : k); }),
+      appearanceGroup(R.ui('contrast'), 'contrast', [
+        { key: 'standard', label: R.ui('contrastStandard') }, { key: 'high', label: R.ui('contrastHigh') }
+      ], function (k) { S.setContrast(k); }),
+      appearanceGroup(R.ui('accent'), 'accent', S.accents.map(function (k) {
+        return { key: k, label: R.ui('accent' + k.charAt(0).toUpperCase() + k.slice(1)) };
+      }), function (k) { S.setAccent(k); }, 'swatch'),
+      appearanceGroup(R.ui('depth'), 'depth', [
+        { key: 'flat', label: R.ui('depthFlat') }, { key: 'soft', label: R.ui('depthSoft') }, { key: 'raised', label: R.ui('depthRaised') }
+      ], function (k) { S.setDepth(k); }),
+      R.el('p', { class: 'appearance-help' }, R.ui('appearanceHelp'))
+    ]);
+    trigger.addEventListener('click', function () { if (menu.hidden) openAppearance(); else closeAppearance(true); });
+    return R.el('div', { class: 'appearance' }, [trigger, menu]);
+  }
+
+  function openAppearance() {
+    var menu = $('#appearance-menu');
+    if (!menu) return;
+    menu.hidden = false;
+    $('#btn-appearance').setAttribute('aria-expanded', 'true');
+    var first = $('[aria-pressed="true"]', menu) || $('button', menu);
+    if (first) first.focus();
+  }
+
+  function closeAppearance(restore) {
+    var menu = $('#appearance-menu');
+    if (!menu || menu.hidden) return;
+    menu.hidden = true;
+    var trigger = $('#btn-appearance');
+    trigger.setAttribute('aria-expanded', 'false');
+    if (restore) trigger.focus();
+  }
+
+  function onDocumentClick(e) {
+    var menu = $('#appearance-menu');
+    if (!menu || menu.hidden) return;
+    if (e.target.closest && (e.target.closest('#appearance-menu') || e.target.closest('#btn-appearance'))) return;
+    closeAppearance(false);
   }
 
   /* Header ---------------------------------------------------------------- */
@@ -84,11 +162,6 @@
     }, [R.el('span', { 'aria-hidden': 'true' }, '☰')]);
     menuBtn.addEventListener('click', function () { openDrawer(menuBtn); });
 
-    var themeBtn = R.el('button', { type: 'button', class: 'icon-btn', id: 'btn-theme' }, [R.el('span', { 'aria-hidden': 'true' }, '☾')]);
-    themeBtn.addEventListener('click', function () {
-      HVE.store.setTheme(HVE.store.effectiveTheme() === 'dark' ? 'light' : 'dark');
-    });
-
     var pill = R.el('a', { class: 'pill', href: '#progress', id: 'progress-pill' }, [
       R.el('span', { class: 'pill-label' }, R.ui('progressLabel') + ' '),
       R.el('strong', { class: 'pill-value' }, '0%')
@@ -108,7 +181,7 @@
           return { key: l, label: l.toUpperCase() };
         }), s.lang, function (l) { HVE.store.setLang(l); }, 'btn-lang-')
       ]),
-      R.el('div', { class: 'header-tools' }, [themeBtn, pill])
+      R.el('div', { class: 'header-tools' }, [buildAppearance(), pill])
     ]);
   }
 
@@ -479,6 +552,20 @@
     root.requestAnimationFrame(updateSpy);
   }
 
+  /* A scrollable table region is a tab stop only while it actually overflows. */
+  function syncTableFocus() {
+    $$('.table-wrap').forEach(function (w) {
+      var overflows = w.scrollWidth > w.clientWidth + 1;
+      if (overflows) w.setAttribute('tabindex', '0');
+      else w.removeAttribute('tabindex');
+    });
+  }
+
+  function onResize() {
+    onScroll();
+    syncTableFocus();
+  }
+
   function currentAnchor() {
     var header = $('#site-header');
     var threshold = (header ? header.offsetHeight : 64) + 90;
@@ -547,6 +634,10 @@
   }
 
   function onKeydown(e) {
+    if (e.key === 'Escape') {
+      var menu = $('#appearance-menu');
+      if (menu && !menu.hidden) { e.preventDefault(); closeAppearance(true); return; }
+    }
     if (!drawerOpen) return;
     if (e.key === 'Escape') { e.preventDefault(); closeDrawer(true); return; }
     if (e.key !== 'Tab') return;
@@ -575,6 +666,7 @@
   function buildAll() {
     var app = $('#app');
     var focusId = doc.activeElement && doc.activeElement.id ? doc.activeElement.id : null;
+    var appearanceWasOpen = !!($('#appearance-menu') && !$('#appearance-menu').hidden);
     var anchor = currentAnchor();
     var scrollY = root.pageYOffset;
 
@@ -615,6 +707,11 @@
       root.scrollTo({ top: scrollY, left: 0, behavior: 'instant' });
     }
     if (focusId && doc.getElementById(focusId)) doc.getElementById(focusId).focus({ preventScroll: true });
+    if (appearanceWasOpen) {
+      var rebuilt = $('#appearance-menu');
+      if (rebuilt) { rebuilt.hidden = false; $('#btn-appearance').setAttribute('aria-expanded', 'true'); }
+    }
+    syncTableFocus();
     updateSpy();
   }
 
@@ -629,8 +726,7 @@
       buildAll();
       return;
     }
-    var theme = HVE.store.effectiveTheme();
-    if (doc.documentElement.getAttribute('data-theme') !== theme) applyTheme();
+    applyTheme();
     refresh();
     var o = HVE.progress.overall(modules(), s.route).all;
     R.announce(R.ui('progressText', { done: o.done, total: o.total, skipped: o.skipped }));
@@ -652,8 +748,9 @@
     HVE.store.subscribe(onStoreChange);
     root.addEventListener('hashchange', onHash);
     root.addEventListener('scroll', onScroll, { passive: true });
-    root.addEventListener('resize', onScroll, { passive: true });
+    root.addEventListener('resize', onResize, { passive: true });
     doc.addEventListener('keydown', onKeydown);
+    doc.addEventListener('click', onDocumentClick);
     if (mobileQuery && mobileQuery.addEventListener) mobileQuery.addEventListener('change', syncNavMode);
     try {
       var scheme = root.matchMedia('(prefers-color-scheme: light)');

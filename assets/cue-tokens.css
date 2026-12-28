@@ -1,0 +1,408 @@
+/* Source: https://github.com/thuanyen-msft/cue (design/cue-modern/tokens.css).
+   License: MIT, as declared in the cue repository manifest. Copied 2026-12-28 without changes
+   below this comment. Generated file: do not edit; refresh it from the source instead. */
+
+/* Cue modern design tokens. Generated from tokens.json by tools/design-tokens.mjs; do not edit.
+   Set data-theme="dark", data-contrast="high" and data-accent on the root element, and
+   --cm-shadow-depth from 0 (flat) to 2. */
+
+:root {
+  color-scheme: light;
+  --cm-color-canvas: #DDE1E9;
+  --cm-color-surface: #EAE9F0;
+  --cm-color-well: #DCDCE8;
+  --cm-color-raised: #F1F0F6;
+  --cm-color-hover: #F3F2F8;
+  --cm-color-rim: #F4F4F8;
+  --cm-color-edge: #BCC2D0;
+  --cm-color-control-edge: #737A8D;
+  --cm-color-ink: #2C2C33;
+  --cm-color-ink-soft: #44474F;
+  --cm-color-muted: #596071;
+  --cm-color-success: #106338;
+  --cm-color-warning: #974608;
+  --cm-color-danger: #B12636;
+  --cm-color-danger-fill: #BC3345;
+  --cm-color-info: #166090;
+  --cm-color-highlight: #FFFFFF;
+  --cm-color-shade: #8992A8;
+  --cm-color-scrim: #2B2F42;
+  --cm-shadow-plate: calc(-16px * var(--cm-shadow-depth, 1)) calc(-16px * var(--cm-shadow-depth, 1)) calc(32px * var(--cm-shadow-depth, 1)) 0px rgba(255, 255, 255, calc(0.7 * var(--cm-shadow-depth, 1))), calc(16px * var(--cm-shadow-depth, 1)) calc(16px * var(--cm-shadow-depth, 1)) calc(32px * var(--cm-shadow-depth, 1)) 0px rgba(137, 146, 168, calc(0.3 * (0.5 + 0.5 * var(--cm-shadow-depth, 1))));
+  --cm-shadow-control: calc(-4px * var(--cm-shadow-depth, 1)) calc(-4px * var(--cm-shadow-depth, 1)) calc(10px * var(--cm-shadow-depth, 1)) 0px rgba(255, 255, 255, calc(0.75 * var(--cm-shadow-depth, 1))), calc(4px * var(--cm-shadow-depth, 1)) calc(4px * var(--cm-shadow-depth, 1)) calc(10px * var(--cm-shadow-depth, 1)) 0px rgba(137, 146, 168, calc(0.3 * (0.5 + 0.5 * var(--cm-shadow-depth, 1))));
+  --cm-shadow-well: inset calc(5px * var(--cm-shadow-depth, 1)) calc(5px * var(--cm-shadow-depth, 1)) calc(12px * var(--cm-shadow-depth, 1)) 0px rgba(137, 146, 168, calc(0.24 * (0.5 + 0.5 * var(--cm-shadow-depth, 1)))), inset calc(-5px * var(--cm-shadow-depth, 1)) calc(-5px * var(--cm-shadow-depth, 1)) calc(12px * var(--cm-shadow-depth, 1)) 0px rgba(255, 255, 255, calc(0.8 * var(--cm-shadow-depth, 1)));
+  --cm-shadow-track: inset calc(1px * var(--cm-shadow-depth, 1)) calc(1px * var(--cm-shadow-depth, 1)) calc(3px * var(--cm-shadow-depth, 1)) 0px rgba(137, 146, 168, calc(0.35 * (0.5 + 0.5 * var(--cm-shadow-depth, 1)))), inset calc(-1px * var(--cm-shadow-depth, 1)) calc(-1px * var(--cm-shadow-depth, 1)) calc(2px * var(--cm-shadow-depth, 1)) 0px rgba(255, 255, 255, calc(0.6 * var(--cm-shadow-depth, 1)));
+  --cm-shadow-panel: calc(-8px * var(--cm-shadow-depth, 1)) calc(-8px * var(--cm-shadow-depth, 1)) calc(20px * var(--cm-shadow-depth, 1)) 0px rgba(255, 255, 255, calc(0.45 * var(--cm-shadow-depth, 1))), calc(8px * var(--cm-shadow-depth, 1)) calc(8px * var(--cm-shadow-depth, 1)) calc(22px * var(--cm-shadow-depth, 1)) 0px rgba(137, 146, 168, calc(0.16 * (0.5 + 0.5 * var(--cm-shadow-depth, 1))));
+  --cm-shadow-overlay: 0px calc(18px * var(--cm-shadow-depth, 1)) calc(40px * var(--cm-shadow-depth, 1)) calc(-4px * var(--cm-shadow-depth, 1)) rgba(137, 146, 168, calc(0.45 * (0.5 + 0.5 * var(--cm-shadow-depth, 1)))), 0px calc(4px * var(--cm-shadow-depth, 1)) calc(12px * var(--cm-shadow-depth, 1)) 0px rgba(137, 146, 168, calc(0.2 * (0.5 + 0.5 * var(--cm-shadow-depth, 1))));
+  --cm-button-edge: color-mix(in srgb, var(--cm-color-control-edge) calc((1 - min(1, var(--cm-shadow-depth, 1))) * 100%), transparent);
+  --cm-scrim: rgba(43, 47, 66, 0.24);
+  --cm-accent: #404EB8;
+  --cm-accent-fill: #404EB8;
+  --cm-on-accent: #FFFFFF;
+  --cm-swatch-indigo: #404EB8;
+  --cm-swatch-teal: #0B6E66;
+  --cm-swatch-violet: #6942BE;
+  --cm-swatch-coral: #A0503A;
+  --cm-swatch-graphite: #4A5163;
+  --cm-radius-control: 12px;
+  --cm-radius-well: 16px;
+  --cm-radius-panel: 22px;
+  --cm-radius-plate: 28px;
+  --cm-radius-pill: 999px;
+  --cm-space-micro: 4px;
+  --cm-space-small: 8px;
+  --cm-space-medium: 16px;
+  --cm-space-large: 24px;
+  --cm-space-section: 32px;
+  --cm-size-control: 40px;
+  --cm-font-family: "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, sans-serif;
+  --cm-font-size-body: 14px;
+  --cm-font-size-meta: 12px;
+  --cm-font-size-heading: 24px;
+  --cm-font-size-display: 48px;
+  --cm-font-line-height: 1.5;
+  --cm-motion-feedback: 160ms;
+  --cm-motion-content: 300ms;
+  --cm-motion-structure: 480ms;
+  --cm-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --cm-color-canvas: #0B0B0E;
+  --cm-color-surface: #141418;
+  --cm-color-well: #08080A;
+  --cm-color-raised: #1C1C22;
+  --cm-color-hover: #232329;
+  --cm-color-rim: #24242C;
+  --cm-color-edge: #2E2E37;
+  --cm-color-control-edge: #6E6E80;
+  --cm-color-ink: #EEEEF3;
+  --cm-color-ink-soft: #C9CBD6;
+  --cm-color-muted: #A4A6B4;
+  --cm-color-success: #3FCF8E;
+  --cm-color-warning: #F2B14C;
+  --cm-color-danger: #FF818A;
+  --cm-color-danger-fill: #BC3345;
+  --cm-color-info: #5EC4F2;
+  --cm-color-highlight: #FFFFFF;
+  --cm-color-shade: #000000;
+  --cm-color-scrim: #000000;
+  --cm-shadow-plate: calc(-10px * var(--cm-shadow-depth, 1)) calc(-10px * var(--cm-shadow-depth, 1)) calc(28px * var(--cm-shadow-depth, 1)) 0px rgba(255, 255, 255, calc(0.03 * var(--cm-shadow-depth, 1))), calc(14px * var(--cm-shadow-depth, 1)) calc(16px * var(--cm-shadow-depth, 1)) calc(36px * var(--cm-shadow-depth, 1)) 0px rgba(0, 0, 0, calc(0.7 * (0.5 + 0.5 * var(--cm-shadow-depth, 1)))), inset 0px calc(1px * var(--cm-shadow-depth, 1)) 0px 0px rgba(255, 255, 255, calc(0.055 * var(--cm-shadow-depth, 1))), calc(-8px * var(--cm-shadow-depth, 1)) calc(-8px * var(--cm-shadow-depth, 1)) calc(24px * var(--cm-shadow-depth, 1)) 0px rgba(255, 255, 255, calc(0.06 * max(0, var(--cm-shadow-depth, 1) - 1)));
+  --cm-shadow-control: calc(-3px * var(--cm-shadow-depth, 1)) calc(-3px * var(--cm-shadow-depth, 1)) calc(8px * var(--cm-shadow-depth, 1)) 0px rgba(255, 255, 255, calc(0.035 * var(--cm-shadow-depth, 1))), calc(4px * var(--cm-shadow-depth, 1)) calc(5px * var(--cm-shadow-depth, 1)) calc(12px * var(--cm-shadow-depth, 1)) 0px rgba(0, 0, 0, calc(0.65 * (0.5 + 0.5 * var(--cm-shadow-depth, 1)))), inset 0px calc(1px * var(--cm-shadow-depth, 1)) 0px 0px rgba(255, 255, 255, calc(0.07 * var(--cm-shadow-depth, 1)));
+  --cm-shadow-well: inset calc(3px * var(--cm-shadow-depth, 1)) calc(3px * var(--cm-shadow-depth, 1)) calc(10px * var(--cm-shadow-depth, 1)) 0px rgba(0, 0, 0, calc(0.75 * (0.5 + 0.5 * var(--cm-shadow-depth, 1)))), inset calc(-1px * var(--cm-shadow-depth, 1)) calc(-1px * var(--cm-shadow-depth, 1)) 0px 0px rgba(255, 255, 255, calc(0.055 * var(--cm-shadow-depth, 1)));
+  --cm-shadow-track: inset calc(1px * var(--cm-shadow-depth, 1)) calc(1px * var(--cm-shadow-depth, 1)) calc(3px * var(--cm-shadow-depth, 1)) 0px rgba(0, 0, 0, calc(0.7 * (0.5 + 0.5 * var(--cm-shadow-depth, 1)))), inset calc(-1px * var(--cm-shadow-depth, 1)) calc(-1px * var(--cm-shadow-depth, 1)) 0px 0px rgba(255, 255, 255, calc(0.05 * var(--cm-shadow-depth, 1)));
+  --cm-shadow-panel: calc(8px * var(--cm-shadow-depth, 1)) calc(10px * var(--cm-shadow-depth, 1)) calc(28px * var(--cm-shadow-depth, 1)) 0px rgba(0, 0, 0, calc(0.55 * (0.5 + 0.5 * var(--cm-shadow-depth, 1)))), inset 0px calc(1px * var(--cm-shadow-depth, 1)) 0px 0px rgba(255, 255, 255, calc(0.045 * var(--cm-shadow-depth, 1))), calc(-6px * var(--cm-shadow-depth, 1)) calc(-6px * var(--cm-shadow-depth, 1)) calc(20px * var(--cm-shadow-depth, 1)) 0px rgba(255, 255, 255, calc(0.05 * max(0, var(--cm-shadow-depth, 1) - 1)));
+  --cm-shadow-overlay: 0px calc(22px * var(--cm-shadow-depth, 1)) calc(48px * var(--cm-shadow-depth, 1)) calc(-4px * var(--cm-shadow-depth, 1)) rgba(0, 0, 0, calc(0.8 * (0.5 + 0.5 * var(--cm-shadow-depth, 1)))), 0px calc(4px * var(--cm-shadow-depth, 1)) calc(12px * var(--cm-shadow-depth, 1)) 0px rgba(0, 0, 0, calc(0.6 * (0.5 + 0.5 * var(--cm-shadow-depth, 1)))), inset 0px calc(1px * var(--cm-shadow-depth, 1)) 0px 0px rgba(255, 255, 255, calc(0.07 * var(--cm-shadow-depth, 1)));
+  --cm-button-edge: color-mix(in srgb, var(--cm-color-control-edge) calc((1 - min(1, var(--cm-shadow-depth, 1))) * 100%), transparent);
+  --cm-scrim: rgba(0, 0, 0, 0.66);
+  --cm-accent: #B1BBFF;
+  --cm-accent-fill: #515BC9;
+  --cm-on-accent: #FFFFFF;
+  --cm-swatch-indigo: #515BC9;
+  --cm-swatch-teal: #0F766E;
+  --cm-swatch-violet: #6E4FC8;
+  --cm-swatch-coral: #A8604D;
+  --cm-swatch-graphite: #636A7C;
+}
+
+:root:not([data-theme="dark"])[data-contrast="high"] {
+  color-scheme: light;
+  --cm-color-canvas: #C3C9D7;
+  --cm-color-surface: #F7F7FB;
+  --cm-color-well: #E0E1EC;
+  --cm-color-raised: #FFFFFF;
+  --cm-color-hover: #FFFFFF;
+  --cm-color-rim: #9AA1B4;
+  --cm-color-edge: #646A7D;
+  --cm-color-control-edge: #454B5E;
+  --cm-color-ink: #0C0C12;
+  --cm-color-ink-soft: #22252F;
+  --cm-color-muted: #343948;
+  --cm-color-success: #094A27;
+  --cm-color-warning: #6A2F02;
+  --cm-color-danger: #861623;
+  --cm-color-danger-fill: #861623;
+  --cm-color-info: #0B446B;
+  --cm-color-highlight: #FFFFFF;
+  --cm-color-shade: #5B6380;
+  --cm-color-scrim: #2B2F42;
+  --cm-shadow-plate: calc(-16px * var(--cm-shadow-depth, 1)) calc(-16px * var(--cm-shadow-depth, 1)) calc(32px * var(--cm-shadow-depth, 1)) 0px rgba(255, 255, 255, calc(0.7 * var(--cm-shadow-depth, 1))), calc(16px * var(--cm-shadow-depth, 1)) calc(16px * var(--cm-shadow-depth, 1)) calc(32px * var(--cm-shadow-depth, 1)) 0px rgba(91, 99, 128, calc(0.3 * (0.5 + 0.5 * var(--cm-shadow-depth, 1))));
+  --cm-shadow-control: calc(-4px * var(--cm-shadow-depth, 1)) calc(-4px * var(--cm-shadow-depth, 1)) calc(10px * var(--cm-shadow-depth, 1)) 0px rgba(255, 255, 255, calc(0.75 * var(--cm-shadow-depth, 1))), calc(4px * var(--cm-shadow-depth, 1)) calc(4px * var(--cm-shadow-depth, 1)) calc(10px * var(--cm-shadow-depth, 1)) 0px rgba(91, 99, 128, calc(0.3 * (0.5 + 0.5 * var(--cm-shadow-depth, 1))));
+  --cm-shadow-well: inset calc(5px * var(--cm-shadow-depth, 1)) calc(5px * var(--cm-shadow-depth, 1)) calc(12px * var(--cm-shadow-depth, 1)) 0px rgba(91, 99, 128, calc(0.24 * (0.5 + 0.5 * var(--cm-shadow-depth, 1)))), inset calc(-5px * var(--cm-shadow-depth, 1)) calc(-5px * var(--cm-shadow-depth, 1)) calc(12px * var(--cm-shadow-depth, 1)) 0px rgba(255, 255, 255, calc(0.8 * var(--cm-shadow-depth, 1)));
+  --cm-shadow-track: inset calc(1px * var(--cm-shadow-depth, 1)) calc(1px * var(--cm-shadow-depth, 1)) calc(3px * var(--cm-shadow-depth, 1)) 0px rgba(91, 99, 128, calc(0.35 * (0.5 + 0.5 * var(--cm-shadow-depth, 1)))), inset calc(-1px * var(--cm-shadow-depth, 1)) calc(-1px * var(--cm-shadow-depth, 1)) calc(2px * var(--cm-shadow-depth, 1)) 0px rgba(255, 255, 255, calc(0.6 * var(--cm-shadow-depth, 1)));
+  --cm-shadow-panel: calc(-8px * var(--cm-shadow-depth, 1)) calc(-8px * var(--cm-shadow-depth, 1)) calc(20px * var(--cm-shadow-depth, 1)) 0px rgba(255, 255, 255, calc(0.45 * var(--cm-shadow-depth, 1))), calc(8px * var(--cm-shadow-depth, 1)) calc(8px * var(--cm-shadow-depth, 1)) calc(22px * var(--cm-shadow-depth, 1)) 0px rgba(91, 99, 128, calc(0.16 * (0.5 + 0.5 * var(--cm-shadow-depth, 1))));
+  --cm-shadow-overlay: 0px calc(18px * var(--cm-shadow-depth, 1)) calc(40px * var(--cm-shadow-depth, 1)) calc(-4px * var(--cm-shadow-depth, 1)) rgba(91, 99, 128, calc(0.45 * (0.5 + 0.5 * var(--cm-shadow-depth, 1)))), 0px calc(4px * var(--cm-shadow-depth, 1)) calc(12px * var(--cm-shadow-depth, 1)) 0px rgba(91, 99, 128, calc(0.2 * (0.5 + 0.5 * var(--cm-shadow-depth, 1))));
+  --cm-button-edge: var(--cm-color-edge);
+  --cm-scrim: rgba(43, 47, 66, 0.45);
+  --cm-accent: #28309A;
+  --cm-accent-fill: #28309A;
+  --cm-on-accent: #FFFFFF;
+  --cm-swatch-indigo: #28309A;
+  --cm-swatch-teal: #06453F;
+  --cm-swatch-violet: #452785;
+  --cm-swatch-coral: #6F2A18;
+  --cm-swatch-graphite: #2A2F3D;
+}
+
+:root[data-theme="dark"][data-contrast="high"] {
+  color-scheme: dark;
+  --cm-color-canvas: #000000;
+  --cm-color-surface: #1A1A22;
+  --cm-color-well: #08080B;
+  --cm-color-raised: #2A2A35;
+  --cm-color-hover: #353542;
+  --cm-color-rim: #55556B;
+  --cm-color-edge: #72728C;
+  --cm-color-control-edge: #A0A0BA;
+  --cm-color-ink: #FFFFFF;
+  --cm-color-ink-soft: #EBECF3;
+  --cm-color-muted: #D4D6E1;
+  --cm-color-success: #62E8AA;
+  --cm-color-warning: #FFC968;
+  --cm-color-danger: #FFA0A8;
+  --cm-color-danger-fill: #BC3345;
+  --cm-color-info: #87D7FD;
+  --cm-color-highlight: #FFFFFF;
+  --cm-color-shade: #000000;
+  --cm-color-scrim: #000000;
+  --cm-shadow-plate: 0px calc(14px * var(--cm-shadow-depth, 1)) calc(32px * var(--cm-shadow-depth, 1)) 0px rgba(0, 0, 0, calc(0.8 * (0.5 + 0.5 * var(--cm-shadow-depth, 1)))), inset 0px calc(1px * var(--cm-shadow-depth, 1)) 0px 0px rgba(255, 255, 255, calc(0.1 * var(--cm-shadow-depth, 1))), calc(-8px * var(--cm-shadow-depth, 1)) calc(-8px * var(--cm-shadow-depth, 1)) calc(24px * var(--cm-shadow-depth, 1)) 0px rgba(255, 255, 255, calc(0.09 * max(0, var(--cm-shadow-depth, 1) - 1)));
+  --cm-shadow-control: 0px calc(3px * var(--cm-shadow-depth, 1)) calc(10px * var(--cm-shadow-depth, 1)) 0px rgba(0, 0, 0, calc(0.7 * (0.5 + 0.5 * var(--cm-shadow-depth, 1)))), inset 0px calc(1px * var(--cm-shadow-depth, 1)) 0px 0px rgba(255, 255, 255, calc(0.14 * var(--cm-shadow-depth, 1)));
+  --cm-shadow-well: inset calc(3px * var(--cm-shadow-depth, 1)) calc(3px * var(--cm-shadow-depth, 1)) calc(10px * var(--cm-shadow-depth, 1)) 0px rgba(0, 0, 0, calc(0.75 * (0.5 + 0.5 * var(--cm-shadow-depth, 1)))), inset calc(-1px * var(--cm-shadow-depth, 1)) calc(-1px * var(--cm-shadow-depth, 1)) 0px 0px rgba(255, 255, 255, calc(0.055 * var(--cm-shadow-depth, 1)));
+  --cm-shadow-track: inset calc(1px * var(--cm-shadow-depth, 1)) calc(1px * var(--cm-shadow-depth, 1)) calc(3px * var(--cm-shadow-depth, 1)) 0px rgba(0, 0, 0, calc(0.7 * (0.5 + 0.5 * var(--cm-shadow-depth, 1)))), inset calc(-1px * var(--cm-shadow-depth, 1)) calc(-1px * var(--cm-shadow-depth, 1)) 0px 0px rgba(255, 255, 255, calc(0.05 * var(--cm-shadow-depth, 1)));
+  --cm-shadow-panel: 0px calc(10px * var(--cm-shadow-depth, 1)) calc(28px * var(--cm-shadow-depth, 1)) 0px rgba(0, 0, 0, calc(0.7 * (0.5 + 0.5 * var(--cm-shadow-depth, 1)))), inset 0px calc(1px * var(--cm-shadow-depth, 1)) 0px 0px rgba(255, 255, 255, calc(0.09 * var(--cm-shadow-depth, 1))), calc(-6px * var(--cm-shadow-depth, 1)) calc(-6px * var(--cm-shadow-depth, 1)) calc(20px * var(--cm-shadow-depth, 1)) 0px rgba(255, 255, 255, calc(0.08 * max(0, var(--cm-shadow-depth, 1) - 1)));
+  --cm-shadow-overlay: 0px calc(22px * var(--cm-shadow-depth, 1)) calc(48px * var(--cm-shadow-depth, 1)) calc(-4px * var(--cm-shadow-depth, 1)) rgba(0, 0, 0, calc(0.8 * (0.5 + 0.5 * var(--cm-shadow-depth, 1)))), 0px calc(4px * var(--cm-shadow-depth, 1)) calc(12px * var(--cm-shadow-depth, 1)) 0px rgba(0, 0, 0, calc(0.6 * (0.5 + 0.5 * var(--cm-shadow-depth, 1)))), inset 0px calc(1px * var(--cm-shadow-depth, 1)) 0px 0px rgba(255, 255, 255, calc(0.07 * var(--cm-shadow-depth, 1)));
+  --cm-button-edge: var(--cm-color-edge);
+  --cm-scrim: rgba(0, 0, 0, 0.8);
+  --cm-accent: #CBD2FF;
+  --cm-accent-fill: #4A55D4;
+  --cm-on-accent: #FFFFFF;
+  --cm-swatch-indigo: #4A55D4;
+  --cm-swatch-teal: #0E766D;
+  --cm-swatch-violet: #7450D6;
+  --cm-swatch-coral: #B05844;
+  --cm-swatch-graphite: #646C82;
+}
+
+:root[data-accent="teal"] {
+  --cm-accent: #0A5F58;
+  --cm-accent-fill: #0B6E66;
+  --cm-on-accent: #FFFFFF;
+}
+
+:root[data-accent="violet"] {
+  --cm-accent: #6238B0;
+  --cm-accent-fill: #6942BE;
+  --cm-on-accent: #FFFFFF;
+}
+
+:root[data-accent="coral"] {
+  --cm-accent: #93452F;
+  --cm-accent-fill: #A0503A;
+  --cm-on-accent: #FFFFFF;
+}
+
+:root[data-accent="graphite"] {
+  --cm-accent: #3F4556;
+  --cm-accent-fill: #4A5163;
+  --cm-on-accent: #FFFFFF;
+}
+
+:root[data-theme="dark"][data-accent="teal"] {
+  --cm-accent: #5FD9C6;
+  --cm-accent-fill: #0F766E;
+  --cm-on-accent: #FFFFFF;
+}
+
+:root[data-theme="dark"][data-accent="violet"] {
+  --cm-accent: #C3AEFF;
+  --cm-accent-fill: #6E4FC8;
+  --cm-on-accent: #FFFFFF;
+}
+
+:root[data-theme="dark"][data-accent="coral"] {
+  --cm-accent: #F0A48E;
+  --cm-accent-fill: #A8604D;
+  --cm-on-accent: #FFFFFF;
+}
+
+:root[data-theme="dark"][data-accent="graphite"] {
+  --cm-accent: #C6CAD6;
+  --cm-accent-fill: #636A7C;
+  --cm-on-accent: #FFFFFF;
+}
+
+:root:not([data-theme="dark"])[data-contrast="high"][data-accent="teal"] {
+  --cm-accent: #06453F;
+  --cm-accent-fill: #06453F;
+  --cm-on-accent: #FFFFFF;
+}
+
+:root:not([data-theme="dark"])[data-contrast="high"][data-accent="violet"] {
+  --cm-accent: #452785;
+  --cm-accent-fill: #452785;
+  --cm-on-accent: #FFFFFF;
+}
+
+:root:not([data-theme="dark"])[data-contrast="high"][data-accent="coral"] {
+  --cm-accent: #6F2A18;
+  --cm-accent-fill: #6F2A18;
+  --cm-on-accent: #FFFFFF;
+}
+
+:root:not([data-theme="dark"])[data-contrast="high"][data-accent="graphite"] {
+  --cm-accent: #1F2330;
+  --cm-accent-fill: #2A2F3D;
+  --cm-on-accent: #FFFFFF;
+}
+
+:root[data-theme="dark"][data-contrast="high"][data-accent="teal"] {
+  --cm-accent: #86EBDB;
+  --cm-accent-fill: #0E766D;
+  --cm-on-accent: #FFFFFF;
+}
+
+:root[data-theme="dark"][data-contrast="high"][data-accent="violet"] {
+  --cm-accent: #DACEFF;
+  --cm-accent-fill: #7450D6;
+  --cm-on-accent: #FFFFFF;
+}
+
+:root[data-theme="dark"][data-contrast="high"][data-accent="coral"] {
+  --cm-accent: #FFC2B2;
+  --cm-accent-fill: #B05844;
+  --cm-on-accent: #FFFFFF;
+}
+
+:root[data-theme="dark"][data-contrast="high"][data-accent="graphite"] {
+  --cm-accent: #E4E7F0;
+  --cm-accent-fill: #646C82;
+  --cm-on-accent: #FFFFFF;
+}
+
+@media (prefers-contrast: more) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --cm-color-canvas: #C3C9D7;
+    --cm-color-surface: #F7F7FB;
+    --cm-color-well: #E0E1EC;
+    --cm-color-raised: #FFFFFF;
+    --cm-color-hover: #FFFFFF;
+    --cm-color-rim: #9AA1B4;
+    --cm-color-edge: #646A7D;
+    --cm-color-control-edge: #454B5E;
+    --cm-color-ink: #0C0C12;
+    --cm-color-ink-soft: #22252F;
+    --cm-color-muted: #343948;
+    --cm-color-success: #094A27;
+    --cm-color-warning: #6A2F02;
+    --cm-color-danger: #861623;
+    --cm-color-danger-fill: #861623;
+    --cm-color-info: #0B446B;
+    --cm-color-highlight: #FFFFFF;
+    --cm-color-shade: #5B6380;
+    --cm-color-scrim: #2B2F42;
+    --cm-shadow-plate: calc(-16px * var(--cm-shadow-depth, 1)) calc(-16px * var(--cm-shadow-depth, 1)) calc(32px * var(--cm-shadow-depth, 1)) 0px rgba(255, 255, 255, calc(0.7 * var(--cm-shadow-depth, 1))), calc(16px * var(--cm-shadow-depth, 1)) calc(16px * var(--cm-shadow-depth, 1)) calc(32px * var(--cm-shadow-depth, 1)) 0px rgba(91, 99, 128, calc(0.3 * (0.5 + 0.5 * var(--cm-shadow-depth, 1))));
+    --cm-shadow-control: calc(-4px * var(--cm-shadow-depth, 1)) calc(-4px * var(--cm-shadow-depth, 1)) calc(10px * var(--cm-shadow-depth, 1)) 0px rgba(255, 255, 255, calc(0.75 * var(--cm-shadow-depth, 1))), calc(4px * var(--cm-shadow-depth, 1)) calc(4px * var(--cm-shadow-depth, 1)) calc(10px * var(--cm-shadow-depth, 1)) 0px rgba(91, 99, 128, calc(0.3 * (0.5 + 0.5 * var(--cm-shadow-depth, 1))));
+    --cm-shadow-well: inset calc(5px * var(--cm-shadow-depth, 1)) calc(5px * var(--cm-shadow-depth, 1)) calc(12px * var(--cm-shadow-depth, 1)) 0px rgba(91, 99, 128, calc(0.24 * (0.5 + 0.5 * var(--cm-shadow-depth, 1)))), inset calc(-5px * var(--cm-shadow-depth, 1)) calc(-5px * var(--cm-shadow-depth, 1)) calc(12px * var(--cm-shadow-depth, 1)) 0px rgba(255, 255, 255, calc(0.8 * var(--cm-shadow-depth, 1)));
+    --cm-shadow-track: inset calc(1px * var(--cm-shadow-depth, 1)) calc(1px * var(--cm-shadow-depth, 1)) calc(3px * var(--cm-shadow-depth, 1)) 0px rgba(91, 99, 128, calc(0.35 * (0.5 + 0.5 * var(--cm-shadow-depth, 1)))), inset calc(-1px * var(--cm-shadow-depth, 1)) calc(-1px * var(--cm-shadow-depth, 1)) calc(2px * var(--cm-shadow-depth, 1)) 0px rgba(255, 255, 255, calc(0.6 * var(--cm-shadow-depth, 1)));
+    --cm-shadow-panel: calc(-8px * var(--cm-shadow-depth, 1)) calc(-8px * var(--cm-shadow-depth, 1)) calc(20px * var(--cm-shadow-depth, 1)) 0px rgba(255, 255, 255, calc(0.45 * var(--cm-shadow-depth, 1))), calc(8px * var(--cm-shadow-depth, 1)) calc(8px * var(--cm-shadow-depth, 1)) calc(22px * var(--cm-shadow-depth, 1)) 0px rgba(91, 99, 128, calc(0.16 * (0.5 + 0.5 * var(--cm-shadow-depth, 1))));
+    --cm-shadow-overlay: 0px calc(18px * var(--cm-shadow-depth, 1)) calc(40px * var(--cm-shadow-depth, 1)) calc(-4px * var(--cm-shadow-depth, 1)) rgba(91, 99, 128, calc(0.45 * (0.5 + 0.5 * var(--cm-shadow-depth, 1)))), 0px calc(4px * var(--cm-shadow-depth, 1)) calc(12px * var(--cm-shadow-depth, 1)) 0px rgba(91, 99, 128, calc(0.2 * (0.5 + 0.5 * var(--cm-shadow-depth, 1))));
+    --cm-button-edge: var(--cm-color-edge);
+    --cm-scrim: rgba(43, 47, 66, 0.45);
+    --cm-accent: #28309A;
+    --cm-accent-fill: #28309A;
+    --cm-on-accent: #FFFFFF;
+    --cm-swatch-indigo: #28309A;
+    --cm-swatch-teal: #06453F;
+    --cm-swatch-violet: #452785;
+    --cm-swatch-coral: #6F2A18;
+    --cm-swatch-graphite: #2A2F3D;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --cm-color-canvas: #000000;
+    --cm-color-surface: #1A1A22;
+    --cm-color-well: #08080B;
+    --cm-color-raised: #2A2A35;
+    --cm-color-hover: #353542;
+    --cm-color-rim: #55556B;
+    --cm-color-edge: #72728C;
+    --cm-color-control-edge: #A0A0BA;
+    --cm-color-ink: #FFFFFF;
+    --cm-color-ink-soft: #EBECF3;
+    --cm-color-muted: #D4D6E1;
+    --cm-color-success: #62E8AA;
+    --cm-color-warning: #FFC968;
+    --cm-color-danger: #FFA0A8;
+    --cm-color-danger-fill: #BC3345;
+    --cm-color-info: #87D7FD;
+    --cm-color-highlight: #FFFFFF;
+    --cm-color-shade: #000000;
+    --cm-color-scrim: #000000;
+    --cm-shadow-plate: 0px calc(14px * var(--cm-shadow-depth, 1)) calc(32px * var(--cm-shadow-depth, 1)) 0px rgba(0, 0, 0, calc(0.8 * (0.5 + 0.5 * var(--cm-shadow-depth, 1)))), inset 0px calc(1px * var(--cm-shadow-depth, 1)) 0px 0px rgba(255, 255, 255, calc(0.1 * var(--cm-shadow-depth, 1))), calc(-8px * var(--cm-shadow-depth, 1)) calc(-8px * var(--cm-shadow-depth, 1)) calc(24px * var(--cm-shadow-depth, 1)) 0px rgba(255, 255, 255, calc(0.09 * max(0, var(--cm-shadow-depth, 1) - 1)));
+    --cm-shadow-control: 0px calc(3px * var(--cm-shadow-depth, 1)) calc(10px * var(--cm-shadow-depth, 1)) 0px rgba(0, 0, 0, calc(0.7 * (0.5 + 0.5 * var(--cm-shadow-depth, 1)))), inset 0px calc(1px * var(--cm-shadow-depth, 1)) 0px 0px rgba(255, 255, 255, calc(0.14 * var(--cm-shadow-depth, 1)));
+    --cm-shadow-well: inset calc(3px * var(--cm-shadow-depth, 1)) calc(3px * var(--cm-shadow-depth, 1)) calc(10px * var(--cm-shadow-depth, 1)) 0px rgba(0, 0, 0, calc(0.75 * (0.5 + 0.5 * var(--cm-shadow-depth, 1)))), inset calc(-1px * var(--cm-shadow-depth, 1)) calc(-1px * var(--cm-shadow-depth, 1)) 0px 0px rgba(255, 255, 255, calc(0.055 * var(--cm-shadow-depth, 1)));
+    --cm-shadow-track: inset calc(1px * var(--cm-shadow-depth, 1)) calc(1px * var(--cm-shadow-depth, 1)) calc(3px * var(--cm-shadow-depth, 1)) 0px rgba(0, 0, 0, calc(0.7 * (0.5 + 0.5 * var(--cm-shadow-depth, 1)))), inset calc(-1px * var(--cm-shadow-depth, 1)) calc(-1px * var(--cm-shadow-depth, 1)) 0px 0px rgba(255, 255, 255, calc(0.05 * var(--cm-shadow-depth, 1)));
+    --cm-shadow-panel: 0px calc(10px * var(--cm-shadow-depth, 1)) calc(28px * var(--cm-shadow-depth, 1)) 0px rgba(0, 0, 0, calc(0.7 * (0.5 + 0.5 * var(--cm-shadow-depth, 1)))), inset 0px calc(1px * var(--cm-shadow-depth, 1)) 0px 0px rgba(255, 255, 255, calc(0.09 * var(--cm-shadow-depth, 1))), calc(-6px * var(--cm-shadow-depth, 1)) calc(-6px * var(--cm-shadow-depth, 1)) calc(20px * var(--cm-shadow-depth, 1)) 0px rgba(255, 255, 255, calc(0.08 * max(0, var(--cm-shadow-depth, 1) - 1)));
+    --cm-shadow-overlay: 0px calc(22px * var(--cm-shadow-depth, 1)) calc(48px * var(--cm-shadow-depth, 1)) calc(-4px * var(--cm-shadow-depth, 1)) rgba(0, 0, 0, calc(0.8 * (0.5 + 0.5 * var(--cm-shadow-depth, 1)))), 0px calc(4px * var(--cm-shadow-depth, 1)) calc(12px * var(--cm-shadow-depth, 1)) 0px rgba(0, 0, 0, calc(0.6 * (0.5 + 0.5 * var(--cm-shadow-depth, 1)))), inset 0px calc(1px * var(--cm-shadow-depth, 1)) 0px 0px rgba(255, 255, 255, calc(0.07 * var(--cm-shadow-depth, 1)));
+    --cm-button-edge: var(--cm-color-edge);
+    --cm-scrim: rgba(0, 0, 0, 0.8);
+    --cm-accent: #CBD2FF;
+    --cm-accent-fill: #4A55D4;
+    --cm-on-accent: #FFFFFF;
+    --cm-swatch-indigo: #4A55D4;
+    --cm-swatch-teal: #0E766D;
+    --cm-swatch-violet: #7450D6;
+    --cm-swatch-coral: #B05844;
+    --cm-swatch-graphite: #646C82;
+  }
+
+  :root:not([data-theme="dark"])[data-accent="teal"] {
+    --cm-accent: #06453F;
+    --cm-accent-fill: #06453F;
+    --cm-on-accent: #FFFFFF;
+  }
+
+  :root:not([data-theme="dark"])[data-accent="violet"] {
+    --cm-accent: #452785;
+    --cm-accent-fill: #452785;
+    --cm-on-accent: #FFFFFF;
+  }
+
+  :root:not([data-theme="dark"])[data-accent="coral"] {
+    --cm-accent: #6F2A18;
+    --cm-accent-fill: #6F2A18;
+    --cm-on-accent: #FFFFFF;
+  }
+
+  :root:not([data-theme="dark"])[data-accent="graphite"] {
+    --cm-accent: #1F2330;
+    --cm-accent-fill: #2A2F3D;
+    --cm-on-accent: #FFFFFF;
+  }
+
+  :root[data-theme="dark"][data-accent="teal"] {
+    --cm-accent: #86EBDB;
+    --cm-accent-fill: #0E766D;
+    --cm-on-accent: #FFFFFF;
+  }
+
+  :root[data-theme="dark"][data-accent="violet"] {
+    --cm-accent: #DACEFF;
+    --cm-accent-fill: #7450D6;
+    --cm-on-accent: #FFFFFF;
+  }
+
+  :root[data-theme="dark"][data-accent="coral"] {
+    --cm-accent: #FFC2B2;
+    --cm-accent-fill: #B05844;
+    --cm-on-accent: #FFFFFF;
+  }
+
+  :root[data-theme="dark"][data-accent="graphite"] {
+    --cm-accent: #E4E7F0;
+    --cm-accent-fill: #646C82;
+    --cm-on-accent: #FFFFFF;
+  }
+}

@@ -31,7 +31,7 @@ const SCENE_IDS = [
 ];
 const RESERVED_IDS = new Set([
   'main', 'top', 'live', 'app', 'progress', 'complete', 'site-header', 'side-nav', 'backdrop', 'skip-link',
-  'routes-title', 'progress-title', 'complete-title', 'btn-start', 'btn-continue', 'btn-menu', 'btn-theme', 'progress-pill'
+  'routes-title', 'progress-title', 'complete-title', 'btn-start', 'btn-continue', 'btn-menu', 'btn-appearance', 'appearance-menu', 'progress-pill'
 ]);
 const ID_RE = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const VI_CHARS = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
@@ -360,8 +360,20 @@ if (modules.length) {
 /* Size budget (NFR-008) ----------------------------------------------------------------------- */
 
 let bytes = 0;
-['index.html', 'styles.css', ...scripts].forEach((f) => { if (exists(f)) bytes += fs.statSync(path.join(root, f)).size; });
+const stylesheets = [...html.matchAll(/<link\s+[^>]*rel="stylesheet"[^>]*href="([^"]+)"/g)].map((m) => m[1]);
+stylesheets.forEach((s) => { if (!exists(s)) err('index.html', `stylesheet not found: ${s}`); });
+if (!stylesheets.includes('assets/cue-tokens.css')) err('index.html', 'assets/cue-tokens.css must be linked before styles.css');
+else if (stylesheets.indexOf('assets/cue-tokens.css') > stylesheets.indexOf('styles.css')) err('index.html', 'assets/cue-tokens.css must load before styles.css');
+['index.html', ...stylesheets, ...scripts].forEach((f) => { if (exists(f)) bytes += fs.statSync(path.join(root, f)).size; });
 if (bytes > MAX_BYTES) err('size', `HTML, CSS, and JS total ${bytes} bytes exceeds ${MAX_BYTES}`);
+
+/* Styles use Cue tokens only: no literal colors outside the token file ------------------------ */
+
+if (exists('styles.css')) {
+  const css = read('styles.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  const literal = css.match(/[:,(\s]#[0-9a-fA-F]{3,8}\b(?![-\w])|\b(?:rgba?|hsla?)\(/);
+  if (literal) err('styles.css', `literal color "${literal[0].trim()}" found; use var(--cm-*) tokens or the private aliases`);
+}
 
 /* Report -------------------------------------------------------------------------------------- */
 

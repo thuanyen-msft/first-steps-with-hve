@@ -1,5 +1,5 @@
 /*
- * State and persistence: language, route, theme, check marks, skipped steps.
+ * State and persistence: language, route, appearance (theme, contrast, accent, depth), check marks, skipped steps.
  * One versioned localStorage key. If storage throws, state stays in memory only.
  * Also holds the pure progress helpers used by the renderer.
  */
@@ -11,6 +11,10 @@
   var ROUTES = ['app', 'cli', 'vscode'];
   var LANGS = ['en', 'vi'];
   var THEMES = ['light', 'dark'];
+  var CONTRASTS = ['standard', 'high'];
+  var ACCENTS = ['indigo', 'teal', 'violet', 'coral', 'graphite'];
+  var DEPTHS = ['flat', 'soft', 'raised'];
+  var DEPTH_VALUE = { flat: 0, soft: 1, raised: 2 };
 
   var storageOk = true;
   var listeners = [];
@@ -22,6 +26,9 @@
     route: 'app',
     lang: 'en',
     theme: null,
+    contrast: 'standard',
+    accent: 'indigo',
+    depth: 'soft',
     checks: { app: [], cli: [], vscode: [] },
     skips: { app: [], cli: [], vscode: [] }
   };
@@ -76,6 +83,9 @@
       route: 'app',
       lang: 'en',
       theme: null,
+      contrast: 'standard',
+      accent: 'indigo',
+      depth: 'soft',
       checks: { app: [], cli: [], vscode: [] },
       skips: { app: [], cli: [], vscode: [] }
     };
@@ -83,6 +93,9 @@
     if (ROUTES.indexOf(stored.route) !== -1) out.route = stored.route;
     if (LANGS.indexOf(stored.lang) !== -1) out.lang = stored.lang;
     if (THEMES.indexOf(stored.theme) !== -1) out.theme = stored.theme;
+    if (CONTRASTS.indexOf(stored.contrast) !== -1) out.contrast = stored.contrast;
+    if (ACCENTS.indexOf(stored.accent) !== -1) out.accent = stored.accent;
+    if (DEPTHS.indexOf(stored.depth) !== -1) out.depth = stored.depth;
     ROUTES.forEach(function (r) {
       out.checks[r] = uniqueStrings(stored.checks && stored.checks[r], known.checks);
       out.skips[r] = uniqueStrings(stored.skips && stored.skips[r], known.steps);
@@ -267,11 +280,39 @@
       state.route = route;
       commit();
     },
+    /* null means "follow the system". */
     setTheme: function (theme) {
-      if (THEMES.indexOf(theme) === -1) return;
+      if (theme !== null && THEMES.indexOf(theme) === -1) return;
       state.theme = theme;
       commit();
     },
+    setContrast: function (contrast) {
+      if (CONTRASTS.indexOf(contrast) === -1) return;
+      state.contrast = contrast;
+      commit();
+    },
+    setAccent: function (accent) {
+      if (ACCENTS.indexOf(accent) === -1) return;
+      state.accent = accent;
+      commit();
+    },
+    setDepth: function (depth) {
+      if (DEPTHS.indexOf(depth) === -1) return;
+      state.depth = depth;
+      commit();
+    },
+    appearance: function () {
+      return {
+        theme: state.theme,
+        contrast: state.contrast,
+        accent: state.accent,
+        depth: state.depth,
+        depthValue: DEPTH_VALUE[state.depth]
+      };
+    },
+    contrasts: CONTRASTS,
+    accents: ACCENTS,
+    depths: DEPTHS,
     isChecked: function (id) { return state.checks[state.route].indexOf(id) !== -1; },
     isSkipped: function (stepId) { return state.skips[state.route].indexOf(stepId) !== -1; },
     setCheck: function (id, on) {
