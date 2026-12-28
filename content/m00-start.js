@@ -28,6 +28,10 @@
         T(
           'Agree on the target: Core path (M1 to M7) for everyone, Hero path (M8 to M10) for those who finish early.',
           'Thống nhất mục tiêu: lộ trình Core (M1 đến M7) cho tất cả mọi người, lộ trình Hero (M8 đến M10) cho ai xong sớm.'
+        ),
+        T(
+          'Say once, in one sentence, that canvases are optional preview side panels and nobody needs one to finish. They are introduced where they first help.',
+          'Chỉ nói một lần, trong một câu, rằng canvas là các bảng bên cạnh dạng preview và không bắt buộc, không ai cần dùng canvas để hoàn thành bài lab. Canvas được giới thiệu ở chỗ nó bắt đầu có ích.'
         )
       ],
       checkpoints: [
@@ -209,6 +213,135 @@
             label: T(
               'I can name the four core phases: Plan, Implement, Review, and Follow-up.',
               'Tôi có thể nêu tên bốn phase cốt lõi: Plan, Implement, Review và Follow-up.'
+            )
+          }
+        ]
+      },
+      {
+        id: 'start-canvases',
+        title: T('Canvases: optional side panels', 'Canvas: các bảng bên cạnh, không bắt buộc'),
+        summary: T(
+          'HVE ships three canvases that show your work beside the chat. You never need one to finish this lab.',
+          'HVE có ba canvas hiển thị công việc của bạn bên cạnh chat. Bạn không cần canvas nào để hoàn thành bài lab này.'
+        ),
+        why: T(
+          'The word canvas appears in many steps. Knowing now what it is, and that it is optional, keeps it from becoming a blocker.',
+          'Từ canvas xuất hiện ở nhiều bước. Biết ngay từ bây giờ canvas là gì, và nó không bắt buộc, giúp nó không trở thành chướng ngại.'
+        ),
+        verification: {
+          status: 'documented',
+          note: T(
+            'Checked against the HVE canvas guides. The three canvases were opened in the Copilot app and their screens were read. The CLI and VS Code clients were not run.',
+            'Đối chiếu với các hướng dẫn canvas của HVE. Cả ba canvas đã được mở trong ứng dụng Copilot và các màn hình của chúng đã được đọc. Client CLI và VS Code chưa được chạy.'
+          ),
+          source: 'urlCanvas',
+          verified: '2026-12-28'
+        },
+        blocks: [
+          {
+            type: 'text',
+            text: T(
+              'A **canvas** is a panel that opens beside the chat. It shows files that HVE saved, such as a plan or a review, as a page that is easy to read. Some canvases also let you answer questions or leave feedback, and they pass that back to the chat.',
+              'Một **canvas** là một bảng mở bên cạnh chat. Nó hiển thị các tệp HVE đã lưu, như kế hoạch hay kết quả review, dưới dạng một trang dễ đọc. Một số canvas còn cho bạn trả lời câu hỏi hoặc để lại phản hồi, rồi chuyển lại cho chat.'
+            )
+          },
+          {
+            type: 'table',
+            head: [T('Canvas', 'Canvas'), T('What it shows', 'Hiển thị gì'), T('How it opens', 'Mở bằng cách nào')],
+            rows: [
+              [
+                T('RPI Workflow', 'RPI Workflow'),
+                T('The session that `/rpi phase=full` is working on, one phase at a time.', 'Phiên mà `/rpi phase=full` đang làm, từng phase một.'),
+                T('`/rpi phase=full` opens it when your client offers canvases. You can also ask Copilot to open it.', '`/rpi phase=full` mở nó khi client hỗ trợ canvas. Bạn cũng có thể nhờ Copilot mở.')
+              ],
+              [
+                T('Code Review', 'Code Review'),
+                T('One code review: what changed and why, how well it is covered, and the findings.', 'Một lần code review: điều gì đã thay đổi và vì sao, mức độ bao phủ, và các phát hiện.'),
+                T('`/code-review` opens it when your client offers canvases.', '`/code-review` mở nó khi client hỗ trợ canvas.')
+              ],
+              [
+                T('Session Log', 'Session Log'),
+                T('How Copilot used a session: prompts, tool calls, subagents, and context use.', 'Cách Copilot đã dùng một phiên: prompt, lệnh gọi tool, subagent và mức dùng context.'),
+                T('Ask Copilot to open it, or choose it from your client\'s canvas list.', 'Nhờ Copilot mở nó, hoặc chọn từ danh sách canvas của client.')
+              ]
+            ]
+          },
+          {
+            type: 'canvas',
+            canvas: 'rpi-workflow',
+            source: 'urlCanvas',
+            view: T('RPI Workflow, any phase', 'RPI Workflow, mọi phase'),
+            role: T(
+              'It shows what a canvas looks like, using the RPI Workflow canvas as the example. The other two canvases come in later modules.',
+              'Nó cho thấy một canvas trông như thế nào, lấy canvas RPI Workflow làm ví dụ. Hai canvas còn lại xuất hiện ở các module sau.'
+            ),
+            scene: 'canvas-anatomy',
+            parts: [
+              {
+                n: 1,
+                label: T('Header and phase rail', 'Header và thanh phase'),
+                text: T(
+                  'Shows which session you are in and which phase you are reading: Plan, Implement, Review, or Follow-up.',
+                  'Cho biết bạn đang ở phiên nào và đang đọc phase nào: Plan, Implement, Review hoặc Follow-up.'
+                )
+              },
+              {
+                n: 2,
+                label: T('Navigator', 'Navigator'),
+                text: T(
+                  'A short outline of the phase, so you can jump to one part of its file.',
+                  'Một bản phác thảo ngắn của phase, để bạn nhảy tới một phần của tệp.'
+                )
+              },
+              {
+                n: 3,
+                label: T('Document', 'Document'),
+                text: T(
+                  'The saved file of that phase, shown as rows you can read and comment on.',
+                  'Tệp đã lưu của phase đó, hiển thị thành các dòng để bạn đọc và bình luận.'
+                )
+              },
+              {
+                n: 4,
+                label: T('Steering panel', 'Steering panel'),
+                text: T(
+                  'Where your answers and comments wait until you choose to send them to the chat.',
+                  'Nơi các câu trả lời và bình luận của bạn chờ cho đến khi bạn chọn gửi cho chat.'
+                )
+              }
+            ],
+            doIt: [
+              T('Match each number in the picture to its label in the list.', 'Ghép từng số trong hình với nhãn của nó trong danh sách.'),
+              T('Decide which of the three canvases you would open first for your own work.', 'Quyết định bạn sẽ mở canvas nào trong ba canvas trước tiên cho công việc của mình.')
+            ],
+            fallback: T(
+              'Every step of this lab works in plain chat. A canvas only shows the same saved files in a friendlier layout.',
+              'Mọi bước của bài lab này đều chạy được trong chat thông thường. Canvas chỉ hiển thị cùng các tệp đã lưu đó theo bố cục dễ nhìn hơn.'
+            )
+          },
+          {
+            type: 'callout',
+            kind: 'note',
+            title: T('Optional, and a preview', 'Tùy chọn, và là bản preview'),
+            text: {
+              en: HVE.refs.canvasHosts.preview.en + ' ' + HVE.refs.canvasHosts.shippedBy.en,
+              vi: HVE.refs.canvasHosts.preview.vi + ' ' + HVE.refs.canvasHosts.shippedBy.vi
+            }
+          },
+          {
+            type: 'text',
+            text: T(
+              'You will try the RPI Workflow canvas safely in an optional step of the [install module](#install-canvas-check), and use it for real in [module 8](#full-canvas-enable).',
+              'Bạn sẽ thử canvas RPI Workflow một cách an toàn ở một bước tùy chọn của [module cài đặt](#install-canvas-check), và dùng nó thật ở [module 8](#full-canvas-enable).'
+            )
+          },
+          {
+            type: 'check',
+            id: 'start-canvases-named',
+            kind: 'verify',
+            label: T(
+              'I can name the three canvases (RPI Workflow, Code Review, and Session Log) and say that they are optional.',
+              'Tôi có thể nêu tên ba canvas (RPI Workflow, Code Review và Session Log) và nói rằng chúng không bắt buộc.'
             )
           }
         ]

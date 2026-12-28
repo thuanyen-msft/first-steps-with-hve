@@ -231,6 +231,7 @@ canvasKeys.forEach((key) => {
   locList(`${w}.limits`, c.limits);
   locList(`${w}.notConfirmed`, c.notConfirmed, { allowEmpty: true });
   if (Array.isArray(c.notConfirmed) && c.notConfirmed.length && !/^https:\/\//.test(c.notConfirmedSource || '')) err(w, 'notConfirmedSource must be an https:// URL');
+  if (c.sample != null) loc(`${w}.sample`, c.sample);
   if (!c.crossCheck || !isDate(c.crossCheck.verified)) err(`${w}.crossCheck`, 'verified must be YYYY-MM-DD');
   else { loc(`${w}.crossCheck.confirmed`, c.crossCheck.confirmed); loc(`${w}.crossCheck.notChecked`, c.crossCheck.notChecked); }
 });

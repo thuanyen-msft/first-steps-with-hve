@@ -4,6 +4,8 @@
   var HVE = (root.HVE = root.HVE || {});
   var U = function (key) { return HVE.refs.items[key].value; }; // URLs and literal commands from content/refs.js
   var Q = HVE.spec.quiz;                                        // the one mini-app specification
+  var H = HVE.refs.canvasHosts;                                 // how each client opens canvases
+  var T = function (en, vi) { return { en: en, vi: vi }; };
   HVE.modules = HVE.modules || [];
   HVE.modules.push({
     id: 'frame',
@@ -31,6 +33,10 @@
         {
           en: 'Research is optional: skip it if time is short. The plan works without it, but it can add evidence about accessible, dependency-free patterns.',
           vi: 'Research là tùy chọn: nếu thiếu thời gian thì bỏ qua. Kế hoạch vẫn chạy được mà không cần nó, nhưng nó có thể bổ sung bằng chứng về các mẫu dễ tiếp cận và không cần thư viện phụ thuộc.'
+        },
+        {
+          en: 'The RPI Workflow canvas is optional here. Learners who have it can see where Challenge and Research are requested; everyone else follows the same steps in plain chat.',
+          vi: 'Canvas RPI Workflow là tùy chọn ở module này. Học viên có canvas có thể xem nơi yêu cầu Challenge và Research; những người khác làm các bước tương tự trong chat thông thường.'
         }
       ],
       checkpoints: [
@@ -152,6 +158,15 @@
           en: 'A sharp question now is cheaper than a wrong assumption buried inside a plan.',
           vi: 'Một câu hỏi sắc bén lúc này rẻ hơn nhiều so với một giả định sai nằm sâu trong kế hoạch.'
         },
+        verification: {
+          status: 'documented',
+          note: T(
+            'Checked against the HVE canvas guide. The Workflow preferences drawer was also read in the Copilot app with the sample session. The CLI and VS Code clients were not run.',
+            'Đối chiếu với hướng dẫn canvas của HVE. Ngăn Workflow preferences cũng đã được đọc trong ứng dụng Copilot cùng phiên mẫu. Client CLI và VS Code chưa được chạy.'
+          ),
+          source: 'urlCanvas',
+          verified: '2026-12-28'
+        },
         blocks: [
           {
             type: 'steps',
@@ -216,6 +231,76 @@
               en: 'Copilot asks one question, waits for your answer, then asks the next. It does not write any app code.',
               vi: 'Copilot đặt một câu hỏi, chờ bạn trả lời rồi mới hỏi câu tiếp theo. Nó không viết code cho ứng dụng.'
             }
+          },
+          {
+            type: 'text',
+            text: T(
+              'You run Challenge from the chat in this step and answer its questions there. If your client also offers the RPI Workflow canvas, it has a place to request or skip optional phases such as Challenge. The canvas is optional here. The panel below shows where, and [Turn on the RPI Workflow canvas](#full-canvas-enable) explains how to turn it on.',
+              'Trong bước này bạn chạy Challenge từ chat và trả lời các câu hỏi ở đó. Nếu client của bạn cũng có canvas RPI Workflow, canvas có chỗ để yêu cầu hoặc bỏ qua các phase tùy chọn như Challenge. Canvas là tùy chọn ở đây. Panel bên dưới chỉ ra vị trí đó, còn [Bật canvas RPI Workflow](#full-canvas-enable) giải thích cách bật.'
+            )
+          },
+          {
+            type: 'canvas',
+            canvas: 'rpi-workflow',
+            source: 'urlCanvas',
+            view: T('Workflow preferences, in the steering panel', 'Workflow preferences, trong bảng điều hướng'),
+            role: T(
+              'It is where you request or skip the optional Challenge phase. You do not need it for this step: you run Challenge with the prompt above.',
+              'Đây là nơi bạn yêu cầu hoặc bỏ qua phase tùy chọn Challenge. Bạn không cần nó cho bước này: bạn chạy Challenge bằng prompt ở trên.'
+            ),
+            scene: 'canvas-prefs',
+            parts: [
+              {
+                n: 1,
+                label: T('Phase picker', 'Bộ chọn phase'),
+                text: T(
+                  'The core phases (**Plan**, **Implement**, **Review**, **Follow-up**) and the optional ones (**Challenge**, **Critique**, **Refine**, **Research**). On the phase rail, Challenge and Critique sit beneath Plan.',
+                  'Các phase cốt lõi (**Plan**, **Implement**, **Review**, **Follow-up**) và các phase tùy chọn (**Challenge**, **Critique**, **Refine**, **Research**). Trên thanh phase, Challenge và Critique nằm bên dưới Plan.'
+                )
+              },
+              {
+                n: 2,
+                label: T('Settings for Challenge', 'Settings for Challenge'),
+                text: T(
+                  'Choose **Request** before or during planning, or **Skip** if a Challenge already started from `AGENTS.md`.',
+                  'Chọn **Request** trước hoặc trong lúc lập kế hoạch, hoặc **Skip** nếu một Challenge đã bắt đầu từ `AGENTS.md`.'
+                )
+              },
+              {
+                n: 3,
+                label: T('Where it runs', 'Nơi phase chạy'),
+                text: T(
+                  'Pick **This session**, **New session** or **Coordinator**, the subagent posture, and optionally a model.',
+                  'Chọn **This session**, **New session** hoặc **Coordinator**, cách dùng subagent và tùy chọn một model.'
+                )
+              },
+              {
+                n: 4,
+                label: T('Save', 'Lưu'),
+                text: T(
+                  'Changes stay with the active session unless you choose **Save to AGENTS.md** or **Save to RPI skill**, which ask the session to write your preferences down.',
+                  'Thay đổi chỉ áp dụng cho phiên đang dùng, trừ khi bạn chọn **Save to AGENTS.md** hoặc **Save to RPI skill**, các nút này nhờ phiên ghi các tùy chọn của bạn xuống.'
+                )
+              }
+            ],
+            doIt: [
+              T(
+                'Run Challenge from the chat with the prompt above, and answer its questions there.',
+                'Chạy Challenge từ chat bằng prompt ở trên và trả lời các câu hỏi ở đó.'
+              ),
+              T(
+                'On a canvas that follows your session, open **Workflow preferences** above **Steer**, choose **Challenge**, then **Request** or **Skip**.',
+                'Trên canvas đang theo dõi phiên của bạn, mở **Workflow preferences** phía trên **Steer**, chọn **Challenge**, rồi **Request** hoặc **Skip**.'
+              ),
+              T(
+                'A **Request** or **Skip** shows as `Pending: Request` or `Pending: Skip`, with **Undo**, and adds to the **Review and send** count. It reaches the agent when you send it.',
+                'Một lựa chọn **Request** hoặc **Skip** hiện thành `Pending: Request` hoặc `Pending: Skip`, kèm **Undo**, và tăng số đếm của **Review and send**. Nó đến tay agent khi bạn gửi.'
+              )
+            ],
+            fallback: T(
+              'Stay in chat. Run the prompt above and tell Copilot in your own words if you want to skip a question or the whole Challenge.',
+              'Ở lại trong chat. Chạy prompt ở trên và nói với Copilot bằng lời của bạn nếu bạn muốn bỏ qua một câu hỏi hoặc cả Challenge.'
+            )
           },
           {
             type: 'check',
@@ -326,6 +411,15 @@
           en: 'Evidence beats guesses, and Research changes no source files.',
           vi: 'Bằng chứng đáng tin hơn phỏng đoán, và Research không sửa tệp nguồn nào.'
         },
+        verification: {
+          status: 'documented',
+          note: T(
+            'Checked against the HVE canvas guide. The Research view was also read in the Copilot app with the sample session. The CLI and VS Code clients were not run.',
+            'Đối chiếu với hướng dẫn canvas của HVE. Màn hình Research cũng đã được đọc trong ứng dụng Copilot cùng phiên mẫu. Client CLI và VS Code chưa được chạy.'
+          ),
+          source: 'urlCanvas',
+          verified: '2026-12-28'
+        },
         blocks: [
           {
             type: 'callout',
@@ -374,6 +468,76 @@
             }
           },
           {
+            type: 'text',
+            text: T(
+              'You read your own research file in the editor. If your client offers the RPI Workflow canvas, its Research view lays out the same kind of record as a summary, findings, and lanes. The panel below shows that view; to open a made-up sample of it, see [Preview the Research view](#frame-canvas-preview).',
+              'Bạn đọc tệp research của mình trong editor. Nếu client của bạn có canvas RPI Workflow, màn hình Research của nó trình bày cùng loại bản ghi đó thành phần tóm tắt, các phát hiện và các làn. Panel bên dưới cho thấy màn hình đó; để mở một bản mẫu giả lập của nó, xem [Xem trước màn hình Research](#frame-canvas-preview).'
+            )
+          },
+          {
+            type: 'canvas',
+            canvas: 'rpi-workflow',
+            source: 'urlCanvas',
+            view: T('Research (optional)', 'Research (tùy chọn)'),
+            role: T(
+              'It shows what a research file holds: what Research found, how well it is backed, and how to ask for more. It is a way to read, not a way to run, the research.',
+              'Nó hiển thị những gì một tệp research chứa: Research tìm thấy gì, được chứng minh đến đâu và cách yêu cầu thêm. Đây là cách đọc, không phải cách chạy research.'
+            ),
+            scene: 'canvas-research',
+            parts: [
+              {
+                n: 1,
+                label: T('Summary', 'Tóm tắt'),
+                text: T(
+                  'The headline result and its readiness, for example **Ready**. The view also lists what you may not know and the questions Research asked.',
+                  'Kết quả chính và mức độ sẵn sàng của nó, ví dụ **Ready**. Màn hình cũng liệt kê những điều bạn có thể chưa biết và các câu hỏi mà Research đặt ra.'
+                )
+              },
+              {
+                n: 2,
+                label: T('Findings and evidence', 'Phát hiện và bằng chứng'),
+                text: T(
+                  'Each finding has evidence chips such as `C5` (your code) or `W2` (the web), and a confidence level. Open a chip to read its claim and source.',
+                  'Mỗi phát hiện có các chip bằng chứng như `C5` (code của bạn) hoặc `W2` (web), và một mức độ tin cậy. Mở một chip để đọc nội dung và nguồn của nó.'
+                )
+              },
+              {
+                n: 3,
+                label: T('Research lanes', 'Research lanes'),
+                text: T(
+                  'When research helpers run, each shows as queued, running, done or cancelled.',
+                  'Khi các trợ lý research chạy, mỗi trợ lý hiện là queued, running, done hoặc cancelled.'
+                )
+              },
+              {
+                n: 4,
+                label: T('Ask for more research', 'Ask for more research'),
+                text: T(
+                  '**Ask for more research** opens a comment where you say what else to look into.',
+                  '**Ask for more research** mở một bình luận để bạn nói cần tìm hiểu thêm điều gì.'
+                )
+              }
+            ],
+            doIt: [
+              T(
+                'Open your own research file and find one `C#` and one `W#` label in it.',
+                'Mở tệp research của bạn và tìm một nhãn `C#` và một nhãn `W#` trong đó.'
+              ),
+              T(
+                'In a Research view, open an evidence chip to read its claim and source, then check the confidence beside the finding.',
+                'Trong màn hình Research, mở một chip bằng chứng để đọc nội dung và nguồn của nó, rồi xem mức độ tin cậy bên cạnh phát hiện.'
+              ),
+              T(
+                'Use **Ask for more research** to say what else to look into. The comment waits in **Review and send** until you send it.',
+                'Dùng **Ask for more research** để nói cần tìm hiểu thêm điều gì. Bình luận chờ trong **Review and send** cho đến khi bạn gửi.'
+              )
+            ],
+            fallback: T(
+              'Stay in the editor and chat. Open the research file, read its findings and evidence labels, and ask Copilot in chat for any further research you want.',
+              'Ở lại trong editor và chat. Mở tệp research, đọc các phát hiện và nhãn bằng chứng, rồi nhờ Copilot trong chat tìm hiểu thêm bất cứ điều gì bạn muốn.'
+            )
+          },
+          {
             type: 'links',
             items: [{ label: { en: 'Optional research (HVE Core docs)', vi: 'Research tùy chọn (tài liệu HVE Core)' }, url: U('urlFirstResearch') }]
           },
@@ -394,6 +558,186 @@
               en: '`git status` does not list `index.html`, `styles.css`, or `app.js`.',
               vi: '`git status` không liệt kê `index.html`, `styles.css` hay `app.js`.'
             }
+          }
+        ]
+      },
+      {
+        id: 'frame-canvas-preview',
+        optional: true,
+        title: T('Optional: preview the Research view', 'Tùy chọn: xem trước màn hình Research'),
+        summary: T(
+          'Open the RPI Workflow sample session to see how the canvas lays out research. Skip this step to stay in plain chat.',
+          'Mở phiên mẫu của RPI Workflow để xem canvas trình bày research ra sao. Bỏ qua bước này để dùng chat thông thường.'
+        ),
+        why: T(
+          'Seeing the layout once makes the research file you read in the editor easier to follow.',
+          'Xem bố cục một lần giúp bạn dễ theo dõi tệp research mà bạn đọc trong editor.'
+        ),
+        verification: {
+          status: 'alpha',
+          note: T(
+            'The sample session and its Research view were read in the Copilot app, and the claims about them follow the HVE canvas guide. The docs do not say whether a canvas you open follows a manual single-phase run, so this step is labelled by that weakest claim. The CLI and VS Code routes were not run.',
+            'Phiên mẫu và màn hình Research của nó đã được đọc trong ứng dụng Copilot, và các nhận định về chúng theo hướng dẫn canvas của HVE. Tài liệu không nói liệu canvas do bạn tự mở có theo dõi một lần chạy một phase thủ công hay không, nên bước này mang nhãn theo nhận định yếu nhất đó. Các cách dùng CLI và VS Code chưa được chạy.'
+          ),
+          source: 'urlCanvas',
+          verified: '2026-12-28'
+        },
+        blocks: [
+          {
+            type: 'callout',
+            kind: 'note',
+            text: T(
+              'This step is optional. Skip it if canvases are not available to you: nothing later depends on it.',
+              'Bước này là tùy chọn. Hãy bỏ qua nếu bạn không dùng được canvas: không có gì ở phía sau phụ thuộc vào nó.'
+            )
+          },
+          {
+            type: 'text',
+            text: T(
+              'The RPI Workflow canvas comes with the `hve-core` plugin and has a made-up sample session. Open it next to your own work to see how research is laid out: a summary, findings with evidence chips, and lanes.',
+              'Canvas RPI Workflow đi kèm plugin `hve-core` và có một phiên mẫu giả lập. Hãy mở nó cạnh công việc của bạn để xem research được trình bày thế nào: phần tóm tắt, các phát hiện kèm chip bằng chứng và các làn.'
+            )
+          },
+          {
+            type: 'callout',
+            kind: 'warning',
+            text: T(
+              'The canvas shows the made-up sample, not your own run. A single-phase run such as `/rpi phase=research` does not open the canvas by itself, and the docs do not say that a canvas you open follows it. To read your own research file, use your editor or ask Copilot in chat.',
+              'Canvas hiển thị phiên mẫu giả lập, không phải lần chạy của bạn. Một lần chạy một phase như `/rpi phase=research` không tự mở canvas, và tài liệu không nói rằng canvas do bạn mở sẽ theo dõi nó. Để đọc tệp research của chính bạn, hãy dùng editor hoặc hỏi Copilot trong chat.'
+            )
+          },
+          {
+            type: 'byRoute',
+            routes: {
+              app: [{ type: 'text', text: H.app }],
+              cli: [
+                { type: 'text', text: H.cli },
+                { type: 'command', label: T('Turn on experimental features in a running session', 'Bật tính năng thử nghiệm trong phiên đang chạy'), ref: 'cliExperimental' },
+                {
+                  type: 'text',
+                  text: T(
+                    'Where the canvas appears in a terminal client was not checked for this site. If you cannot find it, skip this step.',
+                    'Vị trí canvas xuất hiện trong client terminal chưa được kiểm tra cho site này. Nếu không tìm thấy, hãy bỏ qua bước này.'
+                  )
+                }
+              ],
+              vscode: [
+                { type: 'text', text: H.vscode },
+                {
+                  type: 'text',
+                  text: T(
+                    'The sample session in VS Code was not checked for this site. If it does not open, skip this step.',
+                    'Phiên mẫu trong VS Code chưa được kiểm tra cho site này. Nếu nó không mở, hãy bỏ qua bước này.'
+                  )
+                }
+              ]
+            }
+          },
+          {
+            type: 'steps',
+            items: [
+              T(
+                'Ask Copilot to open the RPI Workflow canvas, then choose **Show the sample session**. It opens at its Implement stage.',
+                'Nhờ Copilot mở canvas RPI Workflow, rồi chọn **Show the sample session**. Nó mở ở giai đoạn Implement.'
+              ),
+              T(
+                'Send the request below to see the sample session at its Research stage.',
+                'Gửi yêu cầu bên dưới để xem phiên mẫu ở giai đoạn Research.'
+              ),
+              T(
+                'Read the view with the numbered panel below.',
+                'Đọc màn hình bằng panel có đánh số bên dưới.'
+              )
+            ]
+          },
+          {
+            type: 'prompt',
+            label: T('Ask for the Research stage', 'Yêu cầu giai đoạn Research'),
+            text: T(
+              'Show the RPI Workflow sample session at its Research stage.',
+              'Hãy hiển thị phiên mẫu của canvas RPI Workflow ở giai đoạn Research.'
+            )
+          },
+          {
+            type: 'canvas',
+            canvas: 'rpi-workflow',
+            source: 'urlCanvas',
+            view: T('Research view of the sample session', 'Màn hình Research của phiên mẫu'),
+            role: T(
+              'It is a made-up session you can read safely. It does not follow your own manual run.',
+              'Đây là một phiên giả lập mà bạn có thể đọc an toàn. Nó không theo dõi lần chạy thủ công của bạn.'
+            ),
+            scene: 'canvas-research',
+            parts: [
+              {
+                n: 1,
+                label: T('Summary', 'Tóm tắt'),
+                text: T(
+                  'A completed-research banner and the summary with its readiness.',
+                  'Một biểu ngữ research đã hoàn tất và phần tóm tắt kèm mức độ sẵn sàng.'
+                )
+              },
+              {
+                n: 2,
+                label: T('Findings', 'Phát hiện'),
+                text: T(
+                  'Findings with evidence chips (`C` for code, `W` for the web) and a confidence level.',
+                  'Các phát hiện kèm chip bằng chứng (`C` cho code, `W` cho web) và mức độ tin cậy.'
+                )
+              },
+              {
+                n: 3,
+                label: T('Research lanes', 'Research lanes'),
+                text: T(
+                  'Each research helper as queued, running or done.',
+                  'Mỗi trợ lý research ở trạng thái queued, running hoặc done.'
+                )
+              },
+              {
+                n: 4,
+                label: T('Ask for more research', 'Ask for more research'),
+                text: T(
+                  'Opens a comment for what else to look into.',
+                  'Mở một bình luận để nói cần tìm hiểu thêm điều gì.'
+                )
+              }
+            ],
+            doIt: [
+              T(
+                'Open the sample session and ask for its Research stage.',
+                'Mở phiên mẫu và yêu cầu giai đoạn Research của nó.'
+              ),
+              T(
+                'Find the four numbered parts, and open one evidence chip.',
+                'Tìm bốn phần được đánh số và mở một chip bằng chứng.'
+              ),
+              T(
+                'Compare with your own research file in the editor.',
+                'So sánh với tệp research của chính bạn trong editor.'
+              )
+            ],
+            fallback: T(
+              'Skip the canvas. Open your research file in the editor and look for the summary, the findings, and the `C#` and `W#` labels.',
+              'Bỏ qua canvas. Mở tệp research của bạn trong editor và tìm phần tóm tắt, các phát hiện và nhãn `C#`, `W#`.'
+            )
+          },
+          {
+            type: 'check',
+            id: 'frame-canvas-preview-opened',
+            kind: 'requirement',
+            label: T(
+              'I opened the sample session\'s Research view, or I chose to stay in plain chat.',
+              'Tôi đã mở màn hình Research của phiên mẫu, hoặc tôi chọn ở lại với chat thông thường.'
+            )
+          },
+          {
+            type: 'check',
+            id: 'frame-canvas-preview-sample',
+            kind: 'verify',
+            label: T(
+              'The sample Research view shows a summary, findings with evidence chips, and Research lanes.',
+              'Màn hình Research của phiên mẫu hiển thị phần tóm tắt, các phát hiện kèm chip bằng chứng và Research lanes.'
+            )
           }
         ]
       },

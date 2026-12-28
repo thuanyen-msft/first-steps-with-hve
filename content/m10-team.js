@@ -3,6 +3,7 @@
   'use strict';
   var HVE = (root.HVE = root.HVE || {});
   var U = function (key) { return HVE.refs.items[key].value; }; // URLs and literal commands from content/refs.js
+  var T = function (en, vi) { return { en: en, vi: vi }; };
   HVE.modules = HVE.modules || [];
   HVE.modules.push({
     id: 'team',
@@ -537,6 +538,15 @@
           en: 'Most problems come from the wrong harness, a session that has not reloaded, or a double install.',
           vi: 'Hầu hết sự cố đến từ harness sai, phiên chưa được nạp lại hoặc cài trùng.'
         },
+        verification: {
+          status: 'documented',
+          note: T(
+            'The canvas rows follow the troubleshooting tables of the three HVE canvas guides. They were not reproduced one by one on screen: the App route was only checked with the sample session, and the CLI and VS Code routes were not run.',
+            'Các dòng về canvas dựa theo các bảng xử lý sự cố trong ba hướng dẫn canvas của HVE. Chúng chưa được tái hiện từng dòng trên màn hình: lộ trình App chỉ được kiểm tra bằng phiên mẫu, còn lộ trình CLI và VS Code chưa được chạy.'
+          ),
+          source: 'urlCanvas',
+          verified: '2026-12-28'
+        },
         blocks: [
           {
             type: 'text',
@@ -580,6 +590,62 @@
                   en: 'Install the plugin, not only the VS Code extension (VSIX): canvases ship in the plugin. Enable canvases in your host: `chat.canvases.enabled` in VS Code, the right side panel in the App, `--experimental` or `/experimental on` in the CLI. Canvases are a preview feature, and every step also works in plain chat.',
                   vi: 'Hãy cài plugin, không chỉ extension VS Code (VSIX): canvas đi kèm trong plugin. Bật canvas trong môi trường của bạn: `chat.canvases.enabled` trong VS Code, bảng bên phải trong App, `--experimental` hoặc `/experimental on` trong CLI. Canvas là tính năng preview, và mọi bước đều chạy được trong chat thường.'
                 }
+              ],
+              [
+                T('A canvas is not listed (not in the canvas menu)', 'Không thấy canvas trong danh sách (menu canvas)'),
+                T(
+                  'The host must offer canvases. VS Code: turn on `chat.canvases.enabled`, start a new session with the Copilot harness, and send a first message. CLI: `--experimental` or `/experimental on`. App: use the right side panel. On every route, install the `hve-core` or `hve-base` plugin, because the VS Code extension does not carry canvases. See [Turn on the canvas](#full-canvas-enable). The App route was checked on screen. The CLI and VS Code routes follow the guides and were not run.',
+                  'Môi trường phải hỗ trợ canvas. VS Code: bật `chat.canvases.enabled`, bắt đầu một phiên mới với harness Copilot và gửi tin nhắn đầu tiên. CLI: `--experimental` hoặc `/experimental on`. App: dùng bảng bên phải. Ở mọi lộ trình, hãy cài plugin `hve-core` hoặc `hve-base`, vì extension VS Code không mang theo canvas. Xem [Bật canvas](#full-canvas-enable). Lộ trình App đã được kiểm tra trên màn hình. Các lộ trình CLI và VS Code theo hướng dẫn và chưa được chạy.'
+                )
+              ],
+              [
+                T('`/rpi phase=full` did not open the RPI Workflow canvas', '`/rpi phase=full` không mở canvas RPI Workflow'),
+                T(
+                  'Ask Copilot to open the RPI Workflow canvas (`hve-core-rpi-workflow`). If it never opens by itself, update the `hve-core` or `hve-base` plugin. The run itself carries on in chat.',
+                  'Hãy nhờ Copilot mở canvas RPI Workflow (`hve-core-rpi-workflow`). Nếu nó không bao giờ tự mở, hãy cập nhật plugin `hve-core` hoặc `hve-base`. Bản thân lượt chạy vẫn tiếp tục trong chat.'
+                )
+              ],
+              [
+                T('`/code-review` did not open the Code Review canvas', '`/code-review` không mở canvas Code Review'),
+                T(
+                  '`/code-review` opens the canvas only when the host offers canvases, so check the row above first. To return to an earlier review, ask `/code-review` to reopen the canvas by pointing at that review\'s `review-state.json`. Without a canvas the review runs in chat with the same evidence.',
+                  '`/code-review` chỉ mở canvas khi môi trường hỗ trợ canvas, nên hãy xem dòng phía trên trước. Để quay lại một lượt review trước, hãy nhờ `/code-review` mở lại canvas bằng cách trỏ tới `review-state.json` của lượt đó. Không có canvas thì review chạy trong chat với cùng bằng chứng.'
+                )
+              ],
+              [
+                T('The Session Log canvas did not open', 'Canvas Session Log không mở'),
+                T(
+                  'Ask Copilot to open the Session Log canvas, or choose it from the client\'s canvas list. If the host asks which provider to use, pass the `extensionId` it reports. The same applies to the other canvases when the host reports multiple matching providers.',
+                  'Hãy nhờ Copilot mở canvas Session Log, hoặc chọn nó từ danh sách canvas của client. Nếu môi trường hỏi dùng provider nào, hãy truyền `extensionId` mà nó báo. Điều này cũng áp dụng cho các canvas khác khi môi trường báo có nhiều provider khớp.'
+                )
+              ],
+              [
+                T('The canvas says **Not connected**', 'Canvas báo **Not connected**'),
+                T(
+                  'The RPI Workflow canvas was opened from a list and does not know your session yet. Pick a session with **Show here**, or choose **Ask the agent** or **Copy request**. Only local sessions are listed. See [Resume from saved state](#full-resume).',
+                  'Canvas RPI Workflow được mở từ một danh sách nên chưa biết phiên của bạn. Hãy chọn một phiên bằng **Show here**, hoặc chọn **Ask the agent** hay **Copy request**. Chỉ các phiên cục bộ được liệt kê. Xem [Tiếp tục từ trạng thái đã lưu](#full-resume).'
+                )
+              ],
+              [
+                T('The canvas stopped following the agent', 'Canvas ngừng theo dõi agent'),
+                T(
+                  'RPI Workflow: following stops when you choose another phase or start typing. Press **Follow agent** or `f`. Session Log: the **Live** chip pauses updates when you select it, and selecting it again catches up. **Follow latest** keeps the feed on the newest entry, and scrolling up turns it off.',
+                  'RPI Workflow: việc theo dõi dừng khi bạn chọn phase khác hoặc bắt đầu gõ. Nhấn **Follow agent** hoặc `f`. Session Log: chip **Live** tạm dừng cập nhật khi bạn chọn nó, và chọn lần nữa để bắt kịp. **Follow latest** giữ khung nhìn ở mục mới nhất, và cuộn lên sẽ tắt nó.'
+                )
+              ],
+              [
+                T('**Review and send** cannot send, or an item stays at **Sent**', '**Review and send** không gửi được, hoặc một mục kẹt ở **Sent**'),
+                T(
+                  'In either canvas, use **Queue**: the session collects your items at its next checkpoint. In the RPI Workflow canvas, some hosts do not report pickups, so an item can stay at **Sent** and the read-back still arrives.',
+                  'Ở cả hai canvas, hãy dùng **Queue**: phiên sẽ nhận các mục của bạn ở điểm dừng tiếp theo. Trong canvas RPI Workflow, một số môi trường không báo việc đã nhận, nên một mục có thể dừng ở **Sent** và phần read-back vẫn đến.'
+                )
+              ],
+              [
+                T('The Session Log is empty, or a session is missing from it', 'Session Log trống, hoặc thiếu một phiên trong đó'),
+                T(
+                  'Folders without recorded events are not listed. A selected session with no events yet loads on its own once it writes some, and the page retries. Remote sessions, cloud agent sessions and VS Code sessions outside the Copilot harness are not stored locally, so they do not appear. If the log looks stale, check the **Live** chip: it may be paused.',
+                  'Các thư mục không có sự kiện nào được ghi sẽ không được liệt kê. Một phiên đã chọn nhưng chưa có sự kiện sẽ tự tải khi nó bắt đầu ghi, và trang sẽ thử lại. Phiên từ xa, phiên cloud agent và phiên VS Code ngoài harness Copilot không được lưu cục bộ, nên chúng không xuất hiện. Nếu log trông đã cũ, hãy kiểm tra chip **Live**: có thể nó đang bị tạm dừng.'
+                )
               ],
               [
                 { en: 'The wrong harness (Local instead of Copilot)', vi: 'Sai harness (Local thay vì Copilot)' },
@@ -639,6 +705,8 @@
             items: [
               { label: { en: 'HVE troubleshooting guide', vi: 'Hướng dẫn xử lý sự cố của HVE' }, url: U('urlTroubleshooting') },
               { label: { en: 'RPI Workflow canvas', vi: 'Canvas RPI Workflow' }, url: U('urlCanvas') },
+              { label: { en: 'Code Review canvas', vi: 'Canvas Code Review' }, url: U('urlCanvasCodeReview') },
+              { label: { en: 'Session Log canvas', vi: 'Canvas Session Log' }, url: U('urlCanvasSessionLog') },
               { label: { en: 'VS Code agent harnesses', vi: 'Các agent harness của VS Code' }, url: U('urlVscodeHarness') }
             ]
           },
@@ -677,6 +745,15 @@
         why: {
           en: 'A shared vocabulary makes it easier to talk about HVE with your team.',
           vi: 'Có chung bộ thuật ngữ giúp bạn trao đổi về HVE với nhóm dễ dàng hơn.'
+        },
+        verification: {
+          status: 'documented',
+          note: T(
+            'The canvas vocabulary comes from the HVE canvas guides, and the RPI Workflow terms were checked against the sample session on screen. The Code Review and Session Log terms follow the guides only.',
+            'Từ vựng về canvas lấy từ các hướng dẫn canvas của HVE, và các thuật ngữ của RPI Workflow đã được đối chiếu với phiên mẫu trên màn hình. Thuật ngữ của Code Review và Session Log chỉ dựa theo hướng dẫn.'
+          ),
+          source: 'urlCanvas',
+          verified: '2026-12-28'
         },
         blocks: [
           {
@@ -749,6 +826,50 @@
                   en: 'A recorded issue from a review, critique, or refine pass, with an ID such as `RV-001`, `PC-001`, or `RF-001`. Accepted findings feed back into planning during Follow-up.',
                   vi: 'Một vấn đề được ghi lại từ lần review, critique hoặc refine, kèm ID như `RV-001`, `PC-001` hoặc `RF-001`. Các phát hiện được chấp nhận sẽ quay lại bước lập kế hoạch trong Follow-up.'
                 }
+              ],
+              [
+                T('phase rail', 'phase rail (thanh phase)'),
+                T('The strip at the top of the RPI Workflow canvas that shows the RPI phases and which one the agent is in.', 'Dải ở đầu canvas RPI Workflow cho thấy các phase của RPI và phase nào agent đang làm.')
+              ],
+              [
+                T('Outline, Document, Steer panel', 'Outline, Document, Steer panel'),
+                T('The three parts of the RPI Workflow canvas. The Outline lists the sections to jump to. The Document shows the plan, research or review as readable rows. The Steer panel holds your pending input: **Workflow preferences**, **Needs your input**, **Your feedback** and **Add input**.', 'Ba phần của canvas RPI Workflow. Outline liệt kê các mục để nhảy tới. Document hiển thị kế hoạch, research hoặc review thành các dòng dễ đọc. Steer panel chứa đầu vào đang chờ của bạn: **Workflow preferences**, **Needs your input**, **Your feedback** và **Add input**.')
+              ],
+              [
+                T('decision card', 'decision card (thẻ quyết định)'),
+                T('A card for a planning decision such as `D1`, with options and **Your own answer**. A choice the agent made on its own carries **Override**.', 'Một thẻ cho quyết định lập kế hoạch như `D1`, có các phương án và **Your own answer**. Lựa chọn do agent tự quyết có nút **Override**.')
+              ],
+              [
+                T('Workflow preferences', 'Workflow preferences'),
+                T('A collapsible drawer in the Steer panel to request or skip optional phases and to set execution, subagents, model and the Queue preference. Changes wait in **Review and send** until you send them.', 'Một ngăn thu gọn được trong Steer panel để yêu cầu hoặc bỏ qua các phase tùy chọn và đặt cách thực thi, subagent, model và tùy chọn Queue. Các thay đổi chờ trong **Review and send** cho đến khi bạn gửi.')
+              ],
+              [
+                T('Review and send', 'Review and send'),
+                T('The list of everything you have not sent yet (answers, comments, requests). From it you choose **Send now**, **Queue** or **Discard all**.', 'Danh sách mọi thứ bạn chưa gửi (câu trả lời, bình luận, yêu cầu). Từ đó bạn chọn **Send now**, **Queue** hoặc **Discard all**.')
+              ],
+              [
+                T('Send now, Queue', 'Send now, Queue'),
+                T('**Send now** delivers your items at the agent\'s next step as one chat message. **Queue** waits for the next checkpoint, such as a phase change, a finished task, a question to you or the end of a turn. A queued item can be taken back.', '**Send now** chuyển các mục của bạn ở bước kế tiếp của agent dưới dạng một tin nhắn chat. **Queue** chờ đến điểm dừng tiếp theo, chẳng hạn khi đổi phase, xong một tác vụ, một câu hỏi dành cho bạn hoặc hết một lượt. Một mục đang chờ có thể được lấy lại.')
+              ],
+              [
+                T('feedback read-back', 'feedback read-back (phần đọc lại phản hồi)'),
+                T('After the agent has your item, it says how it understood it. In the RPI Workflow canvas this shows under **Feedback history** with **Correct this**. The Code Review skill also reads each item back.', 'Sau khi agent nhận mục của bạn, nó nói lại cách nó hiểu. Trong canvas RPI Workflow, phần này hiện ở **Feedback history** cùng **Correct this**. Skill Code Review cũng đọc lại từng mục.')
+              ],
+              [
+                T('Live, Follow agent', 'Live, Follow agent'),
+                T('In the RPI Workflow canvas, **Live** means it is following the agent. If you pick another phase or start typing, it stops: press **Follow agent** or `f`. In the Session Log, the **Live** chip pauses updates when you select it.', 'Trong canvas RPI Workflow, **Live** nghĩa là nó đang theo dõi agent. Nếu bạn chọn phase khác hoặc bắt đầu gõ, nó dừng: nhấn **Follow agent** hoặc `f`. Trong Session Log, chip **Live** tạm dừng cập nhật khi bạn chọn nó.')
+              ],
+              [
+                T('Follow latest', 'Follow latest'),
+                T('A Session Log header button that keeps the feed on the newest entry. Scrolling up turns it off.', 'Một nút trên header của Session Log giữ khung nhìn ở mục mới nhất. Cuộn lên sẽ tắt nó.')
+              ],
+              [
+                T('coverage board', 'coverage board (bảng độ bao phủ)'),
+                T('In the Code Review canvas, lanes for **Needs review**, **In progress** and **Reviewed**. **Reviewed** means every required perspective finished its files. It is not human approval.', 'Trong canvas Code Review, các làn **Needs review**, **In progress** và **Reviewed**. **Reviewed** nghĩa là mọi góc nhìn bắt buộc đã xong các tệp của nó. Đó không phải sự duyệt của con người.')
+              ],
+              [
+                T('Needs you', 'Needs you'),
+                T('In the Code Review canvas, a counter of the High and Critical findings you have not marked as seen yet.', 'Trong canvas Code Review, bộ đếm các phát hiện High và Critical mà bạn chưa đánh dấu là đã xem.')
               ]
             ]
           },

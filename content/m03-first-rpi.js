@@ -287,6 +287,148 @@
             items: [{ label: T('Getting started with HVE Core', 'Bắt đầu với HVE Core'), url: U('urlGettingStarted') }]
           }
         ]
+      },
+      {
+        id: 'first-rpi-session-log',
+        optional: true,
+        title: T('Optional: read what your first `/rpi` did in the Session Log', 'Tùy chọn: đọc `/rpi` đầu tiên đã làm gì trong Session Log'),
+        summary: T(
+          'The Session Log canvas shows prompts, tool calls, and context use. Skip this step to stay in plain chat.',
+          'Canvas Session Log hiển thị prompt, lệnh gọi tool và mức dùng context. Bỏ qua bước này để dùng chat thông thường.'
+        ),
+        why: T(
+          'You can see what Copilot actually did, not only what it said. That is the fastest way to learn how HVE works under the hood.',
+          'Bạn thấy được Copilot thực sự đã làm gì, chứ không chỉ những gì nó nói. Đó là cách nhanh nhất để hiểu HVE hoạt động bên trong ra sao.'
+        ),
+        verification: {
+          status: 'documented',
+          note: T(
+            'Checked against the Session Log guide. The canvas was opened in the Copilot app on a live session and its tabs, tool call cards, and inspector were read. The CLI and VS Code clients were not run.',
+            'Đối chiếu với hướng dẫn Session Log. Canvas đã được mở trong ứng dụng Copilot trên một phiên đang chạy và các tab, thẻ lệnh gọi tool và bảng inspector đã được đọc. Client CLI và VS Code chưa được chạy.'
+          ),
+          source: 'urlCanvasSessionLog',
+          verified: '2026-12-28'
+        },
+        blocks: [
+          {
+            type: 'text',
+            text: T(
+              'Canvases must be on for your client. If you skipped the [optional canvas check](#install-canvas-check), do that first. Then ask Copilot to open the Session Log canvas. It opens on your current session and refreshes while you look at it.',
+              'Canvas phải được bật cho client của bạn. Nếu bạn đã bỏ qua [bước kiểm tra canvas tùy chọn](#install-canvas-check), hãy làm bước đó trước. Sau đó nhờ Copilot mở canvas Session Log. Nó mở ở phiên hiện tại của bạn và tự làm mới khi bạn đang xem.'
+            )
+          },
+          {
+            type: 'prompt',
+            label: T('Open the Session Log', 'Mở Session Log'),
+            text: T(
+              'Open the Session Log canvas.',
+              'Hãy mở canvas Session Log.'
+            )
+          },
+          {
+            type: 'canvas',
+            canvas: 'session-log',
+            source: 'urlCanvasSessionLog',
+            view: T('Outline, transcript, and Activity', 'Outline, bản ghi và Activity'),
+            role: T(
+              'It lays out your first `/rpi` session as a log: your prompt, what Copilot called, and what it was given.',
+              'Nó trình bày phiên `/rpi` đầu tiên của bạn dưới dạng nhật ký: prompt của bạn, những gì Copilot đã gọi và những gì nó được cung cấp.'
+            ),
+            scene: 'session-log',
+            parts: [
+              {
+                n: 1,
+                label: T('Sidebar tabs', 'Các tab thanh bên'),
+                text: T(
+                  '**Sessions** switches between recorded sessions, **Outline** lists the agents and your prompts, and **Details** is the third tab.',
+                  '**Sessions** chuyển giữa các phiên đã ghi, **Outline** liệt kê các agent và prompt của bạn, còn **Details** là tab thứ ba.'
+                )
+              },
+              {
+                n: 2,
+                label: T('Transcript', 'Bản ghi'),
+                text: T(
+                  'Your prompt, each tool call Copilot made with its arguments and output, and any subagent it started.',
+                  'Prompt của bạn, từng lệnh gọi tool mà Copilot đã thực hiện cùng đối số và kết quả, và mọi subagent nó đã khởi động.'
+                )
+              },
+              {
+                n: 3,
+                label: T('Inspector', 'Inspector'),
+                text: T(
+                  '**Activity** counts turns, tool calls, and subagents. **Context** lists what the model is given, such as tools, skills, instructions, and plugins.',
+                  '**Activity** đếm các lượt, lệnh gọi tool và subagent. **Context** liệt kê những gì model được cung cấp, như tool, skill, instruction và plugin.'
+                )
+              },
+              {
+                n: 4,
+                label: T('Live', 'Live'),
+                text: T(
+                  'The log refreshes while it is visible. Select **Live** to pause the updates.',
+                  'Nhật ký tự làm mới khi đang hiển thị. Chọn **Live** để tạm dừng cập nhật.'
+                )
+              }
+            ],
+            doIt: [
+              T('Ask Copilot to open the Session Log canvas with the prompt above.', 'Nhờ Copilot mở canvas Session Log bằng prompt ở trên.'),
+              T('Find your verification prompt in the transcript, then open a tool call card if there is one.', 'Tìm prompt kiểm tra của bạn trong bản ghi, rồi mở một thẻ lệnh gọi tool nếu có.'),
+              T('Open **Context** in the inspector and look at what Copilot was given.', 'Mở **Context** trong inspector và xem những gì Copilot được cung cấp.')
+            ],
+            fallback: T(
+              'Ask Copilot in the chat which tools it called and which skills it loaded in this session. The answer is a summary from the model, not the full log.',
+              'Hãy hỏi Copilot trong chat nó đã gọi những tool nào và nạp những skill nào trong phiên này. Câu trả lời chỉ là bản tóm tắt từ model, không phải toàn bộ nhật ký.'
+            )
+          },
+          {
+            type: 'callout',
+            kind: 'warning',
+            title: T('It can show private content', 'Nó có thể hiển thị nội dung riêng tư'),
+            text: T(
+              'The log shows what is in your sessions, including prompts and file contents, and **Sessions** can list your other sessions. Do not share your screen or a screenshot of it without checking what is visible first.',
+              'Nhật ký hiển thị những gì có trong các phiên của bạn, kể cả prompt và nội dung tệp, và **Sessions** có thể liệt kê các phiên khác của bạn. Đừng chia sẻ màn hình hay ảnh chụp màn hình của nó khi chưa kiểm tra những gì đang hiển thị.'
+            )
+          },
+          {
+            type: 'callout',
+            kind: 'note',
+            title: T('If your first prompt made no tool calls', 'Nếu prompt đầu tiên không gọi tool nào'),
+            text: T(
+              'That is fine. The prompt only asked a question, so the log may show just your prompt and the answer.',
+              'Không sao. Prompt chỉ đặt một câu hỏi, nên nhật ký có thể chỉ hiển thị prompt của bạn và câu trả lời.'
+            )
+          },
+          {
+            type: 'links',
+            items: [{ label: T('Session Log canvas guide', 'Hướng dẫn canvas Session Log'), url: U('urlCanvasSessionLog') }]
+          },
+          {
+            type: 'check',
+            id: 'first-rpi-session-log-open',
+            kind: 'requirement',
+            label: T(
+              'I turned canvases on for my client, or I chose to stay in plain chat.',
+              'Tôi đã bật canvas cho client của mình, hoặc tôi chọn ở lại với chat thông thường.'
+            )
+          },
+          {
+            type: 'check',
+            id: 'first-rpi-session-log-prompt',
+            kind: 'verify',
+            label: T(
+              'I found my first prompt in the log and can tell which parts are mine and which are Copilot\'s.',
+              'Tôi tìm thấy prompt đầu tiên của mình trong nhật ký và phân biệt được phần nào của tôi, phần nào của Copilot.'
+            )
+          },
+          {
+            type: 'check',
+            id: 'first-rpi-session-log-context',
+            kind: 'verify',
+            label: T(
+              'I opened **Context** and saw what Copilot is given, such as tools and skills.',
+              'Tôi đã mở **Context** và thấy những gì Copilot được cung cấp, như tool và skill.'
+            )
+          }
+        ]
       }
     ]
   });

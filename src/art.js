@@ -547,8 +547,8 @@
     'canvas-review': {
       markers: [1, 2, 3, 4],
       alt: {
-        en: 'The Review view: the assessment summary with severity counts, a finding with Expected and Observed side by side, and its decision card with the Question this decision button.',
-        vi: 'Màn hình Review: phần tóm tắt đánh giá cùng số lượng theo mức độ nghiêm trọng, một phát hiện với Expected và Observed đặt cạnh nhau, và thẻ quyết định của nó với nút Question this decision.'
+        en: 'The Review view: the assessment summary with severity counts, a finding with Expected and Observed side by side, and the agent\'s decision card, where the work goes next, and the Question this decision button.',
+        vi: 'Màn hình Review: phần tóm tắt đánh giá cùng số lượng theo mức độ nghiêm trọng, một phát hiện với Expected và Observed đặt cạnh nhau, và thẻ quyết định của agent, nơi công việc đi tiếp, cùng nút Question this decision.'
       },
       draw: scene(480, 266, function (k) {
         return [
@@ -562,9 +562,9 @@
           k.rect(26, 130, 126, 112, 'sc-chip', 8), k.rect(160, 130, 120, 112, 'sc-chip', 8),
           k.tx(36, 150, L('Expected', 'Kỳ vọng'), 'sc-small'), k.tx(170, 150, L('Observed', 'Thực tế'), 'sc-small'),
           skels(k, 36, 164, [90, 100, 70], 16), skels(k, 170, 164, [84, 96, 60], 16),
-          chip(k, 312, 100, 'RD-001', true), k.tx(312, 134, L('Decision', 'Quyết định'), 'sc-muted'),
+          chip(k, 312, 100, 'RD-001', true), k.tx(312, 134, L('Agent decided', 'Agent đã quyết định'), 'sc-muted'),
           skels(k, 312, 144, [130, 100], 14),
-          k.tx(312, 196, L('Next: follow-up', 'Tiếp: follow-up'), 'sc-small'),
+          k.text(312, 200, 'Fix it in Implement', 'sc-small'),
           sbtn(k, 312, 214, 'Question this decision', 148),
           k.marker(18, 44, 1), k.marker(34, 128, 2), k.marker(308, 92, 3), k.marker(452, 214, 4)
         ];

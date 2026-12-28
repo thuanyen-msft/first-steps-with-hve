@@ -252,15 +252,19 @@
           }
         ],
         notConfirmedSource: RPI_SKILL,
+        sample: {
+          en: '**Show the sample session** opens a made-up session at its Implement stage. To see another stage (Research, Plan, Review, or Follow-up), ask Copilot to show the RPI Workflow sample session at that stage.',
+          vi: '**Show the sample session** mở một phiên mẫu ở giai đoạn Implement. Để xem giai đoạn khác (Research, Plan, Review hoặc Follow-up), hãy nhờ Copilot hiển thị phiên mẫu của canvas RPI Workflow ở giai đoạn đó.'
+        },
         crossCheck: {
           verified: V,
           confirmed: {
-            en: 'Opened in the Copilot app and read on screen with its sample session: the Not connected page (Other sessions with RPI work, Ask the agent, Copy request, Show the sample session); the phase rail with keys 1 to 5; the Plan, Implement, and Research views (summary, decision cards with Answer and Override, the Task board lanes Backlog, In progress, and Done, the change map); the steering panel (Workflow preferences, Needs your input, Recorded decisions, Your feedback, Add input); and the Review and send dialog (Send now, Queue, Discard all).',
-            vi: 'Đã mở trong ứng dụng Copilot và đọc trên màn hình cùng phiên mẫu: trang Not connected (Other sessions with RPI work, Ask the agent, Copy request, Show the sample session); thanh phase với phím 1 đến 5; các màn hình Plan, Implement và Research (tóm tắt, thẻ quyết định với Answer và Override, các làn của Task board là Backlog, In progress và Done, sơ đồ thay đổi); bảng điều hướng bên phải (Workflow preferences, Needs your input, Recorded decisions, Your feedback, Add input); và hộp thoại Review and send (Send now, Queue, Discard all).'
+            en: 'Opened in the Copilot app and read on screen with its sample session at every stage: the Not connected page (Other sessions with RPI work, Ask the agent, Copy request, Show the sample session); the phase rail with keys 1 to 5; the Plan, Implement, Review, Follow-up, and Research views (summaries, decision cards with Answer, Override, and Question this decision, the Task board lanes Backlog, In progress, and Done, Expected and Observed, Ranked follow-ups with Select as next loop and Skip, the change map); the steering panel (Workflow preferences, Needs your input, Recorded decisions, Your feedback, Add input); and the Review and send dialog (Send now, Queue, Discard all).',
+            vi: 'Đã mở trong ứng dụng Copilot và đọc trên màn hình cùng phiên mẫu ở mọi giai đoạn: trang Not connected (Other sessions with RPI work, Ask the agent, Copy request, Show the sample session); thanh phase với phím 1 đến 5; các màn hình Plan, Implement, Review, Follow-up và Research (phần tóm tắt, thẻ quyết định với Answer, Override và Question this decision, các làn của Task board là Backlog, In progress và Done, Expected và Observed, Ranked follow-ups với Select as next loop và Skip, sơ đồ thay đổi); bảng điều hướng bên phải (Workflow preferences, Needs your input, Recorded decisions, Your feedback, Add input); và hộp thoại Review and send (Send now, Queue, Discard all).'
           },
           notChecked: {
-            en: 'In the sample session the Review and Follow-up views read "has not started", so their panels use the names the HVE guide gives. The CLI and VS Code clients were not run.',
-            vi: 'Trong phiên mẫu, các màn hình Review và Follow-up hiển thị "has not started", nên panel của chúng dùng tên mà hướng dẫn HVE đưa ra. Client CLI và VS Code chưa được chạy.'
+            en: 'The CLI and VS Code clients were not run, and a real `/rpi phase=full` run was not followed end to end.',
+            vi: 'Client CLI và VS Code chưa được chạy, và một lần chạy `/rpi phase=full` thật chưa được theo dõi từ đầu đến cuối.'
           }
         }
       },

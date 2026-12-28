@@ -3,6 +3,7 @@
   'use strict';
   var HVE = (root.HVE = root.HVE || {});
   var U = function (key) { return HVE.refs.items[key].value; };
+  var T = function (en, vi) { return { en: en, vi: vi }; };
   var Q = HVE.spec.quiz;
 
   var skipNote = {
@@ -163,6 +164,15 @@
           en: 'A review against the first commit shows your quiz through the eyes of a fresh reviewer, including the security and accessibility angles you opt into.',
           vi: 'Một lượt review so với commit đầu tiên cho thấy chiếc quiz của bạn qua mắt một người review mới, kể cả các góc nhìn bảo mật và khả năng truy cập mà bạn chọn bật.'
         },
+        verification: {
+          status: 'documented',
+          note: T(
+            'Checked against the HVE Code Review canvas guide. The stage rail, the coverage board and the Needs you counter were seen in the Copilot app\'s sample review. A real review of your own repository was not opened in the canvas, and the CLI and VS Code clients were not run.',
+            'Đối chiếu với hướng dẫn canvas Code Review của HVE. Thanh giai đoạn, coverage board và bộ đếm Needs you đã được xem trong lượt review mẫu của ứng dụng Copilot. Một lượt review thật trên repository của bạn chưa được mở trong canvas, và client CLI và VS Code chưa được chạy.'
+          ),
+          source: 'urlCanvasCodeReview',
+          verified: '2026-12-28'
+        },
         blocks: [
           {
             type: 'steps',
@@ -196,6 +206,66 @@
               en: 'This skill keeps your source and Git read-only and asks for consent before it stages or posts anything. Still read every approval prompt before you accept it.',
               vi: 'Skill này giữ mã nguồn và Git ở chế độ chỉ đọc, và xin phép trước khi staging hoặc đăng bất cứ thứ gì. Dù vậy, hãy đọc từng yêu cầu cấp quyền trước khi đồng ý.'
             }
+          },
+          {
+            type: 'text',
+            text: T(
+              'When your client offers canvases, `/code-review` opens the Code Review canvas beside the chat by itself. Without canvases, the review runs in chat with the same evidence, and the report on disk is the same. The canvas never edits your source, posts comments, submits or approves reviews, resolves threads or merges pull requests. It records your feedback in `feedback.json` in the review folder.',
+              'Khi client của bạn có canvas, `/code-review` tự mở canvas Code Review bên cạnh khung chat. Không có canvas thì review chạy trong chat với cùng bằng chứng, và báo cáo trên đĩa vẫn như nhau. Canvas không bao giờ sửa mã nguồn của bạn, đăng bình luận, gửi hoặc duyệt review, đóng thread hay merge pull request. Nó ghi phản hồi của bạn vào `feedback.json` trong thư mục review.'
+            )
+          },
+          {
+            type: 'canvas',
+            canvas: 'code-review',
+            source: 'urlCanvasCodeReview',
+            view: T('Capture, Review, Outcome', 'Capture, Review, Outcome'),
+            role: T(
+              'It shows how far the review has got and which areas each reviewer has covered.',
+              'Nó cho thấy review đã đi đến đâu và mỗi reviewer đã bao phủ những khu vực nào.'
+            ),
+            scene: 'codereview-stages',
+            parts: [
+              {
+                n: 1,
+                label: T('Stage rail', 'Thanh giai đoạn'),
+                text: T(
+                  '**Capture**, **Review** and **Outcome**, each marked Done, In progress, Not started or Needs attention. Keys `1` to `3` switch between them.',
+                  '**Capture**, **Review** và **Outcome**, mỗi giai đoạn được đánh dấu Done, In progress, Not started hoặc Needs attention. Phím `1` đến `3` để chuyển qua lại.'
+                )
+              },
+              {
+                n: 2,
+                label: T('Coverage board', 'Coverage board'),
+                text: T(
+                  'Lanes for **Needs review**, **In progress** and **Reviewed**, so you can see which areas are done.',
+                  'Các làn **Needs review**, **In progress** và **Reviewed**, để bạn thấy khu vực nào đã xong.'
+                )
+              },
+              {
+                n: 3,
+                label: T('A card in Reviewed', 'Một thẻ trong Reviewed'),
+                text: T(
+                  '**Reviewed** means every required perspective finished its files. It is not human approval.',
+                  '**Reviewed** nghĩa là mọi góc nhìn bắt buộc đã xong các tệp của nó. Đó không phải sự duyệt của con người.'
+                )
+              },
+              {
+                n: 4,
+                label: T('Needs you', 'Needs you'),
+                text: T(
+                  'Counts the High and Critical findings you have not marked as seen yet.',
+                  'Đếm các phát hiện High và Critical mà bạn chưa đánh dấu là đã xem.'
+                )
+              }
+            ],
+            doIt: [
+              T('Run the prompt above and look beside the chat for the Code Review canvas.', 'Chạy prompt phía trên và nhìn bên cạnh khung chat xem canvas Code Review có mở không.'),
+              T('Check which stage is active and which lane your areas are in.', 'Kiểm tra giai đoạn nào đang chạy và các khu vực của bạn đang ở làn nào.')
+            ],
+            fallback: T(
+              'Skip the canvas. Open `review.md` in the review folder, or ask Copilot in chat to list the findings, the areas reviewed and the coverage limits.',
+              'Bỏ qua canvas. Mở `review.md` trong thư mục review, hoặc nhờ Copilot trong chat liệt kê các phát hiện, các khu vực đã review và các giới hạn phạm vi.'
+            )
           },
           skipNote,
           {
@@ -237,6 +307,15 @@
           en: 'Even a small client-side app shows how a security report separates what it checked from what it could not.',
           vi: 'Ngay cả một ứng dụng nhỏ chạy phía client cũng cho thấy một báo cáo bảo mật tách bạch điều đã kiểm tra với điều không thể kiểm tra.'
         },
+        verification: {
+          status: 'documented',
+          note: T(
+            'The note about security as an opt-in vector of the Code Review canvas comes from the HVE Code Review canvas guide. It was not run in this lab: the `+ security` request buttons were not clicked on screen. The `security` skill steps below are unchanged.',
+            'Ghi chú về security như một vector tùy chọn của canvas Code Review lấy từ hướng dẫn canvas Code Review của HVE. Nó chưa được chạy trong bài thực hành này: các nút yêu cầu `+ security` chưa được bấm trên màn hình. Các bước của skill `security` bên dưới không đổi.'
+          ),
+          source: 'urlCanvasCodeReview',
+          verified: '2026-12-28'
+        },
         blocks: [
           {
             type: 'steps',
@@ -268,6 +347,15 @@
               en: 'Read each approval prompt before you accept it. A review should only need to read files.',
               vi: 'Hãy đọc từng yêu cầu cấp quyền trước khi đồng ý. Một lượt review chỉ cần đọc tệp.'
             }
+          },
+          {
+            type: 'callout',
+            kind: 'note',
+            title: T('Security inside a code review', 'Security trong một lượt code review'),
+            text: T(
+              'Security is also an opt-in vector of [code-review](#skills-code-review). In the Code Review canvas you can request it for a selected area (`+ security`) and then use **Review and send**. In plain chat, say which area you want reviewed for security. The findings carry a `security` vector pill.',
+              'Security cũng là một vector tùy chọn của [code-review](#skills-code-review). Trong canvas Code Review, bạn có thể yêu cầu nó cho một khu vực đã chọn (`+ security`) rồi dùng **Review and send**. Trong chat thông thường, hãy nói rõ khu vực nào bạn muốn review bảo mật. Các phát hiện mang nhãn vector `security`.'
+            )
           },
           skipNote,
           {
@@ -308,6 +396,15 @@
           en: 'Accessibility depends on what a person experiences, so this skill shows how a report names what only a human can verify.',
           vi: 'Khả năng truy cập phụ thuộc vào trải nghiệm của con người, nên skill này cho thấy một báo cáo nêu ra những gì chỉ con người mới kiểm chứng được.'
         },
+        verification: {
+          status: 'documented',
+          note: T(
+            'The note about accessibility as an opt-in vector of the Code Review canvas comes from the HVE Code Review canvas guide. It was not run in this lab: the `+ accessibility` request buttons were not clicked on screen. The `accessibility` skill steps below are unchanged.',
+            'Ghi chú về accessibility như một vector tùy chọn của canvas Code Review lấy từ hướng dẫn canvas Code Review của HVE. Nó chưa được chạy trong bài thực hành này: các nút yêu cầu `+ accessibility` chưa được bấm trên màn hình. Các bước của skill `accessibility` bên dưới không đổi.'
+          ),
+          source: 'urlCanvasCodeReview',
+          verified: '2026-12-28'
+        },
         blocks: [
           {
             type: 'steps',
@@ -339,6 +436,15 @@
               en: 'A static scan cannot settle keyboard behavior or what a screen reader announces, so inconclusive results stay `cantTell`. Probes need authorized targets, and none of this replaces qualified human review. Other modes: `review`, `coverage`, `probe` and `verify-intent`.',
               vi: 'Quét tĩnh không thể kết luận hành vi bàn phím hay nội dung trình đọc màn hình đọc ra, nên các kết quả chưa rõ ràng được giữ ở `cantTell`. Probe cần các đích được ủy quyền, và không có điều nào ở đây thay thế được việc đánh giá của người có chuyên môn. Các chế độ khác: `review`, `coverage`, `probe` và `verify-intent`.'
             }
+          },
+          {
+            type: 'callout',
+            kind: 'note',
+            title: T('Accessibility inside a code review', 'Accessibility trong một lượt code review'),
+            text: T(
+              'Accessibility is also an opt-in vector of [code-review](#skills-code-review). In the Code Review canvas you can request it for a selected area (`+ accessibility`) and then use **Review and send**. In plain chat, say which area you want reviewed for accessibility. The findings carry an `accessibility` vector pill.',
+              'Accessibility cũng là một vector tùy chọn của [code-review](#skills-code-review). Trong canvas Code Review, bạn có thể yêu cầu nó cho một khu vực đã chọn (`+ accessibility`) rồi dùng **Review and send**. Trong chat thông thường, hãy nói rõ khu vực nào bạn muốn review accessibility. Các phát hiện mang nhãn vector `accessibility`.'
+            )
           },
           skipNote,
           {
@@ -558,6 +664,15 @@
           en: 'A report is evidence, so you decide whether a finding is real, and you stay accountable for the outcome.',
           vi: 'Báo cáo là bằng chứng, nên bạn quyết định một phát hiện có thật hay không, và bạn vẫn chịu trách nhiệm về kết quả.'
         },
+        verification: {
+          status: 'documented',
+          note: T(
+            'Checked against the HVE Code Review canvas guide. The findings list with its counts and the evidence chips were seen in the Copilot app\'s sample review. The per-finding actions (Explain, Investigate, Dispute, Draft a comment) are documented but were not seen on screen, so this step is only as strong as the guide.',
+            'Đối chiếu với hướng dẫn canvas Code Review của HVE. Danh sách phát hiện cùng các bộ đếm và các chip bằng chứng đã được xem trong lượt review mẫu của ứng dụng Copilot. Các hành động trên từng phát hiện (Explain, Investigate, Dispute, Draft a comment) có trong tài liệu nhưng chưa được thấy trên màn hình, nên bước này chỉ chắc chắn bằng mức hướng dẫn nêu.'
+          ),
+          source: 'urlCanvasCodeReview',
+          verified: '2026-12-28'
+        },
         blocks: [
           {
             type: 'steps',
@@ -575,6 +690,68 @@
               en: 'A skill can flag something harmless and miss something real. Its coverage limits tell you where to look yourself.',
               vi: 'Một skill có thể gắn cờ điều vô hại và bỏ sót điều có thật. Các giới hạn phạm vi của nó cho bạn biết nơi bạn cần tự kiểm tra.'
             }
+          },
+          {
+            type: 'canvas',
+            canvas: 'code-review',
+            source: 'urlCanvasCodeReview',
+            view: T('Review: findings', 'Review: các phát hiện'),
+            role: T(
+              'If the Code Review canvas is open, it is where you judge a finding. Each finding shows its evidence, and you can respond to it.',
+              'Nếu canvas Code Review đang mở, đây là nơi bạn đánh giá một phát hiện. Mỗi phát hiện hiển thị bằng chứng của nó và bạn có thể phản hồi.'
+            ),
+            scene: 'codereview-findings',
+            parts: [
+              {
+                n: 1,
+                label: T('Counts', 'Số lượng'),
+                text: T(
+                  'Findings are counted by severity and by vector. Functional is the default. Security, accessibility and others appear only if requested.',
+                  'Các phát hiện được đếm theo mức độ nghiêm trọng và theo vector. Functional là mặc định. Security, accessibility và các vector khác chỉ xuất hiện nếu được yêu cầu.'
+                )
+              },
+              {
+                n: 2,
+                label: T('A finding', 'Một phát hiện'),
+                text: T(
+                  'A card with severity, a vector pill such as `security`, its consequence and a suggested fix. Critical and High start expanded. Rejected ones sit under **Set aside**.',
+                  'Một thẻ có mức độ nghiêm trọng, nhãn vector như `security`, hậu quả và đề xuất sửa. Critical và High mở sẵn. Các phát hiện bị bác nằm dưới **Set aside**.'
+                )
+              },
+              {
+                n: 3,
+                label: T('Evidence chips', 'Chip bằng chứng'),
+                text: T(
+                  'Chips jump to the diff line or the pull request detail the finding rests on. Look there yourself first.',
+                  'Các chip nhảy tới dòng diff hoặc chi tiết pull request mà phát hiện dựa vào. Hãy tự nhìn ở đó trước.'
+                )
+              },
+              {
+                n: 4,
+                label: T('Explain, Investigate, Dispute', 'Explain, Investigate, Dispute'),
+                text: T(
+                  'Actions on a finding. They are documented in the guide but were not seen on screen. Your input waits in **Review and send**, and the skill reads it back.',
+                  'Các hành động trên một phát hiện. Chúng có trong hướng dẫn nhưng chưa được thấy trên màn hình. Đầu vào của bạn chờ trong **Review and send**, và skill đọc lại cho bạn.'
+                )
+              }
+            ],
+            doIt: [
+              T('Open a finding and follow an evidence chip to the diff line.', 'Mở một phát hiện và đi theo một chip bằng chứng tới dòng diff.'),
+              T('Choose **Explain** if the finding is unclear, or **Dispute** if the evidence does not support it.', 'Chọn **Explain** nếu phát hiện chưa rõ, hoặc **Dispute** nếu bằng chứng không ủng hộ nó.'),
+              T('Check the skill\'s read-back of what you sent.', 'Kiểm tra phần read-back của skill về những gì bạn đã gửi.')
+            ],
+            fallback: T(
+              'Do the same in chat: name the finding, say whether you confirm it or dispute it, and ask Copilot to explain the evidence. Plain chat gives the same decision, without the buttons.',
+              'Làm tương tự trong chat: nêu rõ phát hiện, nói bạn xác nhận hay phản bác, và nhờ Copilot giải thích bằng chứng. Chat thông thường cho cùng quyết định, chỉ không có các nút.'
+            )
+          },
+          {
+            type: 'callout',
+            kind: 'note',
+            text: T(
+              'Disputing a finding in the canvas does not change your source files. It records your feedback in `feedback.json` in the review folder, for the skill to read. Posting a comment or approving a pull request stays outside the canvas.',
+              'Phản bác một phát hiện trong canvas không làm thay đổi các tệp mã nguồn của bạn. Nó ghi phản hồi của bạn vào `feedback.json` trong thư mục review, để skill đọc. Việc đăng bình luận hoặc duyệt pull request nằm ngoài canvas.'
+            )
           },
           {
             type: 'text',

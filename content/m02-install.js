@@ -49,6 +49,15 @@
           'One plugin gives you every skill in this lab, and installing two overlapping sets causes duplicates.',
           'Một plugin cho bạn mọi skill trong bài lab này, còn cài hai bộ trùng nhau sẽ gây ra skill bị lặp.'
         ),
+        verification: {
+          status: 'documented',
+          note: T(
+            'Which plugins carry the canvases comes from the HVE canvas guide and plugin docs. The VS Code extension (VSIX) was not installed to confirm that it has none.',
+            'Việc plugin nào mang các canvas lấy từ hướng dẫn canvas và tài liệu plugin của HVE. Extension VS Code (VSIX) chưa được cài để xác nhận nó không có canvas.'
+          ),
+          source: 'urlCanvas',
+          verified: '2026-12-28'
+        },
         blocks: [
           {
             type: 'text',
@@ -77,6 +86,15 @@
                 T('You want experimental slash-only skills. It can sit beside either setup.', 'Bạn muốn các skill thử nghiệm chỉ gọi bằng slash. Nó có thể đi cùng cả hai cách cài.')
               ]
             ]
+          },
+          {
+            type: 'callout',
+            kind: 'note',
+            title: T('Where the canvases come from', 'Canvas đến từ đâu'),
+            text: {
+              en: HVE.refs.canvasHosts.shippedBy.en + ' They are optional: see [Canvases](#start-canvases).',
+              vi: HVE.refs.canvasHosts.shippedBy.vi + ' Chúng không bắt buộc: xem [Canvas](#start-canvases).'
+            }
           },
           {
             type: 'callout',
@@ -378,6 +396,153 @@
               { label: T('Installing HVE Core', 'Cài đặt HVE Core'), url: U('urlInstall') },
               { label: T('HVE Core troubleshooting', 'Xử lý sự cố HVE Core'), url: U('urlTroubleshooting') }
             ]
+          }
+        ]
+      },
+      {
+        id: 'install-canvas-check',
+        optional: true,
+        title: T('Optional: check that the canvases came with the plugin', 'Tùy chọn: kiểm tra canvas đã đi kèm plugin'),
+        summary: T(
+          'Open the RPI Workflow canvas and its made-up sample session. Skip this step to stay in plain chat.',
+          'Mở canvas RPI Workflow và phiên mẫu giả lập của nó. Bỏ qua bước này để dùng chat thông thường.'
+        ),
+        why: T(
+          'If the canvas opens, you know the plugin shipped it and your client can show it, before any real work depends on it.',
+          'Nếu canvas mở được, bạn biết plugin đã mang nó theo và client của bạn hiển thị được, trước khi có công việc thật phụ thuộc vào nó.'
+        ),
+        verification: {
+          status: 'documented',
+          note: T(
+            'Checked against the HVE canvas guide. The Not connected page and the sample session were opened in the Copilot app, but Ask the agent and Copy request were only read, not pressed. The CLI and VS Code clients were not run.',
+            'Đối chiếu với hướng dẫn canvas của HVE. Trang Not connected và phiên mẫu đã được mở trong ứng dụng Copilot, nhưng Ask the agent và Copy request chỉ được đọc, chưa được nhấn. Client CLI và VS Code chưa được chạy.'
+          ),
+          source: 'urlCanvas',
+          verified: '2026-12-28'
+        },
+        blocks: [
+          {
+            type: 'callout',
+            kind: 'note',
+            title: T('Preview feature', 'Tính năng preview'),
+            text: HVE.refs.canvasHosts.preview
+          },
+          {
+            type: 'text',
+            text: T(
+              'First turn canvases on for your client, then ask Copilot to open the RPI Workflow canvas.',
+              'Trước hết hãy bật canvas cho client của bạn, rồi nhờ Copilot mở canvas RPI Workflow.'
+            )
+          },
+          {
+            type: 'byRoute',
+            routes: {
+              app: [{ type: 'text', text: HVE.refs.canvasHosts.app }],
+              cli: [
+                { type: 'text', text: HVE.refs.canvasHosts.cli },
+                { type: 'command', label: T('Turn on experimental features in a running session', 'Bật tính năng thử nghiệm trong phiên đang chạy'), ref: 'cliExperimental' }
+              ],
+              vscode: [{ type: 'text', text: HVE.refs.canvasHosts.vscode }]
+            }
+          },
+          {
+            type: 'prompt',
+            label: T('Open the canvas', 'Mở canvas'),
+            text: T(
+              'Open the RPI Workflow canvas.',
+              'Hãy mở canvas RPI Workflow.'
+            )
+          },
+          {
+            type: 'canvas',
+            canvas: 'rpi-workflow',
+            source: 'urlCanvas',
+            view: T('Not connected page', 'Trang Not connected'),
+            role: T(
+              'A canvas you open yourself does not know your session yet, so it starts here. This page is your proof that the plugin shipped the canvas.',
+              'Canvas bạn tự mở chưa biết phiên của bạn, nên nó bắt đầu ở trang này. Trang này là bằng chứng plugin đã mang canvas theo.'
+            ),
+            scene: 'canvas-not-connected',
+            parts: [
+              {
+                n: 1,
+                label: T('Other sessions with RPI work', 'Các phiên khác có công việc RPI'),
+                text: T(
+                  'Lists local sessions that already have RPI work. **Show here** binds the canvas to one of them.',
+                  'Liệt kê các phiên cục bộ đã có công việc RPI. **Show here** gắn canvas với một phiên trong số đó.'
+                )
+              },
+              {
+                n: 2,
+                label: T('Ask the agent', 'Ask the agent'),
+                text: T(
+                  'Sends a one-line request naming this canvas to the chat, so Copilot connects it to a session.',
+                  'Gửi một yêu cầu một dòng nêu tên canvas này vào chat, để Copilot nối nó với một phiên.'
+                )
+              },
+              {
+                n: 3,
+                label: T('Copy request', 'Copy request'),
+                text: T(
+                  'Copies that request so you can paste it into the chat yourself.',
+                  'Sao chép yêu cầu đó để bạn tự dán vào chat.'
+                )
+              },
+              {
+                n: 4,
+                label: T('Show the sample session', 'Show the sample session'),
+                text: T(
+                  'Opens a made-up session so you can look around without touching your own work.',
+                  'Mở một phiên giả lập để bạn xem thử mà không đụng tới công việc của mình.'
+                )
+              }
+            ],
+            doIt: [
+              T('Ask Copilot to open the RPI Workflow canvas with the prompt above.', 'Nhờ Copilot mở canvas RPI Workflow bằng prompt ở trên.'),
+              T('Find the four numbered controls on the Not connected page.', 'Tìm bốn mục được đánh số trên trang Not connected.'),
+              T('Select **Show the sample session** and look at the phase rail.', 'Chọn **Show the sample session** và nhìn vào thanh phase.')
+            ],
+            fallback: T(
+              'Skip this step. Nothing later depends on it, and every step works in plain chat.',
+              'Bỏ qua bước này. Không có bước nào sau đó phụ thuộc vào nó, và mọi bước đều chạy được trong chat thông thường.'
+            )
+          },
+          {
+            type: 'callout',
+            kind: 'tip',
+            title: T('The sample session', 'Phiên mẫu'),
+            text: HVE.refs.canvases['rpi-workflow'].sample
+          },
+          {
+            type: 'callout',
+            kind: 'note',
+            title: T('If it does not open', 'Nếu nó không mở'),
+            text: T(
+              'Check that you installed the plugin, not the VS Code extension, that canvases are on for your client, and then start a new session and ask again.',
+              'Hãy kiểm tra bạn đã cài plugin, không phải extension VS Code, canvas đã bật cho client của bạn, rồi bắt đầu một phiên mới và nhờ lại.'
+            )
+          },
+          {
+            type: 'links',
+            items: [{ label: T('RPI Workflow canvas guide', 'Hướng dẫn canvas RPI Workflow'), url: U('urlCanvas') }]
+          },
+          {
+            type: 'check',
+            id: 'install-canvas-check-on',
+            kind: 'requirement',
+            label: T(
+              'I turned canvases on for my client, or I chose to stay in plain chat.',
+              'Tôi đã bật canvas cho client của mình, hoặc tôi chọn ở lại với chat thông thường.'
+            )
+          },
+          {
+            type: 'check',
+            id: 'install-canvas-check-sample',
+            kind: 'verify',
+            label: T(
+              'I opened **Show the sample session** and can see the phase rail with Plan, Implement, Review, and Follow-up.',
+              'Tôi đã mở **Show the sample session** và thấy thanh phase có Plan, Implement, Review và Follow-up.'
+            )
           }
         ]
       },
