@@ -90,6 +90,9 @@ const cases = [
 
   /* Module overview, facilitator, help (P12) */
   { name: 'module without facilitator', file: LAST, append: snip('delete HVE.modules[2].facilitator;'), kind: 'error', expect: 'facilitator is required' },
+  { name: 'pre-flight list that is empty', file: LAST, append: snip('HVE.modules[0].facilitator.preflight = [];'), kind: 'error', expect: 'preflight must be a non-empty array' },
+  { name: 'no module provides a pre-flight list', file: LAST, append: snip('delete HVE.modules[0].facilitator.preflight;'), kind: 'error', expect: 'no module provides facilitator.preflight' },
+  { name: 'pre-flight item without Vietnamese', file: LAST, append: snip('delete HVE.modules[0].facilitator.preflight[0].vi;'), kind: 'error', expect: 'missing or empty "vi"' },
   { name: 'module without overview goal', file: LAST, append: snip('delete HVE.modules[2].goal;'), kind: 'error', expect: 'missing overview field goal' },
   { name: 'overview with too many items', file: LAST, append: snip("var m = HVE.modules[2]; m.produces = m.produces.concat([m.produces[0], m.produces[0], m.produces[0]]);"), kind: 'error', expect: 'expected 1 to 3 items' },
   { name: 'help with too few Stuck? entries', file: LAST, append: snip('HVE.help.stuck.length = 2;'), kind: 'error', expect: 'at least five' },

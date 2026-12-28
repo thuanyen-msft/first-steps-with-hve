@@ -29,11 +29,13 @@
     ],
     facilitator: {
       minutes: 10,
+      preflight: [
+        T('A GitHub account with Copilot access.', 'Tài khoản GitHub có quyền dùng Copilot.'),
+        T('Network access to GitHub and the plugin marketplace.', 'Truy cập mạng tới GitHub và plugin marketplace.'),
+        T('One client installed: Copilot App, Copilot CLI, or VS Code.', 'Đã cài một client: Copilot App, Copilot CLI hoặc VS Code.'),
+        T('The organization\'s Copilot policy and usage limits are checked.', 'Đã kiểm tra chính sách Copilot và giới hạn sử dụng của tổ chức.')
+      ],
       talkingPoints: [
-        T(
-          'Pre-flight, ideally the day before: every learner has a GitHub account with Copilot access, network access to GitHub and the plugin marketplace, a client installed (Copilot App, Copilot CLI, or VS Code), and has checked their organization\'s Copilot policy and usage limits.',
-          'Chuẩn bị trước, tốt nhất là từ hôm trước: mỗi học viên có tài khoản GitHub với quyền dùng Copilot, truy cập mạng tới GitHub và plugin marketplace, đã cài một client (Copilot App, Copilot CLI hoặc VS Code), và đã kiểm tra chính sách Copilot cùng giới hạn sử dụng của tổ chức.'
-        ),
         T(
           'Show the header once: language, route, theme, progress. Progress is saved per route in this browser only, so switching route starts a fresh checklist.',
           'Chỉ cho cả lớp thanh đầu trang một lần: ngôn ngữ, route, giao diện, tiến độ. Tiến độ được lưu riêng cho từng route và chỉ trong trình duyệt này, nên đổi route sẽ bắt đầu một danh sách mới.'

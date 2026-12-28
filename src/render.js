@@ -626,13 +626,59 @@
 
   function renderFacilitator(mod) {
     var f = mod.facilitator || {};
+    function list(items) { return el('ul', { class: 'list' }, (items || []).map(function (p) { return el('li', null, inline(t(p))); })); }
     return el('aside', { class: 'facilitator', 'aria-label': ui('facilitatorHeading') }, [
       el('h3', { class: 'facilitator-title' }, ui('facilitatorHeading')),
       el('p', { class: 'facilitator-time' }, ui('facilitatorMinutes', { minutes: f.minutes })),
+      f.preflight ? el('h4', null, ui('agendaPreflight')) : null,
+      f.preflight ? list(f.preflight) : null,
       el('h4', null, ui('facilitatorTalking')),
-      el('ul', { class: 'list' }, (f.talkingPoints || []).map(function (p) { return el('li', null, inline(t(p))); })),
+      list(f.talkingPoints),
       el('h4', null, ui('facilitatorCheckpoints')),
-      el('ul', { class: 'list' }, (f.checkpoints || []).map(function (p) { return el('li', null, inline(t(p))); }))
+      list(f.checkpoints)
+    ]);
+  }
+
+  /* The facilitator agenda reads only the modules' facilitator fields: target minutes, running offsets,
+     totals per path, the checkpoints and the pre-flight list. */
+  function renderAgenda(modules, r) {
+    var at = 0;
+    var totals = {};
+    var pre = [];
+    var rows = [];
+    function clock(m) { return Math.floor(m / 60) + ':' + ('0' + (m % 60)).slice(-2); }
+    modules.forEach(function (mod, i) {
+      var f = mod.facilitator;
+      if (!f || !visibleSteps(mod, r).length) return;
+      var key = mod.optional ? 'optionalBadge' : mod.group === 'hero' ? 'navHero' : 'navCore';
+      var g = totals[key] = totals[key] || { name: ui(key), from: i, to: i, minutes: 0 };
+      g.to = i;
+      g.minutes += f.minutes;
+      pre = pre.concat(f.preflight || []);
+      rows.push(el('li', { class: 'agenda-item' }, [
+        el('p', { class: 'agenda-line' }, [
+          el('a', { href: '#' + mod.id }, ['M' + i + ' · ', inline(t(mod.title))]),
+          el('span', { class: 'agenda-time' }, clock(at) + '–' + clock(at + f.minutes) + ' · ' + ui('agendaMin', { n: f.minutes }))
+        ]),
+        el('ul', { class: 'list' }, (f.checkpoints || []).map(function (p) { return el('li', null, inline(t(p))); }))
+      ]));
+      at += f.minutes;
+    });
+    function head(key) { return el('h3', null, ui(key)); }
+    function btn(scope, key) {
+      return el('button', { type: 'button', class: 'btn btn-ghost no-print', 'data-print-scope': scope }, ui(key));
+    }
+    return el('section', { class: 'agenda', id: 'agenda', tabindex: '-1', 'aria-labelledby': 'agenda-title' }, [
+      el('h2', { id: 'agenda-title' }, ui('agendaTitle')),
+      el('p', { class: 'muted' }, ui('agendaIntro')),
+      head('agendaPreflight'),
+      el('ul', { class: 'list' }, pre.map(function (p) { return el('li', null, inline(t(p))); })),
+      head('agendaSchedule'),
+      el('ol', { class: 'agenda-list' }, rows),
+      el('ul', { class: 'list' }, Object.keys(totals).map(function (k) { return el('li', null, ui('agendaTotal', totals[k])); })),
+      head('agendaBlocked'),
+      el('ul', { class: 'list' }, [1, 2, 3].map(function (n) { return el('li', null, ui('agendaBlocked' + n)); })),
+      el('div', { class: 'agenda-actions' }, [btn('agenda', 'printAgenda'), btn('all', 'printAll')])
     ]);
   }
 
@@ -730,7 +776,11 @@
       el('p', { class: 'eyebrow' }, 'M' + modIndex + ' · ' + groupLabel(mod, modIndex) + (mod.optional ? ' · ' + ui('optionalBadge') : '')),
       el('h2', { class: 'module-title', tabindex: '-1' }, inline(t(mod.title))),
       el('p', { class: 'module-summary' }, inline(t(mod.summary))),
-      el('div', { class: 'module-progress' }, [bar, el('span', { class: 'module-progress-text' })])
+      el('div', { class: 'module-progress' }, [bar, el('span', { class: 'module-progress-text' })]),
+      el('button', {
+        type: 'button', class: 'btn btn-ghost btn-small no-print module-print', 'data-print-scope': 'module:' + mod.id,
+        'aria-label': ui('printModule') + ': ' + plain(t(mod.title))
+      }, ui('printModule'))
     ]);
     var sec = el('section', { class: 'module', id: mod.id, 'data-module-id': mod.id }, head);
     append(sec, renderOverview(mod));
@@ -742,7 +792,7 @@
   HVE.render = {
     t: t, ui: ui, fmt: fmt, el: el, append: append, inline: inline, resolveTokens: resolveTokens,
     announce: announce, copyText: copyText, copyButton: copyButton, tabs: tabs, svgHelper: svgHelper, plain: plain,
-    renderBlock: renderBlock, renderStep: renderStep, renderModule: renderModule,
+    renderBlock: renderBlock, renderStep: renderStep, renderModule: renderModule, renderAgenda: renderAgenda,
     visibleSteps: visibleSteps, flatSteps: flatSteps, groupLabel: groupLabel, uid: uid,
     osDefault: osDefault, commandSource: commandSource, refValue: refValue, findStep: findStep, skillToken: skillToken
   };

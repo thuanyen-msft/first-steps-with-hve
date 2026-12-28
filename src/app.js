@@ -392,10 +392,17 @@
 
   function buildMain() {
     var main = R.el('main', { id: 'main', tabindex: '-1' });
-    if (HVE.store.isFacilitator()) main.appendChild(R.el('p', { class: 'facilitator-banner', role: 'note' }, R.ui('facilitatorBanner')));
+    var facilitator = HVE.store.isFacilitator();
+    if (facilitator) {
+      main.appendChild(R.el('p', { class: 'facilitator-banner', role: 'note' }, [
+        R.ui('facilitatorBanner') + '. ', R.el('a', { href: '#agenda' }, R.ui('agendaOpen'))
+      ]));
+    }
+    main.appendChild(R.el('p', { class: 'print-head' }, [R.ui('siteName'), R.ui(ROUTE_KEYS[state().route].name), state().lang.toUpperCase()].join(' · ')));
     main.appendChild(buildHero());
     main.appendChild(buildRoutes());
     main.appendChild(aids.buildRoadmap());
+    if (facilitator) main.appendChild(R.renderAgenda(modules(), state().route));
     var flat = R.flatSteps(modules(), state().route);
     var holder = R.el('div', { class: 'modules' });
     modules().forEach(function (mod, i) {
@@ -425,12 +432,44 @@
       R.el('p', null, R.ui('footerAttribution')),
       R.el('p', { class: 'muted' }, R.ui('footerVerified', { date: meta.verified })),
       R.el('p', { class: 'muted' }, R.ui('footerLabels', labelCounts())),
+      R.el('p', { class: 'no-print' }, R.el('button', { type: 'button', class: 'btn btn-ghost btn-small', 'data-print-scope': 'all' }, R.ui('printAll'))),
       R.el('p', null, [
         R.el('a', { href: HVE.refs.items.urlHve.value, target: '_blank', rel: 'noopener noreferrer' }, R.ui('footerHve')),
-        ' · ',
-        R.el('a', { href: '#top' }, R.ui('scrollTop'))
+        R.el('span', { class: 'no-print' }, ' · '),
+        R.el('a', { class: 'no-print', href: '#top' }, R.ui('scrollTop'))
       ])
     ]);
+  }
+
+  /* Print ------------------------------------------------------------------ */
+
+  /* A print button names its scope (all, agenda, or module:<id>) and opens the browser print dialog. beforeprint applies
+     the scope, the light theme and the open "Why?" notes; afterprint undoes all three. Ctrl+P with no button prints all. */
+  var printScope = null;
+
+  function onPrintClick(e) {
+    var btn = e.target.closest && e.target.closest('[data-print-scope]');
+    if (!btn) return;
+    printScope = btn.getAttribute('data-print-scope');
+    root.print();
+  }
+
+  function onBeforePrint() {
+    var scope = printScope || 'all';
+    var id = scope.indexOf('module:') === 0 ? scope.slice(7) : null;
+    var target = id ? $('[data-module-id="' + id + '"]') : null;
+    printScope = null;
+    doc.documentElement.setAttribute('data-print', target ? 'module' : scope === 'agenda' ? 'agenda' : 'all');
+    if (target) target.setAttribute('data-print-on', '');
+    doc.documentElement.setAttribute('data-theme', 'light');
+    $$('details.why:not([open])').forEach(function (d) { d.setAttribute('open', ''); d.setAttribute('data-print-open', ''); });
+  }
+
+  function onAfterPrint() {
+    doc.documentElement.removeAttribute('data-print');
+    $$('[data-print-on]').forEach(function (n) { n.removeAttribute('data-print-on'); });
+    $$('details[data-print-open]').forEach(function (d) { d.removeAttribute('open'); d.removeAttribute('data-print-open'); });
+    applyTheme();
   }
 
   /* Refresh of dynamic state ---------------------------------------------- */
@@ -902,6 +941,9 @@
     root.addEventListener('resize', onResize, { passive: true });
     doc.addEventListener('keydown', onKeydown);
     doc.addEventListener('click', onDocumentClick);
+    doc.addEventListener('click', onPrintClick);
+    root.addEventListener('beforeprint', onBeforePrint);
+    root.addEventListener('afterprint', onAfterPrint);
     if (mobileQuery && mobileQuery.addEventListener) mobileQuery.addEventListener('change', syncNavMode);
     try {
       var scheme = root.matchMedia('(prefers-color-scheme: light)');

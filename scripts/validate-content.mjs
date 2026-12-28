@@ -174,7 +174,7 @@ if (!Array.isArray(HVE.modules)) err('content', 'window.HVE.modules is missing')
 
 /* Helpers ------------------------------------------------------------------------------------- */
 
-const stats = { strings: 0, modules: 0, steps: 0, checks: 0 };
+const stats = { strings: 0, modules: 0, steps: 0, checks: 0, preflight: 0 };
 const allModuleIds = new Set(modules.map((m) => m && m.id));
 const allStepIds = new Set();
 // Routes a step is limited to, and the routes on which the text being checked is shown (null: every route).
@@ -755,6 +755,11 @@ modules.forEach((mod, mi) => {
       if (!Array.isArray(f[k]) || !f[k].length) err(`${label}.facilitator.${k}`, 'at least one item required');
       else f[k].forEach((it, i) => loc(`${label}.facilitator.${k}[${i}]`, it));
     });
+    if (f.preflight != null) {
+      stats.preflight += 1;
+      if (!Array.isArray(f.preflight) || !f.preflight.length) err(`${label}.facilitator.preflight`, 'preflight must be a non-empty array');
+      else f.preflight.forEach((it, i) => loc(`${label}.facilitator.preflight[${i}]`, it));
+    }
   }
 
   if (!Array.isArray(mod.steps)) { err(label, 'steps must be an array'); return; }
@@ -797,6 +802,10 @@ if (modules.length) {
 }
 
 Object.entries(roleGuideCount).forEach(([id, n]) => { if (n !== 1) gap(`refs.roles.${id}`, `expected exactly one roleGuide block, found ${n}`); });
+
+/* Facilitator agenda (P14): it reads only the facilitator fields, so it needs a pre-flight list somewhere ---- */
+
+if (!stats.preflight) err('facilitator', 'no module provides facilitator.preflight, so the agenda has no pre-flight list');
 
 /* Size budget (NFR-008) ----------------------------------------------------------------------- */
 

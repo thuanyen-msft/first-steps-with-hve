@@ -120,6 +120,32 @@
     facilitatorTalking: { en: 'Talking points', vi: 'Ý chính để trình bày' },
     facilitatorCheckpoints: { en: 'Checkpoint: ask the room', vi: 'Điểm kiểm tra: hỏi cả lớp' },
     facilitatorBanner: { en: 'Facilitator mode is on', vi: 'Chế độ người hướng dẫn đang bật' },
+    printModule: { en: 'Print this module', vi: 'In module này' },
+    printAll: { en: 'Print the whole lab', vi: 'In toàn bộ bài lab' },
+    printAgenda: { en: 'Print the agenda', vi: 'In chương trình' },
+    agendaTitle: { en: 'Workshop agenda', vi: 'Chương trình workshop' },
+    agendaOpen: { en: 'Open the agenda', vi: 'Mở chương trình' },
+    agendaIntro: {
+      en: 'Times are the target times in each module\'s facilitator notes, so they are guides, not limits.',
+      vi: 'Thời lượng là thời lượng mục tiêu trong ghi chú người hướng dẫn của từng module, nên chỉ là gợi ý, không phải giới hạn.'
+    },
+    agendaPreflight: { en: 'Pre-flight, ideally the day before', vi: 'Chuẩn bị trước, tốt nhất từ hôm trước' },
+    agendaSchedule: { en: 'Schedule', vi: 'Lịch trình' },
+    agendaMin: { en: '{n} min', vi: '{n} phút' },
+    agendaTotal: { en: '{name}, M{from} to M{to}: {minutes} min', vi: '{name}, M{from} đến M{to}: {minutes} phút' },
+    agendaBlocked: { en: 'If a learner is blocked', vi: 'Khi học viên bị kẹt' },
+    agendaBlocked1: {
+      en: 'Switch the route in the header. Progress is saved per route, so the learner starts a fresh checklist there.',
+      vi: 'Đổi route ở đầu trang. Tiến độ được lưu riêng cho từng route, nên học viên bắt đầu một danh sách mới ở đó.'
+    },
+    agendaBlocked2: {
+      en: 'Use "Skip this step" where it makes sense, and open Help, Stuck?, for the common problems.',
+      vi: 'Dùng "Bỏ qua bước này" khi hợp lý, và mở Trợ giúp, Bị kẹt?, cho các sự cố thường gặp.'
+    },
+    agendaBlocked3: {
+      en: 'Canvases are optional. If one does not open, read the same file in chat or in the editor.',
+      vi: 'Canvas là tùy chọn. Nếu canvas không mở, hãy đọc cùng tệp đó trong chat hoặc trong trình soạn thảo.'
+    },
     completeTitle: { en: 'You finished the lab', vi: 'Bạn đã hoàn thành bài lab' },
     completeLead: {
       en: 'You went from nothing installed to running the full HVE workflow. Keep practicing on a real project.',

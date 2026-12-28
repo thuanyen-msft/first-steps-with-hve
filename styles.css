@@ -674,7 +674,7 @@ html.modal-open { overflow: hidden; }
   .nav-prefs { display: grid; }
 }
 
-@media (max-width: 719px) {
+@media screen and (max-width: 719px) {
   .overview { padding: 14px 16px; }
   .overview-cols { grid-template-columns: minmax(0, 1fr); }
   .role-card { padding: 2px 14px 12px; }
@@ -721,7 +721,38 @@ html.modal-open { overflow: hidden; }
   :focus-visible { outline: 2px solid Highlight; }
 }
 
+.print-head { display: none; }
+.module-print { margin-top: 10px; }
+.agenda { margin: 56px 0 0; scroll-margin-top: calc(var(--header-h) + 8px); }
+.agenda h3 { margin: 24px 0 6px; }
+.agenda-list { list-style: none; margin: 0; padding: 0; }
+.agenda-item { padding: 10px 0; border-top: 1px solid var(--border); }
+.agenda-line { margin: 0 0 4px; display: flex; flex-wrap: wrap; gap: 2px 16px; font-weight: 700; }
+.agenda-time { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.agenda-list + .list { margin-top: 16px; font-weight: 700; }
+.agenda-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+
 @media print {
-  .site-header, .side-nav, .step-foot, .backdrop, .appearance-menu, .modal-scrim { display: none !important; }
+  @page { margin: 16mm 14mm; }
+  html { font-size: 11pt; }
+  .site-header, .side-nav, .backdrop, .appearance-menu, .modal-scrim, .skip-link, .hero, .routes, .roadmap, .progress-panel, .complete-card,
+  .facilitator-banner, .storage-warning, .module-progress, .step-foot, .badge-done, .badge-skipped, .tabs, .btn-copy, .no-print { display: none !important; }
   .layout { display: block; }
+  .print-head { display: block; margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border-strong); font-weight: 700; }
+  html[data-print="module"] .module:not([data-print-on]), html[data-print="module"] .agenda, html[data-print="agenda"] .modules { display: none !important; }
+  .modules { margin: 0; }
+  .module { margin: 0; break-before: page; }
+  .agenda { margin: 0; break-after: page; }
+  .modules > .module:first-child, html[data-print="module"] .module { break-before: auto; }
+  * { box-shadow: none !important; }
+  .step { margin: 12px 0; padding: 12px 14px; }
+  .card, .callout, .expect, .check, .agenda-item, h2, h3, h4 { break-inside: avoid; }
+  h2, h3, h4 { break-after: avoid; }
+  .card, .table-wrap { overflow: visible; }
+  .code { overflow: visible; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .check { cursor: auto; padding: 6px 0; }
+  .check-mark { width: 16px; height: 16px; border-radius: 3px; background: none !important; border-color: var(--text); }
+  .check input:checked + .check-mark::after { content: none; }
+  .check input:checked ~ .check-body .check-text { color: var(--text); }
+  a[href^="https:"]::after { content: " (" attr(href) ")"; font-size: .85em; overflow-wrap: anywhere; }
 }
