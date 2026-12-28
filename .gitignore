@@ -1,0 +1,28 @@
+# RPI tracking artifacts (plans, critiques, changes, reviews) stay local
+.copilot-tracking/
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors and IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Dependencies and package-manager logs (the site has none; contributors may add tooling)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Logs, secrets, and local scratch
+*.log
+.env
+.env.*
+.local/
+tmp/

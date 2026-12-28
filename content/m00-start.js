@@ -1,0 +1,364 @@
+/* M0 "Start here": how the lab works, what HVE and RPI are, the roadmap, and a short safety note. */
+(function (root) {
+  'use strict';
+  var HVE = (root.HVE = root.HVE || {});
+  var U = function (key) { return HVE.refs.items[key].value; };
+  var T = function (en, vi) { return { en: en, vi: vi }; };
+
+  HVE.modules = HVE.modules || [];
+  HVE.modules.push({
+    id: 'start',
+    group: 'core',
+    title: T('Start here', 'Bắt đầu tại đây'),
+    summary: T(
+      'Learn how the lab works, what HVE and RPI are, and what you will build before you install anything.',
+      'Tìm hiểu cách dùng bài lab, HVE và RPI là gì, và bạn sẽ xây dựng gì, trước khi cài đặt bất cứ thứ gì.'
+    ),
+    facilitator: {
+      minutes: 10,
+      talkingPoints: [
+        T(
+          'Pre-flight, ideally the day before: every learner has a GitHub account with Copilot access, network access to GitHub and the plugin marketplace, a client installed (Copilot App, Copilot CLI, or VS Code), and has checked their organization\'s Copilot policy and usage limits.',
+          'Chuẩn bị trước, tốt nhất là từ hôm trước: mỗi học viên có tài khoản GitHub với quyền dùng Copilot, truy cập mạng tới GitHub và plugin marketplace, đã cài một client (Copilot App, Copilot CLI hoặc VS Code), và đã kiểm tra chính sách Copilot cùng giới hạn sử dụng của tổ chức.'
+        ),
+        T(
+          'Show the header once: language, route, theme, progress. Progress is saved per route in this browser only, so switching route starts a fresh checklist.',
+          'Chỉ cho cả lớp thanh đầu trang một lần: ngôn ngữ, route, giao diện, tiến độ. Tiến độ được lưu riêng cho từng route và chỉ trong trình duyệt này, nên đổi route sẽ bắt đầu một danh sách mới.'
+        ),
+        T(
+          'Agree on the target: Core path (M1 to M7) for everyone, Hero path (M8 to M10) for those who finish early.',
+          'Thống nhất mục tiêu: lộ trình Core (M1 đến M7) cho tất cả mọi người, lộ trình Hero (M8 đến M10) cho ai xong sớm.'
+        )
+      ],
+      checkpoints: [
+        T(
+          'Checkpoint: ask the room, "Who is blocked right now?" Fix sign-in and Copilot access problems before module 1.',
+          'Điểm kiểm tra: hỏi cả lớp, "Ai đang bị kẹt?" Xử lý lỗi đăng nhập và quyền truy cập Copilot trước khi vào module 1.'
+        ),
+        T(
+          'Checkpoint: ask the room to name the four core phases out loud.',
+          'Điểm kiểm tra: mời cả lớp nói to bốn phase cốt lõi.'
+        )
+      ]
+    },
+    steps: [
+      {
+        id: 'start-how-it-works',
+        title: T('How this lab works', 'Cách dùng bài lab này'),
+        summary: T(
+          'Two minutes to learn the controls, then you will not need to think about them again.',
+          'Hai phút để làm quen các nút điều khiển, sau đó bạn sẽ không cần để ý đến chúng nữa.'
+        ),
+        why: T(
+          'Every step ends with check marks, so knowing how they work keeps you from getting lost.',
+          'Mỗi bước kết thúc bằng các dấu tích, nên hiểu cách chúng hoạt động giúp bạn không bị lạc.'
+        ),
+        blocks: [
+          {
+            type: 'steps',
+            items: [
+              T(
+                'Choose your language with the **EN / VI** buttons in the header. Your check marks stay when you switch.',
+                'Chọn ngôn ngữ bằng nút **EN / VI** ở đầu trang. Các dấu tích của bạn được giữ nguyên khi đổi ngôn ngữ.'
+              ),
+              T(
+                'Choose your route with the **App / CLI / VS Code** buttons. Steps, commands, and prompts change to match, and progress is tracked separately for each route.',
+                'Chọn route bằng các nút **App / CLI / VS Code**. Các bước, lệnh và prompt sẽ đổi theo, và tiến độ được theo dõi riêng cho từng route.'
+              ),
+              T(
+                'Tick each check mark when it is true. A step is done when all of its checks are ticked. **Mark step complete** ticks them all for you.',
+                'Tích từng dấu tích khi điều đó đúng. Một bước hoàn thành khi mọi dấu tích của nó đã được tích. Nút **Đánh dấu hoàn thành bước** sẽ tích hết giúp bạn.'
+              ),
+              T(
+                'Use **Copy** on prompts and commands, then paste them into your client or terminal.',
+                'Dùng nút **Sao chép** trên các prompt và lệnh, rồi dán vào client hoặc terminal của bạn.'
+              ),
+              T(
+                'Blocked by your plan or organization? Use **Skip this step**. Skipped steps count as resolved and stay listed at the end so you can come back.',
+                'Bị chặn bởi gói dịch vụ hoặc chính sách của tổ chức? Dùng **Bỏ qua bước này**. Bước đã bỏ qua được tính là đã xử lý và vẫn được liệt kê ở cuối để bạn quay lại sau.'
+              ),
+              T(
+                'Come back later and press **Continue where I left off** at the top of the page.',
+                'Khi quay lại, nhấn **Tiếp tục từ chỗ đang dừng** ở đầu trang.'
+              )
+            ]
+          },
+          {
+            type: 'table',
+            head: [T('Route', 'Route'), T('Pick it when', 'Chọn khi'), T('You need', 'Bạn cần')],
+            rows: [
+              [
+                T('GitHub Copilot App', 'GitHub Copilot App'),
+                T('You want a desktop app with agentic sessions and a side panel for canvases.', 'Bạn muốn một ứng dụng desktop có phiên agent và khung bên cạnh để hiển thị canvas.'),
+                T('The app installed and signed in.', 'Đã cài ứng dụng và đăng nhập.')
+              ],
+              [
+                T('Copilot CLI', 'Copilot CLI'),
+                T('You like working in a terminal.', 'Bạn quen làm việc trong terminal.'),
+                T('A terminal, and Node.js 22 or later if you install with npm.', 'Một terminal, và Node.js 22 trở lên nếu cài bằng npm.')
+              ],
+              [
+                T('VS Code', 'VS Code'),
+                T('You want to stay inside your editor.', 'Bạn muốn làm việc ngay trong trình soạn thảo.'),
+                T('VS Code with GitHub Copilot Chat, signed in.', 'VS Code có GitHub Copilot Chat và đã đăng nhập.')
+              ]
+            ]
+          },
+          {
+            type: 'callout',
+            kind: 'note',
+            text: T(
+              'Your progress is stored only in this browser (local storage). Nothing is sent anywhere. Clearing site data, or using a different browser, starts you from zero.',
+              'Tiến độ của bạn chỉ được lưu trong trình duyệt này (local storage). Không có gì được gửi đi đâu cả. Xóa dữ liệu trang web, hoặc dùng trình duyệt khác, sẽ khiến bạn bắt đầu lại từ đầu.'
+            )
+          },
+          {
+            type: 'check',
+            id: 'start-how-it-works-language',
+            kind: 'requirement',
+            label: T('I chose my language (EN or VI) in the header.', 'Tôi đã chọn ngôn ngữ (EN hoặc VI) ở đầu trang.')
+          },
+          {
+            type: 'check',
+            id: 'start-how-it-works-route',
+            kind: 'requirement',
+            label: T('I chose my route (App, CLI, or VS Code) in the header.', 'Tôi đã chọn route (App, CLI hoặc VS Code) ở đầu trang.')
+          }
+        ]
+      },
+      {
+        id: 'start-what-is-hve',
+        title: T('HVE and RPI in five minutes', 'HVE và RPI trong năm phút'),
+        summary: T(
+          'HVE Core adds a structured workflow to GitHub Copilot. RPI is its main loop.',
+          'HVE Core bổ sung một quy trình có cấu trúc cho GitHub Copilot. RPI là vòng lặp chính của nó.'
+        ),
+        why: T(
+          'You will type the same few commands all day, so it pays to know what each phase is for.',
+          'Bạn sẽ gõ đi gõ lại vài lệnh này cả ngày, nên hiểu mỗi phase để làm gì là rất đáng.'
+        ),
+        blocks: [
+          {
+            type: 'text',
+            text: T(
+              '**HVE Core** (Hypervelocity Engineering) packages skills, instructions, specialist subagents, and canvases for GitHub Copilot. You install it as a **plugin**, and each capability is a **skill** you call with a slash command. The skill you will use most is `rpi`.',
+              '**HVE Core** (Hypervelocity Engineering) đóng gói skill, instruction, subagent chuyên biệt và canvas cho GitHub Copilot. Bạn cài nó dưới dạng **plugin**, và mỗi khả năng là một **skill** gọi bằng lệnh slash. Skill bạn dùng nhiều nhất là `rpi`.'
+            )
+          },
+          {
+            type: 'text',
+            text: T(
+              'RPI runs one task through four core phases. Each phase saves a file, so the next phase (or a fresh session) can pick up from disk instead of from chat memory.',
+              'RPI đưa một tác vụ đi qua bốn phase cốt lõi. Mỗi phase lưu lại một tệp, nên phase kế tiếp (hoặc một phiên mới) có thể làm tiếp từ ổ đĩa thay vì từ trí nhớ của chat.'
+            )
+          },
+          {
+            type: 'table',
+            head: [T('Phase', 'Phase'), T('What it does', 'Làm gì'), T('Saved to', 'Lưu vào')],
+            rows: [
+              [
+                T('Plan (`phase=plan`)', 'Plan (`phase=plan`)'),
+                T('Inspects your project and writes a plan, then stops before any edits.', 'Xem xét dự án của bạn và viết kế hoạch, rồi dừng lại trước khi sửa bất cứ thứ gì.'),
+                T('`.copilot-tracking/plans/`', '`.copilot-tracking/plans/`')
+              ],
+              [
+                T('Implement (`phase=implement`)', 'Implement (`phase=implement`)'),
+                T('Carries out only the approved tasks and records what it changed and checked.', 'Chỉ thực hiện các tác vụ đã được duyệt và ghi lại những gì đã đổi và đã kiểm tra.'),
+                T('`.copilot-tracking/changes/`', '`.copilot-tracking/changes/`')
+              ],
+              [
+                T('Review (`phase=review`)', 'Review (`phase=review`)'),
+                T('A reviewer with fresh context checks the work against the plan.', 'Một reviewer có ngữ cảnh mới kiểm tra công việc so với kế hoạch.'),
+                T('`.copilot-tracking/reviews/logs/`', '`.copilot-tracking/reviews/logs/`')
+              ],
+              [
+                T('Follow-up', 'Follow-up'),
+                T('You decide what to fix now, what to investigate, and what to defer.', 'Bạn quyết định việc nào sửa ngay, việc nào điều tra thêm, việc nào để sau.'),
+                T('Session state and the follow-up summary', 'Trạng thái phiên và bản tóm tắt follow-up')
+              ]
+            ]
+          },
+          {
+            type: 'expect',
+            scene: 'rpi-rail',
+            text: T(
+              'Plan, Implement, Review, and Follow-up form the main row. Challenge, Research, Critique, Refine, and Walkthrough are optional phases you add when they help.',
+              'Plan, Implement, Review và Follow-up tạo thành hàng chính. Challenge, Research, Critique, Refine và Walkthrough là các phase tùy chọn, bạn thêm vào khi cần.'
+            )
+          },
+          {
+            type: 'callout',
+            kind: 'why',
+            title: T('Why save files?', 'Vì sao phải lưu tệp?'),
+            text: T(
+              'Because plans and reviews live on disk, a reviewer can check the work without inheriting the author\'s reasoning. That is the point of fresh-context review.',
+              'Vì kế hoạch và kết quả review nằm trên ổ đĩa, reviewer có thể kiểm tra công việc mà không bị ảnh hưởng bởi lập luận của người viết. Đó chính là ý nghĩa của review với ngữ cảnh mới.'
+            )
+          },
+          {
+            type: 'links',
+            items: [
+              { label: T('Understanding the RPI workflow', 'Tìm hiểu quy trình RPI'), url: U('urlRpi') },
+              { label: T('Why the RPI workflow works', 'Vì sao quy trình RPI hiệu quả'), url: U('urlWhyRpi') }
+            ]
+          },
+          {
+            type: 'check',
+            id: 'start-what-is-hve-phases',
+            kind: 'verify',
+            label: T(
+              'I can name the four core phases: Plan, Implement, Review, and Follow-up.',
+              'Tôi có thể nêu tên bốn phase cốt lõi: Plan, Implement, Review và Follow-up.'
+            )
+          }
+        ]
+      },
+      {
+        id: 'start-vocabulary',
+        title: T('Six words you will see a lot', 'Sáu từ bạn sẽ gặp thường xuyên'),
+        why: T(
+          'These words appear in every client, so a quick map now saves you from guessing later.',
+          'Những từ này xuất hiện ở mọi client, nên có sẵn một bản đồ nhanh sẽ giúp bạn không phải đoán về sau.'
+        ),
+        blocks: [
+          {
+            type: 'table',
+            head: [T('Word', 'Từ'), T('Meaning', 'Ý nghĩa')],
+            rows: [
+              [T('Plugin', 'Plugin'), T('A bundle you install. `hve-core` is the all-in-one plugin.', 'Một gói bạn cài đặt. `hve-core` là plugin trọn bộ.')],
+              [T('Skill', 'Skill'), T('One capability inside a plugin, called with a slash command such as `/rpi`.', 'Một khả năng nằm trong plugin, được gọi bằng lệnh slash như `/rpi`.')],
+              [T('Marketplace', 'Marketplace'), T('A catalog of plugins. HVE Core publishes one as `microsoft/hve-core`.', 'Một danh mục các plugin. HVE Core xuất bản một marketplace tên `microsoft/hve-core`.')],
+              [T('Harness', 'Harness'), T('The agent runtime behind a chat session. HVE Core needs the **Copilot** harness.', 'Môi trường chạy agent phía sau một phiên chat. HVE Core cần harness **Copilot**.')],
+              [T('Canvas', 'Canvas'), T('A panel beside the chat that shows a plan or review. A preview feature in some clients.', 'Một khung bên cạnh chat để hiển thị kế hoạch hoặc kết quả review. Là tính năng preview ở một số client.')],
+              [T('`.copilot-tracking/`', '`.copilot-tracking/`'), T('The folder where HVE saves plans, change logs, and reviews inside your project.', 'Thư mục nơi HVE lưu kế hoạch, nhật ký thay đổi và kết quả review trong dự án của bạn.')]
+            ]
+          },
+          {
+            type: 'expect',
+            scene: 'tracking-tree',
+            text: T(
+              'By the end of module 5 you will see a folder like this in your project. You will keep it out of Git.',
+              'Đến cuối module 5, bạn sẽ thấy một thư mục như thế này trong dự án của mình. Bạn sẽ giữ nó ngoài Git.'
+            )
+          },
+          {
+            type: 'check',
+            id: 'start-vocabulary-tracking',
+            kind: 'verify',
+            label: T(
+              'I know plans, change logs, and reviews are saved in `.copilot-tracking/`.',
+              'Tôi biết kế hoạch, nhật ký thay đổi và kết quả review được lưu trong `.copilot-tracking/`.'
+            )
+          }
+        ]
+      },
+      {
+        id: 'start-roadmap',
+        title: T('Your roadmap from zero to hero', 'Lộ trình của bạn từ con số 0 đến hero'),
+        summary: T(
+          'You build one small app, HVE Quiz, and use it to learn every phase.',
+          'Bạn xây một ứng dụng nhỏ, HVE Quiz, và dùng nó để học từng phase.'
+        ),
+        why: T(
+          'Seeing the whole path first makes it easier to pace yourself.',
+          'Nhìn thấy toàn bộ lộ trình trước giúp bạn dễ phân bổ sức hơn.'
+        ),
+        blocks: [
+          {
+            type: 'table',
+            head: [T('Path', 'Lộ trình'), T('Modules', 'Module'), T('You will', 'Bạn sẽ')],
+            rows: [
+              [
+                T('Core path', 'Lộ trình Core'),
+                T('[M1 Prerequisites](#prereqs), [M2 Install](#install), [M3 First `/rpi`](#first-rpi)', '[M1 Chuẩn bị](#prereqs), [M2 Cài đặt](#install), [M3 `/rpi` đầu tiên](#first-rpi)'),
+                T('Set up your client, install HVE Core, and prove `/rpi` answers.', 'Chuẩn bị client, cài HVE Core và chứng minh `/rpi` trả lời được.')
+              ],
+              [
+                T('Core path', 'Lộ trình Core'),
+                T('[M4 Frame](#frame), [M5 Plan](#plan), [M6 Implement](#implement), [M7 Review](#review)', '[M4 Làm rõ](#frame), [M5 Lập kế hoạch](#plan), [M6 Triển khai](#implement), [M7 Review](#review)'),
+                T('Run one full pass of Plan, Implement, Review, and Follow-up on HVE Quiz.', 'Chạy trọn một vòng Plan, Implement, Review và Follow-up trên HVE Quiz.')
+              ],
+              [
+                T('Hero path', 'Lộ trình Hero'),
+                T('[M8 Full workflow](#full), [M9 Skills tour](#skills), [M10 Team](#team)', '[M8 Quy trình đầy đủ](#full), [M9 Tham quan skill](#skills), [M10 Nhóm](#team)'),
+                T('Use the resumable full workflow, the specialist skills, and share a setup with your team.', 'Dùng quy trình đầy đủ có thể tiếp tục, các skill chuyên biệt, và chia sẻ cấu hình với nhóm.')
+              ]
+            ]
+          },
+          {
+            type: 'callout',
+            kind: 'tip',
+            text: T(
+              'Short on time? Finish the Core path (M1 to M7) first. The Hero path is a bonus. The progress cards at the top of the page show Core and Hero separately.',
+              'Ít thời gian? Hãy hoàn thành lộ trình Core (M1 đến M7) trước. Lộ trình Hero là phần thưởng thêm. Các thẻ tiến độ ở đầu trang hiển thị Core và Hero riêng biệt.'
+            )
+          },
+          {
+            type: 'check',
+            id: 'start-roadmap-seen',
+            kind: 'verify',
+            label: T(
+              'I can see the Core path (M1 to M7) and the Hero path (M8 to M10) in the left navigation.',
+              'Tôi thấy lộ trình Core (M1 đến M7) và lộ trình Hero (M8 đến M10) ở thanh điều hướng bên trái.'
+            )
+          }
+        ]
+      },
+      {
+        id: 'start-safety',
+        title: T('Before you start: stay safe', 'Trước khi bắt đầu: làm việc an toàn'),
+        why: T(
+          'Copilot can run commands and edit files for you, so a few habits protect your machine and your real projects.',
+          'Copilot có thể chạy lệnh và sửa tệp thay bạn, nên vài thói quen sau sẽ bảo vệ máy và các dự án thật của bạn.'
+        ),
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              T(
+                'Work in a **disposable practice folder** (you create `hve-quiz` in module 3), never in a real project.',
+                'Làm việc trong một **thư mục thực hành dùng một lần** (bạn sẽ tạo `hve-quiz` ở module 3), không bao giờ làm trong dự án thật.'
+              ),
+              T(
+                'Copilot may ask permission to run a command or edit a file. **Read each approval prompt before you accept it.** The practice folder is the right place to say yes.',
+                'Copilot có thể xin phép chạy một lệnh hoặc sửa một tệp. **Hãy đọc từng yêu cầu phê duyệt trước khi đồng ý.** Thư mục thực hành là nơi phù hợp để đồng ý.'
+              ),
+              T(
+                'Never paste passwords, tokens, or customer data into a prompt.',
+                'Không bao giờ dán mật khẩu, token hay dữ liệu khách hàng vào prompt.'
+              ),
+              T(
+                'Copilot usage limits apply to your plan. If you hit a limit, tell your facilitator and use **Skip this step** where it makes sense.',
+                'Giới hạn sử dụng Copilot áp dụng theo gói của bạn. Nếu chạm giới hạn, hãy báo facilitator và dùng **Bỏ qua bước này** khi hợp lý.'
+              ),
+              T(
+                'AI output is a draft. You stay responsible for what you accept, run, and commit.',
+                'Kết quả của AI chỉ là bản nháp. Bạn vẫn chịu trách nhiệm về những gì bạn chấp nhận, chạy và commit.'
+              )
+            ]
+          },
+          {
+            type: 'callout',
+            kind: 'warning',
+            text: T(
+              'HVE Core changes quickly, and client screens change too. This lab was checked against the HVE Core documentation. If something on your screen looks different, trust your screen and the HVE docs, and ask your facilitator.',
+              'HVE Core thay đổi rất nhanh, giao diện của các client cũng vậy. Bài lab này được đối chiếu với tài liệu HVE Core. Nếu màn hình của bạn khác đi, hãy tin vào màn hình của bạn và tài liệu HVE, rồi hỏi facilitator.'
+            )
+          },
+          {
+            type: 'check',
+            id: 'start-safety-folder',
+            kind: 'requirement',
+            label: T('I will work in a practice folder, not a real project.', 'Tôi sẽ làm việc trong thư mục thực hành, không phải dự án thật.')
+          },
+          {
+            type: 'check',
+            id: 'start-safety-approvals',
+            kind: 'requirement',
+            label: T('I will read each approval prompt before I accept it.', 'Tôi sẽ đọc từng yêu cầu phê duyệt trước khi đồng ý.')
+          }
+        ]
+      }
+    ]
+  });
+})(typeof window !== 'undefined' ? window : this);

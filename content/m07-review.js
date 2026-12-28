@@ -1,0 +1,711 @@
+/* M7 Review and refine: independent review, decide fix-now or defer, fix accepted findings, optional refine and walkthrough, Follow-up. */
+(function (root) {
+  'use strict';
+  var HVE = (root.HVE = root.HVE || {});
+  var U = function (key) { return HVE.refs.items[key].value; };
+  var Q = HVE.spec.quiz;
+  var total = Q.requirements.length;
+
+  HVE.modules = HVE.modules || [];
+  HVE.modules.push({
+    id: 'review',
+    group: 'core',
+    title: { en: 'Review and refine', vi: 'Review và tinh chỉnh' },
+    summary: {
+      en: 'Run an independent review in a fresh context, decide which findings to fix now or defer, fix the accepted ones, and close the loop with Follow-up.',
+      vi: 'Chạy một lần review độc lập trong ngữ cảnh mới, quyết định phát hiện nào sửa ngay hay để sau, sửa các phát hiện đã chấp nhận và khép vòng lặp bằng Follow-up.'
+    },
+    facilitator: {
+      minutes: 25,
+      talkingPoints: [
+        {
+          en: 'Review starts in a fresh context by default. A reviewer that did not write the code has no memory of the chat and none of the blind spots from building it: it reads the saved plan, the changes log and the Git changes, and judges the work from those.',
+          vi: 'Review mặc định bắt đầu trong ngữ cảnh mới. Người review không viết ra code thì không nhớ cuộc chat và không mang theo điểm mù từ lúc xây dựng: họ đọc kế hoạch đã lưu, changes log và các thay đổi trong Git, rồi đánh giá công việc dựa trên đó.'
+        },
+        {
+          en: 'Findings (`RV-xxx`) are input for a human decision. The execution status (`Complete`, `Partial`, `Blocked`) says whether the review finished; the outcome says what it concluded. Learners decide what to fix now and what to defer, and say why in their own words.',
+          vi: 'Các phát hiện (`RV-xxx`) là đầu vào cho quyết định của con người. Trạng thái thực thi (`Complete`, `Partial`, `Blocked`) cho biết lần review đã chạy xong chưa; kết quả (outcome) cho biết nó kết luận gì. Người học quyết định sửa gì ngay, để gì lại sau, và nói lý do bằng lời của mình.'
+        },
+        {
+          en: 'Follow-up closes the loop: Plan, Implement, Review, Follow-up. Accepted or deferred findings become new `Pxx` phases in the next plan, evidence gaps go to Research, broader redesigns go to a separate RPI session, or you close out cleanly.',
+          vi: 'Follow-up khép vòng lặp: Plan, Implement, Review, Follow-up. Các phát hiện đã chấp nhận hoặc để lại sẽ thành các phase `Pxx` mới trong kế hoạch tiếp theo, chỗ thiếu bằng chứng chuyển sang Research, thiết kế lại ở quy mô lớn chuyển sang một phiên RPI riêng, hoặc bạn đóng việc gọn gàng.'
+        },
+        {
+          en: 'Refine and Walkthrough are optional. Refine looks for ways to simplify (`RF-xxx`); Walkthrough helps you understand the code and saves a record only if you record a decision or request a change.',
+          vi: 'Refine và Walkthrough là tùy chọn. Refine tìm cách đơn giản hóa (`RF-xxx`); Walkthrough giúp bạn hiểu code và chỉ lưu một bản ghi khi bạn ghi lại một quyết định hoặc yêu cầu một thay đổi.'
+        }
+      ],
+      checkpoints: [
+        {
+          en: 'Checkpoint: ask the room which finding they deferred and why. Would a teammate have made the same call?',
+          vi: 'Điểm kiểm tra: hỏi cả lớp bạn đã để lại phát hiện nào và vì sao. Đồng đội của bạn có quyết định giống vậy không?'
+        },
+        {
+          en: 'Checkpoint: ask the room whether anyone got a `Partial` or `Blocked` execution status. What would you do before trusting that review?',
+          vi: 'Điểm kiểm tra: hỏi cả lớp có ai nhận trạng thái thực thi `Partial` hoặc `Blocked` không. Bạn sẽ làm gì trước khi tin vào lần review đó?'
+        },
+        {
+          en: 'Checkpoint: ask the room where a deferred finding goes after this module.',
+          vi: 'Điểm kiểm tra: hỏi cả lớp một phát hiện được để lại sẽ đi đâu sau module này.'
+        }
+      ]
+    },
+    steps: [
+      {
+        id: 'review-run-phase-review',
+        title: { en: 'Run phase=review', vi: 'Chạy phase=review' },
+        why: {
+          en: 'Review gives you a second pair of eyes that did not write the code.',
+          vi: 'Review mang đến một góc nhìn thứ hai từ người không viết ra code.'
+        },
+        blocks: [
+          {
+            type: 'callout',
+            kind: 'why',
+            title: { en: 'Why a fresh context?', vi: 'Vì sao cần ngữ cảnh mới?' },
+            text: {
+              en: 'By default, Review starts with a fresh context. The reviewer does not remember the chat where the code was written, so it cannot repeat the writer\'s assumptions. It reads the saved plan, the changes log and the Git changes, and judges the work from those.',
+              vi: 'Mặc định, Review bắt đầu với ngữ cảnh mới. Người review không nhớ cuộc chat nơi code được viết, nên không lặp lại các giả định của người viết. Họ đọc kế hoạch đã lưu, changes log và các thay đổi trong Git, rồi đánh giá công việc dựa trên đó.'
+            }
+          },
+          {
+            type: 'steps',
+            items: [
+              {
+                en: 'Stay in your `hve-quiz` folder. A new chat is fine: the review does not depend on what you said earlier.',
+                vi: 'Ở lại thư mục `hve-quiz`. Mở chat mới cũng được: lần review không phụ thuộc vào những gì bạn đã nói trước đó.'
+              },
+              {
+                en: 'Paste the prompt below and send it.',
+                vi: 'Dán prompt bên dưới và gửi đi.'
+              },
+              {
+                en: 'Read each permission request. Copilot may ask to read files, run commands, or write the review log.',
+                vi: 'Đọc từng yêu cầu xin phép. Copilot có thể xin đọc tệp, chạy lệnh hoặc ghi nhật ký review.'
+              }
+            ]
+          },
+          {
+            type: 'prompt',
+            label: { en: 'Review prompt', vi: 'Prompt review' },
+            text: {
+              en: '{{skill:rpi}} phase=review Review the ' + Q.name + ' implementation. Look in .copilot-tracking/plans/ for the approved plan and in .copilot-tracking/changes/ for its changes log, then read the code in this folder. Check the work against the plan and its acceptance checklist, and report what you find as RV findings. Do not edit any source files.',
+              vi: '{{skill:rpi}} phase=review Review bản triển khai ' + Q.name + '. Tìm kế hoạch đã duyệt trong .copilot-tracking/plans/ và changes log của nó trong .copilot-tracking/changes/, rồi đọc code trong thư mục này. Đối chiếu công việc với kế hoạch và danh sách nghiệm thu của nó, rồi báo cáo những gì bạn tìm thấy dưới dạng các phát hiện RV. Không sửa bất kỳ tệp nguồn nào.'
+            }
+          },
+          {
+            type: 'callout',
+            kind: 'warning',
+            text: {
+              en: 'Copilot may ask permission to read files, run commands, or write files in your practice folder. Read each prompt before you allow it.',
+              vi: 'Copilot có thể xin phép đọc tệp, chạy lệnh hoặc ghi tệp trong thư mục thực hành của bạn. Hãy đọc từng yêu cầu trước khi cho phép.'
+            }
+          },
+          {
+            type: 'expect',
+            text: {
+              en: 'Copilot saves a review log under `.copilot-tracking/reviews/logs/<date>/`, with a name like `<slug>-review.md`, and summarizes the findings in the chat. Review reports; it does not change your code.',
+              vi: 'Copilot lưu một nhật ký review trong `.copilot-tracking/reviews/logs/<date>/`, với tên như `<slug>-review.md`, và tóm tắt các phát hiện trong cuộc chat. Review chỉ báo cáo; nó không thay đổi code của bạn.'
+            }
+          },
+          {
+            type: 'callout',
+            kind: 'note',
+            title: { en: 'If your output differs', vi: 'Nếu kết quả của bạn khác' },
+            text: {
+              en: 'File names and wording may differ: HVE Core changes quickly. If Copilot asks which plan or which files to review, name the plan for HVE Quiz and the files in this folder.',
+              vi: 'Tên tệp và cách diễn đạt có thể khác: HVE Core thay đổi rất nhanh. Nếu Copilot hỏi review kế hoạch nào hoặc tệp nào, hãy chỉ vào kế hoạch của HVE Quiz và các tệp trong thư mục này.'
+            }
+          },
+          {
+            type: 'links',
+            items: [{ label: { en: 'RPI phases (HVE docs)', vi: 'Các phase của RPI (tài liệu HVE)' }, url: U('urlRpi') }]
+          },
+          {
+            type: 'check',
+            id: 'review-run-phase-review-sent',
+            kind: 'requirement',
+            label: {
+              en: 'I sent the review prompt and read every permission request myself.',
+              vi: 'Tôi đã gửi prompt review và tự đọc mọi yêu cầu xin phép.'
+            }
+          },
+          {
+            type: 'check',
+            id: 'review-run-phase-review-log',
+            kind: 'verify',
+            label: {
+              en: 'A review log exists under `.copilot-tracking/reviews/logs/`.',
+              vi: 'Có một nhật ký review trong `.copilot-tracking/reviews/logs/`.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'review-read-log',
+        title: { en: 'Read the review log', vi: 'Đọc nhật ký review' },
+        why: {
+          en: 'The log is the evidence: it shows what was found, how serious it is, and whether the review itself finished.',
+          vi: 'Nhật ký là bằng chứng: nó cho thấy đã tìm thấy gì, mức độ nghiêm trọng ra sao và bản thân lần review đã hoàn tất chưa.'
+        },
+        blocks: [
+          {
+            type: 'steps',
+            items: [
+              {
+                en: 'Open `.copilot-tracking/reviews/logs/`, then the newest date folder, then the file whose name ends in `-review.md`.',
+                vi: 'Mở `.copilot-tracking/reviews/logs/`, rồi mở thư mục ngày mới nhất, rồi mở tệp có tên kết thúc bằng `-review.md`.'
+              },
+              {
+                en: 'Find the execution status and the outcome in the summary.',
+                vi: 'Tìm trạng thái thực thi (execution status) và kết quả (outcome) trong phần tóm tắt.'
+              },
+              {
+                en: 'Read each finding. Each has an ID such as `RV-001`, usually with a severity and the evidence behind it.',
+                vi: 'Đọc từng phát hiện. Mỗi phát hiện có một ID như `RV-001`, thường kèm mức độ nghiêm trọng và bằng chứng đi cùng.'
+              }
+            ]
+          },
+          {
+            type: 'table',
+            head: [{ en: 'Term', vi: 'Thuật ngữ' }, { en: 'What it tells you', vi: 'Nó cho bạn biết gì' }],
+            rows: [
+              [
+                { en: 'Execution status: `Complete`, `Partial` or `Blocked`', vi: 'Trạng thái thực thi: `Complete`, `Partial` hoặc `Blocked`' },
+                { en: 'Whether the review itself ran to the end. `Partial` or `Blocked` means some areas were not checked.', vi: 'Bản thân lần review có chạy đến cùng không. `Partial` hoặc `Blocked` nghĩa là một số phần chưa được kiểm tra.' }
+              ],
+              [
+                { en: 'Outcome', vi: 'Kết quả (outcome)' },
+                { en: 'What the review concluded about your work.', vi: 'Kết luận của lần review về công việc của bạn.' }
+              ],
+              [
+                { en: '`RV-xxx` finding', vi: 'Phát hiện `RV-xxx`' },
+                { en: 'One issue the reviewer found, with the evidence behind it.', vi: 'Một vấn đề người review tìm thấy, kèm bằng chứng.' }
+              ]
+            ]
+          },
+          {
+            type: 'callout',
+            kind: 'note',
+            text: {
+              en: 'Execution status and outcome are kept apart on purpose. A review can be `Complete` and still report problems. A `Partial` review with few findings is not an all-clear: it covered only part of the work.',
+              vi: 'Trạng thái thực thi và kết quả được tách riêng có chủ đích. Một lần review có thể `Complete` mà vẫn báo cáo vấn đề. Một lần review `Partial` với ít phát hiện chưa phải là an toàn: nó chỉ bao phủ một phần công việc.'
+            }
+          },
+          {
+            type: 'expect',
+            scene: 'review-findings',
+            text: {
+              en: 'You see findings numbered `RV-001`, `RV-002` and so on, plus an execution status and an outcome. Your findings will be different from the picture. A short list is a valid result. If your headings or wording differ, that is fine.',
+              vi: 'Bạn thấy các phát hiện được đánh số `RV-001`, `RV-002`, v.v., cùng trạng thái thực thi và kết quả. Các phát hiện của bạn sẽ khác ảnh minh họa. Một danh sách ngắn cũng là kết quả hợp lệ. Nếu tiêu đề hoặc cách diễn đạt khác đi cũng không sao.'
+            }
+          },
+          {
+            type: 'check',
+            id: 'review-read-log-read',
+            kind: 'requirement',
+            label: {
+              en: 'I read every `RV-xxx` finding in the review log.',
+              vi: 'Tôi đã đọc mọi phát hiện `RV-xxx` trong nhật ký review.'
+            }
+          },
+          {
+            type: 'check',
+            id: 'review-read-log-status',
+            kind: 'verify',
+            label: {
+              en: 'I found both the execution status and the outcome in the review log.',
+              vi: 'Tôi đã tìm thấy cả trạng thái thực thi và kết quả trong nhật ký review.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'review-decide-findings',
+        title: { en: 'Decide: fix now or defer', vi: 'Quyết định: sửa ngay hay để sau' },
+        why: {
+          en: 'Findings are advice, and you own the decision about what is worth fixing now.',
+          vi: 'Các phát hiện chỉ là lời khuyên, và quyết định điều gì đáng sửa ngay thuộc về bạn.'
+        },
+        blocks: [
+          {
+            type: 'text',
+            text: {
+              en: 'Go through the findings one by one. For each, choose **fix now** or **defer**, and write one line in your own words that says why. A notes file, a sticky note or the chat all work.',
+              vi: 'Đi qua từng phát hiện một. Với mỗi phát hiện, hãy chọn **sửa ngay** hoặc **để sau**, và viết một dòng bằng lời của bạn nêu lý do. Một tệp ghi chú, một tờ giấy nhớ hay chính cuộc chat đều được.'
+            }
+          },
+          {
+            type: 'list',
+            items: [
+              {
+                en: '**Fix now** when the finding breaks an acceptance item, or when it is small and clearly inside the plan.',
+                vi: '**Sửa ngay** khi phát hiện làm hỏng một mục nghiệm thu, hoặc khi nó nhỏ và nằm rõ ràng trong phạm vi kế hoạch.'
+              },
+              {
+                en: '**Defer** when it is a matter of taste, outside the acceptance list, or big enough to deserve its own plan phase.',
+                vi: '**Để sau** khi đó là chuyện sở thích, nằm ngoài danh sách nghiệm thu, hoặc đủ lớn để xứng đáng có một phase kế hoạch riêng.'
+              },
+              {
+                en: '**Not sure?** Ask Copilot to show the code behind that finding, then decide.',
+                vi: '**Chưa chắc?** Hãy nhờ Copilot chỉ ra đoạn code đứng sau phát hiện đó, rồi quyết định.'
+              }
+            ]
+          },
+          {
+            type: 'text',
+            text: {
+              en: 'Made-up examples of decision notes, to show the level of detail:',
+              vi: 'Ví dụ tự nghĩ ra về ghi chú quyết định, để thấy mức độ chi tiết cần có:'
+            }
+          },
+          {
+            type: 'list',
+            items: [
+              {
+                en: '`RV-001`: fix now, because keyboard users cannot choose an answer.',
+                vi: '`RV-001`: sửa ngay, vì người dùng bàn phím không chọn được đáp án.'
+              },
+              {
+                en: '`RV-002`: defer, because it is a design preference and not in the acceptance list.',
+                vi: '`RV-002`: để sau, vì đó là sở thích về thiết kế và không nằm trong danh sách nghiệm thu.'
+              }
+            ]
+          },
+          {
+            type: 'callout',
+            kind: 'why',
+            text: {
+              en: 'The reviewer can be wrong or too eager. You know what your project is for, so the decision is yours.',
+              vi: 'Người review có thể sai hoặc quá hăng. Bạn hiểu dự án của mình để làm gì, nên quyết định thuộc về bạn.'
+            }
+          },
+          {
+            type: 'callout',
+            kind: 'note',
+            text: {
+              en: 'No findings? That is a valid result. Note it, check that the execution status is `Complete`, and carry on. Do not ask Copilot to invent findings.',
+              vi: 'Không có phát hiện nào? Đó là một kết quả hợp lệ. Hãy ghi lại, kiểm tra trạng thái thực thi là `Complete` rồi đi tiếp. Đừng nhờ Copilot bịa ra phát hiện.'
+            }
+          },
+          {
+            type: 'check',
+            id: 'review-decide-findings-notes',
+            kind: 'requirement',
+            label: {
+              en: 'I wrote a decision for each finding, fix now or defer, with a reason in my own words (or I noted that there were no findings).',
+              vi: 'Tôi đã viết quyết định cho từng phát hiện, sửa ngay hoặc để sau, kèm lý do bằng lời của mình (hoặc tôi ghi lại rằng không có phát hiện nào).'
+            }
+          },
+          {
+            type: 'check',
+            id: 'review-decide-findings-list',
+            kind: 'verify',
+            label: {
+              en: 'I can name which findings I will fix now and which I defer.',
+              vi: 'Tôi nêu được phát hiện nào tôi sẽ sửa ngay và phát hiện nào tôi để sau.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'review-fix-accepted',
+        title: { en: 'Fix the accepted findings', vi: 'Sửa các phát hiện đã chấp nhận' },
+        why: {
+          en: 'Fixing only what you accepted keeps the change small, and checking again proves the app still works.',
+          vi: 'Chỉ sửa những gì bạn đã chấp nhận giúp thay đổi nhỏ gọn, và kiểm tra lại chứng minh ứng dụng vẫn chạy.'
+        },
+        blocks: [
+          {
+            type: 'steps',
+            items: [
+              {
+                en: 'In the prompt, replace the placeholder with the IDs of the findings you decided to fix now. Leave out the deferred ones.',
+                vi: 'Trong prompt, thay phần giữ chỗ bằng ID của các phát hiện bạn đã quyết định sửa ngay. Bỏ các phát hiện để sau ra.'
+              },
+              {
+                en: 'Send the prompt and read each permission request.',
+                vi: 'Gửi prompt và đọc từng yêu cầu xin phép.'
+              },
+              {
+                en: 'When Copilot finishes, reopen `index.html` or refresh the page.',
+                vi: 'Khi Copilot xong, mở lại `index.html` hoặc tải lại trang.'
+              },
+              {
+                en: 'Go through the acceptance list again, as in [Check the acceptance list by hand](#implement-check-acceptance).',
+                vi: 'Đi qua danh sách nghiệm thu một lần nữa, như ở bước [Tự kiểm tra danh sách nghiệm thu](#implement-check-acceptance).'
+              }
+            ]
+          },
+          {
+            type: 'prompt',
+            label: { en: 'Fix prompt', vi: 'Prompt sửa lỗi' },
+            text: {
+              en: 'Fix only the review findings I accepted: <RV IDs, for example RV-001 and RV-003>. They are described in the review log under .copilot-tracking/reviews/logs/. Do not change anything else, and leave the findings I deferred alone. When you finish, list what you changed for each finding and anything you could not check.',
+              vi: 'Chỉ sửa các phát hiện review mà tôi đã chấp nhận: <các ID RV, ví dụ RV-001 và RV-003>. Chúng được mô tả trong nhật ký review ở .copilot-tracking/reviews/logs/. Không thay đổi bất cứ thứ gì khác, và không động đến các phát hiện tôi để sau. Khi xong, hãy liệt kê bạn đã thay đổi gì cho từng phát hiện và những gì bạn không tự kiểm tra được.'
+            }
+          },
+          {
+            type: 'callout',
+            kind: 'warning',
+            text: {
+              en: 'Copilot may ask permission to edit files again. Read each request. If a change touches a finding you deferred, say no.',
+              vi: 'Copilot có thể lại xin phép sửa tệp. Hãy đọc từng yêu cầu. Nếu một thay đổi đụng đến phát hiện bạn đã để sau, hãy từ chối.'
+            }
+          },
+          {
+            type: 'callout',
+            kind: 'tip',
+            text: {
+              en: 'A big or risky fix is not a quick prompt. Defer it and let Follow-up turn it into a plan phase (see the last step of this module). If you deferred every finding, skip the prompt and just re-run the checks.',
+              vi: 'Một bản sửa lớn hoặc rủi ro không phải việc của một prompt nhanh. Hãy để sau và để Follow-up biến nó thành một phase kế hoạch (xem bước cuối của module này). Nếu bạn đã để sau mọi phát hiện, hãy bỏ qua prompt và chỉ chạy lại các bước kiểm tra.'
+            }
+          },
+          {
+            type: 'expect',
+            text: {
+              en: 'Copilot changes only the files needed for the accepted findings and tells you what it changed for each one. If a fix does not work, say what you saw and ask again.',
+              vi: 'Copilot chỉ thay đổi các tệp cần thiết cho những phát hiện đã chấp nhận và cho bạn biết đã đổi gì cho từng phát hiện. Nếu một bản sửa chưa hiệu quả, hãy nói bạn thấy gì rồi nhờ lại.'
+            }
+          },
+          {
+            type: 'check',
+            id: 'review-fix-accepted-sent',
+            kind: 'requirement',
+            label: {
+              en: 'I sent the fix prompt for my accepted findings, or I deferred every finding and chose to fix nothing.',
+              vi: 'Tôi đã gửi prompt sửa lỗi cho các phát hiện đã chấp nhận, hoặc tôi đã để sau mọi phát hiện và chọn không sửa gì.'
+            }
+          },
+          {
+            type: 'check',
+            id: 'review-fix-accepted-recheck',
+            kind: 'verify',
+            label: {
+              en: 'I went through all ' + total + ' acceptance items again and they still pass.',
+              vi: 'Tôi đã đi qua lại cả ' + total + ' mục nghiệm thu và chúng vẫn đạt.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'review-commit-fixes',
+        title: { en: 'Commit the fixes', vi: 'Commit các bản sửa' },
+        why: {
+          en: 'A second commit keeps the review fixes separate from the first build.',
+          vi: 'Một commit thứ hai giữ các bản sửa sau review tách biệt với bản dựng đầu tiên.'
+        },
+        blocks: [
+          {
+            type: 'text',
+            text: {
+              en: 'If Copilot changed files, save the fixes in a new commit. If you deferred every finding, nothing changed and you can skip the commit command.',
+              vi: 'Nếu Copilot đã thay đổi tệp, hãy lưu các bản sửa vào một commit mới. Nếu bạn đã để sau mọi phát hiện, không có gì thay đổi và bạn có thể bỏ qua lệnh commit.'
+            }
+          },
+          { type: 'command', label: { en: 'See what changed', vi: 'Xem những gì đã thay đổi' }, ref: 'gitStatus' },
+          {
+            type: 'command',
+            label: { en: 'Commit the fixes', vi: 'Commit các bản sửa' },
+            value: 'git commit -am "fix: address review findings"'
+          },
+          {
+            type: 'callout',
+            kind: 'note',
+            text: {
+              en: '`-am` only picks up files Git already tracks. If `git status` lists new files (other than `.copilot-tracking/`), run `git add -A` first.',
+              vi: '`-am` chỉ lấy các tệp Git đã theo dõi. Nếu `git status` liệt kê tệp mới (ngoài `.copilot-tracking/`), hãy chạy `git add -A` trước.'
+            }
+          },
+          { type: 'command', label: { en: 'Look at the history', vi: 'Xem lại lịch sử' }, ref: 'gitLog' },
+          {
+            type: 'expect',
+            text: {
+              en: '`git log --oneline` shows your first commit and, if you fixed something, a second commit with a `fix:` message. Your messages may differ.',
+              vi: '`git log --oneline` hiển thị commit đầu tiên của bạn và, nếu bạn đã sửa gì đó, một commit thứ hai với thông điệp `fix:`. Thông điệp của bạn có thể khác.'
+            }
+          },
+          {
+            type: 'callout',
+            kind: 'warning',
+            text: {
+              en: '`.copilot-tracking/` must not appear in `git status`. If `git commit` fails with `Author identity unknown`, set your Git identity as in [Module 1](#prereqs) and commit again.',
+              vi: '`.copilot-tracking/` không được xuất hiện trong `git status`. Nếu `git commit` báo lỗi `Author identity unknown`, hãy đặt danh tính Git như ở [Module 1](#prereqs) rồi commit lại.'
+            }
+          },
+          {
+            type: 'check',
+            id: 'review-commit-fixes-committed',
+            kind: 'requirement',
+            label: {
+              en: 'I committed my fixes, or I had nothing to commit because I deferred every finding.',
+              vi: 'Tôi đã commit các bản sửa, hoặc tôi không có gì để commit vì đã để sau mọi phát hiện.'
+            }
+          },
+          {
+            type: 'check',
+            id: 'review-commit-fixes-clean',
+            kind: 'verify',
+            label: {
+              en: '`git status` shows a clean working tree and does not list `.copilot-tracking/`.',
+              vi: '`git status` cho thấy thư mục làm việc sạch và không liệt kê `.copilot-tracking/`.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'review-refine',
+        optional: true,
+        title: { en: 'Optional: simplify with phase=refine', vi: 'Tùy chọn: đơn giản hóa với phase=refine' },
+        why: {
+          en: 'Refine looks for what you can take away, so the app stays small and easy to read.',
+          vi: 'Refine tìm những thứ bạn có thể bỏ đi, để ứng dụng luôn nhỏ gọn và dễ đọc.'
+        },
+        blocks: [
+          {
+            type: 'text',
+            text: {
+              en: 'Refine is an optional phase that looks for ways to simplify: code, files or text you can remove, merge or shorten. It is subtractive, so it is not the place to add features.',
+              vi: 'Refine là một phase tùy chọn tìm cách đơn giản hóa: code, tệp hoặc văn bản có thể bỏ, gộp hoặc rút gọn. Nó mang tính cắt bớt, nên không phải nơi để thêm tính năng.'
+            }
+          },
+          {
+            type: 'steps',
+            items: [
+              {
+                en: 'Paste the prompt below and send it.',
+                vi: 'Dán prompt bên dưới và gửi đi.'
+              },
+              {
+                en: 'Read the suggestions. They are numbered `RF-001`, `RF-002` and so on.',
+                vi: 'Đọc các đề xuất. Chúng được đánh số `RF-001`, `RF-002`, v.v.'
+              },
+              {
+                en: 'Decide for each one whether to apply it or skip it, just as you did for the `RV-xxx` findings.',
+                vi: 'Quyết định cho từng đề xuất là áp dụng hay bỏ qua, giống như bạn đã làm với các phát hiện `RV-xxx`.'
+              }
+            ]
+          },
+          {
+            type: 'prompt',
+            label: { en: 'Refine prompt', vi: 'Prompt refine' },
+            text: {
+              en: '{{skill:rpi}} phase=refine Refine the ' + Q.name + ' implementation. Read the plan under .copilot-tracking/plans/, the changes log and the review log, then look at the code in this folder. Suggest only ways to simplify: code, files or text that can be removed, merged or shortened without changing behavior. Report each suggestion as an RF finding. Do not edit source files.',
+              vi: '{{skill:rpi}} phase=refine Tinh chỉnh bản triển khai ' + Q.name + '. Đọc kế hoạch trong .copilot-tracking/plans/, changes log và nhật ký review, rồi xem code trong thư mục này. Chỉ đề xuất cách đơn giản hóa: code, tệp hoặc văn bản có thể bỏ, gộp hoặc rút gọn mà không đổi hành vi. Báo cáo mỗi đề xuất dưới dạng một phát hiện RF. Không sửa các tệp nguồn.'
+            }
+          },
+          {
+            type: 'expect',
+            text: {
+              en: 'Copilot saves a refinement record (a file with `refinement` in its name) under `.copilot-tracking/reviews/logs/` and lists `RF-xxx` findings. Finding nothing worth removing is a good result.',
+              vi: 'Copilot lưu một bản ghi refine (một tệp có `refinement` trong tên) trong `.copilot-tracking/reviews/logs/` và liệt kê các phát hiện `RF-xxx`. Không tìm thấy gì đáng bỏ cũng là một kết quả tốt.'
+            }
+          },
+          {
+            type: 'callout',
+            kind: 'warning',
+            text: {
+              en: 'Treat `RF-xxx` findings like `RV-xxx` findings: decide first, change second. After any change, go through the acceptance list again and commit with a message such as `refactor: simplify quiz code`.',
+              vi: 'Hãy xem các phát hiện `RF-xxx` như các phát hiện `RV-xxx`: quyết định trước, thay đổi sau. Sau bất kỳ thay đổi nào, hãy đi qua lại danh sách nghiệm thu và commit với thông điệp như `refactor: simplify quiz code`.'
+            }
+          },
+          {
+            type: 'check',
+            id: 'review-refine-file',
+            kind: 'verify',
+            label: {
+              en: 'A refinement record exists under `.copilot-tracking/reviews/logs/`.',
+              vi: 'Có một bản ghi refine trong `.copilot-tracking/reviews/logs/`.'
+            }
+          },
+          {
+            type: 'check',
+            id: 'review-refine-decided',
+            kind: 'requirement',
+            label: {
+              en: 'I decided for each `RF-xxx` finding whether to apply or skip it.',
+              vi: 'Tôi đã quyết định áp dụng hay bỏ qua cho từng phát hiện `RF-xxx`.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'review-walkthrough',
+        optional: true,
+        title: { en: 'Optional: walk through the code', vi: 'Tùy chọn: xem code cùng Copilot' },
+        why: {
+          en: 'A walkthrough helps you understand code you did not write by hand before you ship it or change it.',
+          vi: 'Walkthrough giúp bạn hiểu code mà bạn không tự tay viết, trước khi phát hành hoặc thay đổi nó.'
+        },
+        blocks: [
+          {
+            type: 'text',
+            text: {
+              en: 'Walkthrough is a standalone RPI phase: Copilot explains the code and you ask questions. It saves a record under `.copilot-tracking/walkthroughs/` only if you record a decision or request a change.',
+              vi: 'Walkthrough là một phase RPI độc lập: Copilot giải thích code và bạn đặt câu hỏi. Nó chỉ lưu một bản ghi trong `.copilot-tracking/walkthroughs/` khi bạn ghi lại một quyết định hoặc yêu cầu một thay đổi.'
+            }
+          },
+          {
+            type: 'prompt',
+            label: { en: 'Walkthrough prompt', vi: 'Prompt walkthrough' },
+            text: {
+              en: '{{skill:rpi}} phase=walkthrough Walk me through the ' + Q.name + ' code, starting with app.js. Explain how the app moves from one question to the next and how the score is kept. Go one section at a time and wait for my questions. Do not edit source files.',
+              vi: '{{skill:rpi}} phase=walkthrough Dẫn tôi đi qua code của ' + Q.name + ', bắt đầu từ app.js. Giải thích cách ứng dụng chuyển từ câu này sang câu khác và cách tính điểm. Đi từng phần một và chờ câu hỏi của tôi. Không sửa các tệp nguồn.'
+            }
+          },
+          {
+            type: 'expect',
+            text: {
+              en: 'Copilot explains the code in small sections and waits for you. You see no new file unless you record a decision or request a change.',
+              vi: 'Copilot giải thích code theo từng phần nhỏ và chờ bạn. Bạn sẽ không thấy tệp mới nào, trừ khi bạn ghi lại một quyết định hoặc yêu cầu một thay đổi.'
+            }
+          },
+          {
+            type: 'callout',
+            kind: 'tip',
+            text: {
+              en: 'Try asking about one of the findings you deferred, for example: "Show me the code behind RV-002."',
+              vi: 'Thử hỏi về một phát hiện bạn đã để sau, ví dụ: "Chỉ cho tôi đoạn code đứng sau RV-002."'
+            }
+          },
+          {
+            type: 'check',
+            id: 'review-walkthrough-asked',
+            kind: 'requirement',
+            label: {
+              en: 'I asked Copilot to walk me through part of the code and asked at least one question of my own.',
+              vi: 'Tôi đã nhờ Copilot dẫn tôi đi qua một phần của code và tự đặt ít nhất một câu hỏi.'
+            }
+          },
+          {
+            type: 'check',
+            id: 'review-walkthrough-explained',
+            kind: 'verify',
+            label: {
+              en: 'Copilot\'s explanation names specific functions or files of my app.',
+              vi: 'Lời giải thích của Copilot nêu tên các hàm hoặc tệp cụ thể trong ứng dụng của tôi.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'review-follow-up',
+        title: { en: 'Follow-up: close the loop', vi: 'Follow-up: khép vòng lặp' },
+        why: {
+          en: 'Follow-up makes sure a deferred finding is not forgotten: it goes back into planning.',
+          vi: 'Follow-up đảm bảo một phát hiện được để sau không bị lãng quên: nó quay lại bước lập kế hoạch.'
+        },
+        blocks: [
+          {
+            type: 'text',
+            text: {
+              en: 'Follow-up is the last phase of the core loop: Plan, Implement, Review, Follow-up. For each finding you did not fix now, decide where it goes next.',
+              vi: 'Follow-up là phase cuối của vòng lặp cốt lõi: Plan, Implement, Review, Follow-up. Với mỗi phát hiện bạn chưa sửa ngay, hãy quyết định nó đi đâu tiếp theo.'
+            }
+          },
+          {
+            type: 'table',
+            head: [{ en: 'What you have', vi: 'Bạn đang có' }, { en: 'Where it goes', vi: 'Nó đi đâu' }],
+            rows: [
+              [
+                { en: 'A finding you want to handle later (accepted or deferred), such as an `RV-xxx` or `RF-xxx`', vi: 'Một phát hiện bạn muốn xử lý sau (đã chấp nhận hoặc để sau), như `RV-xxx` hoặc `RF-xxx`' },
+                { en: 'Back into planning, as a new `Pxx` phase in the next plan', vi: 'Quay lại bước lập kế hoạch, thành một phase `Pxx` mới trong kế hoạch tiếp theo' }
+              ],
+              [
+                { en: 'An evidence gap: you cannot tell whether the finding is real', vi: 'Một chỗ thiếu bằng chứng: bạn không biết phát hiện đó có thật không' },
+                { en: 'Research (`phase=research`)', vi: 'Research (`phase=research`)' }
+              ],
+              [
+                { en: 'A broader redesign', vi: 'Một thiết kế lại ở quy mô lớn hơn' },
+                { en: 'A separate RPI session', vi: 'Một phiên RPI riêng' }
+              ],
+              [
+                { en: 'Nothing left worth doing', vi: 'Không còn gì đáng làm' },
+                { en: 'Close out cleanly', vi: 'Đóng việc gọn gàng' }
+              ]
+            ]
+          },
+          {
+            type: 'steps',
+            items: [
+              {
+                en: 'List the findings you did not fix now.',
+                vi: 'Liệt kê các phát hiện bạn chưa sửa ngay.'
+              },
+              {
+                en: 'Pick a route for each one from the table.',
+                vi: 'Chọn một hướng đi cho từng phát hiện từ bảng trên.'
+              },
+              {
+                en: 'For the findings that go back into planning, replace the placeholder in the prompt below with their IDs and send it.',
+                vi: 'Với các phát hiện quay lại bước lập kế hoạch, thay phần giữ chỗ trong prompt bên dưới bằng ID của chúng rồi gửi đi.'
+              }
+            ]
+          },
+          {
+            type: 'prompt',
+            label: { en: 'Follow-up prompt', vi: 'Prompt Follow-up' },
+            text: {
+              en: '{{skill:rpi}} phase=plan Use the findings I deferred or accepted but did not fix as input for the next plan: <RV and RF IDs>. Read them in the review log under .copilot-tracking/reviews/logs/. Turn them into new Pxx phases for the next plan, one phase per finding or group of related findings. Do not change the existing plan or any source files.',
+              vi: '{{skill:rpi}} phase=plan Dùng các phát hiện tôi đã để sau hoặc đã chấp nhận nhưng chưa sửa làm đầu vào cho kế hoạch tiếp theo: <các ID RV và RF>. Đọc chúng trong nhật ký review ở .copilot-tracking/reviews/logs/. Biến chúng thành các phase Pxx mới cho kế hoạch tiếp theo, mỗi phase cho một phát hiện hoặc một nhóm phát hiện liên quan. Không thay đổi kế hoạch hiện có hay bất kỳ tệp nguồn nào.'
+            }
+          },
+          {
+            type: 'expect',
+            text: {
+              en: 'Copilot saves a plan where your findings appear as new `Pxx` phases. You do not implement it now: the loop is closed on paper, ready for the next round.',
+              vi: 'Copilot lưu một kế hoạch trong đó các phát hiện của bạn xuất hiện thành các phase `Pxx` mới. Bạn chưa triển khai nó ngay: vòng lặp đã khép lại trên giấy, sẵn sàng cho vòng tiếp theo.'
+            }
+          },
+          {
+            type: 'callout',
+            kind: 'tip',
+            text: {
+              en: 'Nothing left to follow up? Skip the prompt and close out cleanly. You can still tick the checks below.',
+              vi: 'Không còn gì để theo dõi? Hãy bỏ qua prompt và đóng việc gọn gàng. Bạn vẫn có thể tích các mục kiểm tra bên dưới.'
+            }
+          },
+          {
+            type: 'callout',
+            kind: 'note',
+            text: {
+              en: 'Next, the [Full workflow](#full) module runs the whole loop in one go for a "Best score" feature, and the [Specialist skills tour](#skills) runs specialist reviews on the app you committed.',
+              vi: 'Tiếp theo, module [Quy trình đầy đủ](#full) chạy cả vòng lặp trong một lượt cho tính năng "Best score", và module [Tham quan các skill chuyên biệt](#skills) chạy các lần đánh giá chuyên biệt trên ứng dụng bạn đã commit.'
+            }
+          },
+          {
+            type: 'links',
+            items: [{ label: { en: 'RPI phases (HVE docs)', vi: 'Các phase của RPI (tài liệu HVE)' }, url: U('urlRpi') }]
+          },
+          {
+            type: 'check',
+            id: 'review-follow-up-route',
+            kind: 'requirement',
+            label: {
+              en: 'For each finding I did not fix now, I picked a route: a new `Pxx` phase, Research, a separate RPI session, or close out.',
+              vi: 'Với mỗi phát hiện chưa sửa ngay, tôi đã chọn một hướng đi: phase `Pxx` mới, Research, một phiên RPI riêng, hoặc đóng việc.'
+            }
+          },
+          {
+            type: 'check',
+            id: 'review-follow-up-explain',
+            kind: 'verify',
+            label: {
+              en: 'I can say in one sentence what Follow-up does with a deferred finding.',
+              vi: 'Tôi nói được trong một câu Follow-up làm gì với một phát hiện được để sau.'
+            }
+          },
+          {
+            type: 'check',
+            id: 'review-follow-up-phases',
+            kind: 'verify',
+            label: {
+              en: 'If I ran the follow-up prompt, the saved plan lists my findings as new `Pxx` phases.',
+              vi: 'Nếu tôi đã chạy prompt follow-up, kế hoạch được lưu liệt kê các phát hiện của tôi thành các phase `Pxx` mới.'
+            }
+          }
+        ]
+      }
+    ]
+  });
+})(typeof window !== 'undefined' ? window : this);

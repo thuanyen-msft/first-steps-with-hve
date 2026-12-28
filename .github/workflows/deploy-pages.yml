@@ -1,0 +1,50 @@
+name: Deploy to GitHub Pages
+
+# Validates the lab content, then publishes only the site files (not scripts or docs).
+# This repository is local-only until you decide to publish. Setting up Pages is described in README.md.
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Validate lab content
+        run: |
+          node --version
+          node scripts/validate-content.mjs
+
+      - name: Assemble site
+        run: |
+          mkdir _site
+          cp -r index.html styles.css assets src content _site/
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5

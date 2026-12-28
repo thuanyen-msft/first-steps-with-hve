@@ -1,0 +1,23 @@
+# Normalize line endings so Windows checkouts do not add CRLF noise
+* text=auto eol=lf
+
+# Text assets that should diff as text
+*.svg text
+*.html text
+*.css text
+*.js text
+*.mjs text
+*.json text
+*.md text
+*.yml text
+*.yaml text
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.woff binary
+*.woff2 binary

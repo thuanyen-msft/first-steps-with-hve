@@ -1,0 +1,659 @@
+/*
+ * Page assembly: header, hero, route cards, progress, side navigation, modules, completion card,
+ * drawer, scrollspy, theme, and URL state. Runs after DOMContentLoaded; modules are registered by
+ * the content files that load after this script.
+ */
+(function (root) {
+  'use strict';
+  var HVE = (root.HVE = root.HVE || {});
+  var doc = root.document;
+
+  var R;
+  var stepIndex = {};
+  var modIndexById = {};
+  var spyItems = [];
+  var drawerOpen = false;
+  var drawerOpener = null;
+  var last = { lang: null, route: null, theme: null };
+  var rafPending = false;
+  var mobileQuery = null;
+
+  var ROUTE_KEYS = {
+    app: { name: 'routeApp', short: 'routeAppShort', tag: 'routeAppTag' },
+    cli: { name: 'routeCli', short: 'routeCliShort', tag: 'routeCliTag' },
+    vscode: { name: 'routeVscode', short: 'routeVscodeShort', tag: 'routeVscodeTag' }
+  };
+
+  function $(sel, scope) { return (scope || doc).querySelector(sel); }
+  function $$(sel, scope) { return Array.prototype.slice.call((scope || doc).querySelectorAll(sel)); }
+  function state() { return HVE.store.state(); }
+
+  function plain(text) {
+    return R.resolveTokens(text)
+      .replace(/\*\*([^*]+)\*\*/g, '$1')
+      .replace(/`([^`]+)`/g, '$1')
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+  }
+
+  function modules() { return HVE.modules; }
+
+  function buildIndex() {
+    stepIndex = {};
+    modIndexById = {};
+    modules().forEach(function (mod, i) {
+      modIndexById[mod.id] = i;
+      (mod.steps || []).forEach(function (step) { stepIndex[step.id] = { step: step, mod: mod, modIndex: i }; });
+    });
+  }
+
+  /* Theme ----------------------------------------------------------------- */
+
+  function applyTheme() {
+    var theme = HVE.store.effectiveTheme();
+    doc.documentElement.setAttribute('data-theme', theme);
+    var btn = $('#btn-theme');
+    if (btn) {
+      var toLight = theme === 'dark';
+      btn.setAttribute('aria-label', R.ui(toLight ? 'themeSwitchToLight' : 'themeSwitchToDark'));
+      btn.title = R.ui(toLight ? 'themeSwitchToLight' : 'themeSwitchToDark');
+      btn.firstChild.textContent = toLight ? '☀' : '☾';
+    }
+  }
+
+  /* Header ---------------------------------------------------------------- */
+
+  function segment(label, items, current, onPick, idPrefix) {
+    var group = R.el('div', { class: 'segment', role: 'group', 'aria-label': label });
+    items.forEach(function (it) {
+      var b = R.el('button', {
+        type: 'button', class: 'segment-btn', id: idPrefix + it.key,
+        'aria-pressed': it.key === current ? 'true' : 'false'
+      }, it.label);
+      b.addEventListener('click', function () { onPick(it.key); });
+      group.appendChild(b);
+    });
+    return group;
+  }
+
+  function buildHeader() {
+    var s = state();
+    var menuBtn = R.el('button', {
+      type: 'button', class: 'icon-btn menu-btn', id: 'btn-menu',
+      'aria-controls': 'side-nav', 'aria-expanded': 'false', 'aria-label': R.ui('menu')
+    }, [R.el('span', { 'aria-hidden': 'true' }, '☰')]);
+    menuBtn.addEventListener('click', function () { openDrawer(menuBtn); });
+
+    var themeBtn = R.el('button', { type: 'button', class: 'icon-btn', id: 'btn-theme' }, [R.el('span', { 'aria-hidden': 'true' }, '☾')]);
+    themeBtn.addEventListener('click', function () {
+      HVE.store.setTheme(HVE.store.effectiveTheme() === 'dark' ? 'light' : 'dark');
+    });
+
+    var pill = R.el('a', { class: 'pill', href: '#progress', id: 'progress-pill' }, [
+      R.el('span', { class: 'pill-label' }, R.ui('progressLabel') + ' '),
+      R.el('strong', { class: 'pill-value' }, '0%')
+    ]);
+
+    return R.el('header', { class: 'site-header', id: 'site-header' }, [
+      menuBtn,
+      R.el('a', { class: 'brand', href: '#top' }, [
+        R.el('span', { class: 'brand-mark', 'aria-hidden': 'true' }, 'H'),
+        R.el('span', { class: 'brand-name' }, R.ui('siteName'))
+      ]),
+      R.el('div', { class: 'header-controls' }, [
+        segment(R.ui('route'), HVE.store.routes.map(function (r) {
+          return { key: r, label: R.ui(ROUTE_KEYS[r].short) };
+        }), s.route, function (r) { HVE.store.setRoute(r); }, 'btn-route-'),
+        segment(R.ui('language'), HVE.store.langs.map(function (l) {
+          return { key: l, label: l.toUpperCase() };
+        }), s.lang, function (l) { HVE.store.setLang(l); }, 'btn-lang-')
+      ]),
+      R.el('div', { class: 'header-tools' }, [themeBtn, pill])
+    ]);
+  }
+
+  /* Hero, routes, progress ------------------------------------------------ */
+
+  function firstStepId() {
+    var flat = R.flatSteps(modules(), state().route);
+    return flat.length ? flat[0].id : 'progress';
+  }
+
+  function buildResetControl() {
+    var wrap = R.el('div', { class: 'reset' });
+    function showButton() {
+      wrap.textContent = '';
+      var b = R.el('button', { type: 'button', class: 'btn btn-ghost' }, R.ui('resetRoute'));
+      b.addEventListener('click', showConfirm);
+      wrap.appendChild(b);
+    }
+    function showConfirm() {
+      wrap.textContent = '';
+      var ok = R.el('button', { type: 'button', class: 'btn btn-danger' }, R.ui('resetRoute'));
+      var cancel = R.el('button', { type: 'button', class: 'btn btn-ghost' }, R.ui('cancel'));
+      ok.addEventListener('click', function () {
+        HVE.store.resetRoute(state().route);
+        R.announce(R.ui('resetDone'));
+        showButton();
+      });
+      cancel.addEventListener('click', showButton);
+      wrap.appendChild(R.el('p', { class: 'reset-text', role: 'alert' }, R.ui('resetConfirm')));
+      wrap.appendChild(ok);
+      wrap.appendChild(cancel);
+      ok.focus();
+    }
+    showButton();
+    return wrap;
+  }
+
+  function buildHero() {
+    var heroScene = HVE.scenes && HVE.scenes.hero;
+    var art = R.el('div', { class: 'hero-art', 'aria-hidden': heroScene ? null : 'true' });
+    if (heroScene) {
+      var svg = heroScene.draw(R.svgHelper);
+      svg.setAttribute('role', 'img');
+      svg.setAttribute('aria-label', R.t(heroScene.alt));
+      art.appendChild(svg);
+    }
+    var start = R.el('a', { class: 'btn btn-primary btn-large', href: '#' + firstStepId(), id: 'btn-start' }, R.ui('startLab'));
+    var cont = R.el('button', { type: 'button', class: 'btn btn-secondary btn-large', id: 'btn-continue' }, R.ui('continueLab'));
+    cont.addEventListener('click', goContinue);
+
+    return R.el('section', { class: 'hero', id: 'top' }, [
+      R.el('div', { class: 'hero-copy' }, [
+        R.el('p', { class: 'eyebrow' }, R.ui('heroEyebrow')),
+        R.el('h1', null, R.ui('heroTitle')),
+        R.el('p', { class: 'lead' }, R.ui('heroLead')),
+        R.el('div', { class: 'hero-actions' }, [start, cont])
+      ]),
+      art
+    ]);
+  }
+
+  function buildRoutes() {
+    var s = state();
+    var grid = R.el('div', { class: 'route-grid' });
+    HVE.store.routes.forEach(function (r) {
+      var keys = ROUTE_KEYS[r];
+      var card = R.el('button', {
+        type: 'button', class: 'route-card', id: 'card-route-' + r, 'data-route': r,
+        'aria-pressed': r === s.route ? 'true' : 'false'
+      }, [
+        R.el('span', { class: 'route-name' }, R.ui(keys.name)),
+        R.el('span', { class: 'route-tag' }, R.ui(keys.tag)),
+        R.el('span', { class: 'route-count' }, '')
+      ]);
+      card.addEventListener('click', function () { HVE.store.setRoute(r); });
+      grid.appendChild(card);
+    });
+    return R.el('section', { class: 'routes', 'aria-labelledby': 'routes-title' }, [
+      R.el('h2', { id: 'routes-title' }, R.ui('chooseRoute')),
+      R.el('p', { class: 'muted' }, R.ui('chooseRouteHelp')),
+      grid
+    ]);
+  }
+
+  function meter(id) {
+    return R.el('div', { class: 'meter-row' }, [
+      R.el('span', { class: 'meter-label', 'data-meter-label': id }),
+      R.el('div', { class: 'meter', role: 'presentation' }, R.el('span', { class: 'meter-fill', 'data-meter': id })),
+      R.el('span', { class: 'meter-text', 'data-meter-text': id })
+    ]);
+  }
+
+  function buildProgress() {
+    return R.el('section', { class: 'progress-panel', id: 'progress', tabindex: '-1', 'aria-labelledby': 'progress-title' }, [
+      R.el('h2', { id: 'progress-title' }, R.ui('progressLabel')),
+      R.el('p', { class: 'progress-summary', 'data-progress-summary': '' }),
+      meter('all'),
+      meter('core'),
+      meter('hero'),
+      buildResetControl()
+    ]);
+  }
+
+  /* Navigation ------------------------------------------------------------ */
+
+  function buildNav() {
+    var s = state();
+    var nav = R.el('nav', { class: 'side-nav', id: 'side-nav', 'aria-label': R.ui('navLabel') });
+    var closeBtn = R.el('button', { type: 'button', class: 'icon-btn nav-close', 'aria-label': R.ui('closeMenu') }, [R.el('span', { 'aria-hidden': 'true' }, '×')]);
+    closeBtn.addEventListener('click', function () { closeDrawer(true); });
+    nav.appendChild(closeBtn);
+
+    var lastGroup = null;
+    modules().forEach(function (mod, i) {
+      var steps = R.visibleSteps(mod, s.route);
+      if (!steps.length) return;
+      var group = R.groupLabel(mod, i);
+      if (group !== lastGroup) {
+        nav.appendChild(R.el('p', { class: 'nav-group' }, group));
+        lastGroup = group;
+      }
+      var link = R.el('a', { class: 'nav-module', href: '#' + mod.id, 'data-nav-module': mod.id }, [
+        R.el('span', { class: 'nav-num' }, 'M' + i),
+        R.el('span', null, plain(R.t(mod.title)))
+      ]);
+      var list = R.el('ul', { class: 'nav-steps' });
+      steps.forEach(function (step) {
+        var optional = mod.optional || step.optional;
+        list.appendChild(R.el('li', null, R.el('a', { class: 'nav-step', href: '#' + step.id, 'data-nav-step': step.id }, [
+          R.el('span', { class: 'nav-state', 'aria-hidden': 'true' }),
+          R.el('span', { class: 'nav-text' }, plain(R.t(step.title))),
+          optional ? R.el('span', { class: 'nav-opt' }, R.ui('optionalBadge')) : null,
+          R.el('span', { class: 'sr-only nav-status' })
+        ])));
+      });
+      nav.appendChild(link);
+      nav.appendChild(list);
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('a') && isMobile()) closeDrawer(false);
+    });
+    return nav;
+  }
+
+  /* Main content ---------------------------------------------------------- */
+
+  function buildComplete() {
+    return R.el('section', { class: 'complete-card', id: 'complete', tabindex: '-1', hidden: true, 'aria-labelledby': 'complete-title' }, [
+      R.el('h2', { id: 'complete-title' }, R.ui('completeTitle')),
+      R.el('p', null, R.ui('completeLead')),
+      R.el('div', { class: 'complete-skipped', 'data-complete-skipped': '' }),
+      R.el('h3', null, R.ui('completeNext')),
+      R.el('ul', { class: 'links' }, [
+        R.el('li', null, R.el('a', { href: HVE.refs.items.urlHve.value, target: '_blank', rel: 'noopener noreferrer' }, R.ui('footerHve'))),
+        R.el('li', null, R.el('a', { href: HVE.refs.items.urlHveGuide.value, target: '_blank', rel: 'noopener noreferrer' }, R.ui('completeGuides')))
+      ])
+    ]);
+  }
+
+  function buildMain() {
+    var main = R.el('main', { id: 'main', tabindex: '-1' });
+    if (HVE.store.isFacilitator()) main.appendChild(R.el('p', { class: 'facilitator-banner', role: 'note' }, R.ui('facilitatorBanner')));
+    main.appendChild(buildHero());
+    main.appendChild(buildRoutes());
+    main.appendChild(buildProgress());
+    var flat = R.flatSteps(modules(), state().route);
+    var holder = R.el('div', { class: 'modules' });
+    modules().forEach(function (mod, i) {
+      var sec = R.renderModule(mod, i, flat);
+      if (sec) holder.appendChild(sec);
+    });
+    main.appendChild(holder);
+    main.appendChild(buildComplete());
+    return main;
+  }
+
+  function buildFooter() {
+    var meta = HVE.refs.meta;
+    return R.el('footer', { class: 'site-footer' }, [
+      R.el('p', null, R.ui('footerAttribution')),
+      R.el('p', { class: 'muted' }, R.ui('footerVerified', { date: meta.verified, scope: R.t(meta.scope) })),
+      R.el('p', null, [
+        R.el('a', { href: HVE.refs.items.urlHve.value, target: '_blank', rel: 'noopener noreferrer' }, R.ui('footerHve')),
+        ' · ',
+        R.el('a', { href: '#top' }, R.ui('scrollTop'))
+      ])
+    ]);
+  }
+
+  /* Refresh of dynamic state ---------------------------------------------- */
+
+  function setMeter(id, count, label) {
+    var fill = $('[data-meter="' + id + '"]');
+    var txt = $('[data-meter-text="' + id + '"]');
+    var lab = $('[data-meter-label="' + id + '"]');
+    var pct = count.total ? Math.round(((count.done + count.skipped) / count.total) * 100) : 0;
+    if (fill) fill.style.width = pct + '%';
+    if (txt) txt.textContent = pct + '%';
+    if (lab) lab.textContent = label;
+  }
+
+  function refresh() {
+    var s = state();
+    var route = s.route;
+    var P = HVE.progress;
+
+    $$('input[data-check-id]').forEach(function (input) {
+      input.checked = HVE.store.isChecked(input.getAttribute('data-check-id'));
+    });
+
+    $$('.step').forEach(function (stepEl) {
+      var entry = stepIndex[stepEl.getAttribute('data-step-id')];
+      if (!entry) return;
+      var status = P.stepStatus(entry.step, route);
+      stepEl.setAttribute('data-status', status);
+      $('.badge-done', stepEl).hidden = status !== 'done';
+      $('.badge-skipped', stepEl).hidden = status !== 'skipped';
+      var toggle = $('.step-toggle', stepEl);
+      toggle.setAttribute('aria-pressed', status === 'done' ? 'true' : 'false');
+      $('.btn-label', toggle).textContent = R.ui(status === 'done' ? 'markStepUndone' : 'markStepDone');
+      var skip = $('.step-skip', stepEl);
+      var skipped = HVE.store.isSkipped(entry.step.id);
+      skip.setAttribute('aria-pressed', skipped ? 'true' : 'false');
+      $('.btn-label', skip).textContent = R.ui(skipped ? 'unskipStep' : 'skipStep');
+      skip.hidden = status === 'done';
+    });
+
+    $$('[data-nav-step]').forEach(function (a) {
+      var entry = stepIndex[a.getAttribute('data-nav-step')];
+      var status = entry ? P.stepStatus(entry.step, route) : 'todo';
+      a.setAttribute('data-status', status);
+      $('.nav-status', a).textContent = status === 'done' ? R.ui('doneBadge') : status === 'skipped' ? R.ui('skippedBadge') : '';
+    });
+
+    $$('.module').forEach(function (secEl) {
+      var mod = modules()[modIndexById[secEl.getAttribute('data-module-id')]];
+      var count = P.moduleProgress(mod, route);
+      var pct = count.total ? Math.round(((count.done + count.skipped) / count.total) * 100) : 0;
+      $('.meter-fill', secEl).style.width = pct + '%';
+      $('.module-progress-text', secEl).textContent = mod.optional
+        ? R.ui('optionalBadge')
+        : R.ui('progressText', { done: count.done, total: count.total, skipped: count.skipped });
+    });
+
+    var o = P.overall(modules(), route);
+    setMeter('all', o.all, R.ui('progressLabel'));
+    setMeter('core', o.core, R.ui('progressCore'));
+    setMeter('hero', o.hero, R.ui('progressHero'));
+    var summary = R.ui('progressText', { done: o.all.done, total: o.all.total, skipped: o.all.skipped });
+    var sumEl = $('[data-progress-summary]');
+    if (sumEl) sumEl.textContent = summary;
+    var pillValue = $('#progress-pill .pill-value');
+    if (pillValue) {
+      var pct = o.all.total ? Math.round(((o.all.done + o.all.skipped) / o.all.total) * 100) : 0;
+      pillValue.textContent = pct + '%';
+      $('#progress-pill').setAttribute('aria-label', R.ui('progressLabel') + ': ' + summary);
+    }
+
+    HVE.store.routes.forEach(function (r) {
+      var count = P.overall(modules(), r).all;
+      var cardEl = $('#card-route-' + r + ' .route-count');
+      if (cardEl) cardEl.textContent = R.ui('routeCount', { done: count.done + count.skipped, total: count.total });
+    });
+
+    var cont = $('#btn-continue');
+    if (cont) cont.hidden = !P.firstOpenStep(modules(), route) && !o.all.complete;
+
+    updateComplete(o);
+  }
+
+  function updateComplete(o) {
+    var card = $('#complete');
+    if (!card) return;
+    var wasHidden = card.hidden;
+    card.hidden = !o.all.complete;
+    var box = $('[data-complete-skipped]', card);
+    box.textContent = '';
+    if (o.all.complete) {
+      var skipped = [];
+      modules().forEach(function (mod) {
+        R.visibleSteps(mod, state().route).forEach(function (step) {
+          if (HVE.progress.isRequired(mod, step) && HVE.progress.stepStatus(step, state().route) === 'skipped') skipped.push(step);
+        });
+      });
+      if (skipped.length) {
+        box.appendChild(R.el('h3', null, R.ui('completeSkipped')));
+        box.appendChild(R.el('ul', { class: 'links' }, skipped.map(function (step) {
+          return R.el('li', null, R.el('a', { href: '#' + step.id }, plain(R.t(step.title))));
+        })));
+      }
+      if (!$('.reset', card)) card.appendChild(buildResetControl());
+      if (wasHidden) R.announce(R.ui('completeTitle'));
+    } else {
+      var r = $('.reset', card);
+      if (r) r.parentNode.removeChild(r);
+    }
+  }
+
+  /* Navigation actions ---------------------------------------------------- */
+
+  function goTo(id) {
+    var target = doc.getElementById(id);
+    if (!target) return;
+    if (root.location.hash !== '#' + id) root.location.hash = '#' + id;
+    else focusTarget(id);
+  }
+
+  function goContinue() {
+    var open = HVE.progress.firstOpenStep(modules(), state().route);
+    goTo(open ? open.step.id : 'complete');
+  }
+
+  function focusTarget(id) {
+    var target = doc.getElementById(id);
+    if (!target) return;
+    var focusEl = $('.step-title', target) || $('.module-title', target) || target;
+    if (focusEl.getAttribute('tabindex') == null) focusEl.setAttribute('tabindex', '-1');
+    try { focusEl.focus({ preventScroll: true }); } catch (e) { focusEl.focus(); }
+  }
+
+  function onHash() {
+    var id = decodeURIComponent((root.location.hash || '').slice(1));
+    if (id) focusTarget(id);
+  }
+
+  /* Scrollspy ------------------------------------------------------------- */
+
+  function collectSpy() {
+    spyItems = $$('.step').map(function (el) { return el; });
+  }
+
+  function updateSpy() {
+    rafPending = false;
+    if (!spyItems.length) return;
+    var header = $('#site-header');
+    var threshold = (header ? header.offsetHeight : 64) + 90;
+    var current = null;
+    for (var i = 0; i < spyItems.length; i++) {
+      if (spyItems[i].getBoundingClientRect().top <= threshold) current = spyItems[i];
+      else break;
+    }
+    var atBottom = root.innerHeight + root.scrollY >= doc.documentElement.scrollHeight - 2;
+    if (atBottom && root.scrollY > 0) current = spyItems[spyItems.length - 1];
+    $$('[aria-current="location"]').forEach(function (a) { a.removeAttribute('aria-current'); });
+    if (!current) return;
+    var link = $('[data-nav-step="' + current.getAttribute('data-step-id') + '"]');
+    if (link) {
+      link.setAttribute('aria-current', 'location');
+      var nav = $('#side-nav');
+      if (nav && !isMobile() && link.scrollIntoView) {
+        var nr = nav.getBoundingClientRect();
+        var lr = link.getBoundingClientRect();
+        if (lr.top < nr.top + 40 || lr.bottom > nr.bottom - 40) nav.scrollTop += lr.top - nr.top - nr.height / 3;
+      }
+    }
+  }
+
+  function onScroll() {
+    if (rafPending) return;
+    rafPending = true;
+    root.requestAnimationFrame(updateSpy);
+  }
+
+  function currentAnchor() {
+    var header = $('#site-header');
+    var threshold = (header ? header.offsetHeight : 64) + 90;
+    var found = null;
+    for (var i = 0; i < spyItems.length; i++) {
+      var top = spyItems[i].getBoundingClientRect().top;
+      if (top <= threshold) found = { id: spyItems[i].id, top: top };
+      else break;
+    }
+    return found;
+  }
+
+  /* Drawer ---------------------------------------------------------------- */
+
+  function isMobile() { return !!(mobileQuery && mobileQuery.matches); }
+
+  function syncNavMode() {
+    var nav = $('#side-nav');
+    var menu = $('#btn-menu');
+    if (!nav) return;
+    if (isMobile() && !drawerOpen) nav.setAttribute('inert', '');
+    else nav.removeAttribute('inert');
+    if (!isMobile()) {
+      drawerOpen = false;
+      nav.classList.remove('is-open');
+      var bd = $('#backdrop');
+      if (bd) bd.hidden = true;
+      if (menu) menu.setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  function focusables(container) {
+    return $$('a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])', container).filter(function (n) {
+      return !n.hidden && n.offsetParent !== null;
+    });
+  }
+
+  function openDrawer(opener) {
+    var nav = $('#side-nav');
+    if (!nav) return;
+    drawerOpen = true;
+    drawerOpener = opener || null;
+    nav.removeAttribute('inert');
+    nav.classList.add('is-open');
+    nav.setAttribute('role', 'dialog');
+    nav.setAttribute('aria-modal', 'true');
+    $('#backdrop').hidden = false;
+    $('#btn-menu').setAttribute('aria-expanded', 'true');
+    var f = focusables(nav);
+    if (f.length) f[0].focus();
+  }
+
+  function closeDrawer(restore) {
+    var nav = $('#side-nav');
+    if (!nav || !drawerOpen) return;
+    drawerOpen = false;
+    nav.classList.remove('is-open');
+    nav.removeAttribute('role');
+    nav.removeAttribute('aria-modal');
+    $('#backdrop').hidden = true;
+    $('#btn-menu').setAttribute('aria-expanded', 'false');
+    syncNavMode();
+    if (restore && drawerOpener) drawerOpener.focus();
+  }
+
+  function onKeydown(e) {
+    if (!drawerOpen) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeDrawer(true); return; }
+    if (e.key !== 'Tab') return;
+    var nav = $('#side-nav');
+    var f = focusables(nav);
+    if (!f.length) return;
+    var first = f[0];
+    var lastEl = f[f.length - 1];
+    if (e.shiftKey && doc.activeElement === first) { e.preventDefault(); lastEl.focus(); }
+    else if (!e.shiftKey && doc.activeElement === lastEl) { e.preventDefault(); first.focus(); }
+    else if (!nav.contains(doc.activeElement)) { e.preventDefault(); first.focus(); }
+  }
+
+  /* Build and update ------------------------------------------------------ */
+
+  function updateDocument() {
+    var s = state();
+    doc.documentElement.setAttribute('lang', s.lang);
+    doc.title = R.ui('pageTitle');
+    var meta = $('meta[name="description"]');
+    if (meta) meta.setAttribute('content', R.ui('pageDescription'));
+    var skip = $('#skip-link');
+    if (skip) skip.textContent = R.ui('skipToContent');
+  }
+
+  function buildAll() {
+    var app = $('#app');
+    var focusId = doc.activeElement && doc.activeElement.id ? doc.activeElement.id : null;
+    var anchor = currentAnchor();
+    var scrollY = root.pageYOffset;
+
+    buildIndex();
+    updateDocument();
+    app.textContent = '';
+    drawerOpen = false;
+
+    app.appendChild(buildHeader());
+    var layout = R.el('div', { class: 'layout' }, [buildNav(), R.el('div', { class: 'backdrop', id: 'backdrop', hidden: true }), buildMain()]);
+    app.appendChild(layout);
+    app.appendChild(buildFooter());
+    $('#backdrop').addEventListener('click', function () { closeDrawer(true); });
+
+    var s = state();
+    last.lang = s.lang;
+    last.route = s.route;
+    applyTheme();
+    syncNavMode();
+    collectSpy();
+    refresh();
+
+    if (!HVE.store.storageAvailable()) {
+      var warn = R.el('p', { class: 'storage-warning', role: 'status' }, R.ui('storageBlocked'));
+      var main = $('#main');
+      main.insertBefore(warn, main.firstChild);
+    }
+
+    if (anchor && doc.getElementById(anchor.id)) {
+      var now = doc.getElementById(anchor.id).getBoundingClientRect().top;
+      root.scrollBy(0, now - anchor.top);
+    } else if (scrollY) {
+      root.scrollTo(0, scrollY);
+    }
+    if (focusId && doc.getElementById(focusId)) doc.getElementById(focusId).focus({ preventScroll: true });
+    updateSpy();
+  }
+
+  function onStoreChange() {
+    var s = state();
+    if (s.lang !== last.lang) {
+      buildAll();
+      R.announce(R.ui('pageTitle'));
+      return;
+    }
+    if (s.route !== last.route) {
+      buildAll();
+      return;
+    }
+    var theme = HVE.store.effectiveTheme();
+    if (doc.documentElement.getAttribute('data-theme') !== theme) applyTheme();
+    refresh();
+    var o = HVE.progress.overall(modules(), s.route).all;
+    R.announce(R.ui('progressText', { done: o.done, total: o.total, skipped: o.skipped }));
+  }
+
+  function start() {
+    R = HVE.render;
+    if (!R || !HVE.store || !HVE.ui || !HVE.refs) {
+      var app0 = doc.getElementById('app');
+      if (app0) app0.textContent = 'The lab failed to load. Reload the page.';
+      return;
+    }
+    HVE.store.init(modules());
+    mobileQuery = root.matchMedia ? root.matchMedia('(max-width: 959px)') : null;
+    buildAll();
+    HVE.store.subscribe(onStoreChange);
+    root.addEventListener('hashchange', onHash);
+    root.addEventListener('scroll', onScroll, { passive: true });
+    root.addEventListener('resize', onScroll, { passive: true });
+    doc.addEventListener('keydown', onKeydown);
+    if (mobileQuery && mobileQuery.addEventListener) mobileQuery.addEventListener('change', syncNavMode);
+    try {
+      var scheme = root.matchMedia('(prefers-color-scheme: light)');
+      if (scheme.addEventListener) scheme.addEventListener('change', function () {
+        if (!state().theme) applyTheme();
+      });
+    } catch (e) { /* theme follows the system best effort */ }
+    if (root.location.hash) {
+      root.setTimeout(function () {
+        var id = decodeURIComponent(root.location.hash.slice(1));
+        var t = doc.getElementById(id);
+        if (t) { t.scrollIntoView(); focusTarget(id); }
+      }, 0);
+    }
+  }
+
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start);
+  else start();
+
+  HVE.app = { goTo: goTo, refresh: refresh };
+})(typeof window !== 'undefined' ? window : this);
