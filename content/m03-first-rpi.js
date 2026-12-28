@@ -9,14 +9,14 @@
   HVE.modules.push({
     id: 'first-rpi',
     group: 'core',
-    title: T('Your first /rpi', '/rpi đầu tiên của bạn'),
+    title: T('Your first {{skill:rpi}}', '{{skill:rpi}} đầu tiên của bạn'),
     summary: T(
-      'Create the practice folder for HVE Quiz, keep tracking files out of Git, and see `/rpi` answer.',
-      'Tạo thư mục thực hành cho HVE Quiz, giữ các tệp theo dõi ngoài Git, và xem `/rpi` trả lời.'
+      'Create the practice folder for HVE Quiz, keep tracking files out of Git, and see `{{skill:rpi}}` answer.',
+      'Tạo thư mục thực hành cho HVE Quiz, giữ các tệp theo dõi ngoài Git, và xem `{{skill:rpi}}` trả lời.'
     ),
     goal: T(
-      'Create the hve-quiz practice repository, keep tracking files out of Git, and watch /rpi answer a question without starting work.',
-      'Tạo repository thực hành hve-quiz, giữ các tệp theo dõi ngoài Git, và xem /rpi trả lời một câu hỏi mà không bắt đầu công việc.'
+      'Create the hve-quiz practice repository, keep tracking files out of Git, and watch {{skill:rpi}} answer a question without starting work.',
+      'Tạo repository thực hành hve-quiz, giữ các tệp theo dõi ngoài Git, và xem {{skill:rpi}} trả lời một câu hỏi mà không bắt đầu công việc.'
     ),
     produces: [
       T('An hve-quiz folder that is a Git repository', 'Thư mục hve-quiz là một Git repository'),
@@ -28,7 +28,7 @@
     ],
     done: [
       T('git check-ignore matches the tracking folder', 'git check-ignore khớp với thư mục theo dõi'),
-      T('/rpi answered the verification prompt in your session', '/rpi đã trả lời prompt kiểm tra trong phiên của bạn')
+      T('{{skill:rpi}} answered the verification prompt in your session', '{{skill:rpi}} đã trả lời prompt kiểm tra trong phiên của bạn')
     ],
     facilitator: {
       minutes: 15,
@@ -234,7 +234,7 @@
       },
       {
         id: 'first-rpi-verify',
-        title: T('Send your first `/rpi` prompt', 'Gửi prompt `/rpi` đầu tiên'),
+        title: T('Send your first `{{skill:rpi}}` prompt', 'Gửi prompt `{{skill:rpi}}` đầu tiên'),
         why: T(
           'This prompt only asks a question. It proves the skill loads and answers, without starting any work.',
           'Prompt này chỉ đặt một câu hỏi. Nó chứng minh skill nạp được và trả lời được, mà không bắt đầu công việc nào.'
@@ -266,8 +266,8 @@
                   kind: 'tip',
                   title: T('Copilot App: picking the skill', 'Copilot App: chọn skill'),
                   text: T(
-                    'If typing `/rpi` does not insert the skill, choose the `rpi` skill from the skill list, then type the rest of the message. If your app lists it with a plugin prefix, such as `/hve-core:rpi`, use that form.',
-                    'Nếu gõ `/rpi` không chèn được skill, hãy chọn skill `rpi` từ danh sách skill rồi gõ phần còn lại của tin nhắn. Nếu app liệt kê nó kèm tiền tố plugin, như `/hve-core:rpi`, hãy dùng dạng đó.'
+                    'If typing `{{skill:rpi}}` does not insert the skill, choose the `rpi` skill from the skill list, then type the rest of the message. If your app lists it with a plugin prefix, such as `/hve-core:rpi`, use that form.',
+                    'Nếu gõ `{{skill:rpi}}` không chèn được skill, hãy chọn skill `rpi` từ danh sách skill rồi gõ phần còn lại của tin nhắn. Nếu app liệt kê nó kèm tiền tố plugin, như `/hve-core:rpi`, hãy dùng dạng đó.'
                   )
                 }
               ],
@@ -288,8 +288,8 @@
             type: 'expect',
             scene: 'skill-list',
             text: T(
-              'Copilot explains the three choices: a full resumable run (`phase=full`), a single phase for a narrow job, and `/code-review` for an independent review of existing changes. Its wording will differ from run to run.',
-              'Copilot giải thích ba lựa chọn: chạy đầy đủ có thể tiếp tục (`phase=full`), một phase riêng lẻ cho việc hẹp, và `/code-review` để review độc lập các thay đổi có sẵn. Cách diễn đạt sẽ khác nhau giữa các lần chạy.'
+              'Copilot explains the three choices: a full resumable run (`phase=full`), a single phase for a narrow job, and `{{skill:code-review}}` for an independent review of existing changes. Its wording will differ from run to run.',
+              'Copilot giải thích ba lựa chọn: chạy đầy đủ có thể tiếp tục (`phase=full`), một phase riêng lẻ cho việc hẹp, và `{{skill:code-review}}` để review độc lập các thay đổi có sẵn. Cách diễn đạt sẽ khác nhau giữa các lần chạy.'
             )
           },
           {
@@ -303,8 +303,8 @@
             id: 'first-rpi-verify-answer',
             kind: 'verify',
             label: T(
-              'The answer tells apart a full run, a single phase, and `/code-review`.',
-              'Câu trả lời phân biệt được chạy đầy đủ, một phase riêng lẻ và `/code-review`.'
+              'The answer tells apart a full run, a single phase, and `{{skill:code-review}}`.',
+              'Câu trả lời phân biệt được chạy đầy đủ, một phase riêng lẻ và `{{skill:code-review}}`.'
             )
           },
           {
@@ -325,7 +325,7 @@
       {
         id: 'first-rpi-session-log',
         optional: true,
-        title: T('Optional: read what your first `/rpi` did in the Session Log', 'Tùy chọn: đọc `/rpi` đầu tiên đã làm gì trong Session Log'),
+        title: T('Optional: read what your first `{{skill:rpi}}` did in the Session Log', 'Tùy chọn: đọc `{{skill:rpi}}` đầu tiên đã làm gì trong Session Log'),
         summary: T(
           'The Session Log canvas shows prompts, tool calls, and context use. Skip this step to stay in plain chat.',
           'Canvas Session Log hiển thị prompt, lệnh gọi tool và mức dùng context. Bỏ qua bước này để dùng chat thông thường.'
@@ -365,8 +365,8 @@
             source: 'urlCanvasSessionLog',
             view: T('Outline, transcript, and Activity', 'Outline, bản ghi và Activity'),
             role: T(
-              'It lays out your first `/rpi` session as a log: your prompt, what Copilot called, and what it was given.',
-              'Nó trình bày phiên `/rpi` đầu tiên của bạn dưới dạng nhật ký: prompt của bạn, những gì Copilot đã gọi và những gì nó được cung cấp.'
+              'It lays out your first `{{skill:rpi}}` session as a log: your prompt, what Copilot called, and what it was given.',
+              'Nó trình bày phiên `{{skill:rpi}}` đầu tiên của bạn dưới dạng nhật ký: prompt của bạn, những gì Copilot đã gọi và những gì nó được cung cấp.'
             ),
             scene: 'session-log',
             parts: [

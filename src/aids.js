@@ -147,7 +147,8 @@
         el('div', { class: 'help-item-head' }, [
           el('span', { class: 'badge' }, ui(it.kind === 'prompt' ? 'helpKindPrompt' : 'helpKindCommand')),
           link,
-          R.copyButton(function () { return pre.textContent; }, function () { return pre; })
+          R.copyButton(function () { return pre.textContent; }, function () { return pre; },
+            function () { return ui(it.kind === 'prompt' ? 'helpKindPrompt' : 'helpKindCommand').toLowerCase() + ': ' + env.plain(R.t(it.step.title)); })
         ]),
         pre
       ]);

@@ -18,7 +18,8 @@
   var navPinned = {};
   var spyModule = null;
   var BACKGROUND = ['#site-header', '#main', '.site-footer'];
-  var last = { lang: null, route: null, theme: null };
+  var last = { lang: null, route: null, theme: null, prog: null };
+  var quietProgress = false;
   var rafPending = false;
   var mobileQuery = null;
   var contentIncomplete = false;
@@ -34,12 +35,7 @@
   function $$(sel, scope) { return Array.prototype.slice.call((scope || doc).querySelectorAll(sel)); }
   function state() { return HVE.store.state(); }
 
-  function plain(text) {
-    return R.resolveTokens(text)
-      .replace(/\*\*([^*]+)\*\*/g, '$1')
-      .replace(/`([^`]+)`/g, '$1')
-      .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
-  }
+  function plain(text) { return R.plain(text); }
 
   function modules() { return HVE.modules; }
 
@@ -211,7 +207,8 @@
       var ok = R.el('button', { type: 'button', class: 'btn btn-danger' }, R.ui('resetRoute'));
       var cancel = R.el('button', { type: 'button', class: 'btn btn-ghost' }, R.ui('cancel'));
       ok.addEventListener('click', function () {
-        HVE.store.resetRoute(state().route);
+        quietProgress = true;
+        try { HVE.store.resetRoute(state().route); } finally { quietProgress = false; }
         R.announce(R.ui('resetDone'));
         showButton(true);
       });
@@ -805,6 +802,7 @@
     var s = state();
     last.lang = s.lang;
     last.route = s.route;
+    last.prog = progressKey();
     applyTheme();
     syncNavMode();
     if (drawerWasOpen) openDrawer($('#btn-menu'), true);
@@ -837,6 +835,11 @@
     updateSpy();
   }
 
+  function progressKey() {
+    var o = HVE.progress.overall(modules(), state().route).all;
+    return o.done + '/' + o.total + '/' + o.skipped;
+  }
+
   function onStoreChange() {
     var s = state();
     if (s.lang !== last.lang) {
@@ -850,8 +853,27 @@
     }
     applyTheme();
     refresh();
+    /* Only a change in the counts is announced: a theme or depth change, or a reset (which announces itself), is not progress. */
+    var key = progressKey();
+    if (key === last.prog) return;
+    last.prog = key;
+    if (quietProgress) return;
     var o = HVE.progress.overall(modules(), s.route).all;
     R.announce(R.ui('progressText', { done: o.done, total: o.total, skipped: o.skipped }));
+  }
+
+  /* ?lang and ?route set the choice for the first load and are saved by the store. They are then removed
+     from the address, so a later reload keeps what the learner picked instead of the link's value. */
+  function dropLaunchParams() {
+    try {
+      var loc = root.location;
+      var p = new root.URLSearchParams(loc.search);
+      if (!p.has('lang') && !p.has('route')) return;
+      p.delete('lang');
+      p.delete('route');
+      var q = p.toString();
+      root.history.replaceState(null, '', loc.pathname + (q ? '?' + q : '') + loc.hash);
+    } catch (e) { /* the address stays as it is */ }
   }
 
   function start() {
@@ -865,6 +887,7 @@
     var expectedCount = $$('script[src^="content/m"]').length;
     contentIncomplete = loadedCount === 0 || loadedCount < expectedCount;
     HVE.store.init(modules(), { keepUnknown: contentIncomplete });
+    dropLaunchParams();
     aids = HVE.aids.create({
       R: R, state: state, modules: modules, plain: plain, goTo: goTo,
       beforeOpen: function () { closeAppearance(false); closeDrawer(false); },

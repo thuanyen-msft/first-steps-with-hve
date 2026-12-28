@@ -87,6 +87,7 @@
     copy: { en: 'Copy', vi: 'Sao chép' },
     copied: { en: 'Copied', vi: 'Đã sao chép' },
     copyFailed: { en: 'Copy failed. The text is selected: press Ctrl+C or Cmd+C.', vi: 'Không sao chép được. Văn bản đã được chọn: nhấn Ctrl+C hoặc Cmd+C.' },
+    kindCode: { en: 'code', vi: 'mã' },
     promptLanguage: { en: 'Prompt language', vi: 'Ngôn ngữ prompt' },
     osLabel: { en: 'Operating system', vi: 'Hệ điều hành' },
     promptTabEn: { en: 'English', vi: 'English' },

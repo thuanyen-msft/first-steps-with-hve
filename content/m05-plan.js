@@ -886,8 +886,8 @@
             type: 'callout',
             kind: 'warning',
             text: T(
-              'The canvas shows the made-up sample, not your own run. A single-phase run such as `/rpi phase=plan` does not open the canvas by itself, and the docs do not say that a canvas you open follows it. To read your own plan file, use your editor or ask Copilot in chat.',
-              'Canvas hiển thị phiên mẫu giả lập, không phải lần chạy của bạn. Một lần chạy một phase như `/rpi phase=plan` không tự mở canvas, và tài liệu không nói rằng canvas do bạn mở sẽ theo dõi nó. Để đọc tệp kế hoạch của chính bạn, hãy dùng editor hoặc hỏi Copilot trong chat.'
+              'The canvas shows the made-up sample, not your own run. A single-phase run such as `{{skill:rpi}} phase=plan` does not open the canvas by itself, and the docs do not say that a canvas you open follows it. To read your own plan file, use your editor or ask Copilot in chat.',
+              'Canvas hiển thị phiên mẫu giả lập, không phải lần chạy của bạn. Một lần chạy một phase như `{{skill:rpi}} phase=plan` không tự mở canvas, và tài liệu không nói rằng canvas do bạn mở sẽ theo dõi nó. Để đọc tệp kế hoạch của chính bạn, hãy dùng editor hoặc hỏi Copilot trong chat.'
             )
           },
           {

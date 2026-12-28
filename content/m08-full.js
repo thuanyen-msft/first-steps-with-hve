@@ -398,7 +398,7 @@
               [T('**Challenge**', '**Challenge**'), T('Tests your assumptions.', 'Kiểm tra các giả định của bạn.'), T('**Request** before or during planning, or **Skip** a Challenge that started from `AGENTS.md`.', '**Request** trước hoặc trong lúc lập kế hoạch, hoặc **Skip** một Challenge được khởi động từ `AGENTS.md`.')],
               [T('**Research**', '**Research**'), T('Deeper investigation.', 'Điều tra sâu hơn.'), T('**Request** in Plan, or **Request research** in the Research tab.', '**Request** trong Plan, hoặc **Request research** trong tab Research.')],
               [T('**Critique**', '**Critique**'), T('A fresh-context check of the plan.', 'Kiểm tra kế hoạch trong ngữ cảnh mới.'), T('**Request** on a smaller plan, or **Disable** it when the session included it.', '**Request** với kế hoạch nhỏ hơn, hoặc **Disable** khi phiên đã gồm sẵn nó.')],
-              [T('**Refine**', '**Refine**'), T('A pass that looks for what to remove.', 'Một lượt xem xét tìm những gì nên bỏ bớt.'), T('**Request** (even after `/rpi phase=review`), or **Disable** it when the session included it.', '**Request** (kể cả sau `/rpi phase=review`), hoặc **Disable** khi phiên đã gồm sẵn nó.')]
+              [T('**Refine**', '**Refine**'), T('A pass that looks for what to remove.', 'Một lượt xem xét tìm những gì nên bỏ bớt.'), T('**Request** (even after `{{skill:rpi}} phase=review`), or **Disable** it when the session included it.', '**Request** (kể cả sau `{{skill:rpi}} phase=review`), hoặc **Disable** khi phiên đã gồm sẵn nó.')]
             ]
           },
           {

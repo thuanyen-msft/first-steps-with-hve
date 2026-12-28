@@ -282,13 +282,13 @@
             rows: [
               [
                 T('RPI Workflow', 'RPI Workflow'),
-                T('The session that `/rpi phase=full` is working on, one phase at a time.', 'Phiên mà `/rpi phase=full` đang làm, từng phase một.'),
-                T('`/rpi phase=full` opens it when your client offers canvases. You can also ask Copilot to open it.', '`/rpi phase=full` mở nó khi client hỗ trợ canvas. Bạn cũng có thể nhờ Copilot mở.')
+                T('The session that `{{skill:rpi}} phase=full` is working on, one phase at a time.', 'Phiên mà `{{skill:rpi}} phase=full` đang làm, từng phase một.'),
+                T('`{{skill:rpi}} phase=full` opens it when your client offers canvases. You can also ask Copilot to open it.', '`{{skill:rpi}} phase=full` mở nó khi client hỗ trợ canvas. Bạn cũng có thể nhờ Copilot mở.')
               ],
               [
                 T('Code Review', 'Code Review'),
                 T('One code review: what changed and why, how well it is covered, and the findings.', 'Một lần code review: điều gì đã thay đổi và vì sao, mức độ bao phủ, và các phát hiện.'),
-                T('`/code-review` opens it when your client offers canvases.', '`/code-review` mở nó khi client hỗ trợ canvas.')
+                T('`{{skill:code-review}}` opens it when your client offers canvases.', '`{{skill:code-review}}` mở nó khi client hỗ trợ canvas.')
               ],
               [
                 T('Session Log', 'Session Log'),
@@ -399,7 +399,7 @@
             head: [T('Word', 'Từ'), T('Meaning', 'Ý nghĩa')],
             rows: [
               [T('Plugin', 'Plugin'), T('A bundle you install. `hve-core` is the all-in-one plugin.', 'Một gói bạn cài đặt. `hve-core` là plugin trọn bộ.')],
-              [T('Skill', 'Skill'), T('One capability inside a plugin, called with a slash command such as `/rpi`.', 'Một khả năng nằm trong plugin, được gọi bằng lệnh slash như `/rpi`.')],
+              [T('Skill', 'Skill'), T('One capability inside a plugin, called with a slash command such as `{{skill:rpi}}`.', 'Một khả năng nằm trong plugin, được gọi bằng lệnh slash như `{{skill:rpi}}`.')],
               [T('Marketplace', 'Marketplace'), T('A catalog of plugins. You add the HVE Core one from the `microsoft/hve-core` repository, and it is named `hve-core`.', 'Một danh mục các plugin. Bạn thêm marketplace của HVE Core từ repository `microsoft/hve-core`, và nó có tên `hve-core`.')],
               [T('Harness', 'Harness'), T('The agent runtime behind a chat session. HVE Core needs the **Copilot** harness.', 'Môi trường chạy agent phía sau một phiên chat. HVE Core cần harness **Copilot**.')],
               [T('Canvas', 'Canvas'), T('A panel beside the chat that shows a plan or review. A preview feature in some clients.', 'Một khung bên cạnh chat để hiển thị kế hoạch hoặc kết quả review. Là tính năng preview ở một số client.')],
@@ -443,8 +443,8 @@
             rows: [
               [
                 T('Core path', 'Lộ trình Core'),
-                T('[M1 Prerequisites](#prereqs), [M2 Install](#install), [M3 First `/rpi`](#first-rpi)', '[M1 Chuẩn bị](#prereqs), [M2 Cài đặt](#install), [M3 `/rpi` đầu tiên](#first-rpi)'),
-                T('Set up your client, install HVE Core, and prove `/rpi` answers.', 'Chuẩn bị client, cài HVE Core và chứng minh `/rpi` trả lời được.')
+                T('[M1 Prerequisites](#prereqs), [M2 Install](#install), [M3 First {{skill:rpi}}](#first-rpi)', '[M1 Chuẩn bị](#prereqs), [M2 Cài đặt](#install), [M3 {{skill:rpi}} đầu tiên](#first-rpi)'),
+                T('Set up your client, install HVE Core, and prove `{{skill:rpi}}` answers.', 'Chuẩn bị client, cài HVE Core và chứng minh `{{skill:rpi}}` trả lời được.')
               ],
               [
                 T('Core path', 'Lộ trình Core'),

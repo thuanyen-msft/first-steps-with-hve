@@ -1032,8 +1032,8 @@
             type: 'callout',
             kind: 'warning',
             text: T(
-              'The canvas shows the made-up sample, not your own run. A single-phase run such as `/rpi phase=review` does not open the canvas by itself, and the docs do not say that a canvas you open follows it. To read your own review log, use your editor or ask Copilot in chat.',
-              'Canvas hiển thị phiên mẫu giả lập, không phải lần chạy của bạn. Một lần chạy một phase như `/rpi phase=review` không tự mở canvas, và tài liệu không nói rằng canvas do bạn mở sẽ theo dõi nó. Để đọc nhật ký review của chính bạn, hãy dùng editor hoặc hỏi Copilot trong chat.'
+              'The canvas shows the made-up sample, not your own run. A single-phase run such as `{{skill:rpi}} phase=review` does not open the canvas by itself, and the docs do not say that a canvas you open follows it. To read your own review log, use your editor or ask Copilot in chat.',
+              'Canvas hiển thị phiên mẫu giả lập, không phải lần chạy của bạn. Một lần chạy một phase như `{{skill:rpi}} phase=review` không tự mở canvas, và tài liệu không nói rằng canvas do bạn mở sẽ theo dõi nó. Để đọc nhật ký review của chính bạn, hãy dùng editor hoặc hỏi Copilot trong chat.'
             )
           },
           {

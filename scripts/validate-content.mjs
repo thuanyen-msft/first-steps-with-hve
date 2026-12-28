@@ -74,16 +74,80 @@ contentFiles.forEach((f) => { if (!scripts.includes(f)) err('index.html', `conte
 
 /* Static safety rules for runtime code -------------------------------------------------------- */
 
+/*
+ * Blanks comments and the bodies of regular-expression literals (line breaks stay), so a word that only appears in a
+ * comment or in pattern text does not trigger a rule. String contents stay: the setAttribute rules need them.
+ */
+function stripNonCode(src) {
+  const blank = (s) => s.replace(/[^\n]/g, ' ');
+  const REGEX_AFTER = /(?:^|[(,=:[!&|?{};+\-*%<>~^])\s*$/;
+  const REGEX_KEYWORD = /(?:^|[^\w$.])(?:return|typeof|case|in|of|delete|void|throw|new|else|do)\s*$/;
+  let out = '';
+  let i = 0;
+  while (i < src.length) {
+    const c = src[i];
+    const d = src[i + 1];
+    if (c === '/' && d === '/') {
+      const j = src.indexOf('\n', i);
+      const e = j < 0 ? src.length : j;
+      out += blank(src.slice(i, e));
+      i = e;
+      continue;
+    }
+    if (c === '/' && d === '*') {
+      const j = src.indexOf('*/', i + 2);
+      const e = j < 0 ? src.length : j + 2;
+      out += blank(src.slice(i, e));
+      i = e;
+      continue;
+    }
+    if (c === '"' || c === "'" || c === '`') {
+      let j = i + 1;
+      while (j < src.length && src[j] !== c) { if (src[j] === '\\') j += 1; j += 1; }
+      out += src.slice(i, j + 1);
+      i = j + 1;
+      continue;
+    }
+    if (c === '/') {
+      const tail = out.slice(-40);
+      if (REGEX_AFTER.test(tail) || REGEX_KEYWORD.test(tail)) {
+        let j = i + 1;
+        let inClass = false;
+        while (j < src.length && src[j] !== '\n') {
+          if (src[j] === '\\') { j += 2; continue; }
+          if (src[j] === '[') inClass = true;
+          else if (src[j] === ']') inClass = false;
+          else if (src[j] === '/' && !inClass) break;
+          j += 1;
+        }
+        if (src[j] === '/') { out += `/${blank(src.slice(i + 1, j))}/`; i = j + 1; continue; }
+      }
+    }
+    out += c;
+    i += 1;
+  }
+  return out;
+}
+
+const BRACKET = (names) => new RegExp(`[\\w\\])]\\[\\s*['"\`](?:${names})['"\`]\\s*\\]`);
 const FORBIDDEN = [
-  [/\.innerHTML\b|\.outerHTML\b|insertAdjacentHTML|document\.write\b/, 'raw HTML insertion'],
+  [/\.innerHTML\b|\.outerHTML\b|insertAdjacentHTML|document\.write(?:ln)?\b/, 'raw HTML insertion'],
+  [BRACKET('innerHTML|outerHTML|insertAdjacentHTML|write|writeln'), 'raw HTML insertion through bracket access'],
   [/\beval\s*\(|new\s+Function\s*\(/, 'dynamic code evaluation'],
-  [/setAttribute\(\s*['"]style['"]/, 'inline style attribute (blocked by CSP)'],
-  [/\bfetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|importScripts/, 'network access']
+  [BRACKET('eval|Function'), 'dynamic code evaluation through bracket access'],
+  [/setAttribute\(\s*['"`]style['"`]/, 'inline style attribute (blocked by CSP)'],
+  [/setAttribute\(\s*['"`]on[a-z]/i, 'inline event handler attribute (blocked by CSP)'],
+  [/\bsrcdoc\b|javascript:/i, 'script-bearing URL or frame content'],
+  [/\bfetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|importScripts/, 'network access'],
+  [BRACKET('fetch|XMLHttpRequest|sendBeacon|WebSocket|importScripts'), 'network access through bracket access']
 ];
+function findForbidden(text) {
+  const code = stripNonCode(text);
+  return FORBIDDEN.filter(([re]) => re.test(code)).map(([, label]) => label);
+}
 ['src/store.js', 'src/render.js', 'src/aids.js', 'src/app.js', 'src/art.js', ...contentFiles].forEach((f) => {
   if (!exists(f)) return;
-  const text = read(f);
-  FORBIDDEN.forEach(([re, label]) => { if (re.test(text)) err(f, `forbidden pattern: ${label}`); });
+  findForbidden(read(f)).forEach((label) => err(f, `forbidden pattern: ${label}`));
 });
 
 /* Load in a DOM-less vm context --------------------------------------------------------------- */
@@ -113,7 +177,14 @@ if (!Array.isArray(HVE.modules)) err('content', 'window.HVE.modules is missing')
 const stats = { strings: 0, modules: 0, steps: 0, checks: 0 };
 const allModuleIds = new Set(modules.map((m) => m && m.id));
 const allStepIds = new Set();
-modules.forEach((m) => (m && m.steps || []).forEach((s) => s && allStepIds.add(s.id)));
+// Routes a step is limited to, and the routes on which the text being checked is shown (null: every route).
+const stepRoutesById = {};
+let viewRoutes = null;
+modules.forEach((m) => (m && m.steps || []).forEach((s) => {
+  if (!s) return;
+  allStepIds.add(s.id);
+  if (Array.isArray(s.routes) && s.routes.length) stepRoutesById[s.id] = s.routes;
+}));
 
 function checkTokensAndMarkup(where, text) {
   const braces = text.match(/\{\{[^}]*\}\}/g) || [];
@@ -134,6 +205,9 @@ function checkTokensAndMarkup(where, text) {
     if (/^#[A-Za-z0-9_-]+$/.test(target)) {
       const id = target.slice(1);
       if (!allModuleIds.has(id) && !allStepIds.has(id) && !RESERVED_IDS.has(id)) err(where, `internal link target not found: ${target}`);
+      const only = stepRoutesById[id];
+      const missing = only ? (viewRoutes || ROUTES).filter((r) => !only.includes(r)) : [];
+      if (missing.length) err(where, `link ${target} points to a step shown only on ${only.join(', ')}, but this text is also shown on ${missing.join(', ')}`);
       return;
     }
     err(where, `link must be https:// or an internal #anchor: ${target}`);
@@ -148,6 +222,39 @@ function stripTokensForParity(s) {
   return s.replace(/\{\{[^}]*\}\}/g, '').replace(/`[^`]*`/g, '').replace(/\[[^\]]*\]\([^)]*\)/g, '').trim();
 }
 
+/*
+ * Vietnamese terminology lint (warnings only). Every rule comes from the README "Vietnamese terminology" section:
+ * the terms it says to keep in English, its English-to-Vietnamese table, and "address the reader as bạn".
+ * A rule flags a translated form of a kept term, or a variant of a table term. It never flags a table term that is
+ * glossed in brackets, such as "tracking files (tệp theo dõi)". Single English words such as plan, step, finding
+ * and decision are not linted: they are also literal phase names and file headings.
+ */
+const W = (alt) => new RegExp(`(?<![\\p{L}])(?:${alt})(?![\\p{L}])`, 'iu');
+const VI_TERM_RULES = [
+  [W('quý vị|quý khách|anh chị|anh/chị'), 'address the reader as "bạn"'],
+  [W('tiện ích bổ sung|phần bổ trợ|trình cắm'), 'keep "plugin" in English'],
+  [W('kỹ năng|kĩ năng'), 'keep "skill" in English'],
+  [W('chợ ứng dụng|cửa hàng ứng dụng|chợ plugin'), 'keep "marketplace" in English'],
+  [W('khung vẽ|tấm vải|bảng vẽ'), 'keep "canvas" in English'],
+  [W('lời nhắc|dấu nhắc'), 'keep "prompt" in English'],
+  [W('kho lưu trữ|kho mã|kho chứa'), 'keep "repository" in English'],
+  [W('cam kết mã|lần cam kết'), 'keep "commit" in English'],
+  [W('đầu cuối|cửa sổ dòng lệnh'), 'keep "terminal" in English'],
+  [W('tác nhân phụ|agent con|trợ lý phụ'), 'keep "subagent" in English'],
+  [W('dấu kiểm|dấu check|check ?mark|tích chọn|dấu chọn'), 'use "dấu tích" for "check mark"'],
+  [W('acceptance checklist|danh sách kiểm tra nghiệm thu|checklist nghiệm thu'), 'use "danh sách nghiệm thu" for "acceptance checklist"'],
+  [W('fresh context|bối cảnh mới|ngữ cảnh sạch'), 'use "ngữ cảnh mới" for "fresh context"'],
+  [W('tập tin theo dõi|file theo dõi|tracking files?(?! \\(tệp theo dõi\\))'), 'use "tệp theo dõi" for "tracking files"'],
+  [W('tập tin'), 'use "tệp", as the README table does, not "tập tin"'],
+  [W('practice folder|folder thực hành|thư mục luyện tập'), 'use "thư mục thực hành" for "practice folder"'],
+  [W('expected result|kết quả kỳ vọng|kết quả mong muốn'), 'use "kết quả mong đợi" for "expected result"'],
+  [W('troubleshooting|khắc phục sự cố'), 'use "xử lý sự cố" for "troubleshooting"']
+];
+function lintVi(where, vi) {
+  const text = vi.replace(/\{\{[^}]*\}\}/g, ' ').replace(/`[^`]*`/g, ' ').replace(/\]\([^)]*\)/g, ']');
+  VI_TERM_RULES.forEach(([re, msg]) => { const m = re.exec(text); if (m) warn(where, `terminology: ${msg} (found "${m[0]}")`); });
+}
+
 function loc(where, v, opts = {}) {
   const { literalOk = false, markup = true } = opts;
   if (!v || typeof v !== 'object' || Array.isArray(v)) { err(where, 'expected { en, vi }'); return; }
@@ -158,6 +265,7 @@ function loc(where, v, opts = {}) {
     stats.strings += 1;
     if (markup) checkTokensAndMarkup(`${where}.${lang}`, v[lang]);
   });
+  if (typeof v.vi === 'string') lintVi(`${where}.vi`, v.vi);
   if (typeof v.en === 'string' && typeof v.vi === 'string') {
     const en = stripTokensForParity(v.en);
     const vi = stripTokensForParity(v.vi);
@@ -182,8 +290,8 @@ if (!Object.keys(ui).length) err('content/ui.js', 'window.HVE.ui is empty');
 if (!refs.meta) err('refs', 'missing meta');
 else {
   if (!isDate(refs.meta.verified)) err('refs.meta.verified', 'expected YYYY-MM-DD');
-  if (!refs.meta.hve) err('refs.meta.hve', 'missing');
-  loc('refs.meta.scope', refs.meta.scope, { literalOk: true, markup: false });
+  const extraMeta = Object.keys(refs.meta).filter((k) => k !== 'verified');
+  if (extraMeta.length) err('refs.meta', `unused keys: ${extraMeta.join(', ')}`);
 }
 ROUTES.forEach((r) => {
   const tpl = refs.prefix && refs.prefix[r];
@@ -206,6 +314,10 @@ Object.entries(refs.items || {}).forEach(([key, e]) => {
   if (forms.length !== 1) err(where, 'exactly one of value, byRoute, byOs is required');
   if (e && e.byRoute) Object.keys(e.byRoute).forEach((r) => { if (!ROUTES.includes(r)) err(where, `unknown route ${r}`); });
   if (e && e.byOs) Object.keys(e.byOs).forEach((o) => { if (!OS_KEYS.includes(o)) err(where, `unknown OS ${o}`); });
+  // Link items (url*) must be https URLs; no item value may be a plain http or script URL.
+  const values = e ? [e.value, ...Object.values(e.byRoute || {}), ...Object.values(e.byOs || {})].filter((v) => typeof v === 'string') : [];
+  if (/^url[A-Z]/.test(key) && !(typeof (e && e.value) === 'string' && /^https:\/\/[^\s]+$/.test(e.value))) err(where, 'a url* item must have an https:// value');
+  values.forEach((v) => { if (/^\s*(?:http:|javascript:|data:)/i.test(v)) err(where, 'value must not start with http:, javascript: or data:'); });
   checkSourceDate(where, e);
 });
 
@@ -547,7 +659,10 @@ function validateBlock(where, b, ctx) {
       Object.entries(b.routes).forEach(([r, blocks]) => {
         if (!ROUTES.includes(r)) { err(where, `unknown route ${r}`); return; }
         const sub = { checks: 0, canvas: 0 };
+        const outer = viewRoutes;
+        viewRoutes = [r];
         validateBlocks(`${where}.routes.${r}`, blocks, sub);
+        viewRoutes = outer;
         ctx.byRoute[r] = (ctx.byRoute[r] || 0) + sub.checks;
         ctx.canvas = (ctx.canvas || 0) + sub.canvas;
       });
@@ -652,6 +767,7 @@ modules.forEach((mod, mi) => {
     else seenSteps.add(step.id);
     if (RESERVED_IDS.has(step.id) || allModuleIds.has(step.id)) err(sw, `id ${step.id} collides with a module or reserved element id`);
     if (step.optional != null && typeof step.optional !== 'boolean') err(sw, 'optional must be boolean');
+    viewRoutes = Array.isArray(step.routes) && step.routes.length ? step.routes : null;
     loc(`${sw}.title`, step.title);
     if (step.summary) loc(`${sw}.summary`, step.summary);
     if (step.why) loc(`${sw}.why`, step.why);
@@ -667,6 +783,7 @@ modules.forEach((mod, mi) => {
       const n = ctx.checks + (ctx.byRoute[r] || 0);
       if (n < 1) err(sw, `no check is visible on route "${r}" (every step needs at least one check per route it appears on)`);
     });
+    viewRoutes = null;
   });
 });
 
@@ -700,6 +817,20 @@ if (exists('styles.css')) {
   if (literal) err('styles.css', `literal color "${literal[0].trim()}" found; use var(--cm-*) tokens or the private aliases`);
 }
 
+/* Verification label summary (PC-024): how many steps each route shows as Documented and as Alpha ---- */
+
+const labelCounts = {};
+ROUTES.forEach((r) => { labelCounts[r] = { documented: 0, alpha: 0 }; });
+let labelled = 0;
+modules.forEach((m) => (m && m.steps || []).forEach((s) => {
+  if (!s || !s.verification) return;
+  labelled += 1;
+  ROUTES.forEach((r) => {
+    if (Array.isArray(s.routes) && !s.routes.includes(r)) return;
+    labelCounts[r][s.verification.status === 'alpha' ? 'alpha' : 'documented'] += 1;
+  });
+}));
+
 /* Report -------------------------------------------------------------------------------------- */
 
 warnings.forEach((w) => console.warn(`warning: ${w}`));
@@ -707,5 +838,9 @@ errors.forEach((e) => console.error(`error: ${e}`));
 console.log(
   `validated ${stats.modules} modules, ${stats.steps} steps, ${stats.checks} checks, ${stats.strings} localized strings; ` +
   `${bytes} bytes of HTML, CSS, and JS; ${warnings.length} warnings, ${errors.length} errors`
+);
+console.log(
+  `verification labels: ${labelled} labelled steps; shown per route: ` +
+  ROUTES.map((r) => `${r} ${labelCounts[r].documented} Documented + ${labelCounts[r].alpha} Alpha`).join(', ')
 );
 process.exit(errors.length ? 1 : 0);

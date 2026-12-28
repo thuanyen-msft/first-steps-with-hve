@@ -298,8 +298,8 @@
           {
             type: 'text',
             text: T(
-              'This canvas shows one review, so run one first, as in [Review HVE Quiz with code-review](#skills-code-review). When your client offers canvases, `/code-review` opens the canvas on the active review. To return to an earlier review, ask `/code-review` to reopen it from that review\'s `review-state.json`. Without canvases the review runs in chat with the same evidence. Turning canvases on is covered in [Turn on the canvas](#full-canvas-enable).',
-              'Canvas này hiển thị một lượt review, nên hãy chạy một lượt trước, như trong [Review HVE Quiz bằng code-review](#skills-code-review). Khi client có canvas, `/code-review` mở canvas trên lượt review đang hoạt động. Để quay lại một lượt review trước, hãy nhờ `/code-review` mở lại từ `review-state.json` của lượt đó. Không có canvas thì review chạy trong chat với cùng bằng chứng. Cách bật canvas nằm ở [Bật canvas](#full-canvas-enable).'
+              'This canvas shows one review, so run one first, as in [Review HVE Quiz with code-review](#skills-code-review). When your client offers canvases, `{{skill:code-review}}` opens the canvas on the active review. To return to an earlier review, ask `{{skill:code-review}}` to reopen it from that review\'s `review-state.json`. Without canvases the review runs in chat with the same evidence. Turning canvases on is covered in [Turn on the canvas](#full-canvas-enable).',
+              'Canvas này hiển thị một lượt review, nên hãy chạy một lượt trước, như trong [Review HVE Quiz bằng code-review](#skills-code-review). Khi client có canvas, `{{skill:code-review}}` mở canvas trên lượt review đang hoạt động. Để quay lại một lượt review trước, hãy nhờ `{{skill:code-review}}` mở lại từ `review-state.json` của lượt đó. Không có canvas thì review chạy trong chat với cùng bằng chứng. Cách bật canvas nằm ở [Bật canvas](#full-canvas-enable).'
             )
           },
           {
@@ -382,8 +382,8 @@
               T('Select a lane title on the Coverage board to list the areas in it.', 'Chọn tiêu đề một làn trên Coverage board để liệt kê các khu vực trong làn đó.')
             ],
             fallback: T(
-              'Skip the canvas. Ask `/code-review` in chat for the areas it reviewed, which reviewers covered them and the coverage limits, or open `review.md` in the review folder.',
-              'Bỏ qua canvas. Hỏi `/code-review` trong chat về các khu vực đã review, reviewer nào đã bao phủ chúng và các giới hạn phạm vi, hoặc mở `review.md` trong thư mục review.'
+              'Skip the canvas. Ask `{{skill:code-review}}` in chat for the areas it reviewed, which reviewers covered them and the coverage limits, or open `review.md` in the review folder.',
+              'Bỏ qua canvas. Hỏi `{{skill:code-review}}` trong chat về các khu vực đã review, reviewer nào đã bao phủ chúng và các giới hạn phạm vi, hoặc mở `review.md` trong thư mục review.'
             )
           },
           {
@@ -435,8 +435,8 @@
               T('Mark a finding **Seen** or bookmark it. Both stay private to you.', 'Đánh dấu một finding là **Seen** hoặc bookmark nó. Cả hai chỉ riêng bạn thấy.')
             ],
             fallback: T(
-              'Skip the canvas. Ask `/code-review` in chat to show one finding with its evidence (file, line and reason) and to say what it did not check.',
-              'Bỏ qua canvas. Hỏi `/code-review` trong chat để hiển thị một finding cùng bằng chứng (tệp, dòng và lý do) và nói điều gì nó chưa kiểm tra.'
+              'Skip the canvas. Ask `{{skill:code-review}}` in chat to show one finding with its evidence (file, line and reason) and to say what it did not check.',
+              'Bỏ qua canvas. Hỏi `{{skill:code-review}}` trong chat để hiển thị một finding cùng bằng chứng (tệp, dòng và lý do) và nói điều gì nó chưa kiểm tra.'
             )
           },
           {
@@ -790,8 +790,8 @@
           {
             type: 'text',
             text: T(
-              'Before any draft is staged or posted, `/code-review` shows you the exact payload, checks the pull request state again and asks for your confirmation.',
-              'Trước khi bất kỳ bản nháp nào được staging hoặc đăng, `/code-review` cho bạn xem nội dung chính xác, kiểm tra lại trạng thái pull request và xin xác nhận của bạn.'
+              'Before any draft is staged or posted, `{{skill:code-review}}` shows you the exact payload, checks the pull request state again and asks for your confirmation.',
+              'Trước khi bất kỳ bản nháp nào được staging hoặc đăng, `{{skill:code-review}}` cho bạn xem nội dung chính xác, kiểm tra lại trạng thái pull request và xin xác nhận của bạn.'
             )
           },
           { type: 'text', text: T('**Session Log** has no list of its own.', '**Session Log** không có danh sách riêng.') },

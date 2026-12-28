@@ -609,7 +609,7 @@
       },
       {
         id: 'install-hve-setup',
-        title: T('Optional: validate with `/hve-setup`', 'Tùy chọn: kiểm tra bằng `/hve-setup`'),
+        title: T('Optional: validate with `{{skill:hve-setup}}`', 'Tùy chọn: kiểm tra bằng `{{skill:hve-setup}}`'),
         optional: true,
         why: T(
           'The `hve-setup` skill can check your installation for you.',

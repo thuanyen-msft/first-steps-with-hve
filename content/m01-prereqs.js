@@ -439,7 +439,7 @@
                   type: 'steps',
                   items: [
                     T('In your terminal, start `copilot` if it is not already running.', 'Trong terminal, chạy `copilot` nếu nó chưa chạy.'),
-                    T('Paste the test message at the prompt and press Enter.', 'Dán tin nhắn thử vào dấu nhắc và nhấn Enter.')
+                    T('Paste the test message at the prompt and press Enter.', 'Dán tin nhắn thử vào ô prompt và nhấn Enter.')
                   ]
                 },
                 {

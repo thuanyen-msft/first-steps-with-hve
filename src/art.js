@@ -3,8 +3,10 @@
  * draw(h) runs at render time (never at load) and returns an SVG element built with the
  * helper h = { svg(w, h, kids), el(tag, attrs, kids), text(x, y, str, cls), t({ en, vi }) } supplied by render.js.
  * Scenes are generic (labels, not pixel-exact client UI) and take every color from CSS classes
- * (sc-* in styles.css), so they follow the light and dark themes. The older scenes limit their text to
- * product terms, commands, and file names. The canvas scenes also draw a few localized captions with
+ * (sc-* in styles.css), so they follow the light and dark themes. The older scenes draw product terms, RPI
+ * phase names, commands, and file names in English, as the clients and the RPI files show them (decision D26);
+ * only their few plain captions (hero "Progress" and the request line, plan-excerpt headings) go through k.tx.
+ * The canvas scenes also draw localized captions with
  * k.tx (the page language is read at draw time) and keep control names in English, as the client shows them.
  * A scene that draws numbered markers (k.marker) lists the same numbers in `markers`; the canvas block's
  * legend must match them, and scripts/validate-content.mjs proves it by drawing each scene with a stub helper.
@@ -129,8 +131,9 @@
         var out = [
           k.chrome(480, 320, 'Copilot · hve-core'),
           k.line(306, 33, 306, 319),
-          k.rect(56, 48, 242, 32, 'sc-chip-accent', 10),
-          k.text(68, 69, '/rpi build a small quiz app', 'sc-mono-on-accent'),
+          k.rect(56, 46, 242, 46, 'sc-chip-accent', 10),
+          k.text(68, 64, HVE.render && HVE.render.skillToken ? HVE.render.skillToken('rpi') : '/rpi', 'sc-mono-on-accent'),
+          k.tx(68, 82, L('build a small quiz app', 'xây một ứng dụng quiz nhỏ'), 'sc-on-accent'),
           k.circle(28, 108, 10, 'sc-fill-accent2'),
           k.skel(48, 100, 220), k.skel(48, 116, 180), k.skel(48, 132, 200),
           k.rect(48, 152, 248, 62, 'sc-chip', 10),
@@ -141,7 +144,7 @@
           k.rect(38, 277, 2, 16, 'sc-fill-accent', 1),
           k.circle(274, 285, 13, 'sc-fill-accent'),
           k.path('M274 291V279M268 285l6-6 6 6', 'sc-tick'),
-          k.text(322, 62, 'Progress', 'sc-title'),
+          k.tx(322, 62, L('Progress', 'Tiến độ'), 'sc-title'),
           k.line(332, 98, 332, 218)
         ];
         rows.forEach(function (label, i) {
@@ -357,8 +360,8 @@
           k.chrome(480, 232, 'task-plan.md'),
           k.text(20, 60, 'Plan', 'sc-title'),
           k.skel(20, 74, 280), k.skel(20, 90, 230),
-          k.text(20, 124, 'Phase checklist', 'sc-label'),
-          k.text(300, 124, 'Decisions', 'sc-label')
+          k.tx(20, 124, L('Phase checklist', 'Danh sách phase'), 'sc-label'),
+          k.tx(300, 124, L('Decisions', 'Quyết định'), 'sc-label')
         ];
         ['P01', 'P02', 'P03'].forEach(function (id, i) {
           var y = 138 + i * 28;

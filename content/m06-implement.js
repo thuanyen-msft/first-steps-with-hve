@@ -60,7 +60,7 @@
         },
         {
           en: 'Permission prompts are part of the lesson: the practice folder is a safe place to allow edits, but every request still deserves a read. Commit only what belongs in the repository; `.copilot-tracking/` stays local.',
-          vi: 'Các lời nhắc xin phép là một phần của bài học: thư mục thực hành là nơi an toàn để cho phép sửa tệp, nhưng mỗi yêu cầu vẫn đáng được đọc. Chỉ commit những gì thuộc về repository; `.copilot-tracking/` ở lại trên máy bạn.'
+          vi: 'Các prompt xin phép là một phần của bài học: thư mục thực hành là nơi an toàn để cho phép sửa tệp, nhưng mỗi yêu cầu vẫn đáng được đọc. Chỉ commit những gì thuộc về repository; `.copilot-tracking/` ở lại trên máy bạn.'
         },
         {
           en: 'The RPI Workflow canvas is optional in this module. Its sample session shows an Implement view that opens straight from **Show the sample session**, but a single-phase run does not open the canvas by itself: learners read their own changes log in the editor.',
@@ -605,8 +605,8 @@
             type: 'callout',
             kind: 'warning',
             text: T(
-              'The canvas shows the made-up sample, not your own run. A single-phase run such as `/rpi phase=implement` does not open the canvas by itself, and the docs do not say that a canvas you open follows it. To read your own changes log, use your editor or ask Copilot in chat.',
-              'Canvas hiển thị phiên mẫu giả lập, không phải lần chạy của bạn. Một lần chạy một phase như `/rpi phase=implement` không tự mở canvas, và tài liệu không nói rằng canvas do bạn mở sẽ theo dõi nó. Để đọc changes log của chính bạn, hãy dùng editor hoặc hỏi Copilot trong chat.'
+              'The canvas shows the made-up sample, not your own run. A single-phase run such as `{{skill:rpi}} phase=implement` does not open the canvas by itself, and the docs do not say that a canvas you open follows it. To read your own changes log, use your editor or ask Copilot in chat.',
+              'Canvas hiển thị phiên mẫu giả lập, không phải lần chạy của bạn. Một lần chạy một phase như `{{skill:rpi}} phase=implement` không tự mở canvas, và tài liệu không nói rằng canvas do bạn mở sẽ theo dõi nó. Để đọc changes log của chính bạn, hãy dùng editor hoặc hỏi Copilot trong chat.'
             )
           },
           {

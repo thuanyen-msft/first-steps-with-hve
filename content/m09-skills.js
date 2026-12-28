@@ -345,7 +345,7 @@
           {
             type: 'steps',
             items: [
-              { en: 'Start a new chat in `hve-quiz` so the review starts from a clean context.', vi: 'Bắt đầu một cuộc chat mới trong `hve-quiz` để lượt review bắt đầu từ ngữ cảnh sạch.' },
+              { en: 'Start a new chat in `hve-quiz` so the review starts from a clean context.', vi: 'Bắt đầu một cuộc chat mới trong `hve-quiz` để lượt review bắt đầu từ ngữ cảnh mới.' },
               { en: 'Paste the prompt below and send it. `scope=.` means the current folder, which is `hve-quiz`.', vi: 'Dán prompt bên dưới và gửi đi. `scope=.` nghĩa là thư mục hiện tại, tức `hve-quiz`.' }
             ]
           },

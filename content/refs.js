@@ -2,7 +2,7 @@
  * Shared references: every HVE command, URL, skill name, and version note lives here once.
  * Values are literal (never localized). Each entry carries a source and a verification date.
  * Shape:
- *   meta   { verified, hve, scope: { en, vi } }
+ *   meta   { verified }                            the footer shows this date
  *   prefix { app, cli, vscode }                    skill invocation templates; {skill} is replaced
  *   skills { name: { source, verified } }          names usable in {{skill:name}}
  *   items  { key: { value | byRoute | byOs, source, verified } }   usable in {{ref:key}} and command blocks
@@ -35,14 +35,7 @@
   function cmd(value, source) { return { value: value, source: source, verified: V }; }
 
   HVE.refs = {
-    meta: {
-      verified: V,
-      hve: 'microsoft/hve-core main (flat plugin catalog)',
-      scope: {
-        en: 'checked against the HVE Core documentation; the client screens were not run end to end',
-        vi: 'đối chiếu với tài liệu HVE Core; các màn hình của client chưa được chạy thử từ đầu đến cuối'
-      }
-    },
+    meta: { verified: V },
 
     // Copilot CLI and the Copilot App type /rpi; VS Code adds the plugin prefix when the All plugin is installed.
     // Source: docs/getting-started/install.md, "Package-Specific Verification Commands". The getting-started
@@ -232,12 +225,12 @@
         verified: V,
         screenshots: true,
         purpose: {
-          en: 'Shows the session that `/rpi phase=full` is working on, one phase at a time, so you can read plans and research, answer decisions, and send your input to the chat.',
-          vi: 'Hiển thị phiên mà `/rpi phase=full` đang làm, từng phase một, để bạn đọc kế hoạch và nghiên cứu, trả lời các quyết định và gửi ý kiến của mình vào chat.'
+          en: 'Shows the session that `{{skill:rpi}} phase=full` is working on, one phase at a time, so you can read plans and research, answer decisions, and send your input to the chat.',
+          vi: 'Hiển thị phiên mà `{{skill:rpi}} phase=full` đang làm, từng phase một, để bạn đọc kế hoạch và nghiên cứu, trả lời các quyết định và gửi ý kiến của mình vào chat.'
         },
         opens: {
-          en: '`/rpi phase=full` opens it once per conversation when your client offers canvases. You can also ask Copilot to open the RPI Workflow canvas, or open it from your client\'s canvas list.',
-          vi: '`/rpi phase=full` mở canvas một lần cho mỗi cuộc hội thoại khi client hỗ trợ canvas. Bạn cũng có thể nhờ Copilot mở canvas RPI Workflow, hoặc mở từ danh sách canvas của client.'
+          en: '`{{skill:rpi}} phase=full` opens it once per conversation when your client offers canvases. You can also ask Copilot to open the RPI Workflow canvas, or open it from your client\'s canvas list.',
+          vi: '`{{skill:rpi}} phase=full` mở canvas một lần cho mỗi cuộc hội thoại khi client hỗ trợ canvas. Bạn cũng có thể nhờ Copilot mở canvas RPI Workflow, hoặc mở từ danh sách canvas của client.'
         },
         views: [
           { key: '1', label: { en: 'Plan', vi: 'Plan' } },
@@ -265,8 +258,8 @@
         ],
         notConfirmed: [
           {
-            en: 'The RPI skill loads its canvas instructions only for multi-phase runs (`phase=full` or a resumed session), so a single-phase run such as `/rpi phase=plan` does not open the canvas by itself. Whether a canvas you open yourself follows such a run is not stated in the docs.',
-            vi: 'Skill RPI chỉ nạp hướng dẫn về canvas cho các lần chạy nhiều phase (`phase=full` hoặc phiên được tiếp tục), nên một lần chạy một phase như `/rpi phase=plan` không tự mở canvas. Tài liệu không nói liệu canvas do bạn tự mở có theo dõi lần chạy như vậy hay không.'
+            en: 'The RPI skill loads its canvas instructions only for multi-phase runs (`phase=full` or a resumed session), so a single-phase run such as `{{skill:rpi}} phase=plan` does not open the canvas by itself. Whether a canvas you open yourself follows such a run is not stated in the docs.',
+            vi: 'Skill RPI chỉ nạp hướng dẫn về canvas cho các lần chạy nhiều phase (`phase=full` hoặc phiên được tiếp tục), nên một lần chạy một phase như `{{skill:rpi}} phase=plan` không tự mở canvas. Tài liệu không nói liệu canvas do bạn tự mở có theo dõi lần chạy như vậy hay không.'
           }
         ],
         notConfirmedSource: RPI_SKILL,
@@ -281,8 +274,8 @@
             vi: 'Đã mở trong ứng dụng Copilot và đọc trên màn hình cùng phiên mẫu ở mọi giai đoạn: trang Not connected (Other sessions with RPI work, Ask the agent, Copy request, Show the sample session); thanh phase với phím 1 đến 5; các màn hình Plan, Implement, Review, Follow-up và Research (phần tóm tắt, thẻ quyết định với Answer, Override và Question this decision, các làn của Task board là Backlog, In progress và Done, Expected và Observed, Ranked follow-ups với Select as next loop và Skip, sơ đồ thay đổi); bảng điều hướng bên phải (Workflow preferences, Needs your input, Recorded decisions, Your feedback, Add input); và hộp thoại Review and send (Send now, Queue, Discard all).'
           },
           notChecked: {
-            en: 'The CLI and VS Code clients were not run, and a real `/rpi phase=full` run was not followed end to end.',
-            vi: 'Client CLI và VS Code chưa được chạy, và một lần chạy `/rpi phase=full` thật chưa được theo dõi từ đầu đến cuối.'
+            en: 'The CLI and VS Code clients were not run, and a real `{{skill:rpi}} phase=full` run was not followed end to end.',
+            vi: 'Client CLI và VS Code chưa được chạy, và một lần chạy `{{skill:rpi}} phase=full` thật chưa được theo dõi từ đầu đến cuối.'
           }
         }
       },
@@ -298,8 +291,8 @@
           vi: 'Hiển thị một lần code review bên cạnh chat: điều gì đã thay đổi và vì sao, các phần thay đổi liên kết với nhau thế nào, mỗi reviewer đã bao phủ những gì, các phát hiện và phần thảo luận của pull request.'
         },
         opens: {
-          en: '`/code-review` opens it on the active review when your client offers canvases. To return to an earlier review, ask `/code-review` to reopen it from that review\'s `review-state.json`. The canvas is optional: without it, `/code-review` runs in chat with the same snapshot, evidence, and dispositions.',
-          vi: '`/code-review` mở canvas trên lần review đang hoạt động khi client hỗ trợ canvas. Để quay lại một lần review trước, hãy nhờ `/code-review` mở lại từ tệp `review-state.json` của lần review đó. Canvas là tùy chọn: khi không có canvas, `/code-review` vẫn chạy trong chat với cùng snapshot, bằng chứng và cách xử lý từng phát hiện.'
+          en: '`{{skill:code-review}}` opens it on the active review when your client offers canvases. To return to an earlier review, ask `{{skill:code-review}}` to reopen it from that review\'s `review-state.json`. The canvas is optional: without it, `{{skill:code-review}}` runs in chat with the same snapshot, evidence, and dispositions.',
+          vi: '`{{skill:code-review}}` mở canvas trên lần review đang hoạt động khi client hỗ trợ canvas. Để quay lại một lần review trước, hãy nhờ `{{skill:code-review}}` mở lại từ tệp `review-state.json` của lần review đó. Canvas là tùy chọn: khi không có canvas, `{{skill:code-review}}` vẫn chạy trong chat với cùng snapshot, bằng chứng và cách xử lý từng phát hiện.'
         },
         views: [
           { key: '1', label: { en: 'Capture', vi: 'Capture' } },
@@ -309,7 +302,7 @@
         actions: [
           { en: 'Ask for **Explain**, **Investigate**, **Dispute**, or **Draft a comment** on a finding, area, reason, file, or comment.', vi: 'Yêu cầu **Explain**, **Investigate**, **Dispute** hoặc **Draft a comment** cho một phát hiện, khu vực, lý do, tệp hoặc bình luận.' },
           { en: 'Add a non-functional review for one area (`+ security`, `+ privacy`, and so on). They stay off until you ask.', vi: 'Thêm review phi chức năng cho một khu vực (`+ security`, `+ privacy`, v.v.). Chúng tắt cho đến khi bạn yêu cầu.' },
-          { en: 'Choose **Review and send** to hand your queued feedback to `/code-review`.', vi: 'Chọn **Review and send** để chuyển phản hồi đang chờ của bạn cho `/code-review`.' }
+          { en: 'Choose **Review and send** to hand your queued feedback to `{{skill:code-review}}`.', vi: 'Chọn **Review and send** để chuyển phản hồi đang chờ của bạn cho `{{skill:code-review}}`.' }
         ],
         neverDoes: [
           {

@@ -302,8 +302,8 @@
             kind: 'note',
             title: { en: 'Your result can differ from this lab', vi: 'Kết quả của bạn có thể khác với bài lab' },
             text: {
-              en: 'Older tags can differ from the main catalog used here. The Stable and Prerelease catalogs currently carry older plugin catalogs; Prerelease lists `hve-core-all` instead of `hve-core`. The published `v4.0.0` VS Code extension (VSIX) still uses older skill names and `/hve-core-installer` instead of `/hve-setup`. A plugin installed from source has no release attestation.',
-              vi: 'Các tag cũ có thể khác với catalog `main` được dùng ở đây. Catalog Stable và Prerelease hiện vẫn là catalog plugin cũ; Prerelease liệt kê `hve-core-all` thay vì `hve-core`. Extension VS Code (VSIX) `v4.0.0` đã phát hành vẫn dùng tên skill cũ và `/hve-core-installer` thay cho `/hve-setup`. Plugin cài từ source không có chứng thực bản phát hành (release attestation).'
+              en: 'Older tags can differ from the main catalog used here. The Stable and Prerelease catalogs currently carry older plugin catalogs; Prerelease lists `hve-core-all` instead of `hve-core`. The published `v4.0.0` VS Code extension (VSIX) still uses older skill names and `/hve-core-installer` instead of `{{skill:hve-setup}}`. A plugin installed from source has no release attestation.',
+              vi: 'Các tag cũ có thể khác với catalog `main` được dùng ở đây. Catalog Stable và Prerelease hiện vẫn là catalog plugin cũ; Prerelease liệt kê `hve-core-all` thay vì `hve-core`. Extension VS Code (VSIX) `v4.0.0` đã phát hành vẫn dùng tên skill cũ và `/hve-core-installer` thay cho `{{skill:hve-setup}}`. Plugin cài từ source không có chứng thực bản phát hành (release attestation).'
             }
           },
           {
@@ -624,17 +624,17 @@
                 )
               ],
               [
-                T('`/rpi phase=full` did not open the RPI Workflow canvas', '`/rpi phase=full` không mở canvas RPI Workflow'),
+                T('`{{skill:rpi}} phase=full` did not open the RPI Workflow canvas', '`{{skill:rpi}} phase=full` không mở canvas RPI Workflow'),
                 T(
                   'Ask Copilot to open the RPI Workflow canvas (`hve-core-rpi-workflow`). If it never opens by itself, update the `hve-core` or `hve-base` plugin. The run itself carries on in chat.',
                   'Hãy nhờ Copilot mở canvas RPI Workflow (`hve-core-rpi-workflow`). Nếu nó không bao giờ tự mở, hãy cập nhật plugin `hve-core` hoặc `hve-base`. Bản thân lượt chạy vẫn tiếp tục trong chat.'
                 )
               ],
               [
-                T('`/code-review` did not open the Code Review canvas', '`/code-review` không mở canvas Code Review'),
+                T('`{{skill:code-review}}` did not open the Code Review canvas', '`{{skill:code-review}}` không mở canvas Code Review'),
                 T(
-                  '`/code-review` opens the canvas only when the host offers canvases, so check the row above first. To return to an earlier review, ask `/code-review` to reopen the canvas by pointing at that review\'s `review-state.json`. Without a canvas the review runs in chat with the same evidence.',
-                  '`/code-review` chỉ mở canvas khi môi trường hỗ trợ canvas, nên hãy xem dòng phía trên trước. Để quay lại một lượt review trước, hãy nhờ `/code-review` mở lại canvas bằng cách trỏ tới `review-state.json` của lượt đó. Không có canvas thì review chạy trong chat với cùng bằng chứng.'
+                  '`{{skill:code-review}}` opens the canvas only when the host offers canvases, so check the row above first. To return to an earlier review, ask `{{skill:code-review}}` to reopen the canvas by pointing at that review\'s `review-state.json`. Without a canvas the review runs in chat with the same evidence.',
+                  '`{{skill:code-review}}` chỉ mở canvas khi môi trường hỗ trợ canvas, nên hãy xem dòng phía trên trước. Để quay lại một lượt review trước, hãy nhờ `{{skill:code-review}}` mở lại canvas bằng cách trỏ tới `review-state.json` của lượt đó. Không có canvas thì review chạy trong chat với cùng bằng chứng.'
                 )
               ],
               [

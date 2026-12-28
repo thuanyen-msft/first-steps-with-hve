@@ -84,6 +84,14 @@
     });
   }
 
+  /* Text without inline markup, for attributes and labels that cannot hold elements. */
+  function plain(text) {
+    return resolveTokens(text)
+      .replace(/\*\*([^*]+)\*\*/g, '$1')
+      .replace(/`([^`]+)`/g, '$1')
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+  }
+
   var INLINE = /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\((?:https:\/\/[^)\s]+|#[A-Za-z0-9_-]+)\))/g;
 
   function inline(text) {
@@ -163,21 +171,30 @@
     }
   }
 
-  function copyButton(getText, getSource) {
+  /* getName returns what the button copies ("prompt: Title, English"), so a screen reader hears more than "Copy". */
+  function copyButton(getText, getSource, getName) {
     var btn = el('button', { type: 'button', class: 'btn btn-small btn-copy' }, [
       el('span', { class: 'btn-label' }, ui('copy'))
     ]);
+    btn.refreshName = function () {
+      if (getName) btn.setAttribute('aria-label', ui('copy') + ' ' + getName());
+    };
+    btn.refreshName();
     btn.addEventListener('click', function () { copyText(getText(), btn, getSource()); });
     return btn;
   }
 
+  function copyName(kind, label, variant) {
+    return kind + (label ? ': ' + plain(t(label)) : '') + (variant ? ', ' + variant : '');
+  }
+
   /* Tabs ------------------------------------------------------------------ */
 
-  function tabs(label, items, selected) {
+  function tabs(label, items, selected, onSelect) {
     var list = el('div', { class: 'tabs', role: 'tablist', 'aria-label': label });
     var buttons = {};
     var current = selected;
-    function select(key, focus) {
+    function select(key, focus, quiet) {
       current = key;
       items.forEach(function (it) {
         var on = it.key === key;
@@ -186,6 +203,7 @@
         it.panel.hidden = !on;
       });
       if (focus) buttons[key].focus();
+      if (onSelect && !quiet) onSelect(key);
     }
     items.forEach(function (it, i) {
       var tabId = uid('tab');
@@ -209,7 +227,7 @@
       buttons[it.key] = b;
       list.appendChild(b);
     });
-    select(selected, false);
+    select(selected, false, true);
     return { list: list, get: function () { return current; } };
   }
 
@@ -263,12 +281,16 @@
       en: el('pre', { class: 'code prompt-text', tabindex: '0', lang: 'en' }, resolveTokens(b.text.en)),
       vi: el('pre', { class: 'code prompt-text', tabindex: '0', lang: 'vi' }, resolveTokens(b.text.vi))
     };
+    var promptTabs = { en: ui('promptTabEn'), vi: ui('promptTabVi') };
+    var copyBtn;
     var tb = tabs(ui('promptLanguage'), [
-      { key: 'en', label: ui('promptTabEn'), panel: pre.en },
-      { key: 'vi', label: ui('promptTabVi'), panel: pre.vi }
-    ], lang());
+      { key: 'en', label: promptTabs.en, panel: pre.en },
+      { key: 'vi', label: promptTabs.vi, panel: pre.vi }
+    ], lang(), function () { if (copyBtn) copyBtn.refreshName(); });
     head.appendChild(tb.list);
-    head.appendChild(copyButton(function () { return pre[tb.get()].textContent; }, function () { return pre[tb.get()]; }));
+    copyBtn = copyButton(function () { return pre[tb.get()].textContent; }, function () { return pre[tb.get()]; },
+      function () { return copyName(ui('helpKindPrompt').toLowerCase(), b.label, promptTabs[tb.get()]); });
+    head.appendChild(copyBtn);
     card.appendChild(head);
     card.appendChild(pre.en);
     card.appendChild(pre.vi);
@@ -294,15 +316,19 @@
         return { key: k, label: ui(names[k]), panel: pres[k] };
       });
       var def = keys.indexOf(osDefault()) !== -1 ? osDefault() : keys[0];
-      var tb = tabs(ui('osLabel'), items, def);
+      var osBtn;
+      var tb = tabs(ui('osLabel'), items, def, function () { if (osBtn) osBtn.refreshName(); });
       head.appendChild(tb.list);
-      head.appendChild(copyButton(function () { return pres[tb.get()].textContent; }, function () { return pres[tb.get()]; }));
+      osBtn = copyButton(function () { return pres[tb.get()].textContent; }, function () { return pres[tb.get()]; },
+        function () { return copyName(ui('helpKindCommand').toLowerCase(), b.label, ui(names[tb.get()])); });
+      head.appendChild(osBtn);
       card.appendChild(head);
       keys.forEach(function (k) { card.appendChild(pres[k]); });
       return card;
     }
     var pre = el('pre', { class: 'code', tabindex: '0' }, resolveTokens(commandSource(b)));
-    head.appendChild(copyButton(function () { return pre.textContent; }, function () { return pre; }));
+    head.appendChild(copyButton(function () { return pre.textContent; }, function () { return pre; },
+      function () { return copyName(ui('helpKindCommand').toLowerCase(), b.label); }));
     card.appendChild(head);
     card.appendChild(pre);
     return card;
@@ -313,7 +339,8 @@
     var head = el('div', { class: 'card-head' });
     if (b.label) head.appendChild(el('span', { class: 'card-title' }, inline(t(b.label))));
     var pre = el('pre', { class: 'code', tabindex: '0' }, el('code', null, resolveTokens(b.value)));
-    head.appendChild(copyButton(function () { return pre.textContent; }, function () { return pre; }));
+    head.appendChild(copyButton(function () { return pre.textContent; }, function () { return pre; },
+      function () { return copyName(ui('kindCode'), b.label); }));
     card.appendChild(head);
     card.appendChild(pre);
     return card;
@@ -375,7 +402,7 @@
   }
 
   function renderTable(b) {
-    var labels = (b.head || []).map(function (c) { return t(c); });
+    var labels = (b.head || []).map(function (c) { return plain(t(c)); });
     var thead = el('thead', { role: 'rowgroup' }, el('tr', { role: 'row' }, (b.head || []).map(function (c) {
       return el('th', { scope: 'col', role: 'columnheader' }, inline(t(c)));
     })));
@@ -714,7 +741,7 @@
 
   HVE.render = {
     t: t, ui: ui, fmt: fmt, el: el, append: append, inline: inline, resolveTokens: resolveTokens,
-    announce: announce, copyText: copyText, copyButton: copyButton, tabs: tabs, svgHelper: svgHelper,
+    announce: announce, copyText: copyText, copyButton: copyButton, tabs: tabs, svgHelper: svgHelper, plain: plain,
     renderBlock: renderBlock, renderStep: renderStep, renderModule: renderModule,
     visibleSteps: visibleSteps, flatSteps: flatSteps, groupLabel: groupLabel, uid: uid,
     osDefault: osDefault, commandSource: commandSource, refValue: refValue, findStep: findStep, skillToken: skillToken
