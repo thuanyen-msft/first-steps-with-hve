@@ -14,6 +14,10 @@
   var spyItems = [];
   var drawerOpen = false;
   var drawerOpener = null;
+  var navOpen = {};
+  var navPinned = {};
+  var spyModule = null;
+  var BACKGROUND = ['#site-header', '#main', '.site-footer'];
   var last = { lang: null, route: null, theme: null };
   var rafPending = false;
   var mobileQuery = null;
@@ -230,7 +234,7 @@
       art.appendChild(svg);
     }
     var start = R.el('a', { class: 'btn btn-primary btn-large', href: '#' + firstStepId(), id: 'btn-start' }, R.ui('startLab'));
-    var cont = R.el('button', { type: 'button', class: 'btn btn-secondary btn-large', id: 'btn-continue' }, R.ui('continueLab'));
+    var cont = R.el('button', { type: 'button', class: 'btn btn-primary btn-large', id: 'btn-continue', hidden: true }, R.ui('continueLab'));
     cont.addEventListener('click', goContinue);
 
     return R.el('section', { class: 'hero', id: 'top' }, [
@@ -238,7 +242,8 @@
         R.el('p', { class: 'eyebrow' }, R.ui('heroEyebrow')),
         R.el('h1', null, R.ui('heroTitle')),
         R.el('p', { class: 'lead' }, R.ui('heroLead')),
-        R.el('div', { class: 'hero-actions' }, [start, cont])
+        R.el('div', { class: 'hero-actions' }, [cont, start]),
+        R.el('p', { class: 'hero-status', 'data-hero-status': '' })
       ]),
       art
     ]);
@@ -246,11 +251,11 @@
 
   function buildRoutes() {
     var s = state();
-    var grid = R.el('div', { class: 'route-grid' });
+    var grid = R.el('div', { class: 'route-seg', role: 'group', 'aria-labelledby': 'routes-title' });
     HVE.store.routes.forEach(function (r) {
       var keys = ROUTE_KEYS[r];
       var card = R.el('button', {
-        type: 'button', class: 'route-card', id: 'card-route-' + r, 'data-route': r,
+        type: 'button', class: 'route-opt', id: 'card-route-' + r, 'data-route': r,
         'aria-pressed': r === s.route ? 'true' : 'false'
       }, [
         R.el('span', { class: 'route-name' }, R.ui(keys.name)),
@@ -260,9 +265,11 @@
       card.addEventListener('click', function () { HVE.store.setRoute(r); });
       grid.appendChild(card);
     });
-    return R.el('section', { class: 'routes', 'aria-labelledby': 'routes-title' }, [
-      R.el('h2', { id: 'routes-title' }, R.ui('chooseRoute')),
-      R.el('p', { class: 'muted' }, R.ui('chooseRouteHelp')),
+    return R.el('section', { class: 'routes' }, [
+      R.el('div', { class: 'routes-head' }, [
+        R.el('h2', { id: 'routes-title' }, R.ui('chooseRoute')),
+        R.el('p', { class: 'muted' }, R.ui('chooseRouteHelp'))
+      ]),
       grid
     ]);
   }
@@ -288,12 +295,39 @@
 
   /* Navigation ------------------------------------------------------------ */
 
+  function buildNavPrefs() {
+    var s = state();
+    return R.el('div', { class: 'nav-prefs', role: 'group', 'aria-label': R.ui('navSettings') }, [
+      segment(R.ui('route'), HVE.store.routes.map(function (r) {
+        return { key: r, label: R.ui(ROUTE_KEYS[r].short) };
+      }), s.route, function (r) { HVE.store.setRoute(r); }, 'nav-route-'),
+      segment(R.ui('language'), HVE.store.langs.map(function (l) {
+        return { key: l, label: l.toUpperCase() };
+      }), s.lang, function (l) { HVE.store.setLang(l); }, 'nav-lang-')
+    ]);
+  }
+
+  function setModuleOpen(modId, open) {
+    navOpen[modId] = open;
+    var btn = $('[data-nav-toggle="' + modId + '"]');
+    var list = doc.getElementById('nav-list-' + modId);
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (list) list.hidden = !open;
+  }
+
+  function toggleModule(modId) {
+    var open = !navOpen[modId];
+    setModuleOpen(modId, open);
+    navPinned[modId] = open;
+  }
+
   function buildNav() {
     var s = state();
     var nav = R.el('nav', { class: 'side-nav', id: 'side-nav', 'aria-label': R.ui('navLabel') });
     var closeBtn = R.el('button', { type: 'button', class: 'icon-btn nav-close', 'aria-label': R.ui('closeMenu') }, [R.el('span', { 'aria-hidden': 'true' }, '×')]);
     closeBtn.addEventListener('click', function () { closeDrawer(true); });
     nav.appendChild(closeBtn);
+    nav.appendChild(buildNavPrefs());
 
     var lastGroup = null;
     modules().forEach(function (mod, i) {
@@ -304,11 +338,24 @@
         nav.appendChild(R.el('p', { class: 'nav-group' }, group));
         lastGroup = group;
       }
+      var title = plain(R.t(mod.title));
+      var listId = 'nav-list-' + mod.id;
+      var open = !!navOpen[mod.id];
+      var toggle = R.el('button', {
+        type: 'button', class: 'nav-toggle', 'data-nav-toggle': mod.id, 'aria-controls': listId,
+        'aria-expanded': open ? 'true' : 'false', 'aria-label': R.ui('navToggle', { title: title })
+      }, R.el('span', { class: 'nav-chev', 'aria-hidden': 'true' }));
+      toggle.addEventListener('click', function () { toggleModule(mod.id); });
       var link = R.el('a', { class: 'nav-module', href: '#' + mod.id, 'data-nav-module': mod.id }, [
         R.el('span', { class: 'nav-num' }, 'M' + i),
-        R.el('span', null, plain(R.t(mod.title)))
+        R.el('span', { class: 'nav-title' }, title)
       ]);
-      var list = R.el('ul', { class: 'nav-steps' });
+      var count = R.el('span', { class: 'nav-count', 'data-nav-count': mod.id, 'data-state': 'todo' }, [
+        R.el('span', { class: 'ring', 'aria-hidden': 'true' }),
+        R.el('span', { class: 'nav-count-text', 'aria-hidden': 'true' }),
+        R.el('span', { class: 'sr-only nav-count-sr' })
+      ]);
+      var list = R.el('ul', { class: 'nav-steps', id: listId, hidden: !open });
       steps.forEach(function (step) {
         var optional = mod.optional || step.optional;
         list.appendChild(R.el('li', null, R.el('a', { class: 'nav-step', href: '#' + step.id, 'data-nav-step': step.id }, [
@@ -318,8 +365,10 @@
           R.el('span', { class: 'sr-only nav-status' })
         ])));
       });
-      nav.appendChild(link);
-      nav.appendChild(list);
+      nav.appendChild(R.el('div', { class: 'nav-mod', 'data-nav-mod': mod.id }, [
+        R.el('div', { class: 'nav-mod-head' }, [toggle, link, count]),
+        list
+      ]));
     });
     nav.addEventListener('click', function (e) {
       if (e.target.closest && e.target.closest('a') && isMobile()) closeDrawer(false);
@@ -347,7 +396,6 @@
     if (HVE.store.isFacilitator()) main.appendChild(R.el('p', { class: 'facilitator-banner', role: 'note' }, R.ui('facilitatorBanner')));
     main.appendChild(buildHero());
     main.appendChild(buildRoutes());
-    main.appendChild(buildProgress());
     var flat = R.flatSteps(modules(), state().route);
     var holder = R.el('div', { class: 'modules' });
     modules().forEach(function (mod, i) {
@@ -356,6 +404,7 @@
     });
     main.appendChild(holder);
     main.appendChild(buildComplete());
+    main.appendChild(buildProgress());
     return main;
   }
 
@@ -417,6 +466,25 @@
       $('.nav-status', a).textContent = status === 'done' ? R.ui('doneBadge') : status === 'skipped' ? R.ui('skippedBadge') : '';
     });
 
+    $$('[data-nav-count]').forEach(function (c) {
+      var mod = modules()[modIndexById[c.getAttribute('data-nav-count')]];
+      var count = P.moduleProgress(mod, route);
+      var finished = count.done + count.skipped;
+      var text = $('.nav-count-text', c);
+      var sr = $('.nav-count-sr', c);
+      if (!count.total) {
+        c.setAttribute('data-state', 'optional');
+        text.textContent = R.ui('optionalBadge');
+        sr.textContent = R.ui('optionalBadge');
+        return;
+      }
+      var pct = Math.round((finished / count.total) * 100);
+      $('.ring', c).style.setProperty('--p', String(pct));
+      c.setAttribute('data-state', finished >= count.total ? 'done' : finished ? 'part' : 'todo');
+      text.textContent = finished + '/' + count.total + (count.skipped ? ' · ' + R.ui('navSkippedHint', { n: count.skipped }) : '');
+      sr.textContent = R.ui('progressText', { done: count.done, total: count.total, skipped: count.skipped });
+    });
+
     $$('.module').forEach(function (secEl) {
       var mod = modules()[modIndexById[secEl.getAttribute('data-module-id')]];
       var count = P.moduleProgress(mod, route);
@@ -447,8 +515,16 @@
       if (cardEl) cardEl.textContent = R.ui('routeCount', { done: count.done + count.skipped, total: count.total });
     });
 
+    var started = o.all.done + o.all.skipped > 0;
     var cont = $('#btn-continue');
-    if (cont) cont.hidden = !P.firstOpenStep(modules(), route) && !o.all.complete;
+    if (cont) cont.hidden = !(started && (P.firstOpenStep(modules(), route) || o.all.complete));
+    var startBtn = $('#btn-start');
+    if (startBtn) {
+      startBtn.textContent = R.ui(started ? 'goFirstStep' : 'startLab');
+      startBtn.className = 'btn btn-large ' + (started ? 'btn-secondary' : 'btn-primary');
+    }
+    var heroStatus = $('[data-hero-status]');
+    if (heroStatus) heroStatus.textContent = summary;
 
     updateComplete(o);
   }
@@ -533,17 +609,30 @@
     var atBottom = root.innerHeight + root.scrollY >= doc.documentElement.scrollHeight - 2;
     if (atBottom && root.scrollY > 0) current = spyItems[spyItems.length - 1];
     $$('[aria-current="location"]').forEach(function (a) { a.removeAttribute('aria-current'); });
+    $$('.nav-mod[data-current]').forEach(function (m) { m.removeAttribute('data-current'); });
     if (!current) return;
+    var entry = stepIndex[current.getAttribute('data-step-id')];
+    if (entry) {
+      if (entry.mod.id !== spyModule) {
+        if (spyModule && !navPinned[spyModule]) setModuleOpen(spyModule, false);
+        spyModule = entry.mod.id;
+        setModuleOpen(spyModule, true);
+      }
+      var curMod = $('[data-nav-mod="' + spyModule + '"]');
+      if (curMod) curMod.setAttribute('data-current', 'true');
+    }
     var link = $('[data-nav-step="' + current.getAttribute('data-step-id') + '"]');
     if (link) {
       link.setAttribute('aria-current', 'location');
-      var nav = $('#side-nav');
-      if (nav && !isMobile() && link.scrollIntoView) {
-        var nr = nav.getBoundingClientRect();
-        var lr = link.getBoundingClientRect();
-        if (lr.top < nr.top + 40 || lr.bottom > nr.bottom - 40) nav.scrollTop += lr.top - nr.top - nr.height / 3;
-      }
+      if (!isMobile()) keepNavVisible($('#side-nav'), link);
     }
+  }
+
+  function keepNavVisible(nav, link) {
+    if (!nav || !link || link.offsetParent === null) return;
+    var nr = nav.getBoundingClientRect();
+    var lr = link.getBoundingClientRect();
+    if (lr.top < nr.top + 40 || lr.bottom > nr.bottom - 40) nav.scrollTop += lr.top - nr.top - nr.height / 3;
   }
 
   function onScroll() {
@@ -582,6 +671,15 @@
 
   function isMobile() { return !!(mobileQuery && mobileQuery.matches); }
 
+  function setBackgroundInert(on) {
+    BACKGROUND.forEach(function (sel) {
+      var n = $(sel);
+      if (!n) return;
+      if (on) n.setAttribute('inert', '');
+      else n.removeAttribute('inert');
+    });
+  }
+
   function syncNavMode() {
     var nav = $('#side-nav');
     var menu = $('#btn-menu');
@@ -590,6 +688,7 @@
     else nav.removeAttribute('inert');
     if (!isMobile()) {
       drawerOpen = false;
+      setBackgroundInert(false);
       nav.classList.remove('is-open');
       nav.removeAttribute('role');
       nav.removeAttribute('aria-modal');
@@ -605,7 +704,7 @@
     });
   }
 
-  function openDrawer(opener) {
+  function openDrawer(opener, keepFocus) {
     var nav = $('#side-nav');
     if (!nav) return;
     drawerOpen = true;
@@ -614,8 +713,11 @@
     nav.classList.add('is-open');
     nav.setAttribute('role', 'dialog');
     nav.setAttribute('aria-modal', 'true');
+    setBackgroundInert(true);
     $('#backdrop').hidden = false;
     $('#btn-menu').setAttribute('aria-expanded', 'true');
+    keepNavVisible(nav, $('[aria-current="location"]', nav));
+    if (keepFocus) return;
     var f = focusables(nav);
     if (f.length) f[0].focus();
   }
@@ -624,6 +726,7 @@
     var nav = $('#side-nav');
     if (!nav || !drawerOpen) return;
     drawerOpen = false;
+    setBackgroundInert(false);
     nav.classList.remove('is-open');
     nav.removeAttribute('role');
     nav.removeAttribute('aria-modal');
@@ -667,6 +770,7 @@
     var app = $('#app');
     var focusId = doc.activeElement && doc.activeElement.id ? doc.activeElement.id : null;
     var appearanceWasOpen = !!($('#appearance-menu') && !$('#appearance-menu').hidden);
+    var drawerWasOpen = drawerOpen && isMobile();
     var anchor = currentAnchor();
     var scrollY = root.pageYOffset;
 
@@ -686,6 +790,7 @@
     last.route = s.route;
     applyTheme();
     syncNavMode();
+    if (drawerWasOpen) openDrawer($('#btn-menu'), true);
     collectSpy();
     refresh();
 
