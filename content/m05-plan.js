@@ -168,8 +168,8 @@
                 vi: 'Tìm **Phase Checklist** và đếm số phase (`P01`, `P02`, v.v.).'
               },
               {
-                en: 'Find the change map, a Mermaid diagram, and see which files it shows. If your viewer does not render Mermaid, read it as text.',
-                vi: 'Tìm change map, một sơ đồ Mermaid, và xem nó cho thấy những tệp nào. Nếu trình xem của bạn không hiển thị Mermaid, hãy đọc nó dưới dạng văn bản.'
+                en: 'Find the change map, a diagram of the files the plan touches. If your plan has none, or your viewer does not render Mermaid, read the file names in the phase tasks instead.',
+                vi: 'Tìm change map, một sơ đồ các tệp mà kế hoạch đụng tới. Nếu kế hoạch của bạn không có sơ đồ này, hoặc trình xem của bạn không hiển thị Mermaid, hãy đọc tên các tệp trong các task của phase.'
               }
             ]
           },
@@ -207,8 +207,8 @@
             id: 'plan-read-summary-files',
             kind: 'requirement',
             label: {
-              en: 'I looked at the change map and can say which files the plan will create.',
-              vi: 'Tôi đã xem change map và nói được kế hoạch sẽ tạo những tệp nào.'
+              en: 'I looked at the change map, or the file names in the tasks, and can say which files the plan will create.',
+              vi: 'Tôi đã xem change map, hoặc tên các tệp trong các task, và nói được kế hoạch sẽ tạo những tệp nào.'
             }
           }
         ]
@@ -411,8 +411,8 @@
                 vi: 'Đọc các phát hiện. Mỗi phát hiện có một mã như `PC-001`.'
               },
               {
-                en: 'For each finding, decide whether to act on it. If you accept one, ask Copilot to update the plan.',
-                vi: 'Với mỗi phát hiện, quyết định xem có xử lý hay không. Nếu bạn chấp nhận một phát hiện, hãy nhờ Copilot cập nhật kế hoạch.'
+                en: 'For each finding, decide whether to act on it. Critique only reports: it never edits the plan. If you accept a finding, run `{{skill:rpi}} phase=plan` again and name the finding ID, so the plan is revised.',
+                vi: 'Với mỗi phát hiện, quyết định xem có xử lý hay không. Critique chỉ báo cáo: nó không bao giờ sửa kế hoạch. Nếu bạn chấp nhận một phát hiện, hãy chạy lại `{{skill:rpi}} phase=plan` và nêu mã của phát hiện đó để kế hoạch được chỉnh sửa.'
               }
             ]
           },
@@ -506,8 +506,8 @@
             type: 'steps',
             items: [
               {
-                en: 'Look back at the plan. If something still bothers you, ask Copilot to change it first.',
-                vi: 'Nhìn lại kế hoạch. Nếu còn điều gì khiến bạn băn khoăn, hãy nhờ Copilot sửa trước.'
+                en: 'Look back at the plan. If something still bothers you, ask Copilot to change it first. Also check the plan\'s readiness note near the end: if it says the plan is not ready, or if a critique has flagged a blocking concern, resolve that before you approve.',
+                vi: 'Nhìn lại kế hoạch. Nếu còn điều gì khiến bạn băn khoăn, hãy nhờ Copilot sửa trước. Hãy xem cả ghi chú về mức độ sẵn sàng của kế hoạch ở gần cuối: nếu nó nói kế hoạch chưa sẵn sàng, hoặc một critique đã nêu một vấn đề chặn, hãy xử lý trước khi phê duyệt.'
               },
               {
                 en: 'Write one short message in the chat that says what you approve.',

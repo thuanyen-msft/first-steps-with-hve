@@ -36,6 +36,9 @@
     },
 
     // Copilot CLI and the Copilot App type /rpi; VS Code adds the plugin prefix when the All plugin is installed.
+    // Source: docs/getting-started/install.md, "Package-Specific Verification Commands". The getting-started
+    // README and first-workflow.md word the App path as "choose the rpi skill", and the App was not run
+    // here, so M3 carries a fallback callout for the App.
     prefix: {
       app: '/{skill}',
       cli: '/{skill}',

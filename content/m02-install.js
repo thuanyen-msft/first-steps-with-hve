@@ -192,8 +192,8 @@
           {
             type: 'text',
             text: T(
-              'Run these in your terminal (not inside the `copilot` chat), one at a time.',
-              'Chạy các lệnh này trong terminal của bạn (không phải bên trong chat của `copilot`), từng lệnh một.'
+              'Run these in a terminal, one at a time. If you are still inside the `copilot` chat from the previous module, open a second terminal window instead: do not type them into the chat.',
+              'Chạy các lệnh này trong một terminal, từng lệnh một. Nếu bạn vẫn đang ở trong chat của `copilot` từ module trước, hãy mở một cửa sổ terminal thứ hai: đừng gõ chúng vào chat.'
             )
           },
           { type: 'command', label: T('1. Add the HVE Core marketplace', '1. Thêm marketplace HVE Core'), ref: 'cliMarketAdd' },
@@ -360,7 +360,11 @@
               ],
               [
                 T('Skills appear twice', 'Skill xuất hiện hai lần'),
-                T('Keep one install route. Do not combine All with focused plugins, or the plugin with the VS Code extension.', 'Chỉ giữ một cách cài. Không kết hợp All với plugin riêng lẻ, hoặc plugin với extension VS Code.')
+                T('Keep one install route. VS Code also finds plugins installed through the Copilot CLI, so do not install the same plugin on both routes. Do not combine All with focused plugins, or the plugin with the VS Code extension.', 'Chỉ giữ một cách cài. VS Code cũng tìm thấy các plugin được cài qua Copilot CLI, nên đừng cài cùng một plugin trên cả hai route. Không kết hợp All với plugin riêng lẻ, hoặc plugin với extension VS Code.')
+              ],
+              [
+                T('VS Code shows no plugin after installing', 'VS Code không hiện plugin sau khi cài'),
+                T('Check that the setting `chat.plugins.enabled` is on, and that you opened a folder or workspace, not a single file. Then run `Developer: Reload Window`.', 'Kiểm tra cài đặt `chat.plugins.enabled` đã bật, và bạn đã mở một thư mục hoặc workspace, không phải một tệp lẻ. Sau đó chạy `Developer: Reload Window`.')
               ],
               [
                 T('Plugin installed but not loading', 'Đã cài plugin nhưng không nạp'),
@@ -398,15 +402,15 @@
             type: 'callout',
             kind: 'warning',
             text: T(
-              '`hve-setup` can also install and configure things. If it proposes a change, read the approval prompt and decline anything you did not ask for.',
-              '`hve-setup` cũng có thể cài đặt và cấu hình. Nếu nó đề xuất một thay đổi, hãy đọc yêu cầu phê duyệt và từ chối bất cứ thứ gì bạn không yêu cầu.'
+              '`hve-setup` can also install and configure things, so it starts with a consent question and may ask which install route you use. Say you only want to validate, read each approval prompt, and decline anything you did not ask for. If it does not work on your client, skip this optional step.',
+              '`hve-setup` cũng có thể cài đặt và cấu hình, nên nó bắt đầu bằng một câu hỏi xin đồng ý và có thể hỏi bạn dùng cách cài nào. Hãy nói rằng bạn chỉ muốn kiểm tra, đọc từng yêu cầu phê duyệt và từ chối bất cứ thứ gì bạn không yêu cầu. Nếu nó không chạy được trên client của bạn, hãy bỏ qua bước tùy chọn này.'
             )
           },
           {
             type: 'check',
             id: 'install-hve-setup-report',
             kind: 'verify',
-            label: T('The skill reported on my installation without changing anything.', 'Skill đã báo cáo về việc cài đặt của tôi mà không thay đổi gì.')
+            label: T('The skill reported on my installation, and I allowed no change.', 'Skill đã báo cáo về việc cài đặt của tôi, và tôi không cho phép thay đổi nào.')
           }
         ]
       }

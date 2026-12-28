@@ -11,8 +11,8 @@
   });
 
   var implementPrompt = {
-    en: '{{skill:rpi}} phase=implement Implement the approved plan for ' + Q.name + '. Look in .copilot-tracking/plans/ and use the plan for ' + Q.name + '. Work through the plan in order, tick its checkboxes as tasks finish, and write the changes log. Stay inside the plan: if something is out of scope, record it as a follow-up item instead of doing it. At the end, list anything you could not check yourself.',
-    vi: '{{skill:rpi}} phase=implement Triển khai kế hoạch đã duyệt cho ' + Q.name + '. Hãy tìm trong .copilot-tracking/plans/ và dùng kế hoạch của ' + Q.name + '. Làm theo kế hoạch lần lượt từng phần, tích vào các ô checkbox khi xong từng tác vụ và ghi changes log. Chỉ làm trong phạm vi kế hoạch: nếu có việc nằm ngoài phạm vi, hãy ghi lại thành mục follow-up thay vì tự làm. Cuối cùng, liệt kê những gì bạn không tự kiểm tra được.'
+    en: '{{skill:rpi}} phase=implement Implement the approved plan for ' + Q.name + '. Look in .copilot-tracking/plans/ and use the plan for ' + Q.name + '. Work through the plan in order, tick its task checkboxes as tasks finish (never the ones that ask for a human review), and write the changes log. Stay inside the plan: if something is out of scope, record it as a follow-up item instead of doing it. At the end, list anything you could not check yourself.',
+    vi: '{{skill:rpi}} phase=implement Triển khai kế hoạch đã duyệt cho ' + Q.name + '. Hãy tìm trong .copilot-tracking/plans/ và dùng kế hoạch của ' + Q.name + '. Làm theo kế hoạch lần lượt từng phần, tích vào các ô checkbox của tác vụ khi xong từng tác vụ (không bao giờ tích các ô yêu cầu con người review) và ghi changes log. Chỉ làm trong phạm vi kế hoạch: nếu có việc nằm ngoài phạm vi, hãy ghi lại thành mục follow-up thay vì tự làm. Cuối cùng, liệt kê những gì bạn không tự kiểm tra được.'
   };
 
   HVE.modules = HVE.modules || [];

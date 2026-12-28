@@ -46,8 +46,8 @@
         id: 'start-how-it-works',
         title: T('How this lab works', 'Cách dùng bài lab này'),
         summary: T(
-          'Two minutes to learn the controls, then you will not need to think about them again.',
-          'Hai phút để làm quen các nút điều khiển, sau đó bạn sẽ không cần để ý đến chúng nữa.'
+          'A short tour of the controls, then you will not need to think about them again.',
+          'Một vòng làm quen ngắn với các nút điều khiển, sau đó bạn sẽ không cần để ý đến chúng nữa.'
         ),
         why: T(
           'Every step ends with check marks, so knowing how they work keeps you from getting lost.',
@@ -128,7 +128,7 @@
       },
       {
         id: 'start-what-is-hve',
-        title: T('HVE and RPI in five minutes', 'HVE và RPI trong năm phút'),
+        title: T('HVE and RPI at a glance', 'HVE và RPI trong một cái nhìn'),
         summary: T(
           'HVE Core adds a structured workflow to GitHub Copilot. RPI is its main loop.',
           'HVE Core bổ sung một quy trình có cấu trúc cho GitHub Copilot. RPI là vòng lặp chính của nó.'
@@ -148,8 +148,8 @@
           {
             type: 'text',
             text: T(
-              'RPI runs one task through four core phases. Each phase saves a file, so the next phase (or a fresh session) can pick up from disk instead of from chat memory.',
-              'RPI đưa một tác vụ đi qua bốn phase cốt lõi. Mỗi phase lưu lại một tệp, nên phase kế tiếp (hoặc một phiên mới) có thể làm tiếp từ ổ đĩa thay vì từ trí nhớ của chat.'
+              'RPI runs one task through four core phases. Plan, Implement, and Review each save a file, so the next phase (or a fresh session) can pick up from disk instead of from chat memory.',
+              'RPI đưa một tác vụ đi qua bốn phase cốt lõi. Plan, Implement và Review đều lưu lại một tệp, nên phase kế tiếp (hoặc một phiên mới) có thể làm tiếp từ ổ đĩa thay vì từ trí nhớ của chat.'
             )
           },
           {
@@ -168,13 +168,13 @@
               ],
               [
                 T('Review (`phase=review`)', 'Review (`phase=review`)'),
-                T('A reviewer with fresh context checks the work against the plan.', 'Một reviewer có ngữ cảnh mới kiểm tra công việc so với kế hoạch.'),
+                T('By default, a reviewer with fresh context checks the work against the plan.', 'Mặc định, một reviewer có ngữ cảnh mới kiểm tra công việc so với kế hoạch.'),
                 T('`.copilot-tracking/reviews/logs/`', '`.copilot-tracking/reviews/logs/`')
               ],
               [
                 T('Follow-up', 'Follow-up'),
                 T('You decide what to fix now, what to investigate, and what to defer.', 'Bạn quyết định việc nào sửa ngay, việc nào điều tra thêm, việc nào để sau.'),
-                T('Session state and the follow-up summary', 'Trạng thái phiên và bản tóm tắt follow-up')
+                T('Back into the saved plan as new phases, or nothing saved if you close out', 'Quay lại kế hoạch đã lưu dưới dạng các phase mới, hoặc không lưu gì nếu bạn đóng việc')
               ]
             ]
           },
@@ -227,7 +227,7 @@
             rows: [
               [T('Plugin', 'Plugin'), T('A bundle you install. `hve-core` is the all-in-one plugin.', 'Một gói bạn cài đặt. `hve-core` là plugin trọn bộ.')],
               [T('Skill', 'Skill'), T('One capability inside a plugin, called with a slash command such as `/rpi`.', 'Một khả năng nằm trong plugin, được gọi bằng lệnh slash như `/rpi`.')],
-              [T('Marketplace', 'Marketplace'), T('A catalog of plugins. HVE Core publishes one as `microsoft/hve-core`.', 'Một danh mục các plugin. HVE Core xuất bản một marketplace tên `microsoft/hve-core`.')],
+              [T('Marketplace', 'Marketplace'), T('A catalog of plugins. You add the HVE Core one from the `microsoft/hve-core` repository, and it is named `hve-core`.', 'Một danh mục các plugin. Bạn thêm marketplace của HVE Core từ repository `microsoft/hve-core`, và nó có tên `hve-core`.')],
               [T('Harness', 'Harness'), T('The agent runtime behind a chat session. HVE Core needs the **Copilot** harness.', 'Môi trường chạy agent phía sau một phiên chat. HVE Core cần harness **Copilot**.')],
               [T('Canvas', 'Canvas'), T('A panel beside the chat that shows a plan or review. A preview feature in some clients.', 'Một khung bên cạnh chat để hiển thị kế hoạch hoặc kết quả review. Là tính năng preview ở một số client.')],
               [T('`.copilot-tracking/`', '`.copilot-tracking/`'), T('The folder where HVE saves plans, change logs, and reviews inside your project.', 'Thư mục nơi HVE lưu kế hoạch, nhật ký thay đổi và kết quả review trong dự án của bạn.')]
@@ -237,8 +237,8 @@
             type: 'expect',
             scene: 'tracking-tree',
             text: T(
-              'By the end of module 5 you will see a folder like this in your project. You will keep it out of Git.',
-              'Đến cuối module 5, bạn sẽ thấy một thư mục như thế này trong dự án của mình. Bạn sẽ giữ nó ngoài Git.'
+              'This folder grows as you work through the modules: `plans/` comes first, then `changes/` and `reviews/` in later modules. You will keep it out of Git.',
+              'Thư mục này lớn dần khi bạn đi qua các module: `plans/` xuất hiện trước, sau đó là `changes/` và `reviews/` ở các module sau. Bạn sẽ giữ nó ngoài Git.'
             )
           },
           {

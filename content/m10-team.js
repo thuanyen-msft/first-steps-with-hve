@@ -276,8 +276,8 @@
             kind: 'warning',
             title: { en: 'You do not need to run it in this lab', vi: 'Bạn không cần chạy lệnh này trong lab' },
             text: {
-              en: 'The lab follows `main`. Adding the marketplace again with a tag changes which version your updates follow, so try it when your team decides to pin, not in the middle of the workshop.',
-              vi: 'Bài lab này theo `main`. Thêm lại marketplace kèm tag sẽ thay đổi phiên bản mà các lần update theo dõi, nên hãy thử khi nhóm đã quyết định ghim, đừng làm giữa buổi workshop.'
+              en: 'The lab follows `main`. Every source ref registers under the same marketplace alias, `hve-core`, so switching an existing installation to a tag means removing the current registration first, and removing it uninstalls every plugin installed from it. Do not do this in the middle of the workshop. When your team decides to pin, note your active plugins first and follow the "Replace an Earlier Registration" section of the CLI plugins guide.',
+              vi: 'Bài lab này theo `main`. Mọi source ref đều đăng ký dưới cùng một bí danh marketplace là `hve-core`, nên chuyển một bản cài đặt hiện có sang một tag nghĩa là phải gỡ đăng ký hiện tại trước, và việc gỡ này sẽ gỡ cài đặt mọi plugin đã cài từ đó. Đừng làm việc này giữa buổi workshop. Khi nhóm đã quyết định ghim, hãy ghi lại các plugin đang dùng trước và làm theo mục "Replace an Earlier Registration" trong hướng dẫn CLI plugins.'
             }
           },
           {
@@ -293,6 +293,7 @@
             type: 'links',
             items: [
               { label: { en: 'Installing HVE Core', vi: 'Cài đặt HVE Core' }, url: U('urlInstall') },
+              { label: { en: 'CLI plugins guide (replace a registration)', vi: 'Hướng dẫn CLI plugins (thay đổi đăng ký)' }, url: U('urlCliPlugins') },
               { label: { en: 'HVE team adoption guide', vi: 'Hướng dẫn áp dụng HVE cho nhóm' }, url: U('urlTeamAdoption') },
               { label: { en: 'HVE Core release v4.0.0', vi: 'Bản phát hành HVE Core v4.0.0' }, url: U('urlReleaseV4') }
             ]
@@ -496,8 +497,8 @@
           {
             type: 'expect',
             text: {
-              en: 'Copilot answers with a report about your setup and waits for you. If the wording or the checks differ, that is fine: HVE Core changes quickly.',
-              vi: 'Copilot trả lời bằng một báo cáo về thiết lập của bạn rồi chờ bạn. Nếu cách diễn đạt hoặc các mục kiểm tra khác đi cũng không sao: HVE Core thay đổi rất nhanh.'
+              en: 'Copilot may first ask for your consent or which install route you use: say you only want to validate. It then answers with a report about your setup and waits for you. If the wording or the checks differ, that is fine: HVE Core changes quickly.',
+              vi: 'Copilot có thể hỏi trước xin sự đồng ý của bạn hoặc bạn dùng cách cài nào: hãy nói bạn chỉ muốn kiểm tra. Sau đó nó trả lời bằng một báo cáo về thiết lập của bạn rồi chờ bạn. Nếu cách diễn đạt hoặc các mục kiểm tra khác đi cũng không sao: HVE Core thay đổi rất nhanh.'
             }
           },
           {

@@ -95,8 +95,8 @@
         id: 'prereqs-git',
         title: T('Install Git', 'Cài đặt Git'),
         why: T(
-          'HVE keeps its work in a Git project, and you will commit the app you build.',
-          'HVE làm việc trong một dự án Git, và bạn sẽ commit ứng dụng mình xây dựng.'
+          'You will keep the app you build in a Git project and commit it, and HVE reads your Git changes when it reviews.',
+          'Bạn sẽ giữ ứng dụng mình xây dựng trong một dự án Git và commit nó, và HVE đọc các thay đổi Git của bạn khi review.'
         ),
         blocks: [
           {
@@ -165,8 +165,8 @@
             id: 'prereqs-git-identity-set',
             kind: 'verify',
             label: T(
-              'Git knows my name and email, or I will set them inside `hve-quiz` in module 3.',
-              'Git đã biết tên và email của tôi, hoặc tôi sẽ đặt chúng bên trong `hve-quiz` ở module 3.'
+              'Both commands print a value. (Shared computer? Set them without `--global` right after `git init` in module 3, then tick this.)',
+              'Cả hai lệnh đều in ra một giá trị. (Máy dùng chung? Hãy đặt chúng không có `--global` ngay sau `git init` ở module 3, rồi tích mục này.)'
             )
           }
         ]

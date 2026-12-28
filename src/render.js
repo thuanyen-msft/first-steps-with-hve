@@ -135,7 +135,8 @@
 
   function copyText(text, btn, source) {
     var label = btn.querySelector('.btn-label');
-    var original = label ? label.textContent : '';
+    if (label && btn.getAttribute('data-copy-label') == null) btn.setAttribute('data-copy-label', label.textContent);
+    var original = btn.getAttribute('data-copy-label') || '';
     function ok() {
       announce(ui('copied'));
       if (label) {
@@ -323,7 +324,7 @@
     var title = b.title ? t(b.title) : ui(k.key);
     body.appendChild(el('strong', { class: 'callout-title' }, title));
     body.appendChild(el('p', null, inline(t(b.text))));
-    return el('aside', { class: 'callout callout-' + (b.kind || 'note') }, [
+    return el('div', { class: 'callout callout-' + (b.kind || 'note'), role: 'note' }, [
       el('span', { class: 'callout-icon', 'aria-hidden': 'true' }, k.sym),
       body
     ]);

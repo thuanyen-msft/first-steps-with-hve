@@ -158,8 +158,8 @@
             items: [
               { en: 'Paste the prompt below into your new chat and send it.', vi: 'Dán prompt bên dưới vào cuộc chat mới và gửi đi.' },
               {
-                en: 'Answer each question in your own words. Copilot asks one at a time.',
-                vi: 'Trả lời từng câu hỏi bằng lời của bạn. Copilot hỏi mỗi lượt một câu.'
+                en: 'Copilot may first confirm the scope of the Challenge, then asks one question at a time. Answer each question in your own words.',
+                vi: 'Copilot có thể xác nhận trước phạm vi của Challenge, rồi hỏi mỗi lượt một câu. Trả lời từng câu hỏi bằng lời của bạn.'
               },
               {
                 en: 'Skip any question you cannot or do not want to answer. Just tell Copilot to skip it.',
@@ -340,8 +340,8 @@
             items: [
               { en: 'Paste the prompt below into your chat and send it.', vi: 'Dán prompt bên dưới vào cuộc chat và gửi đi.' },
               {
-                en: 'Read the answer. Copilot labels evidence from your code `C#` and evidence from the web `W#`.',
-                vi: 'Đọc câu trả lời. Copilot gắn nhãn `C#` cho bằng chứng từ mã nguồn của bạn và `W#` cho bằng chứng từ web.'
+                en: 'Read the answer, then open the research file it points to. Copilot labels evidence from your code `C#` and evidence from the web `W#`.',
+                vi: 'Đọc câu trả lời, rồi mở tệp research mà nó chỉ tới. Copilot gắn nhãn `C#` cho bằng chứng từ mã nguồn của bạn và `W#` cho bằng chứng từ web.'
               },
               {
                 en: 'Run the command below from a separate terminal, inside `hve-quiz`.',

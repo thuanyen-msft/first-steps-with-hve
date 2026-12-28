@@ -70,8 +70,8 @@
         id: 'first-rpi-git',
         title: T('Turn the folder into a Git repository', 'Biến thư mục thành repository Git'),
         why: T(
-          'HVE reads and writes inside a Git project, and you will commit your app later.',
-          'HVE đọc và ghi bên trong một dự án Git, và bạn sẽ commit ứng dụng của mình sau đó.'
+          'The Review phase reads your Git changes, and you will commit your app later.',
+          'Phase Review đọc các thay đổi Git của bạn, và bạn sẽ commit ứng dụng của mình sau đó.'
         ),
         blocks: [
           { type: 'command', label: T('Initialize the repository', 'Khởi tạo repository'), ref: 'gitInit' },

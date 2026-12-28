@@ -119,8 +119,8 @@
                 {
                   type: 'text',
                   text: {
-                    en: 'In VS Code, make sure the chat session target is **Copilot**, type `/` in the chat, and look for `hve-core:code-review`, `hve-core:security`, `hve-core:accessibility` and `hve-core:git-workflow`.',
-                    vi: 'Trong VS Code, hãy chắc chắn đích của phiên chat là **Copilot**, gõ `/` trong khung chat, rồi tìm `hve-core:code-review`, `hve-core:security`, `hve-core:accessibility` và `hve-core:git-workflow`.'
+                    en: 'In VS Code, make sure the chat session target is **Copilot**, type `/` in the chat, and look for `hve-core:code-review`, `hve-core:security`, `hve-core:accessibility` and `hve-core:git-workflow`. If you installed focused plugins instead of All, the prefixes are `hve-base:`, `hve-trust-and-safety:` and `hve-delivery:`.',
+                    vi: 'Trong VS Code, hãy chắc chắn đích của phiên chat là **Copilot**, gõ `/` trong khung chat, rồi tìm `hve-core:code-review`, `hve-core:security`, `hve-core:accessibility` và `hve-core:git-workflow`. Nếu bạn cài các plugin riêng lẻ thay vì All, các tiền tố là `hve-base:`, `hve-trust-and-safety:` và `hve-delivery:`.'
                   }
                 }
               ]
@@ -242,15 +242,15 @@
             type: 'steps',
             items: [
               { en: 'Start a new chat in `hve-quiz` so the review starts from a clean context.', vi: 'Bắt đầu một cuộc chat mới trong `hve-quiz` để lượt review bắt đầu từ ngữ cảnh sạch.' },
-              { en: 'Paste the prompt below and send it.', vi: 'Dán prompt bên dưới và gửi đi.' }
+              { en: 'Paste the prompt below and send it. `scope=.` means the current folder, which is `hve-quiz`.', vi: 'Dán prompt bên dưới và gửi đi. `scope=.` nghĩa là thư mục hiện tại, tức `hve-quiz`.' }
             ]
           },
           {
             type: 'prompt',
             label: { en: 'Security review prompt', vi: 'Prompt review bảo mật' },
             text: {
-              en: '{{skill:security}} mode=review scope=' + Q.folder + ' assess how the app builds the page from data and handles input, how it uses localStorage, and whether it contains secrets or makes network calls. Write a report and state your coverage limits.',
-              vi: '{{skill:security}} mode=review scope=' + Q.folder + ' đánh giá cách ứng dụng dựng trang từ dữ liệu và xử lý đầu vào, cách nó dùng localStorage, và liệu nó có chứa bí mật hay gọi mạng không. Viết một báo cáo và nêu rõ các giới hạn phạm vi của bạn.'
+              en: '{{skill:security}} mode=review scope=. assess how the app builds the page from data and handles input, how it uses localStorage, and whether it contains secrets or makes network calls. Write a report and state your coverage limits.',
+              vi: '{{skill:security}} mode=review scope=. đánh giá cách ứng dụng dựng trang từ dữ liệu và xử lý đầu vào, cách nó dùng localStorage, và liệu nó có chứa bí mật hay gọi mạng không. Viết một báo cáo và nêu rõ các giới hạn phạm vi của bạn.'
             }
           },
           {
@@ -285,13 +285,13 @@
             type: 'check',
             id: 'skills-security-run',
             kind: 'requirement',
-            label: { en: 'I ran security in review mode with the scope set to the `hve-quiz` folder.', vi: 'Tôi đã chạy security ở chế độ review với phạm vi là thư mục `hve-quiz`.' }
+            label: { en: 'I ran security in review mode on my `hve-quiz` folder.', vi: 'Tôi đã chạy security ở chế độ review trên thư mục `hve-quiz` của mình.' }
           },
           {
             type: 'check',
             id: 'skills-security-report',
             kind: 'verify',
-            label: { en: 'The skill wrote a security report under `.copilot-tracking/`.', vi: 'Skill đã ghi một báo cáo bảo mật trong `.copilot-tracking/`.' }
+            label: { en: 'The skill printed the path of a security report it saved.', vi: 'Skill đã in ra đường dẫn của một báo cáo bảo mật mà nó đã lưu.' }
           },
           {
             type: 'check',
@@ -313,15 +313,16 @@
             type: 'steps',
             items: [
               { en: 'Start a new chat in `hve-quiz`.', vi: 'Bắt đầu một cuộc chat mới trong `hve-quiz`.' },
-              { en: 'Paste the prompt below and send it. It uses `planning` mode, so nothing is probed or run.', vi: 'Dán prompt bên dưới và gửi đi. Nó dùng chế độ `planning`, nên không có gì bị thăm dò hay chạy.' }
+              { en: 'Paste the prompt below and send it. It uses `planning` mode and `scope=.` (the current folder), so nothing is probed or run.', vi: 'Dán prompt bên dưới và gửi đi. Nó dùng chế độ `planning` và `scope=.` (thư mục hiện tại), nên không có gì bị thăm dò hay chạy.' },
+              { en: 'This skill works in stages, so Copilot may ask a few discovery questions first. Answer them briefly, or say "use sensible defaults for a small static app".', vi: 'Skill này làm việc theo từng giai đoạn, nên Copilot có thể hỏi vài câu khám phá trước. Hãy trả lời ngắn gọn, hoặc nói "dùng các giá trị mặc định hợp lý cho một ứng dụng tĩnh nhỏ".' }
             ]
           },
           {
             type: 'prompt',
             label: { en: 'Accessibility planning prompt', vi: 'Prompt lập kế hoạch accessibility' },
             text: {
-              en: '{{skill:accessibility}} mode=planning scope=' + Q.folder + ' map WCAG 2.2 AA criteria, keyboard flows, and manual assistive-technology verification needs for the quiz before running any probes. Write a report and state your coverage limits.',
-              vi: '{{skill:accessibility}} mode=planning scope=' + Q.folder + ' lập bản đồ các tiêu chí WCAG 2.2 AA, luồng thao tác bàn phím và những việc cần kiểm chứng thủ công bằng công nghệ hỗ trợ cho chiếc quiz, trước khi chạy bất kỳ probe nào. Viết một báo cáo và nêu rõ các giới hạn phạm vi của bạn.'
+              en: '{{skill:accessibility}} mode=planning scope=. map WCAG 2.2 AA criteria, keyboard flows, and manual assistive-technology verification needs for the quiz before running any probes. Write a report and state your coverage limits.',
+              vi: '{{skill:accessibility}} mode=planning scope=. lập bản đồ các tiêu chí WCAG 2.2 AA, luồng thao tác bàn phím và những việc cần kiểm chứng thủ công bằng công nghệ hỗ trợ cho chiếc quiz, trước khi chạy bất kỳ probe nào. Viết một báo cáo và nêu rõ các giới hạn phạm vi của bạn.'
             }
           },
           {
@@ -355,25 +356,25 @@
             type: 'check',
             id: 'skills-accessibility-run',
             kind: 'requirement',
-            label: { en: 'I ran accessibility in planning mode with the scope set to the `hve-quiz` folder.', vi: 'Tôi đã chạy accessibility ở chế độ planning với phạm vi là thư mục `hve-quiz`.' }
+            label: { en: 'I ran accessibility in planning mode on my `hve-quiz` folder.', vi: 'Tôi đã chạy accessibility ở chế độ planning trên thư mục `hve-quiz` của mình.' }
           },
           {
             type: 'check',
             id: 'skills-accessibility-report',
             kind: 'verify',
-            label: { en: 'The skill wrote an accessibility report or plan under `.copilot-tracking/`.', vi: 'Skill đã ghi một báo cáo hoặc kế hoạch accessibility trong `.copilot-tracking/`.' }
+            label: { en: 'The skill saved its accessibility plan or state under `.copilot-tracking/` and told me where.', vi: 'Skill đã lưu kế hoạch hoặc trạng thái accessibility trong `.copilot-tracking/` và cho tôi biết ở đâu.' }
           },
           {
             type: 'check',
             id: 'skills-accessibility-limit',
             kind: 'verify',
-            label: { en: 'I can state one finding from the report and one limit, such as something only a human can verify.', vi: 'Tôi nêu được một phát hiện trong báo cáo và một giới hạn, chẳng hạn điều chỉ con người mới kiểm chứng được.' }
+            label: { en: 'I can name one check that needs a human, such as a keyboard or screen reader test.', vi: 'Tôi nêu được một mục kiểm tra cần đến con người, chẳng hạn kiểm tra bằng bàn phím hoặc trình đọc màn hình.' }
           }
         ]
       },
       {
         id: 'skills-git-workflow',
-        title: { en: 'Get a commit message and a branch from git-workflow', vi: 'Nhờ git-workflow đề xuất thông điệp commit và branch' },
+        title: { en: 'Get a commit message from git-workflow', vi: 'Nhờ git-workflow đề xuất thông điệp commit' },
         why: {
           en: 'Git changes your history, so this skill proposes first and acts only after you confirm each change.',
           vi: 'Git thay đổi lịch sử của bạn, nên skill này đề xuất trước và chỉ hành động sau khi bạn xác nhận từng thay đổi.'
@@ -383,17 +384,19 @@
             type: 'steps',
             items: [
               { en: 'Start a new chat in `hve-quiz`.', vi: 'Bắt đầu một cuộc chat mới trong `hve-quiz`.' },
+              { en: 'Make one tiny, harmless edit so there is something to describe: add the comment `/* HVE Quiz */` as the first line of `styles.css`.', vi: 'Thực hiện một chỉnh sửa nhỏ, vô hại để có thứ gì đó để mô tả: thêm chú thích `/* HVE Quiz */` làm dòng đầu tiên của `styles.css`.' },
+              { en: 'In a terminal inside `hve-quiz`, stage it with `git add styles.css`. The skill reads the staged changes.', vi: 'Trong terminal bên trong `hve-quiz`, staging nó bằng `git add styles.css`. Skill đọc các thay đổi đã staging.' },
               { en: 'Paste the prompt below and send it.', vi: 'Dán prompt bên dưới và gửi đi.' },
-              { en: 'Read the proposal in full: the message, the branch name, and the exact command it wants to run.', vi: 'Đọc toàn bộ đề xuất: thông điệp, tên branch và chính xác lệnh nó muốn chạy.' },
-              { en: 'Confirm only what you understand. Decline anything you do not.', vi: 'Chỉ xác nhận những gì bạn hiểu. Từ chối mọi thứ bạn chưa hiểu.' }
+              { en: 'Read the proposed message in full. It only proposes: `action=message-only` does not touch your staging area and does not commit.', vi: 'Đọc toàn bộ thông điệp được đề xuất. Nó chỉ đề xuất: `action=message-only` không đụng đến vùng staging của bạn và không commit.' },
+              { en: 'Undo the experiment: `git restore --staged styles.css`, then `git restore styles.css`.', vi: 'Hoàn tác thử nghiệm: `git restore --staged styles.css`, rồi `git restore styles.css`.' }
             ]
           },
           {
             type: 'prompt',
             label: { en: 'git-workflow prompt', vi: 'Prompt git-workflow' },
             text: {
-              en: '{{skill:git-workflow}} Check the commit messages in this repository against Conventional Commits and tell me if any should change. Then propose a branch name for my next change to ' + Q.name + '. Show me the proposal first and wait. If I confirm, create the branch, but do not stage, commit or push anything.',
-              vi: '{{skill:git-workflow}} Kiểm tra các thông điệp commit trong repository này theo Conventional Commits và cho tôi biết có thông điệp nào nên đổi không. Sau đó đề xuất một tên branch cho thay đổi tiếp theo của ' + Q.name + '. Cho tôi xem đề xuất trước và chờ. Nếu tôi xác nhận thì tạo branch, nhưng không staging, commit hay push bất cứ thứ gì.'
+              en: '{{skill:git-workflow}} mode=commit action=message-only Propose a Conventional Commit message for the changes I staged in ' + Q.name + '. Show me the message and wait. Do not stage, commit or push anything.',
+              vi: '{{skill:git-workflow}} mode=commit action=message-only Đề xuất một thông điệp Conventional Commit cho các thay đổi tôi đã staging trong ' + Q.name + '. Cho tôi xem thông điệp và chờ. Không staging, commit hay push bất cứ thứ gì.'
             }
           },
           {
@@ -416,8 +419,8 @@
           {
             type: 'expect',
             text: {
-              en: 'Copilot shows a verdict on your commit messages, proposes a branch name, and asks you before any Git change. If it proposes a message, it uses the `type: summary` form, such as `feat: ...` or `fix: ...`. Wording will differ.',
-              vi: 'Copilot đưa ra nhận xét về các thông điệp commit của bạn, đề xuất một tên branch và hỏi bạn trước mọi thay đổi Git. Nếu nó đề xuất một thông điệp, thông điệp đó có dạng `type: summary`, chẳng hạn `feat: ...` hoặc `fix: ...`. Cách diễn đạt sẽ khác nhau.'
+              en: 'Copilot shows a commit message for your staged change in the `type: summary` form, such as `style: add comment to styles.css`, and leaves your staging area and history alone. Wording will differ.',
+              vi: 'Copilot đưa ra một thông điệp commit cho thay đổi đã staging của bạn theo dạng `type: summary`, chẳng hạn `style: add comment to styles.css`, và không đụng đến vùng staging hay lịch sử của bạn. Cách diễn đạt sẽ khác nhau.'
             }
           },
           {
@@ -428,19 +431,19 @@
             type: 'check',
             id: 'skills-git-workflow-read',
             kind: 'requirement',
-            label: { en: 'I read the whole proposal before I confirmed or declined it.', vi: 'Tôi đã đọc toàn bộ đề xuất trước khi xác nhận hoặc từ chối.' }
+            label: { en: 'I read the whole proposed message before I did anything else.', vi: 'Tôi đã đọc toàn bộ thông điệp được đề xuất trước khi làm bất cứ việc gì khác.' }
           },
           {
             type: 'check',
             id: 'skills-git-workflow-proposal',
             kind: 'verify',
-            label: { en: 'Copilot showed me a proposal and asked for my confirmation before it changed Git.', vi: 'Copilot đã cho tôi xem một đề xuất và xin xác nhận của tôi trước khi thay đổi Git.' }
+            label: { en: 'Copilot showed me a proposed commit message for my staged change and did not commit it.', vi: 'Copilot đã cho tôi xem một thông điệp commit được đề xuất cho thay đổi đã staging của tôi và không commit nó.' }
           },
           {
             type: 'check',
             id: 'skills-git-workflow-limit',
             kind: 'verify',
-            label: { en: 'I can say which Git change I confirmed, and that nothing was pushed.', vi: 'Tôi nói được mình đã xác nhận thay đổi Git nào, và rằng không có gì bị push.' }
+            label: { en: 'I can say that nothing was committed or pushed, and I undid my test edit.', vi: 'Tôi nói được rằng không có gì bị commit hay push, và tôi đã hoàn tác chỉnh sửa thử nghiệm của mình.' }
           }
         ]
       },
@@ -507,12 +510,12 @@
               [
                 { en: '{{skill:investigation}}', vi: '{{skill:investigation}}' },
                 { en: 'You need to investigate a problem from evidence such as logs. Explicit-only: you must type the slash command yourself.', vi: 'Bạn cần điều tra một vấn đề từ bằng chứng như log. Chỉ chạy khi gọi trực tiếp: bạn phải tự gõ lệnh slash.' },
-                { en: '`{{skill:investigation}} Investigate why Best score resets on reload, using the evidence I give you.`', vi: '`{{skill:investigation}} Điều tra vì sao Best score bị đặt lại khi tải lại trang, dựa trên bằng chứng tôi cung cấp.`' }
+                { en: '`{{skill:investigation}} mode=rca Investigate an incident: users report the quiz page was blank for ten minutes after a release. I will paste the deployment log as evidence.`', vi: '`{{skill:investigation}} mode=rca Điều tra một sự cố: người dùng báo trang quiz bị trống trong mười phút sau một đợt phát hành. Tôi sẽ dán log triển khai làm bằng chứng.`' }
               ],
               [
                 { en: '`/demo-setup`', vi: '`/demo-setup`' },
-                { en: 'Optional, for facilitators. It sets up a repeatable local demo: a synthetic customer persona, a fast Design Thinking coach run, a static HTML prototype, a presenter guide and a demo video script. It needs the `/design-thinking` skill. It comes from the opt-in `hve-experimentation` plugin, which the default `hve-core` bundle excludes, so install that plugin first.', vi: 'Tùy chọn, dành cho người hướng dẫn. Skill này chuẩn bị một bản demo có thể lặp lại trên máy: một persona khách hàng giả lập, một phiên Design Thinking coach nhanh, một nguyên mẫu HTML tĩnh, hướng dẫn cho người trình bày và kịch bản video demo. Nó cần skill `/design-thinking`. Nó đến từ plugin `hve-experimentation` tự chọn bật, không nằm trong gói `hve-core` mặc định, nên hãy cài plugin đó trước.' },
-                { en: '`/demo-setup I want to set up a demo of HVE Quiz for my team.`', vi: '`/demo-setup Tôi muốn chuẩn bị một bản demo HVE Quiz cho nhóm của tôi.`' }
+                { en: 'Optional, for facilitators. It needs a customer and an industry, then sets up a repeatable local demo with a synthetic customer persona, a fast Design Thinking coach run, a static HTML prototype, a presenter guide and a demo video script, written under `.copilot-tracking/` and a prototype folder. It needs the `/design-thinking` skill. It comes from the opt-in `hve-experimentation` plugin, which the default `hve-core` bundle excludes, so install that plugin first.', vi: 'Tùy chọn, dành cho người hướng dẫn. Skill này cần một khách hàng và một ngành, rồi chuẩn bị một bản demo có thể lặp lại trên máy gồm một persona khách hàng giả lập, một phiên Design Thinking coach nhanh, một nguyên mẫu HTML tĩnh, hướng dẫn cho người trình bày và kịch bản video demo, được ghi vào `.copilot-tracking/` và một thư mục nguyên mẫu. Nó cần skill `/design-thinking`. Nó đến từ plugin `hve-experimentation` tự chọn bật, không nằm trong gói `hve-core` mặc định, nên hãy cài plugin đó trước.' },
+                { en: '`/demo-setup Customer: a community library. Industry: education. Set up a demo that shows how HVE Quiz could help their volunteers learn.`', vi: '`/demo-setup Khách hàng: một thư viện cộng đồng. Ngành: giáo dục. Chuẩn bị một bản demo cho thấy HVE Quiz có thể giúp các tình nguyện viên của họ học như thế nào.`' }
               ]
             ]
           },

@@ -640,8 +640,8 @@
             type: 'prompt',
             label: { en: 'Resume prompt', vi: 'Prompt tiếp tục' },
             text: {
-              en: '{{skill:rpi}} phase=full mode=manual Resume the Best score work on HVE Quiz from the saved state file, plan and change log under .copilot-tracking/. Tell me which phase is complete and which one comes next, then wait for my approval. Do not edit any files yet.',
-              vi: '{{skill:rpi}} phase=full mode=manual Tiếp tục phần việc Best score của HVE Quiz từ tệp trạng thái, kế hoạch và nhật ký thay đổi đã lưu trong .copilot-tracking/. Cho tôi biết phase nào đã xong và phase nào đến tiếp theo, rồi chờ tôi duyệt. Chưa sửa tệp nào.'
+              en: '{{skill:rpi}} phase=full mode=manual Resume the Best score work on HVE Quiz from the saved state file, plan and change log under .copilot-tracking/. If more than one session was saved, ask me which one before you continue. Tell me which phase is complete and which one comes next, then wait for my approval. Do not edit any files yet.',
+              vi: '{{skill:rpi}} phase=full mode=manual Tiếp tục phần việc Best score của HVE Quiz từ tệp trạng thái, kế hoạch và nhật ký thay đổi đã lưu trong .copilot-tracking/. Nếu có nhiều hơn một phiên được lưu, hãy hỏi tôi chọn phiên nào trước khi tiếp tục. Cho tôi biết phase nào đã xong và phase nào đến tiếp theo, rồi chờ tôi duyệt. Chưa sửa tệp nào.'
             }
           },
           {

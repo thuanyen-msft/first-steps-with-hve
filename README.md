@@ -22,7 +22,7 @@ node scripts/serve.mjs 9000     # another port
 node scripts/validate-content.mjs
 ```
 
-The second address behaves like a GitHub Pages project site, so you can test relative URLs. The server refuses to serve `.git` and `.copilot-tracking`.
+The second address behaves like a GitHub Pages project site, so you can test relative URLs. The server refuses to serve hidden files and folders, such as `.git` and `.copilot-tracking`.
 
 URL options:
 
@@ -39,6 +39,7 @@ URL options:
 ```text
 index.html                 page shell, Content Security Policy, fixed script order
 styles.css                 design tokens, light and dark themes, layout
+assets/favicon.svg         site icon
 src/store.js               saved state: language, route, theme, checks, skips
 src/render.js              turns content data into DOM (no innerHTML)
 src/app.js                 header, hero, navigation, progress, completion, facilitator mode
@@ -49,6 +50,9 @@ content/m00-start.js ...   one file per module: m00-start to m10-team
 scripts/validate-content.mjs   content checks (run before every release)
 scripts/serve.mjs          tiny local static server
 .github/workflows/deploy-pages.yml   validates, then publishes to GitHub Pages
+.nojekyll                  tells GitHub Pages to serve the files as they are
+LICENSE                    MIT license
+.gitignore, .gitattributes, .editorconfig   repository hygiene (.copilot-tracking/ is ignored)
 ```
 
 Content is data. A module pushes an object onto `HVE.modules`; a module has steps, and a step has blocks (`text`, `list`, `steps`, `prompt`, `command`, `code`, `callout`, `expect`, `check`, `links`, `table`, `byRoute`). Every visible string is `{ en, vi }`. Use `{{skill:rpi}}` in text to get the right slash command for the selected route, and `{{ref:key}}` for values from `content/refs.js`.
@@ -73,6 +77,8 @@ Keep these in English: HVE, RPI, plugin, skill, marketplace, canvas, harness, pr
 | plan | kế hoạch |
 | step | bước |
 | check mark | dấu tích |
+| route (App, CLI, VS Code) | route (kept in English) |
+| path (Core, Hero) | lộ trình (cốt lõi, nâng cao) |
 | requirement | yêu cầu |
 | finding | phát hiện |
 | decision | quyết định |
@@ -99,9 +105,12 @@ All URLs are relative, so a project site such as `https://<user>.github.io/<repo
 
 ## Before a workshop
 
+The content owner is the repository maintainer: they re-check facts before each workshop, update the `verified` dates, and arrange the Vietnamese review.
+
 * [ ] Run `node scripts/validate-content.mjs` (it must exit 0).
+* [ ] Send the pre-flight from M0 (with `?facilitator=1`) to learners ahead of time: a GitHub account with Copilot access, network access to GitHub and the plugin marketplace, an installed client, and a check of the organization's Copilot policy and usage limits.
 * [ ] Re-check the facts: HVE Core changes quickly. Re-read the cited docs, then update `verified` in `content/refs.js`. The footer shows the verification date and which parts were checked.
-* [ ] Open each cited URL; they were all live on the last check.
+* [ ] Open each cited URL. All of them answered on the last check, but pages move, so check again.
 * [ ] Walk through M0 to M3 yourself on a clean machine for every route you will teach. The client screens (App, CLI, VS Code) were checked against the HVE documentation but not run end to end.
 * [ ] Open the site on one phone and in one browser other than Chrome. Automated checks used headless Chrome only; no screen reader was run.
 * [ ] Ask a native Vietnamese speaker to review the Vietnamese and fill in the line above.
@@ -128,7 +137,7 @@ The site makes no network requests and has no analytics. Progress is stored in t
 Một bài lab thực hành song ngữ (tiếng Anh và tiếng Việt), từng bước một, đưa người học từ máy trống đến quy trình RPI đầy đủ với các plugin [HVE Core](https://github.com/microsoft/hve-core) cho GitHub Copilot. Mỗi bước đều có dấu tích, nên cả nhóm trong workshop có thể làm theo và tự thấy tiến độ của mình. Bài lab được làm cho các workshop HVE với đối tác nói tiếng Anh và tiếng Việt.
 
 * 11 module, từ M0 đến M10: bắt đầu, điều kiện cần, cài đặt, `/rpi` đầu tiên, làm rõ ý tưởng, lập kế hoạch, triển khai, review, quy trình đầy đủ với canvas RPI Workflow, các skill chuyên biệt, và áp dụng cho nhóm.
-* Ba lộ trình, mỗi lộ trình có bước và tiến độ riêng: Copilot App, Copilot CLI và VS Code.
+* Ba route, mỗi route có bước và tiến độ riêng: Copilot App, Copilot CLI và VS Code.
 * **Lộ trình cốt lõi** (M1 đến M7) là phần chính của workshop. **Lộ trình nâng cao** (M8 đến M10) là phần tùy chọn để đi sâu hơn.
 * Người học xây một ứng dụng nhỏ tên **HVE Quiz** trong thư mục thực hành, nên bản demo giống nhau cho mọi người.
 * Đây là trang tĩnh: không cần build, không có thư viện phụ thuộc lúc chạy, không có analytics, không gọi mạng. Chạy được từ một thư mục hoặc từ GitHub Pages.
@@ -145,17 +154,40 @@ node scripts/serve.mjs 9000     # cổng khác
 node scripts/validate-content.mjs
 ```
 
-Địa chỉ thứ hai hoạt động như một trang dự án trên GitHub Pages, để bạn thử các URL tương đối. Máy chủ từ chối phục vụ `.git` và `.copilot-tracking`.
+Địa chỉ thứ hai hoạt động như một trang dự án trên GitHub Pages, để bạn thử các URL tương đối. Máy chủ từ chối phục vụ các tệp và thư mục ẩn, như `.git` và `.copilot-tracking`.
 
 Tùy chọn trên URL:
 
 | Tùy chọn | Tác dụng |
 |----------|----------|
 | `?lang=en` hoặc `?lang=vi` | Chọn ngôn ngữ (nếu không có thì dùng lựa chọn đã lưu, rồi đến ngôn ngữ của trình duyệt) |
-| `?route=app`, `?route=cli`, `?route=vscode` | Chọn lộ trình |
+| `?route=app`, `?route=cli`, `?route=vscode` | Chọn route |
 | `?facilitator=1` | Hiện thời lượng mục tiêu, ý chính để trình bày và các điểm kiểm tra "hỏi cả lớp" cho từng module |
 
 `?facilitator=1` chỉ là tiện ích, không phải kiểm soát truy cập: nội dung là công khai.
+
+### Cấu trúc dự án
+
+```text
+index.html                 khung trang, Content Security Policy, thứ tự script cố định
+styles.css                 design token, giao diện sáng và tối, bố cục
+assets/favicon.svg         biểu tượng của trang
+src/store.js               trạng thái đã lưu: ngôn ngữ, route, giao diện, mục đã tích, mục đã bỏ qua
+src/render.js              biến dữ liệu nội dung thành DOM (không dùng innerHTML)
+src/app.js                 đầu trang, phần mở đầu, điều hướng, tiến độ, màn hoàn thành, chế độ facilitator
+src/art.js                 các scene SVG theo giao diện cho phần "bạn sẽ thấy gì"
+content/ui.js              chuỗi giao diện (en và vi)
+content/refs.js            mọi lệnh, URL và tên skill của HVE kèm nguồn và ngày đối chiếu; đặc tả HVE Quiz
+content/m00-start.js ...   mỗi module một tệp: từ m00-start đến m10-team
+scripts/validate-content.mjs   các kiểm tra nội dung (chạy trước mỗi lần phát hành)
+scripts/serve.mjs          máy chủ tĩnh nhỏ chạy trên máy
+.github/workflows/deploy-pages.yml   kiểm tra, rồi xuất bản lên GitHub Pages
+.nojekyll                  bảo GitHub Pages phục vụ các tệp nguyên trạng
+LICENSE                    giấy phép MIT
+.gitignore, .gitattributes, .editorconfig   vệ sinh repository (.copilot-tracking/ được bỏ qua)
+```
+
+Nội dung là dữ liệu. Một module đẩy một đối tượng vào `HVE.modules`; module có các bước, mỗi bước có các block (`text`, `list`, `steps`, `prompt`, `command`, `code`, `callout`, `expect`, `check`, `links`, `table`, `byRoute`). Mọi chuỗi hiển thị đều là `{ en, vi }`. Dùng `{{skill:rpi}}` trong văn bản để có đúng lệnh slash cho route đang chọn, và `{{ref:key}}` cho các giá trị từ `content/refs.js`.
 
 ### Thêm hoặc sửa nội dung
 
@@ -186,10 +218,13 @@ Mọi URL đều tương đối, nên trang dự án như `https://<user>.github
 
 ### Trước một workshop
 
+Chủ sở hữu nội dung là người bảo trì repository: họ kiểm tra lại thông tin trước mỗi workshop, cập nhật các ngày `verified` và sắp xếp việc review tiếng Việt.
+
 * [ ] Chạy `node scripts/validate-content.mjs` (phải thoát với mã 0).
+* [ ] Gửi trước cho người học phần chuẩn bị ở M0 (với `?facilitator=1`): tài khoản GitHub có quyền dùng Copilot, truy cập mạng tới GitHub và plugin marketplace, một client đã được cài, và kiểm tra chính sách Copilot cùng giới hạn sử dụng của tổ chức.
 * [ ] Kiểm tra lại thông tin: HVE Core thay đổi rất nhanh. Đọc lại các tài liệu được dẫn, rồi cập nhật `verified` trong `content/refs.js`. Chân trang hiển thị ngày đối chiếu và phần nào đã được kiểm tra.
-* [ ] Mở từng URL được dẫn; tất cả đều truy cập được ở lần kiểm tra gần nhất.
-* [ ] Tự làm M0 đến M3 trên một máy sạch cho từng lộ trình bạn sẽ dạy. Các màn hình của client (App, CLI, VS Code) đã được đối chiếu với tài liệu HVE nhưng chưa được chạy thử từ đầu đến cuối.
+* [ ] Mở từng URL được dẫn. Tất cả đều truy cập được ở lần kiểm tra gần nhất, nhưng các trang có thể thay đổi, nên hãy kiểm tra lại.
+* [ ] Tự làm M0 đến M3 trên một máy sạch cho từng route bạn sẽ dạy. Các màn hình của client (App, CLI, VS Code) đã được đối chiếu với tài liệu HVE nhưng chưa được chạy thử từ đầu đến cuối.
 * [ ] Mở trang trên một điện thoại và trên một trình duyệt khác Chrome. Các kiểm tra tự động chỉ dùng Chrome headless; chưa chạy với trình đọc màn hình.
 * [ ] Nhờ một người bản ngữ tiếng Việt review phần tiếng Việt và điền vào dòng ở trên.
 * [ ] Quyết định lộ trình: chỉ Core, hay Core cộng Hero. Thử `?facilitator=1` để xem ý chính và điểm kiểm tra.
@@ -197,7 +232,7 @@ Mọi URL đều tương đối, nên trang dự án như `https://<user>.github
 
 ### Quyền riêng tư và dữ liệu
 
-Trang không gửi yêu cầu mạng nào và không có analytics. Tiến độ được lưu trong `localStorage` của trình duyệt này với khóa `hve-lab:v1` (ngôn ngữ, lộ trình, giao diện, ID đã tích và ID đã bỏ qua). Nếu bộ nhớ lưu trữ bị chặn, tiến độ được giữ trong bộ nhớ trong suốt lượt truy cập.
+Trang không gửi yêu cầu mạng nào và không có analytics. Tiến độ được lưu trong `localStorage` của trình duyệt này với khóa `hve-lab:v1` (ngôn ngữ, route, giao diện, ID đã tích và ID đã bỏ qua). Nếu bộ nhớ lưu trữ bị chặn, tiến độ được giữ trong bộ nhớ trong suốt lượt truy cập.
 
 ### Ghi công và giấy phép
 

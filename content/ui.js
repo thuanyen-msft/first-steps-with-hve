@@ -20,7 +20,7 @@
     heroTitle: { en: 'Learn HVE by doing.', vi: 'Học HVE bằng cách làm.' },
     heroLead: {
       en: 'Install the HVE Core plugins, run the RPI loop (Plan, Implement, Review, Follow-up) on a small app, then try the specialist skills. Every step has a check mark, and your progress is saved in this browser.',
-      vi: 'Cài plugin HVE Core, chạy vòng lặp RPI (Plan, Implement, Review, Follow-up) trên một ứng dụng nhỏ, rồi thử các skill chuyên biệt. Mỗi bước đều có dấu kiểm và tiến độ được lưu ngay trong trình duyệt này.'
+      vi: 'Cài plugin HVE Core, chạy vòng lặp RPI (Plan, Implement, Review, Follow-up) trên một ứng dụng nhỏ, rồi thử các skill chuyên biệt. Mỗi bước đều có dấu tích và tiến độ được lưu ngay trong trình duyệt này.'
     },
     startLab: { en: 'Start the lab', vi: 'Bắt đầu bài lab' },
     continueLab: { en: 'Continue where I left off', vi: 'Tiếp tục từ chỗ đang dừng' },
@@ -30,7 +30,7 @@
       vi: 'Chọn một lộ trình. Tiến độ được theo dõi riêng cho từng lộ trình.'
     },
     language: { en: 'Language', vi: 'Ngôn ngữ' },
-    route: { en: 'Route', vi: 'Lộ trình' },
+    route: { en: 'Route', vi: 'Route' },
     theme: { en: 'Theme', vi: 'Giao diện' },
     themeLight: { en: 'Light', vi: 'Sáng' },
     themeDark: { en: 'Dark', vi: 'Tối' },
@@ -94,13 +94,13 @@
     completeSkipped: { en: 'Steps you skipped', vi: 'Các bước bạn đã bỏ qua' },
     completeNext: { en: 'Where to go next', vi: 'Nên đi tiếp ở đâu' },
     completeGuides: { en: 'HVE guides', vi: 'Hướng dẫn HVE' },
-    resetRoute: { en: 'Reset this route', vi: 'Đặt lại lộ trình này' },
+    resetRoute: { en: 'Reset this route', vi: 'Đặt lại route này' },
     cancel: { en: 'Cancel', vi: 'Hủy' },
     resetConfirm: {
       en: 'Reset all check marks and skips for this route? This cannot be undone.',
-      vi: 'Đặt lại mọi dấu kiểm và mục bỏ qua của lộ trình này? Không thể hoàn tác.'
+      vi: 'Đặt lại mọi dấu tích và mục bỏ qua của route này? Không thể hoàn tác.'
     },
-    resetDone: { en: 'Progress for this route was reset.', vi: 'Đã đặt lại tiến độ của lộ trình này.' },
+    resetDone: { en: 'Progress for this route was reset.', vi: 'Đã đặt lại tiến độ của route này.' },
     storageBlocked: {
       en: 'Your browser blocks storage, so progress is kept only until you close this tab.',
       vi: 'Trình duyệt chặn lưu trữ, nên tiến độ chỉ được giữ đến khi bạn đóng thẻ này.'

@@ -17,6 +17,7 @@
   var last = { lang: null, route: null, theme: null };
   var rafPending = false;
   var mobileQuery = null;
+  var contentIncomplete = false;
 
   var ROUTE_KEYS = {
     app: { name: 'routeApp', short: 'routeAppShort', tag: 'routeAppTag' },
@@ -120,11 +121,12 @@
 
   function buildResetControl() {
     var wrap = R.el('div', { class: 'reset' });
-    function showButton() {
+    function showButton(refocus) {
       wrap.textContent = '';
       var b = R.el('button', { type: 'button', class: 'btn btn-ghost' }, R.ui('resetRoute'));
       b.addEventListener('click', showConfirm);
       wrap.appendChild(b);
+      if (refocus) b.focus();
     }
     function showConfirm() {
       wrap.textContent = '';
@@ -133,9 +135,9 @@
       ok.addEventListener('click', function () {
         HVE.store.resetRoute(state().route);
         R.announce(R.ui('resetDone'));
-        showButton();
+        showButton(true);
       });
-      cancel.addEventListener('click', showButton);
+      cancel.addEventListener('click', function () { showButton(true); });
       wrap.appendChild(R.el('p', { class: 'reset-text', role: 'alert' }, R.ui('resetConfirm')));
       wrap.appendChild(ok);
       wrap.appendChild(cancel);
@@ -412,7 +414,7 @@
     var target = doc.getElementById(id);
     if (!target) return;
     if (root.location.hash !== '#' + id) root.location.hash = '#' + id;
-    else focusTarget(id);
+    else { target.scrollIntoView(); focusTarget(id); }
   }
 
   function goContinue() {
@@ -423,13 +425,19 @@
   function focusTarget(id) {
     var target = doc.getElementById(id);
     if (!target) return;
-    var focusEl = $('.step-title', target) || $('.module-title', target) || target;
+    var focusEl = target;
+    if (target.classList.contains('step')) focusEl = $('.step-title', target) || target;
+    else if (target.classList.contains('module')) focusEl = $('.module-title', target) || target;
     if (focusEl.getAttribute('tabindex') == null) focusEl.setAttribute('tabindex', '-1');
     try { focusEl.focus({ preventScroll: true }); } catch (e) { focusEl.focus(); }
   }
 
+  function hashId() {
+    try { return decodeURIComponent((root.location.hash || '').slice(1)); } catch (e) { return ''; }
+  }
+
   function onHash() {
-    var id = decodeURIComponent((root.location.hash || '').slice(1));
+    var id = hashId();
     if (id) focusTarget(id);
   }
 
@@ -496,6 +504,8 @@
     if (!isMobile()) {
       drawerOpen = false;
       nav.classList.remove('is-open');
+      nav.removeAttribute('role');
+      nav.removeAttribute('aria-modal');
       var bd = $('#backdrop');
       if (bd) bd.hidden = true;
       if (menu) menu.setAttribute('aria-expanded', 'false');
@@ -592,12 +602,17 @@
       var main = $('#main');
       main.insertBefore(warn, main.firstChild);
     }
+    if (contentIncomplete) {
+      var loadWarn = R.el('p', { class: 'storage-warning', role: 'alert' }, R.ui('loadError'));
+      var mainEl = $('#main');
+      mainEl.insertBefore(loadWarn, mainEl.firstChild);
+    }
 
     if (anchor && doc.getElementById(anchor.id)) {
       var now = doc.getElementById(anchor.id).getBoundingClientRect().top;
-      root.scrollBy(0, now - anchor.top);
+      root.scrollBy({ top: now - anchor.top, left: 0, behavior: 'instant' });
     } else if (scrollY) {
-      root.scrollTo(0, scrollY);
+      root.scrollTo({ top: scrollY, left: 0, behavior: 'instant' });
     }
     if (focusId && doc.getElementById(focusId)) doc.getElementById(focusId).focus({ preventScroll: true });
     updateSpy();
@@ -628,7 +643,10 @@
       if (app0) app0.textContent = 'The lab failed to load. Reload the page.';
       return;
     }
-    HVE.store.init(modules());
+    var loadedCount = modules().length;
+    var expectedCount = $$('script[src^="content/m"]').length;
+    contentIncomplete = loadedCount === 0 || loadedCount < expectedCount;
+    HVE.store.init(modules(), { keepUnknown: contentIncomplete });
     mobileQuery = root.matchMedia ? root.matchMedia('(max-width: 959px)') : null;
     buildAll();
     HVE.store.subscribe(onStoreChange);
@@ -645,8 +663,8 @@
     } catch (e) { /* theme follows the system best effort */ }
     if (root.location.hash) {
       root.setTimeout(function () {
-        var id = decodeURIComponent(root.location.hash.slice(1));
-        var t = doc.getElementById(id);
+        var id = hashId();
+        var t = id ? doc.getElementById(id) : null;
         if (t) { t.scrollIntoView(); focusTarget(id); }
       }, 0);
     }

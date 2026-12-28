@@ -35,6 +35,10 @@ const server = http.createServer((req, res) => {
     res.writeHead(400).end('Bad request');
     return;
   }
+  if (pathname.includes('\0')) {
+    res.writeHead(400).end('Bad request');
+    return;
+  }
   if (pathname === SUBPATH) {
     res.writeHead(301, { Location: `${SUBPATH}/` }).end();
     return;
@@ -44,7 +48,8 @@ const server = http.createServer((req, res) => {
 
   const file = path.resolve(root, `.${pathname}`);
   const rel = path.relative(root, file);
-  const blocked = rel.startsWith('..') || path.isAbsolute(rel) || rel.split(path.sep).some((p) => p === '.git' || p === '.copilot-tracking');
+  // Hidden files and folders (.git, .copilot-tracking, .env, ...) are never served, whatever their letter case.
+  const blocked = rel.startsWith('..') || path.isAbsolute(rel) || rel.split(path.sep).some((p) => p.startsWith('.'));
   if (blocked) {
     res.writeHead(403).end('Forbidden');
     return;
@@ -58,7 +63,9 @@ const server = http.createServer((req, res) => {
       'Content-Type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream',
       'Cache-Control': 'no-store'
     });
-    fs.createReadStream(file).pipe(res);
+    const stream = fs.createReadStream(file);
+    stream.on('error', () => res.destroy());
+    stream.pipe(res);
   });
 });
 

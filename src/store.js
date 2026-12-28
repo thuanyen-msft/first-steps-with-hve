@@ -14,7 +14,7 @@
 
   var storageOk = true;
   var listeners = [];
-  var known = { checks: null, steps: null };
+  var known = { checks: null, steps: null, stepOf: null };
   var facilitator = false;
 
   var state = {
@@ -108,6 +108,13 @@
     emit();
   }
 
+  function clearSkip(stepId) {
+    if (!stepId) return;
+    var list = state.skips[state.route];
+    var i = list.indexOf(stepId);
+    if (i !== -1) list.splice(i, 1);
+  }
+
   /* Pure progress helpers ------------------------------------------------- */
 
   function stepVisible(step, route) {
@@ -190,23 +197,30 @@
   function collectKnown(modules) {
     var checks = {};
     var steps = {};
+    var stepOf = {};
     modules.forEach(function (mod) {
       (mod.steps || []).forEach(function (step) {
         steps[step.id] = true;
         ROUTES.forEach(function (r) {
-          stepChecks(step, r).forEach(function (c) { checks[c.id] = true; });
+          stepChecks(step, r).forEach(function (c) { checks[c.id] = true; stepOf[c.id] = step.id; });
         });
       });
     });
     known.checks = checks;
     known.steps = steps;
+    known.stepOf = stepOf;
   }
 
-  function init(modules) {
+  /* With keepUnknown, saved IDs are kept as they are: content that failed to load must not erase progress. */
+  function init(modules, opts) {
     collectKnown(modules || []);
     var raw = readStored();
     var hadLang = !!(raw && raw.v === 1 && LANGS.indexOf(raw.lang) !== -1);
+    var allowed = { checks: known.checks, steps: known.steps };
+    if (opts && opts.keepUnknown) { known.checks = null; known.steps = null; }
     state = sanitize(raw);
+    known.checks = allowed.checks;
+    known.steps = allowed.steps;
     if (!hadLang) state.lang = browserLang();
 
     var params;
@@ -265,6 +279,7 @@
       var i = list.indexOf(id);
       if (on && i === -1) list.push(id);
       if (!on && i !== -1) list.splice(i, 1);
+      if (on && known.stepOf) clearSkip(known.stepOf[id]);
       commit();
     },
     /* Checks or clears every check ID of the step for the current route. */
@@ -275,6 +290,7 @@
         if (on && i === -1) list.push(c.id);
         if (!on && i !== -1) list.splice(i, 1);
       });
+      if (on) clearSkip(step.id);
       commit();
     },
     setSkipped: function (stepId, on) {
