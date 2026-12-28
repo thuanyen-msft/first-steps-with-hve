@@ -143,6 +143,15 @@
           en: 'A side panel lets you read the plan and answer decisions without scrolling through the chat.',
           vi: 'Một bảng bên cạnh giúp bạn đọc kế hoạch và trả lời quyết định mà không phải cuộn khung chat.'
         },
+        verification: {
+          status: 'documented',
+          note: {
+            en: 'The HVE canvas guide describes these regions and controls. They were checked against the guide, not in a running client.',
+            vi: 'Hướng dẫn canvas của HVE mô tả các vùng và điều khiển này. Chúng được đối chiếu với hướng dẫn, chưa được xem trong client đang chạy.'
+          },
+          source: 'urlCanvas',
+          verified: '2026-12-28'
+        },
         blocks: [
           {
             type: 'callout',
@@ -227,11 +236,57 @@
             ]
           },
           {
-            type: 'expect',
-            scene: 'canvas',
-            text: {
-              en: 'After you run `phase=full` in the next step, the canvas appears beside the chat with the phase rail and any decision waiting for you. If it does not appear, carry on in chat.',
-              vi: 'Sau khi bạn chạy `phase=full` ở bước kế tiếp, canvas xuất hiện bên cạnh khung chat với thanh phase và mọi quyết định đang chờ bạn. Nếu nó không xuất hiện, cứ tiếp tục trong chat.'
+            type: 'canvas',
+            canvas: 'rpi-workflow',
+            source: 'urlCanvas',
+            view: { en: 'Any phase, for example Plan', vi: 'Mọi phase, ví dụ Plan' },
+            role: {
+              en: 'It shows the session beside the chat so you can read the files, answer decisions, and send your input. It is optional.',
+              vi: 'Nó hiển thị phiên làm việc bên cạnh khung chat để bạn đọc các tệp, trả lời quyết định và gửi ý kiến của mình. Canvas là tùy chọn.'
+            },
+            scene: 'canvas-anatomy',
+            parts: [
+              {
+                n: 1,
+                label: { en: 'Header and phase rail', vi: 'Header và thanh phase' },
+                text: {
+                  en: 'The task and its session, a badge with its handle (such as `R4P2`), the phases **Plan**, **Implement**, **Review**, and **Follow-up**, and the **Review and send** button.',
+                  vi: 'Tác vụ và phiên của nó, một badge kèm mã định danh (chẳng hạn `R4P2`), các phase **Plan**, **Implement**, **Review**, **Follow-up** và nút **Review and send**.'
+                }
+              },
+              {
+                n: 2,
+                label: { en: 'Navigator', vi: 'Navigator' },
+                text: {
+                  en: 'Outlines the phase you are reading. It starts minimized: select the top-left panel toggle, or press `b` or `/`, to open it.',
+                  vi: 'Phác thảo phase bạn đang đọc. Nó bắt đầu ở dạng thu nhỏ: chọn nút bảng ở góc trên bên trái, hoặc nhấn `b` hay `/`, để mở nó.'
+                }
+              },
+              {
+                n: 3,
+                label: { en: 'Document', vi: 'Document' },
+                text: {
+                  en: 'The phase\'s file shown as rows. IDs such as `D1` or `F2` are links, and hovering a row offers **Comment** and **Suggest an edit**.',
+                  vi: 'Tệp của phase được hiển thị thành các dòng. Các ID như `D1` hay `F2` là liên kết, và khi rê chuột vào một dòng sẽ có **Comment** và **Suggest an edit**.'
+                }
+              },
+              {
+                n: 4,
+                label: { en: 'Steering panel', vi: 'Steering panel' },
+                text: {
+                  en: 'Holds **Needs your input**, **Recorded decisions**, **Your feedback**, and **Add input**. Your answers wait here until you send them.',
+                  vi: 'Chứa **Needs your input**, **Recorded decisions**, **Your feedback** và **Add input**. Các câu trả lời của bạn chờ ở đây cho đến khi bạn gửi.'
+                }
+              }
+            ],
+            doIt: [
+              { en: 'Run the prompt in the next step. When your client offers the canvas, it opens beside the chat.', vi: 'Chạy prompt ở bước kế tiếp. Khi client có canvas, nó mở bên cạnh khung chat.' },
+              { en: 'Find the four numbered regions on your own canvas.', vi: 'Tìm bốn vùng được đánh số trên canvas của bạn.' },
+              { en: 'Press `1` to `5` to switch between Plan, Implement, Review, Follow-up, and Research.', vi: 'Nhấn `1` đến `5` để chuyển giữa Plan, Implement, Review, Follow-up và Research.' }
+            ],
+            fallback: {
+              en: 'Skip this step and carry on in chat. Every step in this module works there.',
+              vi: 'Bỏ qua bước này và tiếp tục trong chat. Mọi bước trong module này đều chạy được ở đó.'
             }
           },
           {

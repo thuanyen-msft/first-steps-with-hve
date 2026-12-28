@@ -466,6 +466,39 @@ details.why > .why-summary {
 .sc-on-accent { fill: var(--accent-ink); font: 700 13px var(--font); }
 .sc-on-ok { fill: var(--on-ok); font: 700 13px var(--font); }
 .sc-middle { text-anchor: middle; }
+.sc-marker-bg { fill: var(--accent-fill); stroke: var(--surface); stroke-width: 2; }
+
+/* Canvas panel: one flat region (no raised boxes inside it) ---------------- */
+
+.canvas-panel { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px 18px; }
+.canvas-panel > * + * { margin-top: 12px; }
+.canvas-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.canvas-title { margin: 0; font-size: 1.05rem; }
+.canvas-id { font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+.canvas-view { font-size: .88rem; color: var(--muted); }
+.canvas-view-label { font-weight: 700; color: var(--text); }
+.canvas-head .pill-verify { margin-left: auto; }
+.canvas-role, .canvas-fallback, .canvas-sub, .canvas-foot { margin: 0; }
+.canvas-figure { margin: 0; }
+.canvas-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.canvas-legend li { display: grid; grid-template-columns: 1.7rem minmax(0, 1fr); gap: 10px; align-items: start; margin: 0; }
+.canvas-n {
+  display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%;
+  background: var(--accent-fill); color: var(--accent-ink); font-weight: 800; font-size: .85rem;
+}
+.canvas-sub { font-weight: 700; }
+.canvas-do .list-steps { margin: .4em 0 0; }
+.canvas-foot { font-size: .85rem; color: var(--muted); }
+
+.pill-verify {
+  display: inline-flex; align-items: center; gap: 5px; padding: 1px 10px; border-radius: var(--cm-radius-pill);
+  font-size: .75rem; font-weight: 700; border: 1px solid var(--border-strong); color: var(--muted);
+}
+.pill-verify[data-status="documented"] { color: var(--ok); border-color: var(--ok); }
+.pill-verify[data-status="alpha"] { color: var(--warn); border-color: var(--warn); }
+.pill-verify-icon { font-weight: 800; }
+.verify-note { margin: 0; font-size: .9rem; color: var(--muted); }
+.verify-note strong { color: var(--text); }
 
 /* Tables: flat rows in one surface ---------------------------------------- */
 

@@ -235,7 +235,8 @@
     },
     text: function (x, y, str, cls) {
       return svgHelper.el('text', { x: x, y: y, class: cls || 'sc-label' }, [str]);
-    }
+    },
+    t: function (loc) { return t(loc); }
   };
 
   /* Block renderers ------------------------------------------------------- */
@@ -391,7 +392,81 @@
     }, el('table', { role: 'table' }, [thead, tbody]));
   }
 
-  function renderBlock(b) {
+  /* Verification label: a text pill (icon plus words, never color alone) and a one-line note. */
+  function refUrl(key) {
+    var r = HVE.refs && HVE.refs.items && HVE.refs.items[key];
+    return r && r.value ? r.value : '';
+  }
+
+  function verifyPill(v) {
+    var alpha = v.status === 'alpha';
+    return el('span', { class: 'pill-verify', 'data-status': alpha ? 'alpha' : 'documented' }, [
+      el('span', { class: 'pill-verify-icon', 'aria-hidden': 'true' }, alpha ? '\u03B1' : '\u2713'),
+      ui(alpha ? 'verifyAlpha' : 'verifyDocumented')
+    ]);
+  }
+
+  function renderVerifyNote(v) {
+    var alpha = v.status === 'alpha';
+    var href = refUrl(v.source);
+    return el('p', { class: 'verify-note', 'data-status': alpha ? 'alpha' : 'documented' }, [
+      el('strong', null, ui(alpha ? 'verifyAlpha' : 'verifyDocumented') + '. '),
+      inline(t(v.note)),
+      ' ',
+      href ? el('a', { href: href, target: '_blank', rel: 'noopener noreferrer' }, ui('canvasSource')) : null,
+      ' \u00B7 ' + ui('verifiedOn', { date: v.verified })
+    ]);
+  }
+
+  /* A canvas panel: one flat region with the canvas name, the view, its role in this step, an annotated
+     drawing, a numbered legend that matches the drawing, what the learner does, and a chat fallback. */
+  function renderCanvas(b, step) {
+    var info = (HVE.refs && HVE.refs.canvases && HVE.refs.canvases[b.canvas]) || {};
+    var sc = HVE.scenes[b.scene];
+    var titleId = uid('canvas');
+    var href = refUrl(b.source);
+    var verify = step && step.verification;
+
+    var head = el('header', { class: 'canvas-head' }, [
+      el('h4', { class: 'canvas-title', id: titleId }, ui('canvasTitle', { name: t(info.name) })),
+      info.id ? el('code', { class: 'canvas-id' }, info.id) : null,
+      el('span', { class: 'canvas-view' }, [el('span', { class: 'canvas-view-label' }, ui('canvasView') + ': '), inline(t(b.view))]),
+      verify ? verifyPill(verify) : null
+    ]);
+
+    var figure = null;
+    if (sc) {
+      var svg = sc.draw(svgHelper);
+      svg.setAttribute('role', 'img');
+      svg.setAttribute('aria-label', t(sc.alt));
+      figure = el('figure', { class: 'canvas-figure' }, el('div', { class: 'scene' }, svg));
+    }
+
+    var legend = el('ol', { class: 'canvas-legend', role: 'list', 'aria-label': ui('canvasLegend') }, (b.parts || []).map(function (p) {
+      return el('li', { 'data-n': p.n }, [
+        el('span', { class: 'canvas-n' }, String(p.n)),
+        el('span', { class: 'canvas-part' }, [el('strong', null, inline(t(p.label))), ' ', inline(t(p.text))])
+      ]);
+    }));
+
+    return el('section', { class: 'canvas-panel', 'data-canvas': b.canvas, 'aria-labelledby': titleId }, [
+      head,
+      el('p', { class: 'canvas-role' }, [el('strong', null, ui('canvasRole') + ' '), inline(t(b.role))]),
+      figure,
+      legend,
+      el('div', { class: 'canvas-do' }, [
+        el('p', { class: 'canvas-sub' }, ui('canvasDoIt')),
+        el('ol', { class: 'list list-steps' }, (b.doIt || []).map(function (i) { return el('li', null, inline(t(i))); }))
+      ]),
+      el('p', { class: 'canvas-fallback' }, [el('strong', null, ui('canvasFallback') + ' '), inline(t(b.fallback))]),
+      el('p', { class: 'canvas-foot' }, [
+        ui('canvasIllustrative') + ' ',
+        href ? el('a', { href: href, target: '_blank', rel: 'noopener noreferrer' }, ui(info.screenshots ? 'canvasLinkShots' : 'canvasLinkDocs')) : null
+      ])
+    ]);
+  }
+
+  function renderBlock(b, step) {
     if (!b) return null;
     switch (b.type) {
       case 'text': return el('p', { class: 'text' }, inline(t(b.text)));
@@ -406,6 +481,7 @@
       case 'expect': return renderExpect(b);
       case 'check': return renderCheck(b);
       case 'table': return renderTable(b);
+      case 'canvas': return renderCanvas(b, step);
       case 'links':
         return el('ul', { class: 'links' }, (b.items || []).map(function (i) {
           return el('li', null, el('a', { href: i.url, target: '_blank', rel: 'noopener noreferrer' }, t(i.label)));
@@ -413,7 +489,7 @@
       case 'byRoute': {
         var blocks = b.routes && b.routes[route()];
         if (!blocks) return null;
-        return el('div', { class: 'by-route' }, blocks.map(renderBlock));
+        return el('div', { class: 'by-route' }, blocks.map(function (x) { return renderBlock(x, step); }));
       }
       default: return null;
     }
@@ -441,6 +517,7 @@
 
     var badges = el('span', { class: 'badges' }, [
       optional ? el('span', { class: 'badge badge-optional' }, ui('optionalBadge')) : null,
+      step.verification ? verifyPill(step.verification) : null,
       el('span', { class: 'badge badge-done', hidden: true }, ui('doneBadge')),
       el('span', { class: 'badge badge-skipped', hidden: true }, ui('skippedBadge'))
     ]);
@@ -454,7 +531,8 @@
     var body = el('div', { class: 'step-body' });
     if (step.summary) body.appendChild(el('p', { class: 'step-summary' }, inline(t(step.summary))));
     if (step.why) body.appendChild(renderWhy(step.why));
-    (step.blocks || []).forEach(function (b) { append(body, renderBlock(b)); });
+    if (step.verification) body.appendChild(renderVerifyNote(step.verification));
+    (step.blocks || []).forEach(function (b) { append(body, renderBlock(b, step)); });
 
     var toggle = el('button', { type: 'button', class: 'btn btn-primary step-toggle', 'aria-pressed': 'false' }, [
       el('span', { class: 'btn-label' }, ui('markStepDone'))

@@ -1,11 +1,13 @@
 /*
- * SVG scene registry. Each scene is { alt: { en, vi }, draw: function (h) }.
+ * SVG scene registry. Each scene is { alt: { en, vi }, markers?: [n...], draw: function (h) }.
  * draw(h) runs at render time (never at load) and returns an SVG element built with the
- * helper h = { svg(w, h, kids), el(tag, attrs, kids), text(x, y, str, cls) } supplied by render.js.
+ * helper h = { svg(w, h, kids), el(tag, attrs, kids), text(x, y, str, cls), t({ en, vi }) } supplied by render.js.
  * Scenes are generic (labels, not pixel-exact client UI) and take every color from CSS classes
- * (sc-* in styles.css), so they follow the light and dark themes. Text inside a scene is limited to
- * product terms, commands, and file names, so the same drawing serves both languages; the
- * localized description lives in alt and in the caption next to the scene.
+ * (sc-* in styles.css), so they follow the light and dark themes. The older scenes limit their text to
+ * product terms, commands, and file names. The canvas scenes also draw a few localized captions with
+ * k.tx (the page language is read at draw time) and keep control names in English, as the client shows them.
+ * A scene that draws numbered markers (k.marker) lists the same numbers in `markers`; the canvas block's
+ * legend must match them, and scripts/validate-content.mjs proves it by drawing each scene with a stub helper.
  */
 (function (root) {
   'use strict';
@@ -57,6 +59,15 @@
         h.el('polygon', { points: x2 + ',' + y + ' ' + (x2 - 9) + ',' + (y - 5.5) + ' ' + (x2 - 9) + ',' + (y + 5.5), class: 'sc-arrow' })
       ];
     };
+    // Localized text: h.t picks the page language at draw time, so a language change only needs a redraw.
+    k.tx = function (x, y, loc, cls) { return k.text(x, y, h.t(loc), cls); };
+    // A numbered marker. The block legend must list exactly the numbers a scene declares in `markers`.
+    k.marker = function (cx, cy, n) {
+      return h.el('g', { class: 'sc-marker', 'data-marker': n }, [
+        k.circle(cx, cy, 10, 'sc-marker-bg'),
+        k.text(cx, cy + 4.5, String(n), 'sc-on-accent sc-middle')
+      ]);
+    };
     return k;
   }
 
@@ -79,6 +90,33 @@
     ring.setAttribute('transform', 'rotate(-90 ' + cx + ' ' + cy + ')');
     return ring;
   }
+
+  /* Helpers for the canvas scenes. Control names are literal (the client shows them in English);
+     captions go through k.tx so they follow the page language. */
+  function L(en, vi) { return { en: en, vi: vi }; }
+  function cw(str, mono) { return Math.round(str.length * (mono ? 7.4 : 6.3) + 14); }
+  function region(k, x, y, w, ht) { return k.rect(x, y, w, ht, 'sc-panel-2', 8); }
+  function chip(k, x, y, str, mono, cls) {
+    return [k.rect(x, y, cw(str, mono), 20, cls || 'sc-chip', 6), k.text(x + 7, y + 14, str, mono ? 'sc-mono-muted' : 'sc-small')];
+  }
+  function pill(k, x, y, label, dot, cls) {
+    var w = Math.round(label.length * 6.3 + (dot ? 31 : 20));
+    var out = [k.rect(x, y, w, 20, cls || 'sc-chip', 10)];
+    if (dot) out.push(k.circle(x + 11, y + 10, 4.5, dot));
+    out.push(k.text(x + (dot ? 21 : 10), y + 14, label, 'sc-small'));
+    return out;
+  }
+  function sbtn(k, x, y, label, w) {
+    var bw = w || Math.round(label.length * 6.3 + 18);
+    return [k.rect(x, y, bw, 26, 'sc-chip', 8), k.text(x + bw / 2, y + 17.5, label, 'sc-small sc-middle')];
+  }
+  function radio(k, cx, cy, on) {
+    return on ? [k.circle(cx, cy, 6.5, 'sc-ring-accent'), k.circle(cx, cy, 3, 'sc-fill-accent')] : [k.circle(cx, cy, 6.5, 'sc-chip')];
+  }
+  function skels(k, x, y, widths, gap) {
+    return widths.map(function (w, i) { return k.skel(x, y + i * (gap || 16), w); });
+  }
+  function rpiHead(k, ht) { return k.chrome(480, ht, 'RPI Workflow'); }
 
   HVE.scenes = {
     hero: {
@@ -334,35 +372,368 @@
         return out;
       })
     },
-    canvas: {
+    'canvas-anatomy': {
+      markers: [1, 2, 3, 4],
       alt: {
-        en: 'The RPI Workflow canvas beside the chat, showing phases and the decisions waiting for you.',
-        vi: 'Canvas RPI Workflow bên cạnh khung chat, hiển thị các phase và những quyết định đang chờ bạn.'
+        en: 'The RPI Workflow canvas with four numbered regions: the header with the phase rail, the navigator, the document, and the steering panel.',
+        vi: 'Canvas RPI Workflow với bốn vùng được đánh số: phần header cùng thanh phase, thanh điều hướng (navigator), tài liệu và bảng steering để gửi ý kiến cho agent.'
       },
-      draw: scene(480, 270, function (k) {
+      draw: scene(480, 280, function (k) {
+        var rail = [['Plan', 156, 'sc-fill-ok'], ['Implement', 222, 'sc-fill-ok'], ['Review', 314, 'sc-ring-accent'], ['Follow-up', 390, 'sc-chip']];
         var out = [
-          k.chrome(480, 270, 'Session'),
-          k.line(236, 33, 236, 269),
-          k.rect(70, 48, 150, 30, 'sc-chip-accent', 10),
-          k.text(84, 68, '/rpi', 'sc-mono-on-accent'),
-          k.skel(22, 96, 190), k.skel(22, 112, 160), k.skel(22, 128, 176), k.skel(22, 144, 120),
-          k.rect(14, 214, 210, 38, 'sc-panel-2', 10),
-          k.text(252, 58, 'RPI Workflow', 'sc-title'),
-          k.line(268, 88, 448, 88)
+          rpiHead(k, 280),
+          region(k, 10, 40, 460, 38), region(k, 10, 86, 86, 184), region(k, 104, 86, 230, 184), region(k, 342, 86, 128, 184),
+          k.skel(26, 55, 50), chip(k, 90, 49, 'R4P2', true),
+          k.tx(20, 112, L('Outline', 'Mục lục'), 'sc-muted'),
+          k.tx(124, 112, L('Document', 'Tài liệu'), 'sc-muted'),
+          k.text(356, 112, 'Steer', 'sc-muted')
         ];
-        ['P', 'I', 'R', 'F'].forEach(function (letter, i) {
-          var cx = 268 + i * 60;
-          out.push(k.circle(cx, 88, 12, STATUS[i]), k.text(cx, 92.5, letter, i < 2 ? 'sc-on-ok sc-middle' : 'sc-small sc-middle'));
+        rail.forEach(function (r, i) {
+          out.push(k.circle(r[1], 59, 8, r[2]), k.text(r[1] + 13, 63, r[0], 'sc-small'));
+          if (i < 2) out.push(k.tick(r[1], 59));
+        });
+        [124, 146, 168, 190, 212].forEach(function (y, i) {
+          if (i === 0) out.push(k.rect(18, y - 6, 70, 18, 'sc-chip', 6));
+          out.push(k.skel(24, y, [60, 50, 64, 44, 56][i]));
+        });
+        [['D1', 124], ['F2', 154], ['P01', 184], ['P01-T02', 214]].forEach(function (r) {
+          out.push(chip(k, 116, r[1], r[0], true), k.skel(116 + cw(r[0], true) + 10, r[1] + 6, 130 - cw(r[0], true) + 40));
         });
         out.push(
-          k.rect(252, 118, 214, 128, 'sc-chip', 10),
-          k.text(266, 142, 'Decisions', 'sc-label'),
-          k.skel(266, 154, 170), k.skel(266, 170, 130),
-          k.button(266, 196, 92, 32, 'Approve'),
-          k.rect(366, 196, 88, 32, 'sc-panel-2', 8),
-          k.text(410, 217, 'Change', 'sc-small sc-middle')
+          k.text(356, 136, 'Needs your input', 'sc-small'), k.skel(356, 146, 96), k.skel(356, 160, 70),
+          k.text(356, 190, 'Your feedback', 'sc-small'), k.skel(356, 200, 80),
+          k.rect(354, 224, 104, 30, 'sc-chip', 8), k.text(366, 243, 'Add input', 'sc-muted'),
+          k.marker(18, 44, 1), k.marker(18, 90, 2), k.marker(112, 90, 3), k.marker(350, 90, 4)
         );
         return out;
+      })
+    },
+    'canvas-not-connected': {
+      markers: [1, 2, 3, 4],
+      alt: {
+        en: 'The RPI Workflow canvas on its Not connected page: a list of local sessions with RPI work, then the buttons Ask the agent, Copy request, and Show the sample session.',
+        vi: 'Canvas RPI Workflow ở trang Not connected: danh sách các phiên cục bộ có công việc RPI, rồi các nút Ask the agent, Copy request và Show the sample session.'
+      },
+      draw: scene(480, 236, function (k) {
+        return [
+          rpiHead(k, 236),
+          k.rect(14, 44, 116, 22, 'sc-chip-dashed', 11), k.text(26, 59, 'Not connected', 'sc-small'),
+          region(k, 14, 80, 452, 76),
+          k.tx(32, 102, L('Local sessions with RPI work', 'Phiên cục bộ có công việc RPI'), 'sc-muted'),
+          skels(k, 32, 116, [160, 110], 14),
+          sbtn(k, 372, 112, 'Show here', 84),
+          k.button(14, 182, 112, 28, 'Ask the agent'),
+          sbtn(k, 134, 182, 'Copy request', 104),
+          sbtn(k, 250, 182, 'Show the sample session', 176),
+          k.marker(22, 84, 1), k.marker(22, 174, 2), k.marker(142, 174, 3), k.marker(258, 174, 4)
+        ];
+      })
+    },
+    'canvas-plan': {
+      markers: [1, 2, 3, 4],
+      alt: {
+        en: 'The Plan view of the RPI Workflow canvas: a summary with its readiness, a decision waiting for you, the phases and tasks, and the change map.',
+        vi: 'Màn hình Plan của canvas RPI Workflow: phần tóm tắt cùng mức sẵn sàng, một quyết định đang chờ bạn, các phase và tác vụ, và sơ đồ thay đổi (change map).'
+      },
+      draw: scene(480, 280, function (k) {
+        var out = [
+          rpiHead(k, 280),
+          region(k, 10, 40, 234, 58), region(k, 10, 106, 234, 166), region(k, 252, 40, 218, 112), region(k, 252, 160, 218, 112),
+          k.tx(34, 62, L('Summary', 'Tóm tắt'), 'sc-muted'),
+          pill(k, 28, 70, 'Ready', 'sc-fill-ok'), k.skel(110, 77, 120),
+          k.tx(34, 130, L('Phases and tasks', 'Phase và tác vụ'), 'sc-muted'),
+          chip(k, 266, 56, 'D1', true), k.tx(306, 70, L('Decision waiting', 'Quyết định đang chờ'), 'sc-small'),
+          radio(k, 276, 92, true), k.skel(290, 88, 150), radio(k, 276, 112, false), k.skel(290, 108, 120),
+          k.button(266, 120, 78, 26, 'Answer'),
+          k.tx(272, 184, L('Change map', 'Sơ đồ thay đổi'), 'sc-muted'),
+          k.rect(268, 198, 84, 32, 'sc-chip-dashed', 6), k.tx(310, 218, L('New', 'Mới'), 'sc-small sc-middle'),
+          k.arrow(356, 214, 384),
+          k.rect(388, 198, 70, 32, 'sc-ring-accent', 6), k.tx(423, 218, L('Changed', 'Đã đổi'), 'sc-small sc-middle'),
+          chip(k, 268, 244, 'P01', true), chip(k, 388, 244, 'P01', true)
+        ];
+        [148, 180, 212, 244].forEach(function (y, i) {
+          out.push(chip(k, 28, y, 'P01-T0' + (i + 1), true), k.skel(112, y + 6, 76 + (i % 2) * 20), k.circle(224, y + 10, 5, i < 2 ? 'sc-fill-ok' : 'sc-chip'));
+        });
+        out.push(k.marker(18, 44, 1), k.marker(260, 44, 2), k.marker(18, 110, 3), k.marker(260, 164, 4));
+        return out;
+      })
+    },
+    'canvas-decision': {
+      markers: [1, 2, 3, 4],
+      alt: {
+        en: 'A decision card with three options, an optional note, and an Answer button, beside a decision the agent made with an Override button.',
+        vi: 'Một thẻ quyết định với ba lựa chọn, một ghi chú tùy chọn và nút Answer, bên cạnh một quyết định do agent đưa ra có nút Override.'
+      },
+      draw: scene(480, 262, function (k) {
+        var opts = ['Flag new gaps only', 'Require a README everywhere', 'Your own answer'];
+        var out = [
+          rpiHead(k, 262),
+          region(k, 10, 40, 296, 214), region(k, 314, 40, 156, 124),
+          chip(k, 24, 54, 'D1', true), k.tx(64, 68, L('Existing folders have no README', 'Thư mục hiện có chưa có README'), 'sc-small')
+        ];
+        opts.forEach(function (label, i) {
+          out.push(radio(k, 52, 106 + i * 24, i === 0), k.text(68, 110 + i * 24, label, 'sc-small'));
+        });
+        out.push(
+          k.rect(24, 178, 268, 26, 'sc-chip', 6), k.tx(36, 195, L('Add a note (optional)', 'Ghi chú (tùy chọn)'), 'sc-muted'),
+          k.button(24, 216, 90, 30, 'Answer'),
+          chip(k, 326, 54, 'D2', true), k.tx(366, 68, L('Agent decided', 'Agent đã chọn'), 'sc-small'),
+          skels(k, 326, 88, [120, 90], 14),
+          sbtn(k, 326, 124, 'Override', 90),
+          k.marker(24, 130, 1), k.marker(22, 178, 2), k.marker(128, 231, 3), k.marker(432, 137, 4)
+        );
+        return out;
+      })
+    },
+    'canvas-research': {
+      markers: [1, 2, 3, 4],
+      alt: {
+        en: 'The optional Research view: a summary with its readiness, findings with evidence chips and confidence, the research lanes, and the Ask for more research button.',
+        vi: 'Màn hình Research (tùy chọn): phần tóm tắt cùng mức sẵn sàng, các phát hiện kèm chip bằng chứng và độ tin cậy, các nhánh nghiên cứu và nút Ask for more research.'
+      },
+      draw: scene(480, 262, function (k) {
+        var out = [
+          rpiHead(k, 262),
+          region(k, 10, 40, 460, 48), region(k, 10, 96, 300, 160), region(k, 318, 96, 152, 100),
+          k.tx(32, 60, L('Research summary', 'Tóm tắt nghiên cứu'), 'sc-muted'), k.skel(32, 70, 190),
+          pill(k, 392, 52, 'Ready', 'sc-fill-ok'),
+          k.tx(32, 118, L('Findings', 'Phát hiện'), 'sc-muted'),
+          k.tx(334, 118, L('Research lanes', 'Nhánh nghiên cứu'), 'sc-muted')
+        ];
+        [['F1', 'C5', 'W2', L('High', 'Cao')], ['F2', 'C3', 'W1', L('Medium', 'Vừa')], ['F3', 'C8', 'W4', L('Low', 'Thấp')]].forEach(function (r, i) {
+          var y = 128 + i * 40;
+          out.push(chip(k, 24, y, r[0], true), k.skel(64, y + 6, 70), chip(k, 146, y, r[1], true), chip(k, 186, y, r[2], true), k.tx(232, y + 14, r[3], 'sc-small'));
+        });
+        [['sc-chip', L('Queued', 'Đang chờ')], ['sc-ring-accent', L('Running', 'Đang chạy')], ['sc-fill-ok', L('Done', 'Xong')]].forEach(function (r, i) {
+          var y = 140 + i * 18;
+          out.push(k.circle(336, y, 5, r[0]), k.tx(348, y + 4, r[1], 'sc-small'));
+        });
+        out.push(
+          sbtn(k, 318, 206, 'Ask for more research', 152),
+          k.marker(18, 44, 1), k.marker(18, 100, 2), k.marker(326, 100, 3), k.marker(326, 206, 4)
+        );
+        return out;
+      })
+    },
+    'canvas-implement': {
+      markers: [1, 2, 3, 4],
+      alt: {
+        en: 'The Implement view: a task board with the next task, the task in progress, and the last one done, then the Backlog, Done, and All filters, the changes and discoveries of a task, and the change map status.',
+        vi: 'Màn hình Implement: bảng tác vụ với tác vụ kế tiếp, tác vụ đang làm và tác vụ vừa xong, rồi các bộ lọc Backlog, Done, All, thay đổi và phát hiện của một tác vụ, và trạng thái trên sơ đồ thay đổi.'
+      },
+      draw: scene(480, 266, function (k) {
+        var cards = [[L('Next', 'Tiếp theo'), 'P01-T03', 'sc-chip'], [L('Now', 'Đang làm'), 'P01-T02', 'sc-ring-accent'], [L('Last done', 'Vừa xong'), 'P01-T01', 'sc-fill-ok']];
+        var out = [rpiHead(k, 266)];
+        cards.forEach(function (c, i) {
+          var x = 10 + i * 154;
+          out.push(region(k, x, 40, 148, 76), k.tx(x + 14, 60, c[0], 'sc-muted'), chip(k, x + 14, 70, c[1], true), k.circle(x + 126, 80, 6, c[2]), k.skel(x + 14, 98, 90));
+        });
+        out.push(
+          k.tx(16, 140, L('Phases and tasks', 'Phase và tác vụ'), 'sc-small'),
+          sbtn(k, 316, 126, 'Backlog', 60), sbtn(k, 382, 126, 'Done', 40), sbtn(k, 428, 126, 'All', 34),
+          region(k, 10, 160, 300, 98), region(k, 318, 160, 152, 98),
+          chip(k, 26, 174, 'P01-T02', true), k.tx(100, 188, L('Changes and discoveries', 'Thay đổi và phát hiện'), 'sc-small'),
+          skels(k, 26, 212, [190, 150], 16),
+          k.tx(334, 182, L('Change map', 'Sơ đồ thay đổi'), 'sc-muted')
+        );
+        [['sc-fill-ok', L('Done', 'Xong')], ['sc-ring-accent', L('In progress', 'Đang làm')], ['sc-chip', L('Still needed', 'Còn thiếu')]].forEach(function (r, i) {
+          out.push(k.circle(342, 202 + i * 20, 5, r[0]), k.tx(354, 206 + i * 20, r[1], 'sc-small'));
+        });
+        out.push(k.marker(18, 44, 1), k.marker(302, 139, 2), k.marker(18, 164, 3), k.marker(326, 164, 4));
+        return out;
+      })
+    },
+    'canvas-review': {
+      markers: [1, 2, 3, 4],
+      alt: {
+        en: 'The Review view: the assessment summary with severity counts, a finding with Expected and Observed side by side, and its decision card with the Question this decision button.',
+        vi: 'Màn hình Review: phần tóm tắt đánh giá cùng số lượng theo mức độ nghiêm trọng, một phát hiện với Expected và Observed đặt cạnh nhau, và thẻ quyết định của nó với nút Question this decision.'
+      },
+      draw: scene(480, 266, function (k) {
+        return [
+          rpiHead(k, 266),
+          region(k, 10, 40, 460, 40), region(k, 10, 88, 282, 170), region(k, 300, 88, 170, 170),
+          chip(k, 28, 50, 'Fresh subagent'),
+          k.circle(262, 60, 5, 'sc-fill-danger'), k.tx(272, 64, L('High 1', 'Cao 1'), 'sc-small'),
+          k.circle(332, 60, 5, 'sc-fill-warn'), k.tx(342, 64, L('Medium 2', 'Vừa 2'), 'sc-small'),
+          k.circle(414, 60, 5, 'sc-fill-info'), k.tx(424, 64, L('Low 1', 'Thấp 1'), 'sc-small'),
+          chip(k, 26, 100, 'RV-001', true), pill(k, 94, 100, 'High', 'sc-fill-danger'),
+          k.rect(26, 130, 126, 112, 'sc-chip', 8), k.rect(160, 130, 120, 112, 'sc-chip', 8),
+          k.tx(36, 150, L('Expected', 'Kỳ vọng'), 'sc-small'), k.tx(170, 150, L('Observed', 'Thực tế'), 'sc-small'),
+          skels(k, 36, 164, [90, 100, 70], 16), skels(k, 170, 164, [84, 96, 60], 16),
+          chip(k, 312, 100, 'RD-001', true), k.tx(312, 134, L('Decision', 'Quyết định'), 'sc-muted'),
+          skels(k, 312, 144, [130, 100], 14),
+          k.tx(312, 196, L('Next: follow-up', 'Tiếp: follow-up'), 'sc-small'),
+          sbtn(k, 312, 214, 'Question this decision', 148),
+          k.marker(18, 44, 1), k.marker(34, 128, 2), k.marker(308, 92, 3), k.marker(452, 214, 4)
+        ];
+      })
+    },
+    'canvas-followup': {
+      markers: [1, 2, 3, 4],
+      alt: {
+        en: 'The Follow-up view: ranked items, two required and one optional, each with Select as next loop and Skip, and the loops in this session below.',
+        vi: 'Màn hình Follow-up: các mục được xếp hạng, hai mục bắt buộc và một mục tùy chọn, mỗi mục có Select as next loop và Skip, và bên dưới là các vòng lặp trong phiên này.'
+      },
+      draw: scene(480, 246, function (k) {
+        var out = [rpiHead(k, 246)];
+        [['RV-001', 'Required', 'sc-fill-warn', null], ['RV-003', 'Required', 'sc-fill-warn', null], ['F2', 'Optional', null, 'sc-chip-dashed']].forEach(function (r, i) {
+          var y = 40 + i * 44;
+          out.push(
+            region(k, 10, y, 460, 38), chip(k, 34, y + 9, r[0], true), k.skel(100 + (r[0] === 'F2' ? -16 : 0), y + 15, 70),
+            pill(k, 178, y + 9, r[1], r[2], r[3]),
+            sbtn(k, 264, y + 6, 'Select as next loop', 128), sbtn(k, 398, y + 6, 'Skip', 44)
+          );
+        });
+        out.push(
+          region(k, 10, 176, 460, 62), k.tx(34, 196, L('Loops in this session', 'Các vòng lặp trong phiên'), 'sc-muted'),
+          chip(k, 34, 206, 'L1', true), k.arrow(70, 216, 104), chip(k, 108, 206, 'L2', true, 'sc-ring-accent'),
+          k.marker(16, 44, 1), k.marker(16, 132, 2), k.marker(386, 44, 3), k.marker(16, 180, 4)
+        );
+        return out;
+      })
+    },
+    'canvas-send': {
+      markers: [1, 2, 3, 4],
+      alt: {
+        en: 'Review and send: the items waiting to be sent, a message box with the exact text, the Send now and Queue buttons, and the five stages an item moves through.',
+        vi: 'Review and send: các mục đang chờ gửi, ô lời nhắn cùng nội dung chính xác sẽ gửi, các nút Send now và Queue, và năm giai đoạn mà một mục đi qua.'
+      },
+      draw: scene(480, 282, function (k) {
+        var stages = ['Not sent', 'Queued', 'Sent', 'The agent has it', 'Read back'];
+        var out = [
+          rpiHead(k, 282),
+          region(k, 10, 40, 296, 232), region(k, 314, 40, 156, 232),
+          k.text(38, 64, 'Review and send', 'sc-label')
+        ];
+        [['Answer to D1', 76], ['Comment on F2', 108]].forEach(function (r) {
+          out.push(k.rect(24, r[1], 268, 26, 'sc-chip', 6), k.text(34, r[1] + 17, r[0], 'sc-small'), pill(k, 210, r[1] + 3, 'Not sent', null, 'sc-panel-2'));
+        });
+        out.push(
+          k.rect(24, 146, 268, 32, 'sc-chip', 6), k.tx(36, 166, L('Message to the agent', 'Lời nhắn cho agent'), 'sc-muted'),
+          k.tx(34, 200, L('See the exact text', 'Xem đúng nội dung sẽ gửi'), 'sc-muted'),
+          k.button(24, 220, 100, 30, 'Send now'), sbtn(k, 132, 220, 'Queue', 76),
+          k.tx(330, 64, L('Item stages', 'Giai đoạn của mục'), 'sc-muted'),
+          k.line(334, 94, 334, 222, 'sc-line-strong')
+        );
+        stages.forEach(function (s, i) {
+          var y = 94 + i * 32;
+          out.push(k.circle(334, y, 8, i === 4 ? 'sc-fill-ok' : i === 0 ? 'sc-chip' : 'sc-ring-accent'), k.text(352, y + 4, s, 'sc-small'));
+          if (i === 4) out.push(k.tick(334, y));
+        });
+        out.push(k.marker(18, 44, 1), k.marker(24, 146, 2), k.marker(222, 235, 3), k.marker(322, 46, 4));
+        return out;
+      })
+    },
+    'canvas-prefs': {
+      markers: [1, 2, 3, 4],
+      alt: {
+        en: 'Workflow preferences: the optional phases Challenge, Research, Critique, and Refine with Request, Skip, and Disable, a pending change with Undo, where the phase runs, and the Save to AGENTS.md button.',
+        vi: 'Workflow preferences: các phase tùy chọn Challenge, Research, Critique và Refine với Request, Skip, Disable, một thay đổi đang chờ có Undo, nơi phase chạy, và nút Save to AGENTS.md.'
+      },
+      draw: scene(480, 262, function (k) {
+        var out = [
+          rpiHead(k, 262),
+          region(k, 10, 40, 290, 214), region(k, 308, 40, 162, 214),
+          k.tx(34, 62, L('Optional phases', 'Phase tùy chọn'), 'sc-muted')
+        ];
+        ['Challenge', 'Research', 'Critique', 'Refine'].forEach(function (name, i) {
+          var y = 76 + i * 42;
+          out.push(k.text(34, y + 17, name, 'sc-small'));
+          if (i === 1) {
+            out.push(pill(k, 122, y + 3, 'Pending: Request', null, 'sc-chip-dashed'), sbtn(k, 246, y, 'Undo', 40));
+          } else {
+            out.push(sbtn(k, 122, y, 'Request', 60), sbtn(k, 188, y, 'Skip', 36), sbtn(k, 230, y, 'Disable', 54));
+          }
+        });
+        out.push(
+          k.tx(324, 62, L('Where it runs', 'Chạy ở đâu'), 'sc-muted'),
+          k.rect(322, 74, 134, 26, 'sc-chip', 6), k.text(332, 91, 'This session', 'sc-small'), k.path('M436 85h10l-5 6z', 'sc-arrow'),
+          k.rect(322, 108, 134, 26, 'sc-chip', 6), k.text(332, 125, 'Auto subagents', 'sc-small'), k.path('M436 119h10l-5 6z', 'sc-arrow'),
+          k.rect(322, 142, 134, 26, 'sc-chip', 6), k.tx(332, 159, L('Model', 'Model'), 'sc-muted'),
+          sbtn(k, 322, 206, 'Save to AGENTS.md', 134),
+          k.marker(18, 44, 1), k.marker(114, 106, 2), k.marker(316, 66, 3), k.marker(316, 206, 4)
+        );
+        return out;
+      })
+    },
+    'codereview-stages': {
+      markers: [1, 2, 3, 4],
+      alt: {
+        en: 'The Code Review canvas: the Capture, Review, and Outcome stage rail, the Needs you counter, and the coverage board with the lanes Needs review, In progress, and Reviewed.',
+        vi: 'Canvas Code Review: thanh giai đoạn Capture, Review, Outcome, bộ đếm Needs you, và bảng độ bao phủ (coverage board) với các làn Needs review, In progress và Reviewed.'
+      },
+      draw: scene(480, 266, function (k) {
+        var stages = [['Capture', 44, 'sc-fill-ok', L('Done', 'Xong')], ['Review', 198, 'sc-ring-accent', L('In progress', 'Đang làm')], ['Outcome', 352, 'sc-chip', L('Not started', 'Chưa bắt đầu')]];
+        var lanes = ['Needs review', 'In progress', 'Reviewed'];
+        var out = [
+          k.chrome(480, 266, 'Code Review'),
+          region(k, 10, 40, 460, 34), k.skel(26, 53, 110), pill(k, 356, 47, 'Needs you 2', 'sc-fill-warn'),
+          region(k, 10, 82, 460, 40)
+        ];
+        stages.forEach(function (s, i) {
+          out.push(k.circle(s[1], 102, 9, s[2]), k.text(s[1] + 14, 100, s[0], 'sc-small'), k.tx(s[1] + 14, 114, s[3], 'sc-muted'));
+          if (i === 0) out.push(k.tick(s[1], 102));
+        });
+        out.push(k.line(112, 102, 168, 102, 'sc-line-strong'), k.line(266, 102, 322, 102, 'sc-line-strong'));
+        lanes.forEach(function (name, i) {
+          var x = 10 + i * 154;
+          out.push(region(k, x, 130, 148, 128), k.text(x + 14, 154, name, 'sc-muted'));
+          out.push(k.rect(x + 12, 166, 124, 34, 'sc-chip', 6), k.skel(x + 22, 179, 70), k.circle(x + 122, 183, 5, i === 0 ? 'sc-chip' : i === 1 ? 'sc-ring-accent' : 'sc-fill-ok'));
+          if (i === 0) out.push(k.rect(x + 12, 208, 124, 34, 'sc-chip', 6), k.skel(x + 22, 221, 60), k.circle(x + 122, 225, 5, 'sc-chip'));
+        });
+        out.push(k.marker(18, 86, 1), k.marker(18, 134, 2), k.marker(448, 168, 3), k.marker(346, 57, 4));
+        return out;
+      })
+    },
+    'codereview-findings': {
+      markers: [1, 2, 3, 4],
+      alt: {
+        en: 'Code Review findings: counts by severity and vector, a finding row with its vector pill, an expanded finding with evidence chips, and the Explain, Investigate, and Dispute actions.',
+        vi: 'Các phát hiện trong Code Review: số lượng theo mức độ nghiêm trọng và vector, một dòng phát hiện với pill vector, một phát hiện đã mở rộng cùng các chip bằng chứng, và các hành động Explain, Investigate, Dispute.'
+      },
+      draw: scene(480, 272, function (k) {
+        return [
+          k.chrome(480, 272, 'Code Review'),
+          region(k, 10, 40, 460, 40),
+          k.circle(34, 60, 5, 'sc-fill-danger'), k.tx(44, 64, L('High 2', 'Cao 2'), 'sc-small'),
+          k.circle(112, 60, 5, 'sc-fill-warn'), k.tx(122, 64, L('Medium 1', 'Vừa 1'), 'sc-small'),
+          chip(k, 250, 50, 'functional'), chip(k, 336, 50, 'security'),
+          region(k, 10, 88, 460, 34), chip(k, 28, 95, 'RV-001', true), chip(k, 96, 95, 'security'),
+          k.circle(180, 105, 5, 'sc-fill-danger'), k.skel(200, 101, 220),
+          region(k, 10, 130, 460, 132),
+          chip(k, 28, 140, 'RV-002', true), chip(k, 96, 140, 'functional'), k.circle(190, 150, 5, 'sc-fill-warn'),
+          skels(k, 28, 174, [300, 220], 14),
+          chip(k, 36, 198, 'diff L42', true), chip(k, 118, 198, 'PR comment'),
+          sbtn(k, 28, 228, 'Explain', 62), sbtn(k, 96, 228, 'Investigate', 88), sbtn(k, 190, 228, 'Dispute', 62),
+          k.marker(18, 44, 1), k.marker(456, 105, 2), k.marker(24, 208, 3), k.marker(270, 241, 4)
+        ];
+      })
+    },
+    'session-log': {
+      markers: [1, 2, 3, 4],
+      alt: {
+        en: 'The Session Log canvas: a sidebar with Sessions, Outline, and Details, the log with a prompt, a tool call, and a subagent, an inspector with Activity and Context, and the Live status chip.',
+        vi: 'Canvas Session Log: thanh bên với Sessions, Outline và Details, nhật ký có một prompt, một lệnh gọi tool và một subagent, bảng inspector với Activity và Context, và chip trạng thái Live.'
+      },
+      draw: scene(480, 280, function (k) {
+        return [
+          k.chrome(480, 280, 'Session Log'),
+          region(k, 10, 40, 460, 28), k.skel(26, 50, 80), pill(k, 404, 44, 'Live', 'sc-fill-ok'),
+          region(k, 10, 76, 100, 194), region(k, 118, 76, 220, 194), region(k, 346, 76, 124, 194),
+          k.text(22, 98, 'Sessions', 'sc-small'), skels(k, 22, 108, [74, 54, 64], 14),
+          k.text(22, 166, 'Outline', 'sc-small'), skels(k, 22, 176, [64, 46], 14),
+          k.text(22, 216, 'Details', 'sc-small'), k.skel(22, 226, 70),
+          k.rect(146, 94, 176, 24, 'sc-chip-accent', 8), k.text(156, 110, 'Fix the failing test', 'sc-mono-on-accent'),
+          skels(k, 134, 132, [190, 150], 14),
+          k.rect(134, 164, 192, 44, 'sc-chip', 8), k.text(146, 182, 'view', 'sc-mono'), k.skel(190, 178, 70), k.skel(146, 194, 120), k.tick(308, 180, 'sc-tick-ok'),
+          k.rect(134, 218, 192, 40, 'sc-chip-dashed', 8), k.text(146, 242, 'task: explore', 'sc-mono-muted'), k.arrow(286, 238, 314),
+          k.text(356, 98, 'Activity', 'sc-small'), k.line(356, 104, 396, 104, 'sc-line-accent'), k.text(414, 98, 'Context', 'sc-muted'),
+          k.skel(356, 120, 90), k.skel(356, 138, 64),
+          k.rect(356, 160, 104, 8, 'sc-skel', 4), k.rect(356, 160, 54, 8, 'sc-fill-ok', 4),
+          skels(k, 356, 184, [96, 80, 90, 60], 16),
+          k.marker(18, 80, 1), k.marker(126, 80, 2), k.marker(354, 80, 3), k.marker(396, 55, 4)
+        ];
       })
     },
     'review-findings': {

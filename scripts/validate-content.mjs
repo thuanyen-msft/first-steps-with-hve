@@ -27,8 +27,12 @@ const CHECK_KINDS = ['requirement', 'verify'];
 const OS_KEYS = ['windows', 'mac', 'linux'];
 const SCENE_IDS = [
   'hero', 'marketplace-app', 'marketplace-cli', 'marketplace-vscode', 'harness-picker', 'skill-list',
-  'rpi-rail', 'tracking-tree', 'plan-excerpt', 'canvas', 'review-findings', 'quiz-done'
+  'rpi-rail', 'tracking-tree', 'plan-excerpt', 'review-findings', 'quiz-done',
+  'canvas-anatomy', 'canvas-not-connected', 'canvas-plan', 'canvas-decision', 'canvas-research', 'canvas-implement',
+  'canvas-review', 'canvas-followup', 'canvas-send', 'canvas-prefs', 'codereview-stages', 'codereview-findings', 'session-log'
 ];
+const VERIFY_STATUSES = ['documented', 'alpha'];
+const CANVAS_BLOCK_KEYS = ['type', 'canvas', 'source', 'view', 'role', 'scene', 'parts', 'doIt', 'fallback'];
 const RESERVED_IDS = new Set([
   'main', 'top', 'live', 'app', 'progress', 'complete', 'site-header', 'side-nav', 'backdrop', 'skip-link',
   'routes-title', 'progress-title', 'complete-title', 'btn-start', 'btn-continue', 'btn-menu', 'btn-appearance', 'appearance-menu', 'progress-pill'
@@ -194,6 +198,43 @@ Object.entries(refs.items || {}).forEach(([key, e]) => {
   checkSourceDate(where, e);
 });
 
+/* Canvas facts (P10-T01) ---------------------------------------------------------------------- */
+
+const canvasKeys = Object.keys(refs.canvases || {});
+if (!canvasKeys.length) err('refs.canvases', 'missing canvas fact table');
+const hosts = refs.canvasHosts;
+if (!hosts) err('refs.canvasHosts', 'missing');
+else {
+  checkSourceDate('refs.canvasHosts', hosts);
+  ['shippedBy', 'preview', 'app', 'cli', 'vscode'].forEach((k) => loc(`refs.canvasHosts.${k}`, hosts[k]));
+}
+const locList = (where, list, { allowEmpty = false } = {}) => {
+  if (!Array.isArray(list) || (!allowEmpty && !list.length)) { err(where, 'expected a non-empty array'); return; }
+  list.forEach((it, i) => loc(`${where}[${i}]`, it));
+};
+canvasKeys.forEach((key) => {
+  const c = refs.canvases[key];
+  const w = `refs.canvases.${key}`;
+  if (!ID_RE.test(key)) err(w, 'key must be lower-kebab-case');
+  if (!c || typeof c !== 'object') { err(w, 'expected an object'); return; }
+  if (!/^hve-core-[a-z-]+$/.test(c.id || '')) err(w, 'id must look like hve-core-<name>');
+  checkSourceDate(w, c);
+  if (typeof c.screenshots !== 'boolean') err(w, 'screenshots must be boolean');
+  loc(`${w}.name`, c.name, { literalOk: true, markup: false });
+  loc(`${w}.purpose`, c.purpose);
+  loc(`${w}.opens`, c.opens);
+  if (!Array.isArray(c.views) || !c.views.length) err(w, 'views must be a non-empty array');
+  else c.views.forEach((v, i) => loc(`${w}.views[${i}].label`, v && v.label, { literalOk: true, markup: false }));
+  locList(`${w}.actions`, c.actions);
+  locList(`${w}.neverDoes`, c.neverDoes, { allowEmpty: true });
+  if (Array.isArray(c.neverDoes) && !c.neverDoes.length) loc(`${w}.neverDoesNote`, c.neverDoesNote);
+  locList(`${w}.limits`, c.limits);
+  locList(`${w}.notConfirmed`, c.notConfirmed, { allowEmpty: true });
+  if (Array.isArray(c.notConfirmed) && c.notConfirmed.length && !/^https:\/\//.test(c.notConfirmedSource || '')) err(w, 'notConfirmedSource must be an https:// URL');
+  if (!c.crossCheck || !isDate(c.crossCheck.verified)) err(`${w}.crossCheck`, 'verified must be YYYY-MM-DD');
+  else { loc(`${w}.crossCheck.confirmed`, c.crossCheck.confirmed); loc(`${w}.crossCheck.notChecked`, c.crossCheck.notChecked); }
+});
+
 /* Scenes -------------------------------------------------------------------------------------- */
 
 SCENE_IDS.forEach((id) => {
@@ -203,6 +244,53 @@ SCENE_IDS.forEach((id) => {
   if (typeof sc.draw !== 'function') err(`scenes.${id}`, 'draw must be a function');
 });
 Object.keys(scenes).forEach((id) => { if (!SCENE_IDS.includes(id)) warn(`scenes.${id}`, 'scene ID is not in the contract list'); });
+
+/*
+ * Marker parity (PC-025): draw every scene with a recording stub helper, once per language. The stub proves that
+ * draw() works without a DOM, that every localized caption has both languages, and that the numbered markers a scene
+ * draws are exactly the numbers it declares. The canvas block then ties its legend to those numbers.
+ */
+function recordScene(sc, lang, problems) {
+  const mk = (tag, attrs, kids) => ({ tag, attrs: attrs || {}, kids: kids || [], setAttribute(k, v) { this.attrs[k] = v; } });
+  const h = {
+    el: mk,
+    svg: (w, ht, kids) => mk('svg', { viewBox: `0 0 ${w} ${ht}` }, kids),
+    text: (x, y, str, cls) => mk('text', { x, y, class: cls }, [str]),
+    t: (v) => {
+      if (!v || typeof v.en !== 'string' || !v.en.trim() || typeof v.vi !== 'string' || !v.vi.trim()) problems.push('a localized caption needs both en and vi');
+      return v ? v[lang] : '';
+    }
+  };
+  const root = sc.draw(h);
+  const markers = [];
+  const walk = (n) => {
+    if (!n || typeof n !== 'object') return;
+    if (n.attrs && n.attrs['data-marker'] != null) markers.push(Number(n.attrs['data-marker']));
+    (n.kids || []).forEach(walk);
+  };
+  walk(root);
+  return markers;
+}
+const sceneMarkers = {};
+Object.keys(scenes).forEach((id) => {
+  const sc = scenes[id];
+  if (!sc || typeof sc.draw !== 'function') return;
+  const declared = sc.markers == null ? [] : sc.markers;
+  if (!Array.isArray(declared) || declared.some((n) => !Number.isInteger(n) || n < 1) || new Set(declared).size !== declared.length) {
+    err(`scenes.${id}`, 'markers must be a list of unique positive integers');
+    return;
+  }
+  sceneMarkers[id] = declared;
+  ['en', 'vi'].forEach((lang) => {
+    const problems = [];
+    let drawn;
+    try { drawn = recordScene(sc, lang, problems); } catch (e) { err(`scenes.${id}`, `draw failed without a DOM (${lang}): ${e.message}`); return; }
+    [...new Set(problems)].forEach((p) => err(`scenes.${id}`, `${p} (${lang})`));
+    const a = [...drawn].sort((x, y) => x - y).join(',');
+    const b = [...declared].sort((x, y) => x - y).join(',');
+    if (a !== b) err(`scenes.${id}`, `drawn markers [${a}] do not match declared markers [${b}] (${lang})`);
+  });
+});
 
 /* Modules, steps, blocks ---------------------------------------------------------------------- */
 
@@ -283,19 +371,83 @@ function validateBlock(where, b, ctx) {
       });
       break;
     }
+    case 'canvas': {
+      ctx.canvas = (ctx.canvas || 0) + 1;
+      Object.keys(b).filter((k) => !CANVAS_BLOCK_KEYS.includes(k)).forEach((k) => err(where, `unexpected key ${k} (a canvas panel carries no checks)`));
+      if (!refs.canvases || !refs.canvases[b.canvas]) err(where, `canvas must be one of ${Object.keys(refs.canvases || {}).join(', ')}`);
+      if (!(refs.items && refs.items[b.source] && refs.items[b.source].value)) err(where, `source ${JSON.stringify(b.source)} does not resolve to a URL in refs.items`);
+      loc(`${where}.view`, b.view, { literalOk: true });
+      loc(`${where}.role`, b.role);
+      const sc = scenes[b.scene];
+      if (!sc) { err(where, `unknown scene ${b.scene}`); }
+      else if (!Array.isArray(sc.markers) || !sc.markers.length) err(where, `scene ${b.scene} draws no numbered markers`);
+      if (!Array.isArray(b.parts) || !b.parts.length) err(where, 'parts required');
+      else {
+        const ns = b.parts.map((p, i) => {
+          if (!p || !Number.isInteger(p.n)) { err(`${where}.parts[${i}]`, 'n must be an integer'); return null; }
+          loc(`${where}.parts[${i}].label`, p.label, { literalOk: true });
+          loc(`${where}.parts[${i}].text`, p.text);
+          return p.n;
+        }).filter((n) => n != null);
+        if (new Set(ns).size !== ns.length) err(where, 'legend numbers must be unique');
+        if (sc && Array.isArray(sc.markers)) {
+          const a = [...ns].sort((x, y) => x - y).join(',');
+          const m = [...sc.markers].sort((x, y) => x - y).join(',');
+          if (a !== m) err(where, `legend numbers [${a}] must match the markers scene ${b.scene} draws [${m}]`);
+        }
+      }
+      if (!Array.isArray(b.doIt) || !b.doIt.length) err(where, 'doIt required');
+      else b.doIt.forEach((it, i) => loc(`${where}.doIt[${i}]`, it));
+      loc(`${where}.fallback`, b.fallback);
+      break;
+    }
     case 'byRoute': {
       if (!b.routes || typeof b.routes !== 'object') { err(where, 'routes required'); break; }
       Object.entries(b.routes).forEach(([r, blocks]) => {
         if (!ROUTES.includes(r)) { err(where, `unknown route ${r}`); return; }
-        const sub = { checks: 0 };
+        const sub = { checks: 0, canvas: 0 };
         validateBlocks(`${where}.routes.${r}`, blocks, sub);
         ctx.byRoute[r] = (ctx.byRoute[r] || 0) + sub.checks;
+        ctx.canvas = (ctx.canvas || 0) + sub.canvas;
       });
       break;
     }
     default:
       err(where, `unknown block type ${JSON.stringify(b.type)}`);
   }
+}
+
+function localizedText(node, out = []) {
+  if (Array.isArray(node)) node.forEach((n) => localizedText(n, out));
+  else if (node && typeof node === 'object') {
+    Object.entries(node).forEach(([k, v]) => {
+      if ((k === 'en' || k === 'vi') && typeof v === 'string') out.push(v);
+      else localizedText(v, out);
+    });
+  }
+  return out;
+}
+
+/*
+ * Verification labels (PC-024, PC-028). A step that holds a canvas panel must carry one. A step that only mentions
+ * canvases gets a warning until P12-T04 assigns the remaining labels and turns this into an error.
+ */
+function validateVerification(sw, step, ctx) {
+  const v = step.verification;
+  if (v == null) {
+    const mentions = localizedText({ title: step.title, summary: step.summary, why: step.why, blocks: step.blocks }).some((s) => /canvas/i.test(s));
+    if (ctx.canvas > 0) err(sw, 'a step with a canvas panel needs a verification label');
+    else if (mentions) warn(sw, 'step mentions canvases but has no verification label (P12-T04 makes this an error)');
+    return;
+  }
+  const w = `${sw}.verification`;
+  if (typeof v !== 'object') { err(w, 'expected an object'); return; }
+  Object.keys(v).filter((k) => !['status', 'note', 'source', 'verified'].includes(k)).forEach((k) => err(w, `unexpected key ${k}`));
+  if (!VERIFY_STATUSES.includes(v.status)) err(w, `status must be one of ${VERIFY_STATUSES.join(', ')}`);
+  loc(`${w}.note`, v.note);
+  if (!(refs.items && refs.items[v.source] && refs.items[v.source].value)) err(w, `source ${JSON.stringify(v.source)} does not resolve to a URL in refs.items`);
+  if (!isDate(v.verified)) err(w, 'verified must be YYYY-MM-DD');
+  else if ((today - Date.parse(v.verified)) / 86400000 > STALE_DAYS) warn(w, `verified date is older than ${STALE_DAYS} days`);
 }
 
 modules.forEach((mod, mi) => {
@@ -339,8 +491,9 @@ modules.forEach((mod, mi) => {
       if (!Array.isArray(step.routes) || !step.routes.length || step.routes.some((r) => !ROUTES.includes(r))) err(sw, 'routes must be a non-empty subset of app, cli, vscode');
       else routes = step.routes;
     }
-    const ctx = { checks: 0, byRoute: {} };
+    const ctx = { checks: 0, canvas: 0, byRoute: {} };
     validateBlocks(sw, step.blocks || [], ctx);
+    validateVerification(sw, step, ctx);
     routes.forEach((r) => {
       const n = ctx.checks + (ctx.byRoute[r] || 0);
       if (n < 1) err(sw, `no check is visible on route "${r}" (every step needs at least one check per route it appears on)`);
