@@ -15,6 +15,22 @@
       en: 'Sharpen the HVE Quiz idea with Challenge, and optionally Research, before you plan.',
       vi: 'Làm ý tưởng HVE Quiz sắc nét hơn bằng Challenge, và tùy chọn Research, trước khi lập kế hoạch.'
     },
+    goal: T(
+      'Sharpen the HVE Quiz idea with a Challenge phase, and optionally Research, without writing any source code.',
+      'Làm ý tưởng HVE Quiz sắc nét hơn bằng phase Challenge, và tùy chọn Research, mà không viết mã nguồn nào.'
+    ),
+    produces: [
+      T('A Challenge file in .copilot-tracking/challenges/', 'Một tệp Challenge trong .copilot-tracking/challenges/'),
+      T('Optional: a research file in .copilot-tracking/research/', 'Tùy chọn: một tệp research trong .copilot-tracking/research/')
+    ],
+    needs: [
+      T('Module 3 done: hve-quiz is open in a session', 'Đã xong module 3: hve-quiz đang mở trong một phiên'),
+      T('A new chat for this phase', 'Một cuộc chat mới cho phase này')
+    ],
+    done: [
+      T('You answered a Challenge question in your own words', 'Bạn đã trả lời một câu hỏi Challenge bằng lời của mình'),
+      T('No source files were created yet', 'Chưa có tệp mã nguồn nào được tạo')
+    ],
     facilitator: {
       minutes: 15,
       talkingPoints: [
@@ -65,6 +81,15 @@
         why: {
           en: 'A plan built on a vague idea is vague too, so a little framing now saves rework later.',
           vi: 'Kế hoạch dựa trên ý tưởng mơ hồ cũng sẽ mơ hồ, nên làm rõ một chút ngay bây giờ giúp bạn đỡ phải làm lại.'
+        },
+        verification: {
+          status: 'documented',
+          note: T(
+            'The Challenge and Research phases, their saved folders and the `C#` and `W#` evidence labels match the RPI guide. No client was run, and the skip wording is this lab\'s own prompt.',
+            'Các phase Challenge và Research, thư mục lưu và nhãn bằng chứng `C#`, `W#` khớp với hướng dẫn RPI. Chưa chạy client nào, và cách nói về việc bỏ qua là prompt riêng của bài lab.'
+          ),
+          source: 'urlRpi',
+          verified: '2026-12-28'
         },
         blocks: [
           {

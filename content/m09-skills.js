@@ -25,6 +25,22 @@
       en: 'Run the code-review, security, accessibility and git-workflow skills against HVE Quiz, learn to read their reports, and see the other skills at a glance.',
       vi: 'Chạy các skill code-review, security, accessibility và git-workflow trên HVE Quiz, học cách đọc báo cáo của chúng, và xem lướt qua các skill còn lại.'
     },
+    goal: T(
+      'Run four specialist skills on HVE Quiz and learn to read their reports, their findings and their coverage limits.',
+      'Chạy bốn skill chuyên biệt trên HVE Quiz và học cách đọc báo cáo, phát hiện và giới hạn phạm vi của chúng.'
+    ),
+    produces: [
+      T('Review, security and accessibility reports under .copilot-tracking/', 'Các báo cáo review, security và accessibility trong .copilot-tracking/'),
+      T('A proposed Conventional Commit message to read', 'Một thông điệp Conventional Commit được đề xuất để đọc')
+    ],
+    needs: [
+      T('Module 8 done: HVE Quiz committed with Best score', 'Đã xong module 8: HVE Quiz đã commit cùng Best score'),
+      T('A plan that allows each skill; skip any that is blocked', 'Một gói cho phép từng skill; bỏ qua skill nào bị chặn')
+    ],
+    done: [
+      T('You can state one finding and one coverage limit per report', 'Bạn nêu được một phát hiện và một giới hạn phạm vi cho mỗi báo cáo'),
+      T('Nothing was staged, committed or posted without your consent', 'Không có gì được staging, commit hay đăng khi chưa có sự đồng ý của bạn')
+    ],
     facilitator: {
       minutes: 30,
       talkingPoints: [
@@ -67,6 +83,15 @@
         why: {
           en: 'The skills write reports, and you decide what to do with them.',
           vi: 'Các skill viết báo cáo, còn bạn quyết định làm gì với chúng.'
+        },
+        verification: {
+          status: 'alpha',
+          note: T(
+            'The VS Code plugin-prefixed names, `copilot skill list` and the skill reference match the HVE docs. Typing `/` or opening the skill picker in the App is worded differently across the docs and was not run.',
+            'Các tên skill có tiền tố plugin ở VS Code, `copilot skill list` và tài liệu skill khớp với tài liệu HVE. Việc gõ `/` hoặc mở bộ chọn skill ở App được diễn đạt khác nhau giữa các tài liệu và chưa được chạy thử.'
+          ),
+          source: 'urlInstall',
+          verified: '2026-12-28'
         },
         blocks: [
           {
@@ -167,8 +192,8 @@
         verification: {
           status: 'documented',
           note: T(
-            'Checked against the HVE Code Review canvas guide. The stage rail, the coverage board and the Needs you counter were seen in the Copilot app\'s sample review. A real review of your own repository was not opened in the canvas, and the CLI and VS Code clients were not run.',
-            'Đối chiếu với hướng dẫn canvas Code Review của HVE. Thanh giai đoạn, coverage board và bộ đếm Needs you đã được xem trong lượt review mẫu của ứng dụng Copilot. Một lượt review thật trên repository của bạn chưa được mở trong canvas, và client CLI và VS Code chưa được chạy.'
+            'Checked against the HVE Code Review canvas guide and the code-review skill reference, which names a commit, a branch comparison and staged or unstaged local changes as review scopes. The stage rail, the coverage board and the Needs you counter were seen in the Copilot app\'s sample review. A real review of your own repository was not opened in the canvas, and the CLI and VS Code clients were not run.',
+            'Đối chiếu với hướng dẫn canvas Code Review của HVE và tài liệu skill code-review, nơi nêu một commit, một phép so sánh nhánh và các thay đổi cục bộ đã staging hoặc chưa staging là các phạm vi review. Thanh giai đoạn, coverage board và bộ đếm Needs you đã được xem trong lượt review mẫu của ứng dụng Copilot. Một lượt review thật trên repository của bạn chưa được mở trong canvas, và client CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvasCodeReview',
           verified: '2026-12-28'
@@ -179,7 +204,7 @@
             items: [
               { en: 'Find the hash of your first commit. `git log --oneline` lists the newest commit first, so the first commit is the last line.', vi: 'Tìm mã hash của commit đầu tiên. `git log --oneline` liệt kê commit mới nhất trước, nên commit đầu tiên nằm ở dòng cuối.' },
               { en: 'Paste the prompt below and replace `<first-commit-hash>` with that hash.', vi: 'Dán prompt bên dưới và thay `<first-commit-hash>` bằng mã hash đó.' },
-              { en: 'If you have uncommitted work instead, replace the whole "compared with" sentence with: review the staged and unstaged local changes.', vi: 'Nếu bạn có thay đổi chưa commit, hãy thay cả câu "so với" bằng: review các thay đổi cục bộ đã staging và chưa staging.' }
+              { en: 'If you have uncommitted work instead, replace the whole "compared with" sentence with: review my staged and unstaged local changes. The skill can review a commit, a branch comparison, or staged, unstaged or combined local changes, so say which one you mean.', vi: 'Nếu bạn có thay đổi chưa commit, hãy thay cả câu "so với" bằng: review các thay đổi cục bộ đã staging và chưa staging của tôi. Skill có thể review một commit, một phép so sánh nhánh, hoặc các thay đổi cục bộ đã staging, chưa staging hay gộp cả hai, nên hãy nói rõ bạn muốn loại nào.' }
             ]
           },
           { type: 'command', label: { en: 'Find your first commit', vi: 'Tìm commit đầu tiên' }, ref: 'gitLog' },
@@ -210,8 +235,8 @@
           {
             type: 'text',
             text: T(
-              'When your client offers canvases, `/code-review` opens the Code Review canvas beside the chat by itself. Without canvases, the review runs in chat with the same evidence, and the report on disk is the same. The canvas never edits your source, posts comments, submits or approves reviews, resolves threads or merges pull requests. It records your feedback in `feedback.json` in the review folder.',
-              'Khi client của bạn có canvas, `/code-review` tự mở canvas Code Review bên cạnh khung chat. Không có canvas thì review chạy trong chat với cùng bằng chứng, và báo cáo trên đĩa vẫn như nhau. Canvas không bao giờ sửa mã nguồn của bạn, đăng bình luận, gửi hoặc duyệt review, đóng thread hay merge pull request. Nó ghi phản hồi của bạn vào `feedback.json` trong thư mục review.'
+              'When your client offers canvases, `{{skill:code-review}}` opens the Code Review canvas beside the chat by itself. Without canvases, the review runs in chat with the same evidence, and the report on disk is the same. The canvas never edits your source, posts comments, submits or approves reviews, resolves threads or merges pull requests. It records your feedback in `feedback.json` in the review folder.',
+              'Khi client của bạn có canvas, `{{skill:code-review}}` tự mở canvas Code Review bên cạnh khung chat. Không có canvas thì review chạy trong chat với cùng bằng chứng, và báo cáo trên đĩa vẫn như nhau. Canvas không bao giờ sửa mã nguồn của bạn, đăng bình luận, gửi hoặc duyệt review, đóng thread hay merge pull request. Nó ghi phản hồi của bạn vào `feedback.json` trong thư mục review.'
             )
           },
           {

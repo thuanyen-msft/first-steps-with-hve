@@ -9,6 +9,8 @@
  *   canvasHosts { source, verified, shippedBy, preview, app|cli|vscode }   where the canvases can open, per route
  *   canvases    { id: { name, source, verified, views, actions, neverDoes, limits, notConfirmed, crossCheck } }
  *                the documented facts behind each canvas panel; a canvas block in a step reads its entry from here
+ *   roles       { stages: [{ n, name }], list: [{ id, kind, name, file, stages, plugins, skills, canvases?, source, verified }] }
+ *                the nine lifecycle stages and the HVE role guides; the role-stage-map scene and the roleGuide blocks read it
  * HVE.spec holds the one mini-app ("HVE Quiz") specification that M4 to M8 reuse; its text is localized.
  * Modules read URLs from HVE.refs.items[key].value when they build links.
  * No DOM access at load.
@@ -68,7 +70,12 @@
       documentation: { source: README, verified: V },
       'supply-chain': { source: README, verified: V },
       privacy: { source: README, verified: V },
-      'responsible-ai': { source: README, verified: V }
+      'responsible-ai': { source: README, verified: V },
+      'ux-design': { source: DOCS + 'reference/skills/ux-design.md', verified: V },
+      'engagement-reporting': { source: DOCS + 'reference/skills/engagement-reporting.md', verified: V },
+      'data-science': { source: DOCS + 'reference/skills/data-science.md', verified: V },
+      'data-engineering': { source: DOCS + 'reference/skills/data-engineering.md', verified: V },
+      'ai-evaluation': { source: DOCS + 'reference/skills/ai-evaluation.md', verified: V }
     },
 
     items: {
@@ -105,6 +112,17 @@
       urlNewContributor: url(DOCS + 'hve-guide/roles/new-contributor.md', FIRST_WORKFLOW),
       urlEngineer: url(DOCS + 'hve-guide/roles/engineer.md', RPI_README),
       urlTechLead: url(DOCS + 'hve-guide/roles/tech-lead.md', RPI_README),
+      urlRolesIndex: url(DOCS + 'hve-guide/roles/README.md'),
+      urlRoleTpm: url(DOCS + 'hve-guide/roles/tpm.md'),
+      urlRoleBpm: url(DOCS + 'hve-guide/roles/business-program-manager.md'),
+      urlRoleEngineer: url(DOCS + 'hve-guide/roles/engineer.md'),
+      urlRoleUxDesigner: url(DOCS + 'hve-guide/roles/ux-designer.md'),
+      urlRoleTechLead: url(DOCS + 'hve-guide/roles/tech-lead.md'),
+      urlRoleSecurityArchitect: url(DOCS + 'hve-guide/roles/security-architect.md'),
+      urlRoleDataScientist: url(DOCS + 'hve-guide/roles/data-scientist.md'),
+      urlRoleSreOperations: url(DOCS + 'hve-guide/roles/sre-operations.md'),
+      urlRoleNewContributor: url(DOCS + 'hve-guide/roles/new-contributor.md'),
+      urlRoleUtility: url(DOCS + 'hve-guide/roles/utility.md'),
       urlAppDownload: url('https://gh.io/app', 'https://github.com/jamesmontemagno/first-steps-with-github-copilot'),
       urlCliInstallDocs: url(CLI_DOCS),
       urlVscodeHarness: url('https://code.visualstudio.com/docs/agents/run/agent-harnesses', INSTALL),
@@ -368,6 +386,34 @@
           }
         }
       }
+    },
+
+    // The nine lifecycle stages (docs/hve-guide/lifecycle/README.md) and the ten pages in docs/hve-guide/roles/.
+    // `stages` are the stages the role page and both index pages agree on; `plugins` are the guide's primary plugins.
+    roles: {
+      stages: [
+        { n: 1, name: { en: 'Setup', vi: 'Thiết lập' } },
+        { n: 2, name: { en: 'Discovery', vi: 'Khám phá' } },
+        { n: 3, name: { en: 'Product Definition', vi: 'Định nghĩa sản phẩm' } },
+        { n: 4, name: { en: 'Decomposition', vi: 'Phân rã công việc' } },
+        { n: 5, name: { en: 'Sprint Planning', vi: 'Lập kế hoạch sprint' } },
+        { n: 6, name: { en: 'Implementation', vi: 'Thực hiện' } },
+        { n: 7, name: { en: 'Review', vi: 'Review' } },
+        { n: 8, name: { en: 'Delivery', vi: 'Chuyển giao' } },
+        { n: 9, name: { en: 'Operations', vi: 'Vận hành' } }
+      ],
+      list: [
+        { id: 'tpm', kind: 'role', name: { en: 'Technical Program Manager (TPM)', vi: 'Technical Program Manager (TPM)' }, file: 'tpm.md', stages: [2, 3, 4, 5, 8], plugins: ['hve-planning', 'hve-delivery', 'hve-base'], skills: ['requirements', 'backlog', 'design-thinking', 'ux-design', 'engagement-reporting', 'rpi'], source: 'urlRoleTpm', verified: V },
+        { id: 'bpm', kind: 'role', name: { en: 'Business Program Manager (BPM)', vi: 'Business Program Manager (BPM)' }, file: 'business-program-manager.md', stages: [2, 3, 4, 5], plugins: ['hve-planning', 'hve-delivery', 'hve-base'], skills: ['requirements', 'engagement-reporting', 'backlog', 'rpi', 'ux-design', 'design-thinking', 'git-workflow'], source: 'urlRoleBpm', verified: V },
+        { id: 'engineer', kind: 'role', name: { en: 'Engineer', vi: 'Engineer' }, file: 'engineer.md', stages: [2, 3, 6, 7, 8], plugins: ['hve-base', 'hve-delivery'], skills: ['rpi', 'code-review', 'git-workflow', 'hve-builder'], canvases: ['rpi-workflow', 'code-review'], source: 'urlRoleEngineer', verified: V },
+        { id: 'ux-designer', kind: 'role', name: { en: 'UX Designer', vi: 'UX Designer' }, file: 'ux-designer.md', stages: [2, 3, 6, 7], plugins: ['hve-planning', 'hve-trust-and-safety', 'hve-base'], skills: ['design-thinking', 'ux-design', 'accessibility', 'rpi'], source: 'urlRoleUxDesigner', verified: V },
+        { id: 'tech-lead', kind: 'role', name: { en: 'Tech Lead', vi: 'Tech Lead' }, file: 'tech-lead.md', stages: [2, 3, 6, 7, 9], plugins: ['hve-base', 'hve-planning', 'hve-delivery'], skills: ['architecture', 'code-review', 'rpi', 'hve-builder', 'documentation', 'git-workflow'], canvases: ['code-review'], source: 'urlRoleTechLead', verified: V },
+        { id: 'security-architect', kind: 'role', name: { en: 'Security Architect', vi: 'Security Architect' }, file: 'security-architect.md', stages: [2, 3, 7, 9], plugins: ['hve-trust-and-safety', 'hve-planning', 'hve-base', 'hve-delivery'], skills: ['security', 'supply-chain', 'responsible-ai', 'privacy', 'requirements', 'investigation', 'code-review', 'rpi'], source: 'urlRoleSecurityArchitect', verified: V },
+        { id: 'data-scientist', kind: 'role', name: { en: 'Data Scientist', vi: 'Data Scientist' }, file: 'data-scientist.md', stages: [2, 3, 6, 7, 8], plugins: ['hve-planning', 'hve-base', 'hve-delivery'], skills: ['data-science', 'data-engineering', 'ai-evaluation', 'rpi', 'git-workflow', 'documentation'], source: 'urlRoleDataScientist', verified: V },
+        { id: 'sre-operations', kind: 'role', name: { en: 'SRE / Operations', vi: 'SRE / Operations' }, file: 'sre-operations.md', stages: [1, 3, 6, 8, 9], plugins: ['hve-delivery', 'hve-planning', 'hve-trust-and-safety', 'hve-base'], skills: ['investigation', 'rpi', 'code-review', 'security', 'supply-chain', 'architecture', 'git-workflow'], canvases: ['code-review'], source: 'urlRoleSreOperations', verified: V },
+        { id: 'new-contributor', kind: 'role', name: { en: 'New Contributor', vi: 'New Contributor' }, file: 'new-contributor.md', stages: [1, 2, 6, 7], plugins: ['hve-base', 'hve-delivery'], skills: ['rpi', 'code-review', 'git-workflow'], canvases: ['rpi-workflow'], source: 'urlRoleNewContributor', verified: V },
+        { id: 'utility', kind: 'reference', name: { en: 'Utility', vi: 'Utility' }, file: 'utility.md', stages: [], plugins: [], skills: [], source: 'urlRoleUtility', verified: V }
+      ]
     }
   };
 

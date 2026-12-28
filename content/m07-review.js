@@ -17,6 +17,23 @@
       en: 'Run an independent review in a fresh context, decide which findings to fix now or defer, fix the accepted ones, and close the loop with Follow-up.',
       vi: 'Chạy một lần review độc lập trong ngữ cảnh mới, quyết định phát hiện nào sửa ngay hay để sau, sửa các phát hiện đã chấp nhận và khép vòng lặp bằng Follow-up.'
     },
+    goal: T(
+      'Run a fresh-context review, decide which findings to fix now or defer, fix the accepted ones, and choose a Follow-up route.',
+      'Chạy một lần review trong ngữ cảnh mới, quyết định phát hiện nào sửa ngay hay để sau, sửa các phát hiện đã chấp nhận và chọn hướng Follow-up.'
+    ),
+    produces: [
+      T('A review log in .copilot-tracking/reviews/logs/', 'Một nhật ký review trong .copilot-tracking/reviews/logs/'),
+      T('Your fix-now or defer decisions, with reasons', 'Các quyết định sửa ngay hoặc để sau của bạn, kèm lý do'),
+      T('A commit with the accepted fixes', 'Một commit chứa các bản sửa đã chấp nhận')
+    ],
+    needs: [
+      T('Module 6 done: HVE Quiz committed', 'Đã xong module 6: HVE Quiz đã được commit'),
+      T('The plan and changes log still in .copilot-tracking/', 'Kế hoạch và changes log vẫn còn trong .copilot-tracking/')
+    ],
+    done: [
+      T('You read the review log and recorded fix-now and defer choices', 'Bạn đã đọc nhật ký review và ghi lại các lựa chọn sửa ngay và để sau'),
+      T('Fixes are committed and a Follow-up route is chosen', 'Các bản sửa đã được commit và đã chọn hướng Follow-up')
+    ],
     facilitator: {
       minutes: 25,
       talkingPoints: [
@@ -63,6 +80,15 @@
         why: {
           en: 'Review gives you a second pair of eyes that did not write the code.',
           vi: 'Review mang đến một góc nhìn thứ hai từ người không viết ra code.'
+        },
+        verification: {
+          status: 'alpha',
+          note: T(
+            'Fresh-context review, what it reads and the review log path match the RPI guide. The one-by-one findings walk-through and the App entry form are not documented and were not run.',
+            'Review trong ngữ cảnh mới, những gì nó đọc và đường dẫn nhật ký review khớp với hướng dẫn RPI. Việc dẫn đi qua từng phát hiện và cách nhập ở App không có trong tài liệu và chưa được chạy thử.'
+          ),
+          source: 'urlRpi',
+          verified: '2026-12-28'
         },
         blocks: [
           {

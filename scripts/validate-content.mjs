@@ -29,18 +29,29 @@ const SCENE_IDS = [
   'hero', 'marketplace-app', 'marketplace-cli', 'marketplace-vscode', 'harness-picker', 'skill-list',
   'rpi-rail', 'tracking-tree', 'plan-excerpt', 'review-findings', 'quiz-done',
   'canvas-anatomy', 'canvas-not-connected', 'canvas-plan', 'canvas-decision', 'canvas-research', 'canvas-implement',
-  'canvas-review', 'canvas-followup', 'canvas-send', 'canvas-prefs', 'codereview-stages', 'codereview-findings', 'session-log'
+  'canvas-review', 'canvas-followup', 'canvas-send', 'canvas-prefs', 'codereview-stages', 'codereview-findings', 'session-log',
+  'role-stage-map'
 ];
 const VERIFY_STATUSES = ['documented', 'alpha'];
 const CANVAS_BLOCK_KEYS = ['type', 'canvas', 'source', 'view', 'role', 'scene', 'parts', 'doIt', 'fallback'];
+const ROLE_BLOCK_KEYS = ['type', 'role', 'source', 'who', 'view', 'responsibilities', 'handoffs', 'practice'];
+const ROLE_VIEW_KEYS = ['summary', 'stages', 'skills', 'canvases'];
+const ROLE_CANVASES = ['rpi-workflow', 'code-review'];
+const ROLE_CARD_WORDS = 150;
 const RESERVED_IDS = new Set([
   'main', 'top', 'live', 'app', 'progress', 'complete', 'site-header', 'side-nav', 'backdrop', 'skip-link',
-  'routes-title', 'progress-title', 'complete-title', 'btn-start', 'btn-continue', 'btn-menu', 'btn-appearance', 'appearance-menu', 'progress-pill'
+  'routes-title', 'progress-title', 'complete-title', 'btn-start', 'btn-continue', 'btn-menu', 'btn-appearance', 'appearance-menu', 'progress-pill',
+  'roadmap', 'roadmap-title', 'btn-help', 'btn-jump', 'btn-help-drawer', 'btn-jump-drawer',
+  'help-dialog', 'help-title', 'help-panel', 'jump-dialog', 'jump-title', 'jump-input', 'jump-list', 'jump-status'
 ]);
+// P12 contract: until every module carries the new fields and labels, gaps are warnings. strictP12 makes them errors.
+const strictP12 = true;
+const gap = (where, msg) => (strictP12 ? err(where, msg) : warn(where, msg));
 const ID_RE = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const VI_CHARS = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
 const STALE_DAYS = 90;
 const MAX_BYTES = 1024 * 1024;
+const STOP_BYTES = 1000000; // phase-gate stop line (D25): above this, stop and ask the user
 
 const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
 const exists = (rel) => fs.existsSync(path.join(root, rel));
@@ -69,7 +80,7 @@ const FORBIDDEN = [
   [/setAttribute\(\s*['"]style['"]/, 'inline style attribute (blocked by CSP)'],
   [/\bfetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|importScripts/, 'network access']
 ];
-['src/store.js', 'src/render.js', 'src/app.js', 'src/art.js', ...contentFiles].forEach((f) => {
+['src/store.js', 'src/render.js', 'src/aids.js', 'src/app.js', 'src/art.js', ...contentFiles].forEach((f) => {
   if (!exists(f)) return;
   const text = read(f);
   FORBIDDEN.forEach(([re, label]) => { if (re.test(text)) err(f, `forbidden pattern: ${label}`); });
@@ -236,6 +247,66 @@ canvasKeys.forEach((key) => {
   else { loc(`${w}.crossCheck.confirmed`, c.crossCheck.confirmed); loc(`${w}.crossCheck.notChecked`, c.crossCheck.notChecked); }
 });
 
+/* Roles (P12-T05) ----------------------------------------------------------------------------- */
+
+const roleIds = new Set();
+const roleById = {};
+const roleGuideCount = {};
+const roles = refs.roles;
+if (!roles) gap('refs.roles', 'missing role table (P12-T05)');
+else {
+  const stageNs = new Set();
+  if (!Array.isArray(roles.stages) || roles.stages.length !== 9) err('refs.roles.stages', 'expected the nine lifecycle stages');
+  else roles.stages.forEach((s, i) => {
+    const w = `refs.roles.stages[${i}]`;
+    if (!s || !Number.isInteger(s.n) || s.n < 1 || s.n > 9) err(w, 'n must be an integer from 1 to 9');
+    else if (stageNs.has(s.n)) err(w, `duplicate stage ${s.n}`);
+    else stageNs.add(s.n);
+    loc(`${w}.name`, s && s.name, { literalOk: true, markup: false });
+  });
+  if (!Array.isArray(roles.list) || !roles.list.length) err('refs.roles.list', 'expected a non-empty array');
+  else roles.list.forEach((r, i) => {
+    const w = `refs.roles.list[${i}]`;
+    if (!r || typeof r !== 'object') { err(w, 'expected an object'); return; }
+    if (!ID_RE.test(String(r.id))) err(w, 'id must be lower-kebab-case');
+    else if (roleIds.has(r.id)) err(w, `duplicate role id ${r.id}`);
+    else { roleIds.add(r.id); roleById[r.id] = r; }
+    if (!['role', 'reference'].includes(r.kind)) err(w, 'kind must be role or reference');
+    loc(`${w}.name`, r.name, { literalOk: true, markup: false });
+    if (typeof r.file !== 'string' || !/^[a-z-]+\.md$/.test(r.file)) err(w, 'file must be a .md file name');
+    if (!Array.isArray(r.stages) || r.stages.some((n) => !stageNs.has(n)) || new Set(r.stages).size !== r.stages.length) err(w, 'stages must be unique numbers from the nine lifecycle stages');
+    else if (r.kind === 'role' && !r.stages.length) err(w, 'a role needs at least one stage');
+    if (!Array.isArray(r.plugins) || r.plugins.some((p) => !ID_RE.test(String(p)))) err(w, 'plugins must be an array of plugin names');
+    if (!Array.isArray(r.skills) || r.skills.some((s) => !(refs.skills && refs.skills[s]))) err(w, 'skills must be an array of names that exist in refs.skills');
+    if (r.canvases != null && (!Array.isArray(r.canvases) || r.canvases.some((c) => !ROLE_CANVASES.includes(c) || !(refs.canvases && refs.canvases[c])))) err(w, `canvases must be a subset of ${ROLE_CANVASES.join(', ')}`);
+    if (!(refs.items && refs.items[r.source] && refs.items[r.source].value)) err(w, `source ${JSON.stringify(r.source)} does not resolve to a URL in refs.items`);
+    if (!isDate(r.verified)) err(w, 'verified must be YYYY-MM-DD');
+    else if ((today - Date.parse(r.verified)) / 86400000 > STALE_DAYS) warn(w, `verified date is older than ${STALE_DAYS} days`);
+    roleGuideCount[r.id] = 0;
+  });
+}
+
+/* Help data (P12-T03) ------------------------------------------------------------------------- */
+
+const help = HVE.help;
+if (!help) gap('content/help.js', 'window.HVE.help is missing (P12-T03)');
+else {
+  if (!Array.isArray(help.stuck) || help.stuck.length < 5) err('help.stuck', 'at least five "Stuck?" entries are required');
+  else help.stuck.forEach((s, i) => {
+    const w = `help.stuck[${i}]`;
+    Object.keys(s || {}).filter((k) => !['q', 'a', 'step'].includes(k)).forEach((k) => err(w, `unexpected key ${k}`));
+    loc(`${w}.q`, s && s.q, { markup: false });
+    loc(`${w}.a`, s && s.a);
+    if (!s || !allStepIds.has(s.step)) err(w, `step ${JSON.stringify(s && s.step)} does not exist`);
+  });
+  if (!Array.isArray(help.shortcuts) || !help.shortcuts.length) err('help.shortcuts', 'expected a non-empty array');
+  else help.shortcuts.forEach((s, i) => {
+    const w = `help.shortcuts[${i}]`;
+    if (!s || !Array.isArray(s.keys) || !s.keys.length || s.keys.some((x) => typeof x !== 'string' || !x.trim())) err(w, 'keys must be a non-empty array of strings');
+    loc(`${w}.label`, s && s.label, { markup: false });
+  });
+}
+
 /* Scenes -------------------------------------------------------------------------------------- */
 
 SCENE_IDS.forEach((id) => {
@@ -245,6 +316,21 @@ SCENE_IDS.forEach((id) => {
   if (typeof sc.draw !== 'function') err(`scenes.${id}`, 'draw must be a function');
 });
 Object.keys(scenes).forEach((id) => { if (!SCENE_IDS.includes(id)) warn(`scenes.${id}`, 'scene ID is not in the contract list'); });
+
+// The role grid is drawn from refs.roles; its alt text is static, so it must name every stage and every role.
+if (scenes['role-stage-map'] && roles && Array.isArray(roles.list) && Array.isArray(roles.stages)) {
+  const alt = scenes['role-stage-map'].alt || {};
+  ['en', 'vi'].forEach((lang) => {
+    const text = String(alt[lang] || '').toLowerCase();
+    roles.stages.forEach((s) => { if (s && s.name && !text.includes(String(s.name[lang]).toLowerCase())) err('scenes.role-stage-map.alt', `${lang} alt must name stage "${s.name[lang]}"`); });
+    roles.list.filter((r) => r && r.kind === 'role' && r.name).forEach((r) => {
+      const n = String(r.name[lang]);
+      const m = /\(([^)]+)\)/.exec(n);
+      const short = (m ? m[1] : n).toLowerCase();
+      if (!text.includes(short)) err('scenes.role-stage-map.alt', `${lang} alt must name role "${m ? m[1] : n}"`);
+    });
+  });
+}
 
 /*
  * Marker parity (PC-025): draw every scene with a recording stub helper, once per language. The stub proves that
@@ -402,6 +488,60 @@ function validateBlock(where, b, ctx) {
       loc(`${where}.fallback`, b.fallback);
       break;
     }
+    case 'roleGuide': {
+      ctx.guides = (ctx.guides || 0) + 1;
+      Object.keys(b).filter((k) => !ROLE_BLOCK_KEYS.includes(k)).forEach((k) => err(where, `unexpected key ${k} (a role guide carries no checks)`));
+      const role = roleById[b.role];
+      if (!role) { err(where, `role must be one of ${[...roleIds].join(', ')}`); break; }
+      roleGuideCount[b.role] = (roleGuideCount[b.role] || 0) + 1;
+      if (b.source !== role.source) err(where, `source must equal the role's source key ${role.source}`);
+      loc(`${where}.who`, b.who);
+      const v = b.view;
+      const words = { en: 0, vi: 0 };
+      const count = (x) => ['en', 'vi'].forEach((l) => { if (x && typeof x[l] === 'string') words[l] += x[l].split(/\s+/).filter(Boolean).length; });
+      count(b.who);
+      if (!v || typeof v !== 'object') err(where, 'view required');
+      else {
+        Object.keys(v).filter((k) => !ROLE_VIEW_KEYS.includes(k)).forEach((k) => err(`${where}.view`, `unexpected key ${k}`));
+        loc(`${where}.view.summary`, v.summary);
+        count(v.summary);
+        if (!Array.isArray(v.stages)) err(`${where}.view`, 'stages must be an array');
+        else {
+          if (role.kind === 'role' && !v.stages.length) err(`${where}.view`, 'a role card names at least one stage');
+          const seenN = new Set();
+          v.stages.forEach((s, i) => {
+            const w = `${where}.view.stages[${i}]`;
+            if (!s || !Number.isInteger(s.n) || !role.stages.includes(s.n)) err(w, `n must be one of the role's stages [${role.stages.join(',')}]`);
+            else if (seenN.has(s.n)) err(w, `duplicate stage ${s.n}`);
+            else seenN.add(s.n);
+            Object.keys(s || {}).filter((k) => !['n', 'text'].includes(k)).forEach((k) => err(w, `unexpected key ${k}`));
+            loc(`${w}.text`, s && s.text);
+          });
+        }
+        if (!Array.isArray(v.skills)) err(`${where}.view`, 'skills must be an array');
+        else v.skills.forEach((s) => { if (!role.skills.includes(s)) err(`${where}.view`, `skill ${s} is not listed for role ${role.id} in refs.roles`); });
+        if (v.canvases != null) {
+          if (!Array.isArray(v.canvases)) err(`${where}.view`, 'canvases must be an array');
+          else v.canvases.forEach((c) => { if (!(role.canvases || []).includes(c)) err(`${where}.view`, `canvas ${c} is not listed for role ${role.id} in refs.roles`); });
+        }
+      }
+      if (!Array.isArray(b.responsibilities)) err(where, 'responsibilities must be an array');
+      else {
+        if (role.kind === 'role' && (b.responsibilities.length < 2 || b.responsibilities.length > 5)) err(where, 'a role lists 2 to 5 responsibilities');
+        b.responsibilities.forEach((r, i) => { loc(`${where}.responsibilities[${i}]`, r); count(r); });
+      }
+      if (!Array.isArray(b.handoffs) || b.handoffs.length > 3) err(where, 'handoffs must be an array of at most 3');
+      else b.handoffs.forEach((hd, i) => {
+        const w = `${where}.handoffs[${i}]`;
+        Object.keys(hd || {}).filter((k) => !['with', 'text'].includes(k)).forEach((k) => err(w, `unexpected key ${k}`));
+        if (!hd || !roleIds.has(hd.with) || hd.with === role.id) err(w, `with must be another role id (${[...roleIds].join(', ')})`);
+        loc(`${w}.text`, hd && hd.text);
+      });
+      if (!Array.isArray(b.practice)) err(where, 'practice must be an array');
+      else b.practice.forEach((id) => { if (!allStepIds.has(id)) err(where, `practice step ${id} does not exist`); });
+      ['en', 'vi'].forEach((l) => { if (words[l] > ROLE_CARD_WORDS) warn(where, `role card has ${words[l]} ${l} words (aim for at most ${ROLE_CARD_WORDS})`); });
+      break;
+    }
     case 'byRoute': {
       if (!b.routes || typeof b.routes !== 'object') { err(where, 'routes required'); break; }
       Object.entries(b.routes).forEach(([r, blocks]) => {
@@ -430,15 +570,21 @@ function localizedText(node, out = []) {
 }
 
 /*
- * Verification labels (PC-024, PC-028). A step that holds a canvas panel must carry one. A step that only mentions
- * canvases gets a warning until P12-T04 assigns the remaining labels and turns this into an error.
+ * Verification labels (PC-024, PC-028, P12-T04). A step needs a label when it holds a canvas panel, has a `routes`
+ * field, holds a byRoute block, or mentions canvases: all four depend on what a real client shows.
+ * A canvas panel without a label is always an error; the other gaps are warnings until strictP12 flips them.
  */
+function hasByRoute(blocks) { return Array.isArray(blocks) && blocks.some((b) => b && b.type === 'byRoute'); }
+
 function validateVerification(sw, step, ctx) {
   const v = step.verification;
   if (v == null) {
-    const mentions = localizedText({ title: step.title, summary: step.summary, why: step.why, blocks: step.blocks }).some((s) => /canvas/i.test(s));
+    const reasons = [];
+    if (step.routes != null) reasons.push('has routes');
+    if (hasByRoute(step.blocks)) reasons.push('has a byRoute block');
+    if (localizedText({ title: step.title, summary: step.summary, why: step.why, blocks: step.blocks }).some((s) => /canvas/i.test(s))) reasons.push('mentions canvases');
     if (ctx.canvas > 0) err(sw, 'a step with a canvas panel needs a verification label');
-    else if (mentions) warn(sw, 'step mentions canvases but has no verification label (P12-T04 makes this an error)');
+    else if (reasons.length) gap(sw, `step needs a verification label (${reasons.join(', ')})`);
     return;
   }
   const w = `${sw}.verification`;
@@ -449,6 +595,27 @@ function validateVerification(sw, step, ctx) {
   if (!(refs.items && refs.items[v.source] && refs.items[v.source].value)) err(w, `source ${JSON.stringify(v.source)} does not resolve to a URL in refs.items`);
   if (!isDate(v.verified)) err(w, 'verified must be YYYY-MM-DD');
   else if ((today - Date.parse(v.verified)) / 86400000 > STALE_DAYS) warn(w, `verified date is older than ${STALE_DAYS} days`);
+}
+
+const wordCount = (s) => String(s).split(/\s+/).filter(Boolean).length;
+
+/* Module overview card (P12-T01): goal, produces, needs, done. Short items only; the card is one flat block. */
+function validateOverview(label, mod) {
+  const present = ['goal', 'produces', 'needs', 'done'].filter((k) => mod[k] != null);
+  if (!present.length) { gap(label, 'missing overview fields goal, produces, needs, done'); return; }
+  if (mod.goal == null) gap(label, 'missing overview field goal');
+  else {
+    loc(`${label}.goal`, mod.goal);
+    ['en', 'vi'].forEach((l) => { if (mod.goal && wordCount(mod.goal[l]) > 30) warn(`${label}.goal`, `${l} goal is longer than 30 words`); });
+  }
+  ['produces', 'needs', 'done'].forEach((k) => {
+    if (mod[k] == null) { gap(label, `missing overview field ${k}`); return; }
+    if (!Array.isArray(mod[k]) || mod[k].length < 1 || mod[k].length > 3) { err(`${label}.${k}`, 'expected 1 to 3 items'); return; }
+    mod[k].forEach((it, i) => {
+      loc(`${label}.${k}[${i}]`, it);
+      ['en', 'vi'].forEach((l) => { if (it && wordCount(it[l]) > 18) warn(`${label}.${k}[${i}]`, `${l} item is longer than 18 words`); });
+    });
+  });
 }
 
 modules.forEach((mod, mi) => {
@@ -463,6 +630,7 @@ modules.forEach((mod, mi) => {
   if (mod.optional != null && typeof mod.optional !== 'boolean') err(label, 'optional must be boolean');
   loc(`${label}.title`, mod.title);
   loc(`${label}.summary`, mod.summary);
+  validateOverview(label, mod);
 
   const f = mod.facilitator;
   if (!f) err(label, 'facilitator is required');
@@ -511,6 +679,8 @@ if (modules.length) {
   });
 }
 
+Object.entries(roleGuideCount).forEach(([id, n]) => { if (n !== 1) gap(`refs.roles.${id}`, `expected exactly one roleGuide block, found ${n}`); });
+
 /* Size budget (NFR-008) ----------------------------------------------------------------------- */
 
 let bytes = 0;
@@ -520,6 +690,7 @@ if (!stylesheets.includes('assets/cue-tokens.css')) err('index.html', 'assets/cu
 else if (stylesheets.indexOf('assets/cue-tokens.css') > stylesheets.indexOf('styles.css')) err('index.html', 'assets/cue-tokens.css must load before styles.css');
 ['index.html', ...stylesheets, ...scripts].forEach((f) => { if (exists(f)) bytes += fs.statSync(path.join(root, f)).size; });
 if (bytes > MAX_BYTES) err('size', `HTML, CSS, and JS total ${bytes} bytes exceeds ${MAX_BYTES}`);
+else if (bytes > STOP_BYTES) warn('size', `HTML, CSS, and JS total ${bytes} bytes is above the ${STOP_BYTES} phase-gate stop line (stop and ask the user)`);
 
 /* Styles use Cue tokens only: no literal colors outside the token file ------------------------ */
 

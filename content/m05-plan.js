@@ -15,6 +15,22 @@
       en: 'Produce a saved plan for HVE Quiz, read it, answer a decision, and approve it without editing any source file.',
       vi: 'Tạo một kế hoạch được lưu cho HVE Quiz, đọc nó, trả lời một quyết định và phê duyệt mà không sửa tệp nguồn nào.'
     },
+    goal: T(
+      'Get a saved plan for HVE Quiz, read its tasks, answer one decision, and approve it before any source file exists.',
+      'Có một kế hoạch được lưu cho HVE Quiz, đọc các task, trả lời một quyết định và phê duyệt trước khi có bất kỳ tệp nguồn nào.'
+    ),
+    produces: [
+      T('A plan file in .copilot-tracking/plans/<date>/', 'Một tệp kế hoạch trong .copilot-tracking/plans/<date>/'),
+      T('One planning decision answered and approved in your words', 'Một quyết định lập kế hoạch đã trả lời và phê duyệt bằng lời của bạn')
+    ],
+    needs: [
+      T('Module 4 done, or at least a Challenge file', 'Đã xong module 4, hoặc ít nhất có một tệp Challenge'),
+      T('The hve-quiz folder open in a new chat', 'Thư mục hve-quiz mở trong một cuộc chat mới')
+    ],
+    done: [
+      T('The plan file exists and you found its tasks', 'Tệp kế hoạch đã có và bạn đã tìm thấy các task'),
+      T('No index.html, styles.css or app.js exists yet', 'Chưa có index.html, styles.css hay app.js nào')
+    ],
     facilitator: {
       minutes: 20,
       talkingPoints: [
@@ -65,6 +81,15 @@
         why: {
           en: 'A saved plan lets you check the scope before any code is written.',
           vi: 'Kế hoạch được lưu lại giúp bạn kiểm tra phạm vi trước khi có bất kỳ dòng code nào.'
+        },
+        verification: {
+          status: 'alpha',
+          note: T(
+            '`phase=plan`, the saved plan path and the stop before edits match the first-workflow guide. The App entry form differs between the HVE docs and was not run, so the weakest claim sets this label.',
+            '`phase=plan`, đường dẫn kế hoạch được lưu và việc dừng trước khi sửa khớp với hướng dẫn first-workflow. Cách nhập ở App khác nhau giữa các tài liệu HVE và chưa được chạy thử, nên claim yếu nhất quyết định nhãn này.'
+          ),
+          source: 'urlFirstWorkflow',
+          verified: '2026-12-28'
         },
         blocks: [
           {

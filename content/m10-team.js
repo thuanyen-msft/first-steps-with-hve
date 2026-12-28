@@ -13,6 +13,22 @@
       en: 'Share HVE Core with your team the careful way, keep it updated, fix common problems, learn the vocabulary, and pick where to go next.',
       vi: 'Chia sẻ HVE Core với nhóm một cách cẩn thận, giữ cho nó luôn được cập nhật, xử lý các sự cố thường gặp, nắm vững thuật ngữ và chọn hướng đi tiếp theo.'
     },
+    goal: T(
+      'Know how to offer HVE Core to a team, keep it updated, fix common problems, and choose the first real task for RPI.',
+      'Biết cách đề xuất HVE Core cho nhóm, giữ nó luôn được cập nhật, xử lý sự cố thường gặp và chọn công việc thực tế đầu tiên cho RPI.'
+    ),
+    produces: [
+      T('A local .github/copilot/settings.json in your practice folder', 'Một tệp .github/copilot/settings.json cục bộ trong thư mục thực hành'),
+      T('A written choice: follow main or pin a tag, and one real task for RPI', 'Một lựa chọn bằng chữ: theo main hay ghim tag, và một công việc thực tế cho RPI')
+    ],
+    needs: [
+      T('HVE Core installed on your route (Module 2)', 'HVE Core đã được cài trên route của bạn (Module 2)'),
+      T('A practice folder; you do not need to commit anything', 'Một thư mục thực hành; bạn không cần commit gì cả')
+    ],
+    done: [
+      T('You can say what the settings file offers and who should review it', 'Bạn nói được tệp cài đặt đề xuất gì và ai nên xem xét nó'),
+      T('You can explain Plan, Implement, Review and Follow-up in one sentence each', 'Bạn giải thích được Plan, Implement, Review và Follow-up, mỗi phần một câu')
+    ],
     facilitator: {
       minutes: 15,
       talkingPoints: [
@@ -319,6 +335,15 @@
           en: 'HVE Core changes quickly, so updating is part of using it.',
           vi: 'HVE Core thay đổi rất nhanh, nên việc cập nhật là một phần của việc sử dụng nó.'
         },
+        verification: {
+          status: 'alpha',
+          note: T(
+            'The VS Code and CLI update steps match the install guide. The App update is not documented: the guide only says to open **Installed** to manage the plugin, and no App screen was run.',
+            'Các bước cập nhật ở VS Code và CLI khớp với hướng dẫn cài đặt. Việc cập nhật ở App không có trong tài liệu: hướng dẫn chỉ nói mở **Installed** để quản lý plugin, và chưa chạy màn hình App nào.'
+          ),
+          source: 'urlInstall',
+          verified: '2026-12-28'
+        },
         blocks: [
           {
             type: 'text',
@@ -364,9 +389,9 @@
                 {
                   type: 'steps',
                   items: [
-                    { en: 'Open **Customize** and go to **Installed**.', vi: 'Mở **Customize** rồi vào **Installed**.' },
-                    { en: 'Find `hve-core` in the list and update it there.', vi: 'Tìm `hve-core` trong danh sách và cập nhật tại đó.' },
-                    { en: 'Start a new session in your project so it uses the updated plugin.', vi: 'Bắt đầu một phiên mới trong dự án của bạn để phiên đó dùng plugin đã cập nhật.' }
+                    { en: 'Open **Customize** and go to **Installed**, where the install guide says you manage the plugin.', vi: 'Mở **Customize** rồi vào **Installed**, nơi hướng dẫn cài đặt nói bạn quản lý plugin.' },
+                    { en: 'Find `hve-core` in the list and look for an update option there. The HVE docs describe updating only for VS Code and the CLI, so your App version may not offer one.', vi: 'Tìm `hve-core` trong danh sách và xem có tùy chọn cập nhật ở đó không. Tài liệu HVE chỉ mô tả việc cập nhật cho VS Code và CLI, nên phiên bản App của bạn có thể chưa có tùy chọn này.' },
+                    { en: 'Start a new session in your project so it uses the plugin you have installed.', vi: 'Bắt đầu một phiên mới trong dự án của bạn để phiên đó dùng plugin bạn đã cài.' }
                   ]
                 },
                 {
@@ -374,8 +399,8 @@
                   kind: 'note',
                   title: { en: 'If your output differs', vi: 'Nếu kết quả của bạn khác' },
                   text: {
-                    en: 'If you do not see an update option, your App version may word it differently. Check the HVE install guide for your version.',
-                    vi: 'Nếu không thấy tùy chọn cập nhật, phiên bản App của bạn có thể diễn đạt khác. Hãy xem hướng dẫn cài đặt HVE cho phiên bản của bạn.'
+                    en: 'If you do not see an update option, the App may not offer one in your version. That is fine for this lab: carry on, and check the HVE install guide when your team needs to update.',
+                    vi: 'Nếu không thấy tùy chọn cập nhật, phiên bản App của bạn có thể chưa có. Điều đó không sao với bài lab này: hãy đi tiếp, và xem hướng dẫn cài đặt HVE khi nhóm bạn cần cập nhật.'
                   }
                 },
                 {

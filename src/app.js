@@ -22,6 +22,7 @@
   var rafPending = false;
   var mobileQuery = null;
   var contentIncomplete = false;
+  var aids = null;
 
   var ROUTE_KEYS = {
     app: { name: 'routeApp', short: 'routeAppShort', tag: 'routeAppTag' },
@@ -185,7 +186,7 @@
           return { key: l, label: l.toUpperCase() };
         }), s.lang, function (l) { HVE.store.setLang(l); }, 'btn-lang-')
       ]),
-      R.el('div', { class: 'header-tools' }, [buildAppearance(), pill])
+      R.el('div', { class: 'header-tools' }, aids.headerTools().concat([buildAppearance(), pill]))
     ]);
   }
 
@@ -328,6 +329,7 @@
     closeBtn.addEventListener('click', function () { closeDrawer(true); });
     nav.appendChild(closeBtn);
     nav.appendChild(buildNavPrefs());
+    nav.appendChild(aids.navTools());
 
     var lastGroup = null;
     modules().forEach(function (mod, i) {
@@ -396,6 +398,7 @@
     if (HVE.store.isFacilitator()) main.appendChild(R.el('p', { class: 'facilitator-banner', role: 'note' }, R.ui('facilitatorBanner')));
     main.appendChild(buildHero());
     main.appendChild(buildRoutes());
+    main.appendChild(aids.buildRoadmap());
     var flat = R.flatSteps(modules(), state().route);
     var holder = R.el('div', { class: 'modules' });
     modules().forEach(function (mod, i) {
@@ -408,11 +411,23 @@
     return main;
   }
 
+  /* Verification labels on the steps of the current route, for the footer. */
+  function labelCounts() {
+    var counts = { documented: 0, alpha: 0 };
+    modules().forEach(function (mod) {
+      R.visibleSteps(mod, state().route).forEach(function (step) {
+        if (step.verification) counts[step.verification.status === 'alpha' ? 'alpha' : 'documented'] += 1;
+      });
+    });
+    return counts;
+  }
+
   function buildFooter() {
     var meta = HVE.refs.meta;
     return R.el('footer', { class: 'site-footer' }, [
       R.el('p', null, R.ui('footerAttribution')),
       R.el('p', { class: 'muted' }, R.ui('footerVerified', { date: meta.verified, scope: R.t(meta.scope) })),
+      R.el('p', { class: 'muted' }, R.ui('footerLabels', labelCounts())),
       R.el('p', null, [
         R.el('a', { href: HVE.refs.items.urlHve.value, target: '_blank', rel: 'noopener noreferrer' }, R.ui('footerHve')),
         ' · ',
@@ -527,6 +542,7 @@
     if (heroStatus) heroStatus.textContent = summary;
 
     updateComplete(o);
+    aids.refreshRoadmap();
   }
 
   function updateComplete(o) {
@@ -737,6 +753,7 @@
   }
 
   function onKeydown(e) {
+    if (aids && aids.onKeydown(e)) return;
     if (e.key === 'Escape') {
       var menu = $('#appearance-menu');
       if (menu && !menu.hidden) { e.preventDefault(); closeAppearance(true); return; }
@@ -839,7 +856,7 @@
 
   function start() {
     R = HVE.render;
-    if (!R || !HVE.store || !HVE.ui || !HVE.refs) {
+    if (!R || !HVE.store || !HVE.ui || !HVE.refs || !HVE.aids) {
       var app0 = doc.getElementById('app');
       if (app0) app0.textContent = 'The lab failed to load. Reload the page.';
       return;
@@ -848,6 +865,12 @@
     var expectedCount = $$('script[src^="content/m"]').length;
     contentIncomplete = loadedCount === 0 || loadedCount < expectedCount;
     HVE.store.init(modules(), { keepUnknown: contentIncomplete });
+    aids = HVE.aids.create({
+      R: R, state: state, modules: modules, plain: plain, goTo: goTo,
+      beforeOpen: function () { closeAppearance(false); closeDrawer(false); },
+      currentModuleId: function () { return spyModule; },
+      routeName: function () { return R.ui(ROUTE_KEYS[state().route].name); }
+    });
     mobileQuery = root.matchMedia ? root.matchMedia('(max-width: 959px)') : null;
     buildAll();
     HVE.store.subscribe(onStoreChange);

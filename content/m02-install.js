@@ -14,6 +14,22 @@
       'Install the HVE Core plugin in your client and check that the `rpi` skill shows up.',
       'Cài plugin HVE Core vào client của bạn và kiểm tra skill `rpi` đã xuất hiện.'
     ),
+    goal: T(
+      'Install the hve-core plugin on your route and confirm the rpi skill appears in a new session.',
+      'Cài plugin hve-core theo route của bạn và xác nhận skill rpi xuất hiện trong một phiên mới.'
+    ),
+    produces: [
+      T('The hve-core plugin installed in your client', 'Plugin hve-core đã được cài trong client của bạn'),
+      T('The rpi skill visible when you type a slash', 'Skill rpi hiện ra khi bạn gõ dấu gạch chéo')
+    ],
+    needs: [
+      T('Module 1 done, with your client signed in', 'Đã xong module 1, client đã đăng nhập'),
+      T('Access to GitHub and the plugin marketplace', 'Truy cập được GitHub và plugin marketplace')
+    ],
+    done: [
+      T('Your client lists the hve-core plugin', 'Client của bạn liệt kê plugin hve-core'),
+      T('You can see rpi when you type a slash', 'Bạn thấy rpi khi gõ dấu gạch chéo')
+    ],
     facilitator: {
       minutes: 20,
       talkingPoints: [
@@ -131,6 +147,15 @@
           'HVE Core supports only the Copilot harness. VS Code\'s Local harness does not load its skills.',
           'HVE Core chỉ hỗ trợ harness Copilot. Harness Local của VS Code không nạp các skill của nó.'
         ),
+        verification: {
+          status: 'documented',
+          note: T(
+            'Session Target, choosing Copilot before the first prompt, and the chat-title prefix match the HVE install guide. VS Code was not run here, and the control layout can differ.',
+            'Session Target, việc chọn Copilot trước prompt đầu tiên và tiền tố tiêu đề chat khớp với hướng dẫn cài đặt HVE. Chưa chạy VS Code ở đây, và bố cục điều khiển có thể khác.'
+          ),
+          source: 'urlInstall',
+          verified: '2026-12-28'
+        },
         blocks: [
           {
             type: 'steps',
@@ -165,6 +190,15 @@
           'The app installs plugins from a marketplace you add once.',
           'Ứng dụng cài plugin từ một marketplace mà bạn chỉ cần thêm một lần.'
         ),
+        verification: {
+          status: 'documented',
+          note: T(
+            'The Customize, marketplace settings, Install and Installed order, then a new session, matches the HVE install guide. The App was not run here, so labels can differ by version.',
+            'Thứ tự Customize, cài đặt marketplace, Install và Installed, rồi một phiên mới, khớp với hướng dẫn cài đặt HVE. Chưa chạy App ở đây nên nhãn có thể khác theo phiên bản.'
+          ),
+          source: 'urlInstall',
+          verified: '2026-12-28'
+        },
         blocks: [
           {
             type: 'steps',
@@ -206,6 +240,15 @@
           'Four short commands add the marketplace, browse it, install the plugin, and prove it is there.',
           'Bốn lệnh ngắn giúp thêm marketplace, xem danh mục, cài plugin và chứng minh nó đã có.'
         ),
+        verification: {
+          status: 'documented',
+          note: T(
+            'The four commands and the `hve-core-all` name on older catalogs match the HVE install guide. Not run against a live marketplace here.',
+            'Bốn lệnh và tên `hve-core-all` ở các catalog cũ khớp với hướng dẫn cài đặt HVE. Chưa chạy với marketplace thật ở đây.'
+          ),
+          source: 'urlInstall',
+          verified: '2026-12-28'
+        },
         blocks: [
           {
             type: 'text',
@@ -256,6 +299,15 @@
           'VS Code installs plugins from a marketplace source you add once.',
           'VS Code cài plugin từ một nguồn marketplace mà bạn chỉ cần thêm một lần.'
         ),
+        verification: {
+          status: 'documented',
+          note: T(
+            'Chat: Open Customizations, Browse, Configure Marketplaces, the trust prompt and the `/plugin` fallback match the HVE install guide. VS Code was not run here.',
+            'Chat: Open Customizations, Browse, Configure Marketplaces, hộp thoại tin cậy và cách dùng `/plugin` khớp với hướng dẫn cài đặt HVE. Chưa chạy VS Code ở đây.'
+          ),
+          source: 'urlInstall',
+          verified: '2026-12-28'
+        },
         blocks: [
           {
             type: 'steps',
@@ -303,6 +355,15 @@
           'If `rpi` is listed, every later module will work.',
           'Nếu `rpi` có trong danh sách, mọi module sau đều sẽ chạy được.'
         ),
+        verification: {
+          status: 'alpha',
+          note: T(
+            'The install guide verifies CLI and VS Code this way, but for the App it says to select a skill and lists `/rpi`. Typing a slash there was not run, so use the skill picker if it differs.',
+            'Hướng dẫn cài đặt kiểm tra CLI và VS Code theo cách này, nhưng với App nó nói chọn một skill và ghi `/rpi`. Gõ dấu gạch chéo ở đó chưa được chạy thử, nên hãy dùng bộ chọn skill nếu khác.'
+          ),
+          source: 'urlInstall',
+          verified: '2026-12-28'
+        },
         blocks: [
           {
             type: 'byRoute',
@@ -554,6 +615,15 @@
           'The `hve-setup` skill can check your installation for you.',
           'Skill `hve-setup` có thể kiểm tra việc cài đặt của bạn giúp bạn.'
         ),
+        verification: {
+          status: 'alpha',
+          note: T(
+            'The skill docs say it can validate an install, but the consent question and the route prompt described here were not run. Skip the step if it behaves differently.',
+            'Tài liệu skill nói nó có thể kiểm tra một bản cài, nhưng câu hỏi xin đồng ý và câu hỏi về cách cài được mô tả ở đây chưa được chạy thử. Hãy bỏ qua bước này nếu nó hoạt động khác.'
+          ),
+          source: 'urlSkillHveSetup',
+          verified: '2026-12-28'
+        },
         blocks: [
           {
             type: 'prompt',

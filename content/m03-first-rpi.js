@@ -14,6 +14,22 @@
       'Create the practice folder for HVE Quiz, keep tracking files out of Git, and see `/rpi` answer.',
       'Tạo thư mục thực hành cho HVE Quiz, giữ các tệp theo dõi ngoài Git, và xem `/rpi` trả lời.'
     ),
+    goal: T(
+      'Create the hve-quiz practice repository, keep tracking files out of Git, and watch /rpi answer a question without starting work.',
+      'Tạo repository thực hành hve-quiz, giữ các tệp theo dõi ngoài Git, và xem /rpi trả lời một câu hỏi mà không bắt đầu công việc.'
+    ),
+    produces: [
+      T('An hve-quiz folder that is a Git repository', 'Thư mục hve-quiz là một Git repository'),
+      T('A .gitignore that ignores .copilot-tracking/', 'Tệp .gitignore bỏ qua .copilot-tracking/')
+    ],
+    needs: [
+      T('Module 2 done, so the rpi skill shows up', 'Đã xong module 2, skill rpi đã hiện ra'),
+      T('Git installed with your identity set', 'Git đã cài và đã đặt identity')
+    ],
+    done: [
+      T('git check-ignore matches the tracking folder', 'git check-ignore khớp với thư mục theo dõi'),
+      T('/rpi answered the verification prompt in your session', '/rpi đã trả lời prompt kiểm tra trong phiên của bạn')
+    ],
     facilitator: {
       minutes: 15,
       talkingPoints: [
@@ -32,8 +48,8 @@
       ],
       checkpoints: [
         T(
-          'Checkpoint: ask the room to read their `/rpi` answer aloud, one sentence about phase=full and one about /code-review.',
-          'Điểm kiểm tra: mời cả lớp đọc to câu trả lời của `/rpi`, một câu về phase=full và một câu về /code-review.'
+          'Checkpoint: ask the room to read their `{{skill:rpi}}` answer aloud, one sentence about phase=full and one about `{{skill:code-review}}`.',
+          'Điểm kiểm tra: mời cả lớp đọc to câu trả lời của `{{skill:rpi}}`, một câu về phase=full và một câu về `{{skill:code-review}}`.'
         ),
         T(
           'Checkpoint: ask the room, "Who got an approval prompt, and what did it ask for?"',
@@ -145,6 +161,15 @@
           'HVE works on the folder your client has open.',
           'HVE làm việc trên thư mục mà client của bạn đang mở.'
         ),
+        verification: {
+          status: 'alpha',
+          note: T(
+            'Starting a new session after install is in the install guide. Opening a folder as an App project was not run or found documented, so follow what your App shows.',
+            'Việc bắt đầu phiên mới sau khi cài có trong hướng dẫn cài đặt. Mở một thư mục làm dự án trong App chưa được chạy thử và cũng chưa thấy tài liệu, nên hãy làm theo những gì App hiển thị.'
+          ),
+          source: 'urlInstall',
+          verified: '2026-12-28'
+        },
         blocks: [
           {
             type: 'byRoute',
@@ -214,6 +239,15 @@
           'This prompt only asks a question. It proves the skill loads and answers, without starting any work.',
           'Prompt này chỉ đặt một câu hỏi. Nó chứng minh skill nạp được và trả lời được, mà không bắt đầu công việc nào.'
         ),
+        verification: {
+          status: 'alpha',
+          note: T(
+            'The HVE getting-started guide supplies this verification prompt. For the App it says to choose the `rpi` skill while the install guide lists `/rpi`, and neither was run here.',
+            'Hướng dẫn bắt đầu của HVE cung cấp prompt kiểm tra này. Với App, nó nói chọn skill `rpi` còn hướng dẫn cài đặt ghi `/rpi`, và chưa cái nào được chạy thử ở đây.'
+          ),
+          source: 'urlGettingStarted',
+          verified: '2026-12-28'
+        },
         blocks: [
           {
             type: 'prompt',

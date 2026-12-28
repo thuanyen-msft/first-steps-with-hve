@@ -466,9 +466,110 @@
     ]);
   }
 
+  /* A role guide: one flat card with three labelled sections (Role, View of the role, Responsibilities). */
+  function findRole(id) {
+    var list = (HVE.refs && HVE.refs.roles && HVE.refs.roles.list) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+
+  function findStep(id) {
+    var mods = HVE.modules || [];
+    for (var i = 0; i < mods.length; i++) {
+      var steps = mods[i].steps || [];
+      for (var j = 0; j < steps.length; j++) if (steps[j].id === id) return { step: steps[j], mod: mods[i], modIndex: i };
+    }
+    return null;
+  }
+
+  function stageName(n) {
+    var list = (HVE.refs.roles && HVE.refs.roles.stages) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].n === n) return t(list[i].name);
+    return String(n);
+  }
+
+  function chipRow(label, items) {
+    return el('p', { class: 'role-meta' }, [
+      el('strong', { class: 'role-meta-label' }, label + ' '),
+      items.map(function (x, i) { return [i ? ' ' : null, el('code', null, x)]; })
+    ]);
+  }
+
+  function renderRoleGuide(b) {
+    var role = findRole(b.role);
+    if (!role) return null;
+    var v = b.view || {};
+    var titleId = uid('role');
+    var href = refUrl(b.source);
+    var reference = role.kind === 'reference';
+    var resp = b.responsibilities || [];
+
+    var head = el('header', { class: 'role-head' }, [
+      el('h4', { class: 'role-title', id: titleId }, t(role.name)),
+      reference ? el('span', { class: 'badge badge-optional' }, ui('roleReference')) : null,
+      href ? el('a', { class: 'role-source', href: href, target: '_blank', rel: 'noopener noreferrer' }, ui('roleSource')) : null
+    ]);
+
+    var who = el('section', { class: 'role-sec' }, [
+      el('h5', { class: 'role-h' }, ui('roleSectionRole')),
+      el('p', null, inline(t(b.who)))
+    ]);
+
+    var view = el('section', { class: 'role-sec' }, [
+      el('h5', { class: 'role-h' }, ui('roleSectionView')),
+      el('p', null, inline(t(v.summary)))
+    ]);
+    if ((v.stages || []).length) {
+      view.appendChild(el('ul', { class: 'role-stages', 'aria-label': ui('roleStages') }, v.stages.map(function (s) {
+        return el('li', null, [
+          el('strong', { class: 'role-stage-n' }, ui('roleStageLine', { n: s.n, name: stageName(s.n) }) + ' '),
+          inline(t(s.text))
+        ]);
+      })));
+    }
+    if ((v.skills || []).length) view.appendChild(chipRow(ui('roleSkills'), v.skills.map(skillToken)));
+    if ((role.plugins || []).length) view.appendChild(chipRow(ui('rolePlugins'), role.plugins));
+    if ((v.canvases || []).length) {
+      view.appendChild(el('p', { class: 'role-meta' }, [
+        el('strong', { class: 'role-meta-label' }, ui('roleCanvases') + ' '),
+        v.canvases.map(function (c) { return t((HVE.refs.canvases[c] || {}).name); }).join(', ')
+      ]));
+    }
+    if ((b.handoffs || []).length) {
+      view.appendChild(el('ul', { class: 'role-handoffs', 'aria-label': ui('roleHandoffs') }, b.handoffs.map(function (hd) {
+        var other = findRole(hd.with);
+        return el('li', null, [
+          el('strong', null, ui('roleHandoffWith', { role: other ? t(other.name) : hd.with }) + ': '),
+          inline(t(hd.text))
+        ]);
+      })));
+    }
+
+    var card = el('section', { class: 'role-card', 'data-role': role.id, 'aria-labelledby': titleId }, [head, who, view]);
+    if (resp.length) {
+      card.appendChild(el('section', { class: 'role-sec' }, [
+        el('h5', { class: 'role-h' }, ui('roleSectionResp')),
+        el('p', { class: 'role-caption' }, ui('roleRespCaption')),
+        el('ul', { class: 'list' }, resp.map(function (r) { return el('li', null, inline(t(r))); })),
+        el('p', { class: 'role-accountable' }, ui('roleAccountable'))
+      ]));
+    }
+    var links = (b.practice || []).map(findStep).filter(function (e) {
+      return e && HVE.progress.stepVisible(e.step, route());
+    });
+    card.appendChild(el('p', { class: 'role-practice' }, [
+      el('strong', null, ui('rolePractice') + ': '),
+      links.length
+        ? links.map(function (e, i) { return [i ? ' · ' : null, el('a', { href: '#' + e.step.id }, inline(t(e.step.title)))]; })
+        : ui('roleNoPractice')
+    ]));
+    return card;
+  }
+
   function renderBlock(b, step) {
     if (!b) return null;
     switch (b.type) {
+      case 'roleGuide': return renderRoleGuide(b);
       case 'text': return el('p', { class: 'text' }, inline(t(b.text)));
       case 'list':
         return el(b.ordered ? 'ol' : 'ul', { class: 'list' }, (b.items || []).map(function (i) { return el('li', null, inline(t(i))); }));
@@ -579,6 +680,22 @@
     return mod.group === 'hero' ? ui('navHero') : ui('navCore');
   }
 
+  /* One flat card per module: the goal, then what the module produces, needs, and ends with. */
+  function renderOverview(mod) {
+    if (!mod.goal) return null;
+    function col(key, items) {
+      if (!items || !items.length) return null;
+      return el('div', { class: 'overview-col' }, [
+        el('p', { class: 'overview-label' }, ui(key)),
+        el('ul', { class: 'list' }, items.map(function (i) { return el('li', null, inline(t(i))); }))
+      ]);
+    }
+    return el('section', { class: 'overview', 'aria-label': ui('overviewLabel') }, [
+      el('p', { class: 'overview-goal' }, [el('strong', { class: 'overview-label' }, ui('overviewGoal') + ' '), inline(t(mod.goal))]),
+      el('div', { class: 'overview-cols' }, [col('overviewProduces', mod.produces), col('overviewNeeds', mod.needs), col('overviewDone', mod.done)])
+    ]);
+  }
+
   function renderModule(mod, modIndex, flat) {
     var steps = visibleSteps(mod, route());
     if (!steps.length) return null;
@@ -590,6 +707,7 @@
       el('div', { class: 'module-progress' }, [bar, el('span', { class: 'module-progress-text' })])
     ]);
     var sec = el('section', { class: 'module', id: mod.id, 'data-module-id': mod.id }, head);
+    append(sec, renderOverview(mod));
     if (HVE.store.isFacilitator()) sec.appendChild(renderFacilitator(mod));
     steps.forEach(function (s, i) { sec.appendChild(renderStep(mod, modIndex, s, i, flat)); });
     return sec;
@@ -597,8 +715,9 @@
 
   HVE.render = {
     t: t, ui: ui, fmt: fmt, el: el, append: append, inline: inline, resolveTokens: resolveTokens,
-    announce: announce, copyText: copyText, tabs: tabs, svgHelper: svgHelper,
+    announce: announce, copyText: copyText, copyButton: copyButton, tabs: tabs, svgHelper: svgHelper,
     renderBlock: renderBlock, renderStep: renderStep, renderModule: renderModule,
-    visibleSteps: visibleSteps, flatSteps: flatSteps, groupLabel: groupLabel, uid: uid
+    visibleSteps: visibleSteps, flatSteps: flatSteps, groupLabel: groupLabel, uid: uid,
+    osDefault: osDefault, commandSource: commandSource, refValue: refValue, findStep: findStep
   };
 })(typeof window !== 'undefined' ? window : this);

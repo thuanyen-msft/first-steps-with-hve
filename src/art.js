@@ -745,6 +745,42 @@
         ];
       })
     },
+    'role-stage-map': {
+      alt: {
+        en: 'A grid of the HVE roles (TPM, BPM, Engineer, UX Designer, Tech Lead, Security Architect, Data Scientist, SRE / Operations, New Contributor) against the nine lifecycle stages: 1 Setup, 2 Discovery, 3 Product Definition, 4 Decomposition, 5 Sprint Planning, 6 Implementation, 7 Review, 8 Delivery, 9 Operations. A filled dot marks a stage the role works in.',
+        vi: 'Lưới các vai trò HVE (TPM, BPM, Engineer, UX Designer, Tech Lead, Security Architect, Data Scientist, SRE / Operations, New Contributor) theo chín giai đoạn vòng đời: 1 Thiết lập, 2 Khám phá, 3 Định nghĩa sản phẩm, 4 Phân rã công việc, 5 Lập kế hoạch sprint, 6 Thực hiện, 7 Review, 8 Chuyển giao, 9 Vận hành. Chấm đặc đánh dấu giai đoạn mà vai trò đó tham gia.'
+      },
+      // Drawn from refs.roles at draw time, so the grid cannot drift from the role cards.
+      draw: function (h) {
+        var k = kit(h);
+        var data = (HVE.refs && HVE.refs.roles) || { stages: [], list: [] };
+        var rows = data.list.filter(function (r) { return r.kind === 'role'; });
+        var w = 480, x0 = 12, labelW = 132, colW = 37, top = 46, rowH = 24;
+        var legendTop = top + rows.length * rowH + 16;
+        var ht = legendTop + 3 * 18 + 10;
+        var out = [k.rect(1, 1, w - 2, ht - 2, 'sc-panel', 12)];
+        data.stages.forEach(function (s, i) {
+          out.push(k.badge(x0 + labelW + i * colW + colW / 2, 26, s.n));
+        });
+        rows.forEach(function (r, ri) {
+          var y = top + ri * rowH;
+          var name = h.t(r.name);
+          var m = /\(([^)]+)\)/.exec(name);
+          var label = m ? m[1] : name;
+          if (ri % 2 === 0) out.push(k.rect(6, y, w - 12, rowH, 'sc-panel-2', 6));
+          out.push(k.text(x0, y + 16, label.length > 20 ? label.slice(0, 19) + '…' : label, 'sc-small'));
+          data.stages.forEach(function (s, i) {
+            var cx = x0 + labelW + i * colW + colW / 2;
+            out.push(r.stages.indexOf(s.n) >= 0 ? k.circle(cx, y + rowH / 2, 6.5, 'sc-fill-accent') : k.circle(cx, y + rowH / 2, 2.5, 'sc-skel'));
+          });
+        });
+        out.push(k.line(8, legendTop - 6, w - 8, legendTop - 6));
+        data.stages.forEach(function (s, i) {
+          out.push(k.text(x0 + (i % 3) * 156, legendTop + 12 + Math.floor(i / 3) * 18, s.n + ' ' + h.t(s.name), 'sc-muted'));
+        });
+        return h.svg(w, ht, flat(out));
+      }
+    },
     'review-findings': {
       alt: {
         en: 'A review log listing findings RV-001 to RV-003 with severities and an overall outcome.',

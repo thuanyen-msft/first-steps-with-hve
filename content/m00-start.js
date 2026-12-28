@@ -14,6 +14,19 @@
       'Learn how the lab works, what HVE and RPI are, and what you will build before you install anything.',
       'Tìm hiểu cách dùng bài lab, HVE và RPI là gì, và bạn sẽ xây dựng gì, trước khi cài đặt bất cứ thứ gì.'
     ),
+    goal: T(
+      'Explain what HVE and RPI are, pick your language and route, and know the path you will follow.',
+      'Giải thích HVE và RPI là gì, chọn ngôn ngữ và route, và nắm lộ trình bạn sẽ đi.'
+    ),
+    produces: [
+      T('Your language and route, saved in this browser', 'Ngôn ngữ và route của bạn, lưu trong trình duyệt này'),
+      T('A map of the Core and Hero paths', 'Bản đồ lộ trình Core và Hero')
+    ],
+    needs: [T('Only a web browser', 'Chỉ cần một trình duyệt web')],
+    done: [
+      T('You chose a language and a route in the header', 'Bạn đã chọn ngôn ngữ và route ở đầu trang'),
+      T('You can name the four core phases', 'Bạn nêu được tên bốn phase cốt lõi')
+    ],
     facilitator: {
       minutes: 10,
       talkingPoints: [
@@ -57,6 +70,15 @@
           'Every step ends with check marks, so knowing how they work keeps you from getting lost.',
           'Mỗi bước kết thúc bằng các dấu tích, nên hiểu cách chúng hoạt động giúp bạn không bị lạc.'
         ),
+        verification: {
+          status: 'documented',
+          note: T(
+            'The App side panel for canvases is stated in the canvas guide, and Node.js 22 for npm installs on the Copilot CLI install page. The lab controls are this site\'s own. No client was run.',
+            'Khung bên cạnh của App dành cho canvas được nêu trong hướng dẫn canvas, còn Node.js 22 cho cài bằng npm nằm trong trang cài Copilot CLI. Các nút điều khiển của bài lab là của site này. Chưa chạy client nào.'
+          ),
+          source: 'urlCanvas',
+          verified: '2026-12-28'
+        },
         blocks: [
           {
             type: 'steps',
@@ -141,6 +163,15 @@
           'You will type the same few commands all day, so it pays to know what each phase is for.',
           'Bạn sẽ gõ đi gõ lại vài lệnh này cả ngày, nên hiểu mỗi phase để làm gì là rất đáng.'
         ),
+        verification: {
+          status: 'documented',
+          note: T(
+            'Checked against the RPI guide and the install guide: what HVE Core packages, the four core phases, the saved files and fresh-context review. No client screen was run.',
+            'Đối chiếu với hướng dẫn RPI và hướng dẫn cài đặt: HVE Core đóng gói gì, bốn phase cốt lõi, các tệp được lưu và review với ngữ cảnh mới. Chưa chạy màn hình client nào.'
+          ),
+          source: 'urlRpi',
+          verified: '2026-12-28'
+        },
         blocks: [
           {
             type: 'text',
@@ -353,6 +384,15 @@
           'These words appear in every client, so a quick map now saves you from guessing later.',
           'Những từ này xuất hiện ở mọi client, nên có sẵn một bản đồ nhanh sẽ giúp bạn không phải đoán về sau.'
         ),
+        verification: {
+          status: 'documented',
+          note: T(
+            'Checked against the install guide: plugin, marketplace, the Copilot harness and the `.copilot-tracking/` folder. The canvas preview status is in the canvas guide. No client was run.',
+            'Đối chiếu với hướng dẫn cài đặt: plugin, marketplace, harness Copilot và thư mục `.copilot-tracking/`. Trạng thái preview của canvas nằm trong hướng dẫn canvas. Chưa chạy client nào.'
+          ),
+          source: 'urlInstall',
+          verified: '2026-12-28'
+        },
         blocks: [
           {
             type: 'table',
@@ -413,7 +453,7 @@
               ],
               [
                 T('Hero path', 'Lộ trình Hero'),
-                T('[M8 Full workflow](#full), [M9 Skills tour](#skills), [M10 Team](#team)', '[M8 Quy trình đầy đủ](#full), [M9 Tham quan skill](#skills), [M10 Nhóm](#team)'),
+                T('[M8 Full workflow](#full), [M9 Skills tour](#skills), [M10 Team](#team), optional M11 and M12 (see the left navigation)', '[M8 Quy trình đầy đủ](#full), [M9 Tham quan skill](#skills), [M10 Nhóm](#team), tùy chọn M11 và M12 (xem thanh điều hướng bên trái)'),
                 T('Use the resumable full workflow, the specialist skills, and share a setup with your team.', 'Dùng quy trình đầy đủ có thể tiếp tục, các skill chuyên biệt, và chia sẻ cấu hình với nhóm.')
               ]
             ]
@@ -431,8 +471,48 @@
             id: 'start-roadmap-seen',
             kind: 'verify',
             label: T(
-              'I can see the Core path (M1 to M7) and the Hero path (M8 to M10) in the left navigation.',
-              'Tôi thấy lộ trình Core (M1 đến M7) và lộ trình Hero (M8 đến M10) ở thanh điều hướng bên trái.'
+              'I can see the Core path (M1 to M7) and the Hero path (M8 to M12) in the left navigation.',
+              'Tôi thấy lộ trình Core (M1 đến M7) và lộ trình Hero (M8 đến M12) ở thanh điều hướng bên trái.'
+            )
+          }
+        ]
+      },
+      {
+        id: 'start-find-role',
+        optional: true,
+        title: T('Optional: find your role in an HVE project', 'Tùy chọn: tìm vai trò của bạn trong một dự án HVE'),
+        summary: T(
+          'HVE describes nine roles. Each has a card with what the role is, how it sees the project, and what it owns.',
+          'HVE mô tả chín vai trò. Mỗi vai trò có một thẻ nêu vai trò đó là gì, nhìn dự án ra sao và chịu trách nhiệm gì.'
+        ),
+        why: T(
+          'Partners join a project in different roles. Reading your own card first shows which skills and stages matter to you.',
+          'Các partner tham gia dự án với những vai trò khác nhau. Đọc thẻ của riêng bạn trước sẽ cho thấy skill và giai đoạn nào quan trọng với bạn.'
+        ),
+        verification: {
+          status: 'documented',
+          note: T(
+            'The role list follows the HVE roles index page. The cards in the roles module are this lab\'s own summaries of the role guides; the UX Designer and Business Program Manager cards are alpha.',
+            'Danh sách vai trò theo trang chỉ mục vai trò của HVE. Các thẻ trong module vai trò là bản tóm tắt riêng của bài lab từ các hướng dẫn vai trò; thẻ UX Designer và Business Program Manager ở mức alpha.'
+          ),
+          source: 'urlRolesIndex',
+          verified: '2026-12-28'
+        },
+        blocks: [
+          {
+            type: 'text',
+            text: T(
+              'Open [Role guides](#roles-overview) and find yourself in the table. Then read your card: **Role**, **View of the role**, and **Responsibilities**. The module is optional and read-only.',
+              'Mở [Hướng dẫn theo vai trò](#roles-overview) và tìm bản thân trong bảng. Sau đó đọc thẻ của bạn: **Role**, **View of the role** và **Responsibilities**. Module này là tùy chọn và chỉ để đọc.'
+            )
+          },
+          {
+            type: 'check',
+            id: 'start-find-role-opened',
+            kind: 'verify',
+            label: T(
+              'I know where the role cards are and which one is mine.',
+              'Tôi biết các thẻ vai trò nằm ở đâu và thẻ nào là của tôi.'
             )
           }
         ]

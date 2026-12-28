@@ -26,6 +26,23 @@
       en: 'Let Copilot build ' + Q.name + ' from the approved plan, play the result, check it against the acceptance list by hand, read the changes log, and commit.',
       vi: 'Để Copilot xây ' + Q.name + ' theo kế hoạch đã duyệt, chơi thử kết quả, tự đối chiếu danh sách nghiệm thu, đọc changes log rồi commit.'
     },
+    goal: {
+      en: 'Run phase=implement on your approved plan, check the app against all 7 acceptance items by hand, and commit it.',
+      vi: 'Chạy phase=implement trên kế hoạch đã duyệt, tự đối chiếu ứng dụng với cả 7 mục nghiệm thu rồi commit.'
+    },
+    produces: [
+      T('index.html, styles.css and app.js in hve-quiz', 'index.html, styles.css và app.js trong hve-quiz'),
+      T('A changes log in .copilot-tracking/changes/', 'Một changes log trong .copilot-tracking/changes/'),
+      T('A first Git commit of the app', 'Commit Git đầu tiên của ứng dụng')
+    ],
+    needs: [
+      T('Module 5 done, with an approved plan file', 'Đã xong module 5, có một tệp kế hoạch đã duyệt'),
+      T('Git identity set, so the commit can succeed', 'Đã đặt Git identity để commit chạy được')
+    ],
+    done: [
+      T('You played all 10 questions and checked the acceptance list', 'Bạn đã chơi đủ 10 câu và kiểm tra danh sách nghiệm thu'),
+      T('git status is clean and the log shows your commit', 'git status sạch và log hiển thị commit của bạn')
+    ],
     facilitator: {
       minutes: 25,
       talkingPoints: [
@@ -134,6 +151,15 @@
           en: 'Implement turns the plan into real files, ticks the plan tasks, and writes a changes log you can check.',
           vi: 'Implement biến kế hoạch thành các tệp thật, tích các tác vụ trong kế hoạch và ghi một changes log để bạn kiểm tra lại.'
         },
+        verification: {
+          status: 'alpha',
+          note: T(
+            '`phase=implement`, the approved-changes scope and the changes log path match the first-workflow guide. The App entry form differs between the HVE docs and was not run, so the weakest claim sets this label.',
+            '`phase=implement`, phạm vi chỉ các thay đổi đã duyệt và đường dẫn changes log khớp với hướng dẫn first-workflow. Cách nhập ở App khác nhau giữa các tài liệu HVE và chưa được chạy thử, nên claim yếu nhất quyết định nhãn này.'
+          ),
+          source: 'urlFirstWorkflow',
+          verified: '2026-12-28'
+        },
         blocks: [
           {
             type: 'steps',
@@ -219,6 +245,15 @@
         why: {
           en: 'The only way to know the app works is to use it yourself.',
           vi: 'Cách duy nhất để biết ứng dụng chạy được là tự dùng nó.'
+        },
+        verification: {
+          status: 'alpha',
+          note: T(
+            'Opening a local HTML file is ordinary desktop use, and no HVE document covers it. The CLI second-terminal tip and the OS open commands were not run here.',
+            'Mở một tệp HTML cục bộ là cách dùng máy tính bình thường, và không tài liệu HVE nào đề cập. Mẹo dùng terminal thứ hai ở CLI và các lệnh mở tệp theo hệ điều hành chưa được chạy thử ở đây.'
+          ),
+          source: 'urlFirstWorkflow',
+          verified: '2026-12-28'
         },
         blocks: [
           {

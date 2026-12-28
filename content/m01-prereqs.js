@@ -19,6 +19,22 @@
       'Get your accounts, Git, and your client ready and signed in, so nothing blocks you later.',
       'Chuẩn bị tài khoản, Git và client đã đăng nhập, để không có gì cản trở bạn về sau.'
     ),
+    goal: T(
+      'Get a Copilot-enabled GitHub account, Git with an identity, and one signed-in client that answers a chat message.',
+      'Có tài khoản GitHub dùng được Copilot, Git đã có identity, và một client đã đăng nhập trả lời được tin nhắn chat.'
+    ),
+    produces: [
+      T('A client signed in with your GitHub account', 'Một client đã đăng nhập bằng tài khoản GitHub của bạn'),
+      T('Git installed with your name and email set', 'Git đã cài và có tên cùng email của bạn')
+    ],
+    needs: [
+      T('A GitHub account with a Copilot plan or seat', 'Tài khoản GitHub có gói hoặc suất Copilot'),
+      T('The route you chose in module 0', 'Route bạn đã chọn ở module 0')
+    ],
+    done: [
+      T('Your client answered a plain test message', 'Client của bạn đã trả lời một tin nhắn thử đơn giản'),
+      T('Git shows your name and email', 'Git hiển thị tên và email của bạn')
+    ],
     facilitator: {
       minutes: 20,
       talkingPoints: [
@@ -54,6 +70,15 @@
           'Every route signs in with GitHub and needs an active Copilot plan or seat.',
           'Mọi route đều đăng nhập bằng GitHub và cần một gói hoặc suất Copilot đang hoạt động.'
         ),
+        verification: {
+          status: 'documented',
+          note: T(
+            'A Copilot subscription and an organization policy that can disable the CLI are stated on the Copilot CLI install page. Not run against a real organization.',
+            'Gói Copilot và chính sách tổ chức có thể tắt CLI được nêu ở trang cài Copilot CLI. Chưa chạy với một tổ chức thật.'
+          ),
+          source: 'urlCliInstallDocs',
+          verified: '2026-12-28'
+        },
         blocks: [
           {
             type: 'steps',
@@ -202,6 +227,15 @@
           'The app is your workspace for this route.',
           'Ứng dụng là không gian làm việc của bạn trong route này.'
         ),
+        verification: {
+          status: 'alpha',
+          note: T(
+            'The download page exists, but the installer and first-run screens were not run here and may differ by version. Follow what the app shows.',
+            'Trang tải có tồn tại, nhưng trình cài đặt và màn hình chạy lần đầu chưa được chạy thử ở đây và có thể khác theo phiên bản. Hãy làm theo những gì ứng dụng hiển thị.'
+          ),
+          source: 'urlAppDownload',
+          verified: '2026-12-28'
+        },
         blocks: [
           {
             type: 'steps',
@@ -236,6 +270,15 @@
           'The CLI is your workspace for this route.',
           'CLI là không gian làm việc của bạn trong route này.'
         ),
+        verification: {
+          status: 'documented',
+          note: T(
+            'The WinGet, Homebrew, curl and npm commands and the Node.js 22 requirement match the Copilot CLI install page. Not run on every operating system.',
+            'Các lệnh WinGet, Homebrew, curl và npm cùng yêu cầu Node.js 22 khớp với trang cài Copilot CLI. Chưa chạy trên mọi hệ điều hành.'
+          ),
+          source: 'urlCliInstallDocs',
+          verified: '2026-12-28'
+        },
         blocks: [
           {
             type: 'text',
@@ -284,6 +327,15 @@
           'The first launch needs you to sign in with GitHub.',
           'Lần khởi động đầu tiên cần bạn đăng nhập bằng GitHub.'
         ),
+        verification: {
+          status: 'documented',
+          note: T(
+            'Starting `copilot` and running `/login` on first launch is stated on the Copilot CLI install page. The organization policy tip comes from the same page. Not run here.',
+            'Chạy `copilot` rồi `/login` ở lần khởi động đầu được nêu ở trang cài Copilot CLI. Mẹo về chính sách tổ chức cũng từ trang đó. Chưa chạy ở đây.'
+          ),
+          source: 'urlCliInstallDocs',
+          verified: '2026-12-28'
+        },
         blocks: [
           {
             type: 'steps',
@@ -319,6 +371,15 @@
           'VS Code is your workspace for this route.',
           'VS Code là không gian làm việc của bạn trong route này.'
         ),
+        verification: {
+          status: 'documented',
+          note: T(
+            'Signing in from the **Accounts** menu and opening Chat match the VS Code Copilot setup guide (code.visualstudio.com/docs/copilot/setup). Not run here.',
+            'Đăng nhập từ menu **Accounts** và mở Chat khớp với hướng dẫn thiết lập Copilot của VS Code (code.visualstudio.com/docs/copilot/setup). Chưa chạy ở đây.'
+          ),
+          source: 'urlVscodeDownload',
+          verified: '2026-12-28'
+        },
         blocks: [
           {
             type: 'steps',
@@ -344,6 +405,15 @@
           'A plain reply proves your sign-in, plan, and client all work before you add HVE.',
           'Một câu trả lời đơn giản chứng minh đăng nhập, gói dịch vụ và client đều hoạt động trước khi bạn thêm HVE.'
         ),
+        verification: {
+          status: 'alpha',
+          note: T(
+            'Sending a plain message is ordinary Copilot use, but the start-session screens in each client were not run here and the App flow may differ.',
+            'Gửi một tin nhắn thường là cách dùng Copilot bình thường, nhưng màn hình bắt đầu phiên ở từng client chưa được chạy thử ở đây và luồng của App có thể khác.'
+          ),
+          source: 'urlGettingStarted',
+          verified: '2026-12-28'
+        },
         blocks: [
           { type: 'prompt', label: T('Test message', 'Tin nhắn thử'), text: HELLO },
           {

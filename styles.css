@@ -303,7 +303,7 @@ main:focus { outline: none; }
 .route-count { margin-top: 4px; font-size: .8rem; color: var(--accent); font-weight: 700; }
 .route-opt[aria-pressed="true"] .route-tag, .route-opt[aria-pressed="true"] .route-count { color: inherit; }
 
-.progress-panel, .step {
+.progress-panel, .step, .overview {
   border-radius: var(--radius); border: 1px solid var(--panel-edge); background: var(--surface); box-shadow: var(--cm-shadow-panel);
 }
 .progress-panel { margin: 56px 0 8px; padding: 20px; scroll-margin-top: calc(var(--header-h) + 12px); }
@@ -511,6 +511,123 @@ tbody tr:last-child > * { border-bottom: 0; }
 
 /* Facilitator, completion, footer ----------------------------------------- */
 
+/* Module overview: one flat card (goal, produces, needs, done). */
+.overview { margin: 16px 0 8px; padding: 16px 20px; }
+.overview-goal { margin: 0 0 12px; font-size: 1.05rem; }
+.overview-label { margin: 0 0 4px; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.overview-goal .overview-label { display: inline; margin: 0 6px 0 0; }
+.overview-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 24px; }
+.overview-col .list { margin: 0; font-size: .92rem; }
+
+/* Roadmap on the home page: three groups, each a short vertical path. */
+.roadmap { margin: 28px 0 0; }
+.roadmap-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin-bottom: 12px; }
+.roadmap-head h2 { margin: 0; font-size: 1.15rem; }
+.roadmap-head p { margin: 0; font-size: .92rem; }
+.roadmap-groups { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr) minmax(0, 1fr); gap: 8px 28px; }
+.roadmap-group-label { margin: 0 0 6px; font-size: .72rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.roadmap-nodes { list-style: none; margin: 0; padding: 0 0 0 9px; border-left: 2px solid var(--border-strong); }
+.roadmap-node { position: relative; margin: 0; }
+.roadmap-link {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; padding: 6px 8px 6px 18px; border-radius: 8px;
+  color: var(--text); text-decoration: none; font-size: .92rem; line-height: 1.35;
+}
+.roadmap-link:hover { background: var(--hover); }
+.roadmap-link:hover .roadmap-meta { color: var(--text); }
+.roadmap-dot {
+  position: absolute; left: -17px; top: 12px; width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid var(--border-strong); background: var(--bg);
+}
+.roadmap-node[data-state="part"] .roadmap-dot { border-color: var(--accent); }
+.roadmap-node[data-state="done"] .roadmap-dot { background: var(--ok); border-color: var(--ok); }
+.roadmap-node[data-state="optional"] .roadmap-dot { border-style: dashed; }
+.roadmap-node[data-next] .roadmap-dot { border-color: var(--accent); background: var(--accent-fill); }
+.roadmap-num { flex: none; color: var(--accent); font-family: var(--mono); font-size: .8rem; font-weight: 700; }
+.roadmap-name { flex: 1 1 8rem; min-width: 0; font-weight: 600; }
+.roadmap-meta { flex: none; color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.roadmap-node[data-state="done"] .roadmap-meta { color: var(--ok); }
+.roadmap-next {
+  flex: none; padding: 0 8px; border-radius: var(--cm-radius-pill); border: 1px solid var(--accent); color: var(--accent);
+  font-size: .72rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+}
+
+/* Role guide card: one flat card, three labelled sections. */
+.role-card { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 4px 18px 14px; }
+.role-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 12px 0 8px; }
+.role-title { margin: 0; font-size: 1.1rem; }
+.role-source { margin-left: auto; font-size: .85rem; }
+.role-sec { padding: 12px 0 2px; border-top: 1px solid var(--border); }
+.role-sec p { margin: 0 0 .6em; }
+.role-h { margin: 0 0 6px; font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.role-stages, .role-handoffs { margin: 0 0 .7em; padding-left: 1.2em; }
+.role-stages li, .role-handoffs li { margin: 0 0 .3em; }
+.role-meta { font-size: .92rem; }
+.role-meta-label { color: var(--muted); font-weight: 700; }
+.role-caption { font-size: .85rem; color: var(--muted); }
+.role-accountable { margin: .4em 0 .6em; padding-left: 12px; border-left: 3px solid var(--accent); font-weight: 600; }
+.role-practice { margin: 8px 0 0; padding-top: 12px; border-top: 1px solid var(--border); font-size: .92rem; }
+
+/* Header and drawer tools, kbd ------------------------------------------- */
+
+.tool-btn { font-weight: 800; }
+.tool-btn svg { display: block; }
+.nav-tools { display: none; gap: 10px; margin: 0 0 16px; }
+.nav-tools .btn { flex: 1 1 0; }
+kbd {
+  display: inline-block; min-width: 1.6em; padding: 1px 7px; border: 1px solid var(--btn-edge); border-radius: 6px;
+  background: var(--surface-3); box-shadow: var(--cm-shadow-control); color: var(--text); font: 600 .85em var(--mono); text-align: center;
+}
+
+/* Modal dialogs (help, jump) ---------------------------------------------- */
+
+html.modal-open { overflow: hidden; }
+.modal-scrim {
+  position: fixed; inset: 0; z-index: 90; display: flex; align-items: flex-start; justify-content: center;
+  padding: min(10vh, 80px) 16px 16px; background: var(--cm-scrim); overflow-y: auto;
+}
+.modal {
+  width: min(720px, 100%); max-height: calc(100vh - min(10vh, 80px) - 32px); max-height: calc(100dvh - min(10vh, 80px) - 32px);
+  display: flex; flex-direction: column; overflow: hidden; padding: 16px 18px;
+  border-radius: var(--cm-radius-panel); border: 1px solid var(--panel-edge); background: var(--surface-3); box-shadow: var(--cm-shadow-overlay);
+}
+.modal-jump { width: min(620px, 100%); }
+.modal-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.modal-title { margin: 0; flex: 1; font-size: 1.2rem; }
+.modal .tabs { display: flex; flex-wrap: wrap; margin: 0 0 12px; }
+.modal-body { min-height: 0; overflow-y: auto; padding-right: 4px; }
+.help-panel > p:first-child { margin-top: 0; }
+.help-mod, .help-stuck { border-bottom: 1px solid var(--border); }
+.help-mod > summary, .help-stuck > summary { padding: 10px 2px; font-weight: 700; cursor: pointer; }
+.help-item { padding: 8px 0 12px; }
+.help-item-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 6px; }
+.help-step-link { margin-right: auto; font-size: .92rem; font-weight: 600; }
+.help-item .code { margin: 0; }
+.help-answer { padding: 0 2px 12px; }
+.help-answer p { margin: 0 0 .6em; }
+.help-keys { margin: 0; }
+.help-key-row { display: grid; grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr); gap: 4px 16px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.help-key-row dt { font-size: .9rem; }
+.help-key-row dd { margin: 0; }
+
+.jump-input {
+  width: 100%; min-height: var(--cm-size-control); padding: 8px 12px; border-radius: var(--radius-control);
+  border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text); font: inherit; box-shadow: var(--cm-shadow-track);
+}
+.jump-meta { margin: 8px 2px; font-size: .85rem; color: var(--muted); }
+.jump-list { list-style: none; margin: 0; padding: 0; min-height: 0; max-height: min(50vh, 380px); overflow-y: auto; }
+.jump-opt {
+  display: flex; align-items: baseline; gap: 10px; padding: 8px 10px; border-radius: 8px; cursor: pointer; border-left: 3px solid transparent;
+}
+.jump-opt:hover { background: var(--hover); }
+.jump-opt[aria-selected="true"] { background: var(--surface-2); border-left-color: var(--accent); }
+.jump-num { flex: none; min-width: 3.6em; color: var(--accent); font-family: var(--mono); font-size: .8rem; font-weight: 700; }
+.jump-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.jump-title { font-weight: 600; overflow-wrap: anywhere; }
+.jump-sub { color: var(--muted); font-size: .82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jump-hint { margin: 10px 2px 0; font-size: .8rem; color: var(--muted); }
+
+/* Facilitator, completion, footer (continued) ----------------------------- */
+
 .facilitator { margin: 16px 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--accent); }
 .facilitator-title { font-size: 1rem; color: var(--accent); margin-bottom: 2px; }
 .facilitator-time { font-weight: 700; margin-bottom: 8px; }
@@ -531,8 +648,12 @@ tbody tr:last-child > * { border-bottom: 0; }
 
 @media (max-width: 959px) {
   .layout { display: block; }
+  .roadmap-groups { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .menu-btn { display: inline-flex; }
   .nav-close { display: inline-flex; }
+  .nav-tools { display: flex; }
+  .tool-btn { display: none; }
+  .pill-label { display: none; }
   .side-nav {
     position: fixed; top: 0; left: 0; bottom: 0; z-index: 70; width: min(86vw, 340px); height: 100vh; height: 100dvh;
     transform: translateX(-104%); transition: transform var(--cm-motion-content) var(--cm-motion-ease); box-shadow: var(--cm-shadow-overlay);
@@ -551,10 +672,15 @@ tbody tr:last-child > * { border-bottom: 0; }
   .header-controls { display: none; }
   .header-tools { flex: 0 0 auto; gap: 8px; }
   .nav-prefs { display: grid; }
-  .pill-label { display: none; }
 }
 
 @media (max-width: 719px) {
+  .overview { padding: 14px 16px; }
+  .overview-cols { grid-template-columns: minmax(0, 1fr); }
+  .role-card { padding: 2px 14px 12px; }
+  .modal-scrim { padding: 8px; }
+  .modal { padding: 14px; max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); }
+  .help-key-row { grid-template-columns: minmax(0, 1fr); }
   .hero { padding: 20px 0 12px; gap: 20px; }
   .hero-art { width: 100%; max-width: 300px; margin-inline: auto; }
   .route-seg { grid-template-columns: minmax(0, 1fr); }
@@ -585,7 +711,9 @@ tbody tr:last-child > * { border-bottom: 0; }
 
 @media (forced-colors: active) {
   .btn, .icon-btn, .pill, .segment, .route-seg, .card, .step, .progress-panel, .meter, .brand-mark,
-  .appearance-menu, .swatch, .check-mark, .complete-card, .tab[aria-selected="true"] { border: 1px solid ButtonText; }
+  .appearance-menu, .swatch, .check-mark, .complete-card, .tab[aria-selected="true"], .overview, .role-card, .modal, kbd, .jump-input { border: 1px solid ButtonText; }
+  .jump-opt[aria-selected="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
+  .roadmap-dot { forced-color-adjust: none; border: 2px solid CanvasText; }
   .scene, .hero-art { forced-color-adjust: none; border: 1px solid CanvasText; }
   .ring { forced-color-adjust: none; border: 1px solid CanvasText; }
   .segment-btn[aria-pressed="true"], .route-opt[aria-pressed="true"], .swatch[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
@@ -594,6 +722,6 @@ tbody tr:last-child > * { border-bottom: 0; }
 }
 
 @media print {
-  .site-header, .side-nav, .step-foot, .backdrop, .appearance-menu { display: none !important; }
+  .site-header, .side-nav, .step-foot, .backdrop, .appearance-menu, .modal-scrim { display: none !important; }
   .layout { display: block; }
 }

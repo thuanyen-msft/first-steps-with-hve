@@ -22,6 +22,23 @@
       en: 'Run the whole RPI loop in one resumable session for a second feature, optionally use the RPI Workflow canvas, and learn to resume from saved state.',
       vi: 'Chạy trọn vòng RPI trong một phiên có thể tiếp tục cho tính năng thứ hai, tùy chọn dùng canvas RPI Workflow, và học cách tiếp tục từ trạng thái đã lưu.'
     },
+    goal: T(
+      'Add the Best score feature with one resumable phase=full run, then resume it from saved files. The canvas is optional.',
+      'Thêm tính năng Best score bằng một lượt phase=full có thể tiếp tục, rồi tiếp tục nó từ các tệp đã lưu. Canvas là tùy chọn.'
+    ),
+    produces: [
+      T('Best score added to HVE Quiz and committed', 'Best score được thêm vào HVE Quiz và đã commit'),
+      T('A *-state.json file, a plan and a changes log', 'Một tệp *-state.json, một kế hoạch và một changes log'),
+      T('A resumed session picked up from saved state', 'Một phiên được tiếp tục từ trạng thái đã lưu')
+    ],
+    needs: [
+      T('Modules 6 and 7 done: HVE Quiz committed', 'Đã xong module 6 và 7: HVE Quiz đã commit'),
+      T('Optional: a client that offers canvases', 'Tùy chọn: client có hỗ trợ canvas')
+    ],
+    done: [
+      T('Best score works and git status is clean', 'Best score chạy được và git status sạch'),
+      T('You found the state file and resumed after clearing the chat', 'Bạn đã tìm thấy tệp trạng thái và tiếp tục sau khi xóa chat')
+    ],
     facilitator: {
       minutes: 30,
       talkingPoints: [
@@ -30,8 +47,8 @@
           vi: 'Ở các module trước, học viên chạy từng phase một. `phase=full` nối Plan, Implement, Review và Follow-up trong một lượt chạy có thể tiếp tục, còn `mode=manual` giữ học viên làm người duyệt ở mỗi lần chuyển giao.'
         },
         {
-          en: 'Pick the size of the tool to match the task: `phase=full` when the task is clear enough to carry through, a single phase such as `phase=plan` or `phase=research` when you only need a plan or evidence, and `/code-review` when you only need a review.',
-          vi: 'Chọn công cụ vừa với công việc: `phase=full` khi nhiệm vụ đủ rõ để làm trọn vòng, một phase riêng như `phase=plan` hoặc `phase=research` khi chỉ cần kế hoạch hay bằng chứng, và `/code-review` khi chỉ cần một lượt review.'
+          en: 'Pick the size of the tool to match the task: `phase=full` when the task is clear enough to carry through, a single phase such as `phase=plan` or `phase=research` when you only need a plan or evidence, and `{{skill:code-review}}` when you only need a review. In VS Code the plugin name is part of the command.',
+          vi: 'Chọn công cụ vừa với công việc: `phase=full` khi nhiệm vụ đủ rõ để làm trọn vòng, một phase riêng như `phase=plan` hoặc `phase=research` khi chỉ cần kế hoạch hay bằng chứng, và `{{skill:code-review}}` khi chỉ cần một lượt review. Trong VS Code, tên plugin là một phần của lệnh.'
         },
         {
           en: 'The RPI Workflow canvas is a preview feature and a convenience, not a requirement. It ships in the plugin, not in the VS Code extension (VSIX), and every step works in plain chat.',

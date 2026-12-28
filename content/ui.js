@@ -160,6 +160,97 @@
       vi: 'Bài lab cần JavaScript để hiển thị các bước và lưu tiến độ.'
     },
     routeOnly: { en: 'Only for: {routes}', vi: 'Chỉ dành cho: {routes}' },
-    loadError: { en: 'The lab content failed to load. Reload the page.', vi: 'Không tải được nội dung bài lab. Hãy tải lại trang.' }
+    loadError: { en: 'The lab content failed to load. Reload the page.', vi: 'Không tải được nội dung bài lab. Hãy tải lại trang.' },
+
+    /* Module overview card */
+    overviewLabel: { en: 'About this module', vi: 'Về module này' },
+    overviewGoal: { en: 'Goal', vi: 'Mục tiêu' },
+    overviewProduces: { en: 'You will produce', vi: 'Bạn sẽ tạo ra' },
+    overviewNeeds: { en: 'You need first', vi: 'Bạn cần có trước' },
+    overviewDone: { en: 'You are done when', vi: 'Bạn xong khi' },
+
+    /* Roadmap on the home page */
+    roadmapTitle: { en: 'Your path from zero to hero', vi: 'Lộ trình từ zero đến hero' },
+    roadmapHelp: {
+      en: 'Start, then the core path, then the optional hero path. Each stop opens its module.',
+      vi: 'Bắt đầu, rồi lộ trình cốt lõi, rồi lộ trình nâng cao tùy chọn. Mỗi điểm dừng mở module tương ứng.'
+    },
+    roadmapNext: { en: 'Next', vi: 'Tiếp theo' },
+    roadmapDoneAll: { en: 'All done', vi: 'Đã xong hết' },
+    roadmapOptionalSteps: { en: '{n} optional steps', vi: '{n} bước tùy chọn' },
+    roadmapSteps: { en: '{done}/{total} steps', vi: '{done}/{total} bước' },
+
+    /* Help dialog */
+    helpButton: { en: 'Help', vi: 'Trợ giúp' },
+    helpButtonLabel: { en: 'Help: prompts, stuck, shortcuts (?)', vi: 'Trợ giúp: prompt, bị kẹt, phím tắt (?)' },
+    helpTitle: { en: 'Help', vi: 'Trợ giúp' },
+    helpTabsLabel: { en: 'Help sections', vi: 'Các phần trợ giúp' },
+    helpTabPrompts: { en: 'Prompt cheat sheet', vi: 'Bảng prompt' },
+    helpTabStuck: { en: 'Stuck?', vi: 'Bị kẹt?' },
+    helpTabKeys: { en: 'Shortcuts', vi: 'Phím tắt' },
+    helpPromptsIntro: {
+      en: 'Every prompt and command in the steps for {route}, grouped by module. Copy one, or open its step.',
+      vi: 'Mọi prompt và lệnh trong các bước của route {route}, nhóm theo module. Hãy sao chép, hoặc mở bước chứa nó.'
+    },
+    helpPromptsEmpty: { en: 'No prompts or commands on this route.', vi: 'Route này không có prompt hay lệnh nào.' },
+    helpOpenStep: { en: 'Open step', vi: 'Mở bước' },
+    helpKindPrompt: { en: 'Prompt', vi: 'Prompt' },
+    helpKindCommand: { en: 'Command', vi: 'Lệnh' },
+    helpStuckIntro: {
+      en: 'Find your problem, read the short answer, then open the step that covers it.',
+      vi: 'Tìm vấn đề của bạn, đọc câu trả lời ngắn, rồi mở bước nói về vấn đề đó.'
+    },
+    helpKeysIntro: {
+      en: 'Shortcuts work on every page. They do not fire while you type in a field.',
+      vi: 'Phím tắt dùng được ở mọi trang. Chúng không kích hoạt khi bạn đang gõ trong một ô nhập.'
+    },
+    helpKeysColumn: { en: 'Keys', vi: 'Phím' },
+    helpActionColumn: { en: 'What it does', vi: 'Tác dụng' },
+    close: { en: 'Close', vi: 'Đóng' },
+
+    /* Jump palette */
+    jumpButton: { en: 'Jump to', vi: 'Đi tới' },
+    jumpButtonLabel: { en: 'Jump to a module or step (Ctrl or Cmd + K)', vi: 'Đi tới module hoặc bước (Ctrl hoặc Cmd + K)' },
+    jumpTitle: { en: 'Jump to a module or step', vi: 'Đi tới module hoặc bước' },
+    jumpInputLabel: { en: 'Search modules and steps', vi: 'Tìm module và bước' },
+    jumpPlaceholder: { en: 'Type a word, for example install', vi: 'Gõ một từ, ví dụ cài đặt' },
+    jumpListLabel: { en: 'Results', vi: 'Kết quả' },
+    jumpResults: { en: '{n} results', vi: '{n} kết quả' },
+    jumpNone: { en: 'No match. Try a shorter word.', vi: 'Không có kết quả. Hãy thử từ ngắn hơn.' },
+    jumpAllModules: { en: 'All modules. Type to search the steps.', vi: 'Tất cả module. Gõ để tìm trong các bước.' },
+    jumpHint: { en: 'Up and Down to move, Enter to open, Esc to close', vi: 'Lên và Xuống để di chuyển, Enter để mở, Esc để đóng' },
+    jumpModuleKind: { en: 'Module', vi: 'Module' },
+    jumpStepKind: { en: 'Step', vi: 'Bước' },
+    jumpIn: { en: 'in {title}', vi: 'trong {title}' },
+
+    /* Role cards */
+    roleSectionRole: { en: 'Role', vi: 'Vai trò' },
+    roleSectionView: { en: 'View of the role', vi: 'Góc nhìn của vai trò' },
+    roleSectionResp: { en: 'Responsibilities', vi: 'Trách nhiệm' },
+    roleRespCaption: {
+      en: 'Worded by this lab from the HVE role guide. The guide has no responsibilities list.',
+      vi: 'Do bài lab này diễn đạt lại từ hướng dẫn vai trò của HVE. Hướng dẫn gốc không có danh sách trách nhiệm.'
+    },
+    roleAccountable: {
+      en: 'HVE skills assist. You read the output, decide, and approve.',
+      vi: 'Các skill HVE chỉ hỗ trợ. Bạn đọc kết quả, quyết định và phê duyệt.'
+    },
+    roleStages: { en: 'Where this role works', vi: 'Nơi vai trò này làm việc' },
+    roleStageLine: { en: 'Stage {n}: {name}', vi: 'Giai đoạn {n}: {name}' },
+    roleSkills: { en: 'Skills', vi: 'Skill' },
+    rolePlugins: { en: 'Plugins named in the guide', vi: 'Plugin được nêu trong hướng dẫn' },
+    roleCanvases: { en: 'Canvases the guide names', vi: 'Canvas mà hướng dẫn nêu' },
+    roleHandoffs: { en: 'Hand-offs', vi: 'Bàn giao' },
+    roleHandoffWith: { en: 'With {role}', vi: 'Với {role}' },
+    rolePractice: { en: 'Practice in this lab', vi: 'Thực hành trong bài lab này' },
+    roleNoPractice: { en: 'This lab has no hands-on step for this card yet.', vi: 'Bài lab này chưa có bước thực hành riêng cho thẻ này.' },
+    roleSource: { en: 'Role guide in the HVE docs', vi: 'Hướng dẫn vai trò trong tài liệu HVE' },
+    roleReference: { en: 'Reference, not a role', vi: 'Tham khảo, không phải vai trò' },
+
+    /* Footer label counts */
+    footerLabels: {
+      en: 'On this route: {documented} steps documented, {alpha} steps alpha (not yet confirmed in the docs or on a real client).',
+      vi: 'Ở route này: {documented} bước có trong tài liệu, {alpha} bước alpha (chưa được xác nhận trong tài liệu hay trên client thật).'
+    }
   };
 })(typeof window !== 'undefined' ? window : this);

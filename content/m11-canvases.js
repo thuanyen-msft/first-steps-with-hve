@@ -16,6 +16,22 @@
       'A short, optional tour of the three HVE canvases: RPI Workflow, Code Review and Session Log. Every lab step already works in plain chat, so skip anything you cannot open.',
       'Một chuyến tham quan ngắn, tùy chọn, ba canvas của HVE: RPI Workflow, Code Review và Session Log. Mọi bước của bài lab đều chạy được trong chat thông thường, nên hãy bỏ qua bất cứ thứ gì bạn không mở được.'
     ),
+    goal: T(
+      'Optional: learn what each of the three HVE canvases shows and never does. Skip anything your client cannot open.',
+      'Tùy chọn: tìm hiểu mỗi canvas trong ba canvas của HVE hiển thị gì và không bao giờ làm gì. Bỏ qua thứ client của bạn không mở được.'
+    ),
+    produces: [
+      T('A mental map of the three canvases', 'Một bản đồ trong đầu về ba canvas'),
+      T('Notes on what each canvas never does', 'Ghi chú về việc mỗi canvas không bao giờ làm')
+    ],
+    needs: [
+      T('Optional: a client with canvases turned on', 'Tùy chọn: client đã bật canvas'),
+      T('Modules 8 and 9 give the best material', 'Module 8 và 9 cho nhiều tư liệu nhất')
+    ],
+    done: [
+      T('You can name the three canvases and how each one opens', 'Bạn gọi được tên ba canvas và cách mỗi canvas mở'),
+      T('You know where plain chat replaces each canvas', 'Bạn biết chat thông thường thay thế từng canvas ở đâu')
+    ],
     facilitator: {
       minutes: 15,
       talkingPoints: [
@@ -24,8 +40,8 @@
           'Canvas là tính năng preview tùy chọn. Mọi bước bắt buộc của bài lab đều chạy được trong chat thông thường, nên không ai bị chặn khi client không mở được canvas.'
         ),
         T(
-          'The three canvases open in three ways: `/rpi phase=full` opens RPI Workflow, `/code-review` opens Code Review, and you ask Copilot to open Session Log.',
-          'Ba canvas mở theo ba cách: `/rpi phase=full` mở RPI Workflow, `/code-review` mở Code Review, còn Session Log thì bạn nhờ Copilot mở.'
+          'The three canvases open in three ways: `{{skill:rpi}} phase=full` opens RPI Workflow, `{{skill:code-review}}` opens Code Review, and you ask Copilot to open Session Log.',
+          'Ba canvas mở theo ba cách: `{{skill:rpi}} phase=full` mở RPI Workflow, `{{skill:code-review}}` mở Code Review, còn Session Log thì bạn nhờ Copilot mở.'
         ),
         T(
           'Each canvas has its own list of what it never does. Read the lists one at a time. The Session Log docs list none.',
