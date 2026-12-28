@@ -271,7 +271,8 @@
         vi: 'Gõ dấu gạch chéo trong chat sẽ mở danh sách skill, trong đó có rpi.'
       },
       draw: scene(480, 258, function (k) {
-        var names = ['/rpi', '/code-review', '/security', '/git-workflow'];
+        var tok = HVE.render && HVE.render.skillToken ? HVE.render.skillToken : function (n) { return '/' + n; };
+        var names = ['rpi', 'code-review', 'security', 'git-workflow'].map(tok);
         var out = [k.chrome(480, 258, 'Chat'), k.rect(14, 46, 290, 148, 'sc-chip', 10)];
         names.forEach(function (n, i) {
           var y = 54 + i * 34;

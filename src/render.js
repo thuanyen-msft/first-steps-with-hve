@@ -322,8 +322,7 @@
   function renderCallout(b) {
     var k = CALLOUTS[b.kind] || CALLOUTS.note;
     var body = el('div', { class: 'callout-body' });
-    var title = b.title ? t(b.title) : ui(k.key);
-    body.appendChild(el('strong', { class: 'callout-title' }, title));
+    body.appendChild(el('strong', { class: 'callout-title' }, b.title ? inline(t(b.title)) : ui(k.key)));
     body.appendChild(el('p', null, inline(t(b.text))));
     return el('div', { class: 'callout callout-' + (b.kind || 'note'), role: 'note' }, [
       el('span', { class: 'callout-icon', 'aria-hidden': 'true' }, k.sym),
@@ -718,6 +717,6 @@
     announce: announce, copyText: copyText, copyButton: copyButton, tabs: tabs, svgHelper: svgHelper,
     renderBlock: renderBlock, renderStep: renderStep, renderModule: renderModule,
     visibleSteps: visibleSteps, flatSteps: flatSteps, groupLabel: groupLabel, uid: uid,
-    osDefault: osDefault, commandSource: commandSource, refValue: refValue, findStep: findStep
+    osDefault: osDefault, commandSource: commandSource, refValue: refValue, findStep: findStep, skillToken: skillToken
   };
 })(typeof window !== 'undefined' ? window : this);

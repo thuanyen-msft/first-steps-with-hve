@@ -426,7 +426,7 @@
     var meta = HVE.refs.meta;
     return R.el('footer', { class: 'site-footer' }, [
       R.el('p', null, R.ui('footerAttribution')),
-      R.el('p', { class: 'muted' }, R.ui('footerVerified', { date: meta.verified, scope: R.t(meta.scope) })),
+      R.el('p', { class: 'muted' }, R.ui('footerVerified', { date: meta.verified })),
       R.el('p', { class: 'muted' }, R.ui('footerLabels', labelCounts())),
       R.el('p', null, [
         R.el('a', { href: HVE.refs.items.urlHve.value, target: '_blank', rel: 'noopener noreferrer' }, R.ui('footerHve')),

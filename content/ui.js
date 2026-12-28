@@ -152,7 +152,7 @@
       en: 'Community workshop material for HVE Core. Not an official Microsoft or GitHub product. Format inspired by the First Steps with GitHub Copilot lab; content is original. HVE Core is MIT licensed.',
       vi: 'Tài liệu workshop do cộng đồng biên soạn cho HVE Core. Không phải sản phẩm chính thức của Microsoft hay GitHub. Định dạng lấy cảm hứng từ bài lab First Steps with GitHub Copilot; nội dung là bản gốc. HVE Core dùng giấy phép MIT.'
     },
-    footerVerified: { en: 'Content verified against HVE Core on {date} ({scope}).', vi: 'Nội dung đã đối chiếu với HVE Core ngày {date} ({scope}).' },
+    footerVerified: { en: 'Content verified against HVE Core on {date}.', vi: 'Nội dung đã đối chiếu với HVE Core ngày {date}.' },
     footerHve: { en: 'HVE Core on GitHub', vi: 'HVE Core trên GitHub' },
     scrollTop: { en: 'Back to top', vi: 'Về đầu trang' },
     noScript: {
@@ -249,8 +249,8 @@
 
     /* Footer label counts */
     footerLabels: {
-      en: 'On this route: {documented} steps documented, {alpha} steps alpha (not yet confirmed in the docs or on a real client).',
-      vi: 'Ở route này: {documented} bước có trong tài liệu, {alpha} bước alpha (chưa được xác nhận trong tài liệu hay trên client thật).'
+      en: 'On this route: {documented} steps documented, {alpha} steps alpha (not yet confirmed in the docs or on a real client). The client screens were not run end to end.',
+      vi: 'Ở route này: {documented} bước có trong tài liệu, {alpha} bước alpha (chưa được xác nhận trong tài liệu hay trên client thật). Các màn hình của client chưa được chạy thử từ đầu đến cuối.'
     }
   };
 })(typeof window !== 'undefined' ? window : this);
