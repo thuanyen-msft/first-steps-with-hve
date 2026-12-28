@@ -146,8 +146,8 @@
         verification: {
           status: 'documented',
           note: {
-            en: 'The HVE canvas guide describes these regions and controls. They were checked against the guide, not in a running client.',
-            vi: 'Hướng dẫn canvas của HVE mô tả các vùng và điều khiển này. Chúng được đối chiếu với hướng dẫn, chưa được xem trong client đang chạy.'
+            en: 'Checked against the HVE canvas guide. The RPI Workflow canvas was also opened in the Copilot app with its sample session, which showed the Not connected page, the phase rail, the Plan, Implement, and Research views, and Review and send. The Review and Follow-up views were not started in the sample, and the CLI and VS Code clients were not run.',
+            vi: 'Đối chiếu với hướng dẫn canvas của HVE. Canvas RPI Workflow cũng đã được mở trong ứng dụng Copilot cùng phiên mẫu, hiển thị trang Not connected, thanh phase, các màn hình Plan, Implement, Research và Review and send. Các màn hình Review và Follow-up chưa bắt đầu trong phiên mẫu, và client CLI, VS Code chưa được chạy.'
           },
           source: 'urlCanvas',
           verified: '2026-12-28'

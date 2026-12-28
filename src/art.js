@@ -411,15 +411,15 @@
     'canvas-not-connected': {
       markers: [1, 2, 3, 4],
       alt: {
-        en: 'The RPI Workflow canvas on its Not connected page: a list of local sessions with RPI work, then the buttons Ask the agent, Copy request, and Show the sample session.',
-        vi: 'Canvas RPI Workflow ở trang Not connected: danh sách các phiên cục bộ có công việc RPI, rồi các nút Ask the agent, Copy request và Show the sample session.'
+        en: 'The RPI Workflow canvas on its Not connected page: a list of other sessions with RPI work, then the buttons Ask the agent, Copy request, and Show the sample session.',
+        vi: 'Canvas RPI Workflow ở trang Not connected: danh sách các phiên khác có công việc RPI, rồi các nút Ask the agent, Copy request và Show the sample session.'
       },
       draw: scene(480, 236, function (k) {
         return [
           rpiHead(k, 236),
           k.rect(14, 44, 116, 22, 'sc-chip-dashed', 11), k.text(26, 59, 'Not connected', 'sc-small'),
           region(k, 14, 80, 452, 76),
-          k.tx(32, 102, L('Local sessions with RPI work', 'Phiên cục bộ có công việc RPI'), 'sc-muted'),
+          k.tx(32, 102, L('Other sessions with RPI work', 'Các phiên khác có công việc RPI'), 'sc-muted'),
           skels(k, 32, 116, [160, 110], 14),
           sbtn(k, 372, 112, 'Show here', 84),
           k.button(14, 182, 112, 28, 'Ask the agent'),
@@ -442,7 +442,7 @@
           k.tx(34, 62, L('Summary', 'Tóm tắt'), 'sc-muted'),
           pill(k, 28, 70, 'Ready', 'sc-fill-ok'), k.skel(110, 77, 120),
           k.tx(34, 130, L('Phases and tasks', 'Phase và tác vụ'), 'sc-muted'),
-          chip(k, 266, 56, 'D1', true), k.tx(306, 70, L('Decision waiting', 'Quyết định đang chờ'), 'sc-small'),
+          chip(k, 266, 56, 'D1', true), k.tx(306, 70, L('Needs your input', 'Cần ý kiến của bạn'), 'sc-small'),
           radio(k, 276, 92, true), k.skel(290, 88, 150), radio(k, 276, 112, false), k.skel(290, 108, 120),
           k.button(266, 120, 78, 26, 'Answer'),
           k.tx(272, 184, L('Change map', 'Sơ đồ thay đổi'), 'sc-muted'),
@@ -461,8 +461,8 @@
     'canvas-decision': {
       markers: [1, 2, 3, 4],
       alt: {
-        en: 'A decision card with three options, an optional note, and an Answer button, beside a decision the agent made with an Override button.',
-        vi: 'Một thẻ quyết định với ba lựa chọn, một ghi chú tùy chọn và nút Answer, bên cạnh một quyết định do agent đưa ra có nút Override.'
+        en: 'A decision card with three options (the first marked Recommended), a box for your own answer, and an Answer button, beside a decision the agent made with an Override button.',
+        vi: 'Một thẻ quyết định với ba lựa chọn (lựa chọn đầu được đánh dấu Recommended), một ô để bạn tự viết câu trả lời và nút Answer, bên cạnh một quyết định do agent đưa ra có nút Override.'
       },
       draw: scene(480, 262, function (k) {
         var opts = ['Flag new gaps only', 'Require a README everywhere', 'Your own answer'];
@@ -475,7 +475,8 @@
           out.push(radio(k, 52, 106 + i * 24, i === 0), k.text(68, 110 + i * 24, label, 'sc-small'));
         });
         out.push(
-          k.rect(24, 178, 268, 26, 'sc-chip', 6), k.tx(36, 195, L('Add a note (optional)', 'Ghi chú (tùy chọn)'), 'sc-muted'),
+          pill(k, 190, 96, 'Recommended', null, 'sc-panel-2'),
+          k.rect(24, 178, 268, 26, 'sc-chip', 6), k.tx(36, 195, L('Write your answer here', 'Viết câu trả lời của bạn ở đây'), 'sc-muted'),
           k.button(24, 216, 90, 30, 'Answer'),
           chip(k, 326, 54, 'D2', true), k.tx(366, 68, L('Agent decided', 'Agent đã chọn'), 'sc-small'),
           skels(k, 326, 88, [120, 90], 14),
@@ -518,28 +519,28 @@
     'canvas-implement': {
       markers: [1, 2, 3, 4],
       alt: {
-        en: 'The Implement view: a task board with the next task, the task in progress, and the last one done, then the Backlog, Done, and All filters, the changes and discoveries of a task, and the change map status.',
-        vi: 'Màn hình Implement: bảng tác vụ với tác vụ kế tiếp, tác vụ đang làm và tác vụ vừa xong, rồi các bộ lọc Backlog, Done, All, thay đổi và phát hiện của một tác vụ, và trạng thái trên sơ đồ thay đổi.'
+        en: 'The Implement view: a task board with the lanes Backlog, In progress, and Done, then the In progress, Backlog, Done, and All filters, the changes of a task, and the change map status.',
+        vi: 'Màn hình Implement: bảng tác vụ (task board) với các làn Backlog, In progress và Done, rồi các bộ lọc In progress, Backlog, Done, All, các thay đổi của một tác vụ, và trạng thái trên sơ đồ thay đổi.'
       },
       draw: scene(480, 266, function (k) {
-        var cards = [[L('Next', 'Tiếp theo'), 'P01-T03', 'sc-chip'], [L('Now', 'Đang làm'), 'P01-T02', 'sc-ring-accent'], [L('Last done', 'Vừa xong'), 'P01-T01', 'sc-fill-ok']];
+        var cards = [['Backlog', 'P03-T02', 'sc-chip'], ['In progress', 'P02-T02', 'sc-ring-accent'], ['Done', 'P02-T01', 'sc-fill-ok']];
         var out = [rpiHead(k, 266)];
         cards.forEach(function (c, i) {
           var x = 10 + i * 154;
-          out.push(region(k, x, 40, 148, 76), k.tx(x + 14, 60, c[0], 'sc-muted'), chip(k, x + 14, 70, c[1], true), k.circle(x + 126, 80, 6, c[2]), k.skel(x + 14, 98, 90));
+          out.push(region(k, x, 40, 148, 76), k.text(x + 14, 60, c[0], 'sc-muted'), chip(k, x + 14, 70, c[1], true), k.circle(x + 126, 80, 6, c[2]), k.skel(x + 14, 98, 90));
         });
         out.push(
           k.tx(16, 140, L('Phases and tasks', 'Phase và tác vụ'), 'sc-small'),
-          sbtn(k, 316, 126, 'Backlog', 60), sbtn(k, 382, 126, 'Done', 40), sbtn(k, 428, 126, 'All', 34),
+          sbtn(k, 226, 126, 'In progress', 82), sbtn(k, 314, 126, 'Backlog', 62), sbtn(k, 382, 126, 'Done', 44), sbtn(k, 432, 126, 'All', 34),
           region(k, 10, 160, 300, 98), region(k, 318, 160, 152, 98),
-          chip(k, 26, 174, 'P01-T02', true), k.tx(100, 188, L('Changes and discoveries', 'Thay đổi và phát hiện'), 'sc-small'),
+          chip(k, 26, 174, 'P01-T02', true), k.tx(100, 188, L('Changes', 'Thay đổi'), 'sc-small'),
           skels(k, 26, 212, [190, 150], 16),
           k.tx(334, 182, L('Change map', 'Sơ đồ thay đổi'), 'sc-muted')
         );
         [['sc-fill-ok', L('Done', 'Xong')], ['sc-ring-accent', L('In progress', 'Đang làm')], ['sc-chip', L('Still needed', 'Còn thiếu')]].forEach(function (r, i) {
           out.push(k.circle(342, 202 + i * 20, 5, r[0]), k.tx(354, 206 + i * 20, r[1], 'sc-small'));
         });
-        out.push(k.marker(18, 44, 1), k.marker(302, 139, 2), k.marker(18, 164, 3), k.marker(326, 164, 4));
+        out.push(k.marker(18, 44, 1), k.marker(218, 139, 2), k.marker(18, 164, 3), k.marker(326, 164, 4));
         return out;
       })
     },
@@ -596,8 +597,8 @@
     'canvas-send': {
       markers: [1, 2, 3, 4],
       alt: {
-        en: 'Review and send: the items waiting to be sent, a message box with the exact text, the Send now and Queue buttons, and the five stages an item moves through.',
-        vi: 'Review and send: các mục đang chờ gửi, ô lời nhắn cùng nội dung chính xác sẽ gửi, các nút Send now và Queue, và năm giai đoạn mà một mục đi qua.'
+        en: 'Review and send: the items waiting to be sent, a message box with the exact text, the Send now, Queue, and Discard all buttons, and the five stages an item moves through.',
+        vi: 'Review and send: các mục đang chờ gửi, ô lời nhắn cùng nội dung chính xác sẽ gửi, các nút Send now, Queue và Discard all, và năm giai đoạn mà một mục đi qua.'
       },
       draw: scene(480, 282, function (k) {
         var stages = ['Not sent', 'Queued', 'Sent', 'The agent has it', 'Read back'];
@@ -606,13 +607,13 @@
           region(k, 10, 40, 296, 232), region(k, 314, 40, 156, 232),
           k.text(38, 64, 'Review and send', 'sc-label')
         ];
-        [['Answer to D1', 76], ['Comment on F2', 108]].forEach(function (r) {
+        [['Answer to D1', 76], ['Comment about F1', 108]].forEach(function (r) {
           out.push(k.rect(24, r[1], 268, 26, 'sc-chip', 6), k.text(34, r[1] + 17, r[0], 'sc-small'), pill(k, 210, r[1] + 3, 'Not sent', null, 'sc-panel-2'));
         });
         out.push(
-          k.rect(24, 146, 268, 32, 'sc-chip', 6), k.tx(36, 166, L('Message to the agent', 'Lời nhắn cho agent'), 'sc-muted'),
-          k.tx(34, 200, L('See the exact text', 'Xem đúng nội dung sẽ gửi'), 'sc-muted'),
-          k.button(24, 220, 100, 30, 'Send now'), sbtn(k, 132, 220, 'Queue', 76),
+          k.rect(24, 146, 268, 32, 'sc-chip', 6), k.tx(36, 166, L('Message to the agent (optional)', 'Lời nhắn cho agent (tùy chọn)'), 'sc-muted'),
+          k.text(34, 200, 'Exact message Send now delivers', 'sc-muted'),
+          k.button(24, 220, 100, 30, 'Send now'), sbtn(k, 132, 220, 'Queue', 76), sbtn(k, 216, 222, 'Discard all', 76),
           k.tx(330, 64, L('Item stages', 'Giai đoạn của mục'), 'sc-muted'),
           k.line(334, 94, 334, 222, 'sc-line-strong')
         );
@@ -621,38 +622,46 @@
           out.push(k.circle(334, y, 8, i === 4 ? 'sc-fill-ok' : i === 0 ? 'sc-chip' : 'sc-ring-accent'), k.text(352, y + 4, s, 'sc-small'));
           if (i === 4) out.push(k.tick(334, y));
         });
-        out.push(k.marker(18, 44, 1), k.marker(24, 146, 2), k.marker(222, 235, 3), k.marker(322, 46, 4));
+        out.push(k.marker(18, 44, 1), k.marker(24, 146, 2), k.marker(24, 220, 3), k.marker(322, 46, 4));
         return out;
       })
     },
     'canvas-prefs': {
       markers: [1, 2, 3, 4],
       alt: {
-        en: 'Workflow preferences: the optional phases Challenge, Research, Critique, and Refine with Request, Skip, and Disable, a pending change with Undo, where the phase runs, and the Save to AGENTS.md button.',
-        vi: 'Workflow preferences: các phase tùy chọn Challenge, Research, Critique và Refine với Request, Skip, Disable, một thay đổi đang chờ có Undo, nơi phase chạy, và nút Save to AGENTS.md.'
+        en: 'Workflow preferences: the core phases Plan, Implement, Review, and Follow-up and the optional phases Challenge, Critique, Refine, and Research, the settings of the chosen phase with a Request button, the execution and subagent choices with Queue Plan preference, and the Save to AGENTS.md and Save to RPI skill buttons.',
+        vi: 'Workflow preferences: các phase cốt lõi Plan, Implement, Review, Follow-up và các phase tùy chọn Challenge, Critique, Refine, Research, phần cài đặt của phase đang chọn với nút Request, các lựa chọn nơi chạy và subagent cùng nút Queue Plan preference, và các nút Save to AGENTS.md, Save to RPI skill.'
       },
       draw: scene(480, 262, function (k) {
         var out = [
           rpiHead(k, 262),
-          region(k, 10, 40, 290, 214), region(k, 308, 40, 162, 214),
-          k.tx(34, 62, L('Optional phases', 'Phase tùy chọn'), 'sc-muted')
+          region(k, 10, 40, 296, 214), region(k, 314, 40, 156, 214),
+          k.text(26, 60, 'Workflow preferences', 'sc-small'),
+          k.tx(26, 80, L('Core phases', 'Phase cốt lõi'), 'sc-muted'),
+          k.tx(26, 128, L('Optional phases', 'Phase tùy chọn'), 'sc-muted'),
+          k.text(26, 180, 'Settings for Challenge', 'sc-small'),
+          sbtn(k, 26, 190, 'Request Challenge', 138),
+          sbtn(k, 26, 222, 'Save to AGENTS.md', 130), sbtn(k, 162, 222, 'Save to RPI skill', 126)
         ];
-        ['Challenge', 'Research', 'Critique', 'Refine'].forEach(function (name, i) {
-          var y = 76 + i * 42;
-          out.push(k.text(34, y + 17, name, 'sc-small'));
-          if (i === 1) {
-            out.push(pill(k, 122, y + 3, 'Pending: Request', null, 'sc-chip-dashed'), sbtn(k, 246, y, 'Undo', 40));
-          } else {
-            out.push(sbtn(k, 122, y, 'Request', 60), sbtn(k, 188, y, 'Skip', 36), sbtn(k, 230, y, 'Disable', 54));
-          }
+        var x = 26;
+        [['Plan', 38], ['Implement', 70], ['Review', 54], ['Follow-up', 68]].forEach(function (p) {
+          out.push(sbtn(k, x, 86, p[0], p[1])); x += p[1] + 6;
+        });
+        x = 26;
+        [['Challenge', 66], ['Critique', 58], ['Refine', 50], ['Research', 62]].forEach(function (p, i) {
+          if (i === 0) out.push(k.rect(x, 134, p[1], 26, 'sc-ring-accent', 8), k.text(x + p[1] / 2, 151.5, p[0], 'sc-small sc-middle'));
+          else out.push(sbtn(k, x, 134, p[0], p[1]));
+          x += p[1] + 6;
         });
         out.push(
-          k.tx(324, 62, L('Where it runs', 'Chạy ở đâu'), 'sc-muted'),
-          k.rect(322, 74, 134, 26, 'sc-chip', 6), k.text(332, 91, 'This session', 'sc-small'), k.path('M436 85h10l-5 6z', 'sc-arrow'),
-          k.rect(322, 108, 134, 26, 'sc-chip', 6), k.text(332, 125, 'Auto subagents', 'sc-small'), k.path('M436 119h10l-5 6z', 'sc-arrow'),
-          k.rect(322, 142, 134, 26, 'sc-chip', 6), k.tx(332, 159, L('Model', 'Model'), 'sc-muted'),
-          sbtn(k, 322, 206, 'Save to AGENTS.md', 134),
-          k.marker(18, 44, 1), k.marker(114, 106, 2), k.marker(316, 66, 3), k.marker(316, 206, 4)
+          k.text(328, 60, 'Execution', 'sc-small'),
+          k.rect(326, 68, 132, 24, 'sc-chip', 6), k.text(336, 84, 'This session', 'sc-small'), k.path('M438 77h10l-5 6z', 'sc-arrow'),
+          k.rect(326, 98, 132, 24, 'sc-chip', 6), k.text(336, 114, 'Auto subagents', 'sc-small'), k.path('M438 107h10l-5 6z', 'sc-arrow'),
+          k.rect(326, 128, 132, 24, 'sc-chip', 6), k.tx(336, 144, L('Model (optional)', 'Model (tùy chọn)'), 'sc-muted'),
+          sbtn(k, 326, 160, 'Queue Plan preference', 132),
+          k.text(328, 204, 'Active & pending', 'sc-small'),
+          skels(k, 328, 214, [110, 80], 14),
+          k.marker(18, 44, 1), k.marker(22, 192, 2), k.marker(322, 44, 3), k.marker(22, 224, 4)
         );
         return out;
       })

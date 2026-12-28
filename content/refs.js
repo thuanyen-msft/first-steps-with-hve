@@ -177,8 +177,9 @@
      * Canvas facts (P10-T01). One place for what the three HVE canvases are, how they open, what they show,
      * and what they never do. Every canvas panel and canvas mention on the site reads from here.
      * Sources: the HVE canvas guides and the plugin page (docs/plugins/hve-core.md), checked on the date below.
-     * crossCheck records what this host confirmed through the canvas capability schema; on-screen control names
-     * were not seen in a running client, so they are the names the docs use.
+     * crossCheck records what was confirmed in a running client on the verification date: the canvas capability
+     * list, and the canvas pages opened in the Copilot app. Names that were not seen on screen (and clients other
+     * than the app) stay listed under notChecked, so the panels that use them say so.
      */
     canvasHosts: {
       source: RPI_CANVAS,
@@ -254,12 +255,12 @@
         crossCheck: {
           verified: V,
           confirmed: {
-            en: 'The canvas id, its agent actions, and its sample session (five stages: research, plan, implement, review, follow-up) were read from this client\'s capability list.',
-            vi: 'Id của canvas, các hành động agent và phiên mẫu của nó (năm giai đoạn: research, plan, implement, review, follow-up) được đọc từ danh sách khả năng của client này.'
+            en: 'Opened in the Copilot app and read on screen with its sample session: the Not connected page (Other sessions with RPI work, Ask the agent, Copy request, Show the sample session); the phase rail with keys 1 to 5; the Plan, Implement, and Research views (summary, decision cards with Answer and Override, the Task board lanes Backlog, In progress, and Done, the change map); the steering panel (Workflow preferences, Needs your input, Recorded decisions, Your feedback, Add input); and the Review and send dialog (Send now, Queue, Discard all).',
+            vi: 'Đã mở trong ứng dụng Copilot và đọc trên màn hình cùng phiên mẫu: trang Not connected (Other sessions with RPI work, Ask the agent, Copy request, Show the sample session); thanh phase với phím 1 đến 5; các màn hình Plan, Implement và Research (tóm tắt, thẻ quyết định với Answer và Override, các làn của Task board là Backlog, In progress và Done, sơ đồ thay đổi); bảng điều hướng bên phải (Workflow preferences, Needs your input, Recorded decisions, Your feedback, Add input); và hộp thoại Review and send (Send now, Queue, Discard all).'
           },
           notChecked: {
-            en: 'On-screen control names were not seen in a running client; the panels use the names the HVE guide gives.',
-            vi: 'Tên các điều khiển trên màn hình chưa được xem trong client đang chạy; các panel dùng tên mà hướng dẫn HVE đưa ra.'
+            en: 'In the sample session the Review and Follow-up views read "has not started", so their panels use the names the HVE guide gives. The CLI and VS Code clients were not run.',
+            vi: 'Trong phiên mẫu, các màn hình Review và Follow-up hiển thị "has not started", nên panel của chúng dùng tên mà hướng dẫn HVE đưa ra. Client CLI và VS Code chưa được chạy.'
           }
         }
       },
@@ -303,12 +304,12 @@
         crossCheck: {
           verified: V,
           confirmed: {
-            en: 'The canvas id and its agent actions were read from this client\'s capability list.',
-            vi: 'Id của canvas và các hành động agent của nó được đọc từ danh sách khả năng của client này.'
+            en: 'Opened in the Copilot app on an existing review and read on screen: the stage rail Capture, Review, and Outcome with keys 1 to 3, Review and send, the Coverage board lanes Needs review, In progress, and Reviewed, the Review flow, Why these changes, the Change map, the Findings grouped by severity, and the area actions Review next, Explain, Investigate, and Comment.',
+            vi: 'Đã mở trong ứng dụng Copilot trên một lần review có sẵn và đọc trên màn hình: thanh giai đoạn Capture, Review, Outcome với phím 1 đến 3, Review and send, các làn của Coverage board là Needs review, In progress và Reviewed, Review flow, Why these changes, Change map, các Findings nhóm theo mức độ nghiêm trọng, và các hành động theo khu vực là Review next, Explain, Investigate, Comment.'
           },
           notChecked: {
-            en: 'On-screen control names were not seen in a running client; the panels use the names the HVE guide gives.',
-            vi: 'Tên các điều khiển trên màn hình chưa được xem trong client đang chạy; các panel dùng tên mà hướng dẫn HVE đưa ra.'
+            en: 'The actions on a single finding (such as Dispute and Draft a comment) were not seen on screen; the panels use the names the HVE guide gives. The CLI and VS Code clients were not run.',
+            vi: 'Các hành động trên từng phát hiện (như Dispute và Draft a comment) chưa được xem trên màn hình; panel dùng tên mà hướng dẫn HVE đưa ra. Client CLI và VS Code chưa được chạy.'
           }
         }
       },
@@ -354,12 +355,12 @@
         crossCheck: {
           verified: V,
           confirmed: {
-            en: 'The canvas id and its four agent actions were read from this client\'s capability list.',
-            vi: 'Id của canvas và bốn hành động agent của nó được đọc từ danh sách khả năng của client này.'
+            en: 'Opened in the Copilot app on the current session and read on screen: the Sessions, Outline, and Details tabs, Live, Follow latest, Agents and Prompts in the outline, tool calls with their arguments and output, and the Activity and Context tabs of the inspector.',
+            vi: 'Đã mở trong ứng dụng Copilot trên phiên hiện tại và đọc trên màn hình: các tab Sessions, Outline và Details, Live, Follow latest, Agents và Prompts trong phần outline, các lệnh gọi tool cùng đối số và kết quả, và các tab Activity và Context của bảng kiểm tra.'
           },
           notChecked: {
-            en: 'On-screen control names were not seen in a running client; the panels use the names the HVE docs give.',
-            vi: 'Tên các điều khiển trên màn hình chưa được xem trong client đang chạy; các panel dùng tên mà tài liệu HVE đưa ra.'
+            en: 'The CLI and VS Code clients were not run, and the macOS and Linux session folder was not checked.',
+            vi: 'Client CLI và VS Code chưa được chạy, và thư mục phiên trên macOS và Linux chưa được kiểm tra.'
           }
         }
       }
