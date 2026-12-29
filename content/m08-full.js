@@ -169,7 +169,7 @@
             vi: 'Đối chiếu với hướng dẫn canvas của HVE. Canvas RPI Workflow cũng đã được mở trong ứng dụng Copilot cùng phiên mẫu ở mọi giai đoạn, hiển thị trang Not connected, thanh phase, cả năm màn hình và Review and send. Client CLI và VS Code chưa được chạy.'
           },
           source: 'urlCanvas',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -371,7 +371,7 @@
             'Đối chiếu với hướng dẫn canvas của HVE. Ngăn Workflow preferences (phase tùy chọn, Execution, Subagents, Model, Save to AGENTS.md, Save to RPI skill) đã được xem trong phiên mẫu của ứng dụng Copilot. Nhãn `Pending: Request` và Undo lấy từ hướng dẫn: chưa được bấm thử trên màn hình. Client CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvas',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -503,7 +503,7 @@
             'Đối chiếu với hướng dẫn canvas của HVE: `phase=full` mở canvas một lần cho mỗi cuộc hội thoại khi client hỗ trợ canvas. Header có Live hoặc Follow agent và thanh phase đã được xem trong phiên mẫu của ứng dụng Copilot. Một lượt `phase=full` thật chưa được theo dõi từ đầu đến cuối, và client CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvas',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -656,7 +656,7 @@
             'Đối chiếu với hướng dẫn canvas của HVE. Thẻ quyết định (Answer, Override, Correct this) và hộp thoại Review and send (Send now, Queue, Discard all) đã được xem trong phiên mẫu của ứng dụng Copilot. Các giai đoạn của mục và phần read-back lấy từ hướng dẫn: chưa gửi câu trả lời thật để theo dõi đến lúc read-back. Client CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvas',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -860,7 +860,7 @@
             'Đối chiếu với hướng dẫn canvas của HVE. Bảng Task board, các bộ lọc và Change map đã được xem trong phiên mẫu của ứng dụng Copilot. Việc theo dõi một lượt Implement thật của chính bạn chưa được thử, và client CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvas',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -987,7 +987,7 @@
             'Đối chiếu với hướng dẫn canvas của HVE. View Review, với các phát hiện và thẻ quyết định, cùng danh sách Follow-up đã xếp hạng đã được xem trong phiên mẫu của ứng dụng Copilot. Review và follow-up của chính bạn chưa được theo dõi trong canvas, và client CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvas',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -1221,7 +1221,7 @@
             'Đối chiếu với hướng dẫn canvas của HVE. Trang Not connected cùng các nút Show here và Open in new panel đã được xem trong phiên mẫu của ứng dụng Copilot. Chưa chạy một lần tiếp tục thật với canvas, và client CLI và VS Code chưa được chạy. Prompt tiếp tục hoạt động trong chat thông thường.'
           ),
           source: 'urlCanvas',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {

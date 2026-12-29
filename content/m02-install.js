@@ -72,7 +72,7 @@
             'Việc plugin nào mang các canvas lấy từ hướng dẫn canvas và tài liệu plugin của HVE. Extension VS Code (VSIX) chưa được cài để xác nhận nó không có canvas.'
           ),
           source: 'urlCanvas',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -154,7 +154,7 @@
             'Session Target, việc chọn Copilot trước prompt đầu tiên và tiền tố tiêu đề chat khớp với hướng dẫn cài đặt HVE. Chưa chạy VS Code ở đây, và bố cục điều khiển có thể khác.'
           ),
           source: 'urlInstall',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -197,7 +197,7 @@
             'Thứ tự Customize, cài đặt marketplace, Install và Installed, rồi một phiên mới, khớp với hướng dẫn cài đặt HVE. Chưa chạy App ở đây nên nhãn có thể khác theo phiên bản.'
           ),
           source: 'urlInstall',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -247,7 +247,7 @@
             'Bốn lệnh và tên `hve-core-all` ở các catalog cũ khớp với hướng dẫn cài đặt HVE. Chưa chạy với marketplace thật ở đây.'
           ),
           source: 'urlInstall',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -306,7 +306,7 @@
             'Chat: Open Customizations, Browse, Configure Marketplaces, hộp thoại tin cậy và cách dùng `/plugin` khớp với hướng dẫn cài đặt HVE. Chưa chạy VS Code ở đây.'
           ),
           source: 'urlInstall',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -362,7 +362,7 @@
             'Hướng dẫn cài đặt kiểm tra CLI và VS Code theo cách này, nhưng với App nó nói chọn một skill và ghi `/rpi`. Gõ dấu gạch chéo ở đó chưa được chạy thử, nên hãy dùng bộ chọn skill nếu khác.'
           ),
           source: 'urlInstall',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -479,7 +479,7 @@
             'Đối chiếu với hướng dẫn canvas của HVE. Trang Not connected và phiên mẫu đã được mở trong ứng dụng Copilot, nhưng Ask the agent và Copy request chỉ được đọc, chưa được nhấn. Client CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvas',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -622,7 +622,7 @@
             'Tài liệu skill nói nó có thể kiểm tra một bản cài, nhưng câu hỏi xin đồng ý và câu hỏi về cách cài được mô tả ở đây chưa được chạy thử. Hãy bỏ qua bước này nếu nó hoạt động khác.'
           ),
           source: 'urlSkillHveSetup',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {

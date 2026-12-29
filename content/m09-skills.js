@@ -91,7 +91,7 @@
             'Các tên skill có tiền tố plugin ở VS Code, `copilot skill list` và tài liệu skill khớp với tài liệu HVE. Việc gõ `/` hoặc mở bộ chọn skill ở App được diễn đạt khác nhau giữa các tài liệu và chưa được chạy thử.'
           ),
           source: 'urlInstall',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -196,7 +196,7 @@
             'Đối chiếu với hướng dẫn canvas Code Review của HVE và tài liệu skill code-review, nơi nêu một commit, một phép so sánh nhánh và các thay đổi cục bộ đã staging hoặc chưa staging là các phạm vi review. Thanh giai đoạn, coverage board và bộ đếm Needs you đã được xem trong lượt review mẫu của ứng dụng Copilot. Một lượt review thật trên repository của bạn chưa được mở trong canvas, và client CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvasCodeReview',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -339,7 +339,7 @@
             'Ghi chú về security như một vector tùy chọn của canvas Code Review lấy từ hướng dẫn canvas Code Review của HVE. Nó chưa được chạy trong bài thực hành này: các nút yêu cầu `+ security` chưa được bấm trên màn hình. Các bước của skill `security` bên dưới không đổi.'
           ),
           source: 'urlCanvasCodeReview',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -428,7 +428,7 @@
             'Ghi chú về accessibility như một vector tùy chọn của canvas Code Review lấy từ hướng dẫn canvas Code Review của HVE. Nó chưa được chạy trong bài thực hành này: các nút yêu cầu `+ accessibility` chưa được bấm trên màn hình. Các bước của skill `accessibility` bên dưới không đổi.'
           ),
           source: 'urlCanvasCodeReview',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -696,7 +696,7 @@
             'Đối chiếu với hướng dẫn canvas Code Review của HVE. Danh sách phát hiện cùng các bộ đếm và các chip bằng chứng đã được xem trong lượt review mẫu của ứng dụng Copilot. Các hành động trên từng phát hiện (Explain, Investigate, Dispute, Draft a comment) có trong tài liệu nhưng chưa được thấy trên màn hình, nên bước này chỉ chắc chắn bằng mức hướng dẫn nêu.'
           ),
           source: 'urlCanvasCodeReview',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {

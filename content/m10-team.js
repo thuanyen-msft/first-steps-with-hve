@@ -342,7 +342,7 @@
             'Các bước cập nhật ở VS Code và CLI khớp với hướng dẫn cài đặt. Việc cập nhật ở App không có trong tài liệu: hướng dẫn chỉ nói mở **Installed** để quản lý plugin, và chưa chạy màn hình App nào.'
           ),
           source: 'urlInstall',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -570,7 +570,7 @@
             'Các dòng về canvas dựa theo các bảng xử lý sự cố trong ba hướng dẫn canvas của HVE. Chúng chưa được tái hiện từng dòng trên màn hình: lộ trình App chỉ được kiểm tra bằng phiên mẫu, còn lộ trình CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvas',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -778,7 +778,7 @@
             'Từ vựng về canvas lấy từ các hướng dẫn canvas của HVE, và các thuật ngữ của RPI Workflow đã được đối chiếu với phiên mẫu trên màn hình. Thuật ngữ của Code Review và Session Log chỉ dựa theo hướng dẫn.'
           ),
           source: 'urlCanvas',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {

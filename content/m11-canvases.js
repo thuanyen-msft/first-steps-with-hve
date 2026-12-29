@@ -84,7 +84,7 @@
             'Bốn vùng và cả năm màn hình đã được xem trên màn hình trong ứng dụng Copilot, dùng phiên mẫu. Client CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvas',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -100,8 +100,8 @@
             source: 'urlCanvas',
             view: T('Any phase', 'Mọi phase'),
             role: T(
-              'A quick map of the page, so you know where to look first.',
-              'Một tấm bản đồ nhanh của trang, để bạn biết nên nhìn vào đâu trước.'
+              'A quick map of the page, so you know where to look first. The illustration shows the four core phases; Research and optional-phase controls are not pictured.',
+              'Một tấm bản đồ nhanh của trang, để bạn biết nên nhìn vào đâu trước. Hình minh họa bốn phase cốt lõi; không có Research và các điều khiển phase tùy chọn.'
             ),
             scene: 'canvas-anatomy',
             parts: [
@@ -292,7 +292,7 @@
             'Thanh giai đoạn, coverage board và các nhóm finding đã được xem trên màn hình ở một lượt review có sẵn trong ứng dụng Copilot. Các hành động trên từng finding (Explain, Investigate, Dispute, Draft a comment) có trong tài liệu nhưng chưa được thấy trên màn hình. Client CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvasCodeReview',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -482,7 +482,7 @@
             'Đã xem trên màn hình ở phiên hiện tại trong ứng dụng Copilot: header, các tab Sessions, Outline và Details, transcript với các thẻ tool call, và các tab Activity và Context. Nội dung tab Context theo hướng dẫn. Client CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvasSessionLog',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -582,7 +582,7 @@
             'Các phím của RPI Workflow theo hướng dẫn và các phím hiện trong ứng dụng Copilot, còn phím `1` đến `3` của Code Review đã được xem trên màn hình. Chỉ các phím này được liệt kê: hướng dẫn còn liệt kê nhiều phím hơn. Không liệt kê phím của Session Log vì chưa đọc được từ màn hình. Client CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvas',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -698,7 +698,7 @@
             'Trong ứng dụng Copilot, menu Appearance, bộ chọn View và các nút bật tắt trên header của RPI Workflow, cùng các nút bật tắt trên header của Session Log, đã được xem trên màn hình. Menu giao diện của Code Review và các drawer trên bảng hẹp theo hướng dẫn và chưa được thử. Client CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvas',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -780,7 +780,7 @@
             'Mỗi danh sách lấy từ hướng dẫn riêng của canvas đó. Tài liệu Session Log không liệt kê điều nào, nên bước này không đưa ra khẳng định nào cho nó. Chưa có điều nào ở đây được kiểm thử bằng cách thử bắt canvas làm những việc đó.'
           ),
           source: 'urlCanvas',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           { type: 'text', text: T('**RPI Workflow** never does the following.', '**RPI Workflow** không bao giờ làm những việc sau.') },

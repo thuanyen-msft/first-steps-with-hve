@@ -158,7 +158,7 @@
             '`phase=implement`, phạm vi chỉ các thay đổi đã duyệt và đường dẫn changes log khớp với hướng dẫn first-workflow. Cách nhập ở App khác nhau giữa các tài liệu HVE và chưa được chạy thử, nên claim yếu nhất quyết định nhãn này.'
           ),
           source: 'urlFirstWorkflow',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -253,7 +253,7 @@
             'Mở một tệp HTML cục bộ là cách dùng máy tính bình thường, và không tài liệu HVE nào đề cập. Mẹo dùng terminal thứ hai ở CLI và các lệnh mở tệp theo hệ điều hành chưa được chạy thử ở đây.'
           ),
           source: 'urlFirstWorkflow',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -417,7 +417,7 @@
             'Đối chiếu với hướng dẫn canvas của HVE. Màn hình Implement (bảng task, bộ lọc, các thay đổi, trạng thái change map) cũng đã được xem trong phiên mẫu của ứng dụng Copilot. Client CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvas',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -583,7 +583,7 @@
             'Phiên mẫu và màn hình Implement của nó đã được đọc trong ứng dụng Copilot, và các nhận định về chúng theo hướng dẫn canvas của HVE. Tài liệu không nói liệu canvas do bạn tự mở có theo dõi một lần chạy một phase thủ công hay không, nên bước này mang nhãn theo nhận định yếu nhất đó. Các cách dùng CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvas',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {

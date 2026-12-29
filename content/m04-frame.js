@@ -89,7 +89,7 @@
             'Các phase Challenge và Research, thư mục lưu và nhãn bằng chứng `C#`, `W#` khớp với hướng dẫn RPI. Chưa chạy client nào, và cách nói về việc bỏ qua là prompt riêng của bài lab.'
           ),
           source: 'urlRpi',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -190,7 +190,7 @@
             'Đối chiếu với hướng dẫn canvas của HVE. Ngăn Workflow preferences cũng đã được đọc trong ứng dụng Copilot cùng phiên mẫu. Client CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvas',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -443,7 +443,7 @@
             'Đối chiếu với hướng dẫn canvas của HVE. Màn hình Research cũng đã được đọc trong ứng dụng Copilot cùng phiên mẫu. Client CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvas',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -605,7 +605,7 @@
             'Phiên mẫu và màn hình Research của nó đã được đọc trong ứng dụng Copilot, và các nhận định về chúng theo hướng dẫn canvas của HVE. Tài liệu không nói liệu canvas do bạn tự mở có theo dõi một lần chạy một phase thủ công hay không, nên bước này mang nhãn theo nhận định yếu nhất đó. Các cách dùng CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvas',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {

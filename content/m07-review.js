@@ -88,7 +88,7 @@
             'Review trong ngữ cảnh mới, những gì nó đọc và đường dẫn nhật ký review khớp với hướng dẫn RPI. Việc dẫn đi qua từng phát hiện và cách nhập ở App không có trong tài liệu và chưa được chạy thử.'
           ),
           source: 'urlRpi',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -195,7 +195,7 @@
             'Đối chiếu với hướng dẫn canvas của HVE. Màn hình Review (phần đánh giá, một phát hiện với Expected và Observed, thẻ quyết định của agent, Question this decision) cũng đã được xem trong phiên mẫu của ứng dụng Copilot. Client CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvas',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -587,7 +587,7 @@
             'Đối chiếu với hướng dẫn canvas của HVE. Thẻ Optional refinement với Refine và View, cùng các thẻ phát hiện, cũng đã được xem trong phiên mẫu của ứng dụng Copilot, phiên này hiển thị một phát hiện nghiệm thu. Các nút Request và Disable và bố cục `RF-xxx` (Current state, Remove or rework) lấy từ hướng dẫn. Client CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvas',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -800,7 +800,7 @@
             'Đối chiếu với hướng dẫn canvas của HVE. Màn hình Follow-up (các mục được xếp hạng, một mục tùy chọn, Select as next loop và Skip, Loops in this session) cũng đã được xem trong phiên mẫu của ứng dụng Copilot. Client CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvas',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -1010,7 +1010,7 @@
             'Phiên mẫu cùng các màn hình Review và Follow-up của nó đã được đọc trong ứng dụng Copilot, và các nhận định về chúng theo hướng dẫn canvas của HVE. Tài liệu không nói liệu canvas do bạn tự mở có theo dõi một lần chạy một phase thủ công hay không, nên bước này mang nhãn theo nhận định yếu nhất đó. Các cách dùng CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvas',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {

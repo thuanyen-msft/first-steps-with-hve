@@ -89,7 +89,7 @@
             '`phase=plan`, đường dẫn kế hoạch được lưu và việc dừng trước khi sửa khớp với hướng dẫn first-workflow. Cách nhập ở App khác nhau giữa các tài liệu HVE và chưa được chạy thử, nên claim yếu nhất quyết định nhãn này.'
           ),
           source: 'urlFirstWorkflow',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -189,7 +189,7 @@
             'Đối chiếu với hướng dẫn canvas của HVE. Màn hình Plan cũng đã được đọc trong ứng dụng Copilot cùng phiên mẫu. Client CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvas',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -341,7 +341,7 @@
             'Đối chiếu với hướng dẫn canvas của HVE. Màn hình Plan, các mã task và change map của nó cũng đã được đọc trong ứng dụng Copilot cùng phiên mẫu. Client CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvas',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -499,7 +499,7 @@
             'Đối chiếu với hướng dẫn canvas của HVE. Các thẻ quyết định (các lựa chọn, Your own answer, Answer, Override, How this was decided và Correct this) cũng đã được đọc trong ứng dụng Copilot cùng phiên mẫu. Client CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvas',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -562,8 +562,8 @@
           {
             type: 'text',
             text: T(
-              'You answer in the chat, as in the steps above. If your client offers the RPI Workflow canvas, a Plan view shows each open decision as a card beside the task it shapes, and you can answer it there instead. The panel below shows the card. If the chat asks the same question, choose **Answered in the canvas** after you answer there.',
-              'Bạn trả lời trong chat, như ở các bước trên. Nếu client của bạn có canvas RPI Workflow, màn hình Plan hiển thị mỗi quyết định còn bỏ ngỏ thành một thẻ cạnh task mà nó ảnh hưởng, và bạn có thể trả lời ở đó thay vì trong chat. Panel bên dưới cho thấy thẻ này. Nếu chat hỏi cùng một câu, hãy chọn **Answered in the canvas** sau khi bạn trả lời ở canvas.'
+              'You answer in the chat, as in the steps above. If your client offers the RPI Workflow canvas, a Plan view shows each open decision as a card beside the task it shapes. The panel below shows the card. In a `{{skill:rpi}} phase=full` run you can answer on the card instead, and then choose **Answered in the canvas** if the chat asks the same question.',
+              'Bạn trả lời trong chat, như ở các bước trên. Nếu client của bạn có canvas RPI Workflow, màn hình Plan hiển thị mỗi quyết định còn bỏ ngỏ thành một thẻ cạnh task mà nó ảnh hưởng. Panel bên dưới cho thấy thẻ này. Trong lần chạy `{{skill:rpi}} phase=full`, bạn có thể trả lời trên thẻ thay vì trong chat, rồi chọn **Answered in the canvas** nếu chat hỏi cùng một câu.'
             )
           },
           {
@@ -672,7 +672,7 @@
             'Đối chiếu với hướng dẫn canvas của HVE. Thẻ Critique của màn hình Plan và ngăn Workflow preferences cũng đã được xem trong phiên mẫu của ứng dụng Copilot. Nhãn `Pending: Request` và Undo lấy từ hướng dẫn: chưa được bấm thử trên màn hình. Client CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvas',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -864,7 +864,7 @@
             'Phiên mẫu và màn hình Plan của nó đã được đọc trong ứng dụng Copilot, và các nhận định về chúng theo hướng dẫn canvas của HVE. Tài liệu không nói liệu canvas do bạn tự mở có theo dõi một lần chạy một phase thủ công hay không, nên bước này mang nhãn theo nhận định yếu nhất đó. Các cách dùng CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvas',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {

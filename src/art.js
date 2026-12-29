@@ -379,8 +379,8 @@
     'canvas-anatomy': {
       markers: [1, 2, 3, 4],
       alt: {
-        en: 'The RPI Workflow canvas with four numbered regions: the header with the phase rail, the navigator, the document, and the steering panel.',
-        vi: 'Canvas RPI Workflow với bốn vùng được đánh số: phần header cùng thanh phase, thanh điều hướng (navigator), tài liệu và bảng steering để gửi ý kiến cho agent.'
+        en: 'The RPI Workflow canvas with four numbered regions. The simplified header shows the four core phases; optional Research and optional-phase controls are not pictured.',
+        vi: 'Canvas RPI Workflow với bốn vùng được đánh số. Header giản lược hiển thị bốn phase cốt lõi; không minh họa Research và các điều khiển phase tùy chọn.'
       },
       draw: scene(480, 280, function (k) {
         var rail = [['Plan', 156, 'sc-fill-ok'], ['Implement', 222, 'sc-fill-ok'], ['Review', 314, 'sc-ring-accent'], ['Follow-up', 390, 'sc-chip']];
@@ -751,8 +751,8 @@
     },
     'role-stage-map': {
       alt: {
-        en: 'A grid of the HVE roles (TPM, BPM, Engineer, UX Designer, Tech Lead, Security Architect, Data Scientist, SRE / Operations, New Contributor) against the nine lifecycle stages: 1 Setup, 2 Discovery, 3 Product Definition, 4 Decomposition, 5 Sprint Planning, 6 Implementation, 7 Review, 8 Delivery, 9 Operations. A filled dot marks a stage the role works in.',
-        vi: 'Lưới các vai trò HVE (TPM, BPM, Engineer, UX Designer, Tech Lead, Security Architect, Data Scientist, SRE / Operations, New Contributor) theo chín giai đoạn vòng đời: 1 Thiết lập, 2 Khám phá, 3 Định nghĩa sản phẩm, 4 Phân rã công việc, 5 Lập kế hoạch sprint, 6 Thực hiện, 7 Review, 8 Chuyển giao, 9 Vận hành. Chấm đặc đánh dấu giai đoạn mà vai trò đó tham gia.'
+        en: 'A grid of the HVE roles (TPM, BPM, Engineer, UX Designer, Tech Lead, Security Architect, Data Scientist, SRE / Operations, New Contributor) against the nine lifecycle stages: 1 Setup, 2 Discovery, 3 Product Definition, 4 Decomposition, 5 Sprint Planning, 6 Implementation, 7 Review, 8 Delivery, 9 Operations. A filled dot marks a primary stage for the role.',
+        vi: 'Lưới các vai trò HVE (TPM, BPM, Engineer, UX Designer, Tech Lead, Security Architect, Data Scientist, SRE / Operations, New Contributor) theo chín giai đoạn vòng đời: 1 Thiết lập, 2 Khám phá, 3 Định nghĩa sản phẩm, 4 Phân rã công việc, 5 Lập kế hoạch sprint, 6 Thực hiện, 7 Review, 8 Chuyển giao, 9 Vận hành. Chấm đặc đánh dấu giai đoạn chính của vai trò đó.'
       },
       // Drawn from refs.roles at draw time, so the grid cannot drift from the role cards.
       draw: function (h) {

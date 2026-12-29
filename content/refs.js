@@ -19,7 +19,7 @@
   'use strict';
   var HVE = (root.HVE = root.HVE || {});
 
-  var V = '2026-12-28';
+  var V = '2026-12-29';
   var DOCS = 'https://github.com/microsoft/hve-core/blob/main/docs/';
   var INSTALL = DOCS + 'getting-started/install.md';
   var README = 'https://github.com/microsoft/hve-core#readme';
@@ -350,12 +350,12 @@
         actions: [
           { en: 'Switch to any recorded session from **Sessions**.', vi: 'Chuyển sang bất kỳ phiên nào đã ghi từ **Sessions**.' },
           { en: 'Open a subagent\'s own log from the call that started it.', vi: 'Mở nhật ký riêng của một subagent từ lệnh gọi đã khởi động nó.' },
-          { en: 'See everything the model is given in **Context**: tools, skills, agents, canvases, instructions, MCP servers, hooks, and plugins.', vi: 'Xem mọi thứ mà model được cung cấp trong **Context**: tool, skill, agent, canvas, instruction, MCP server, hook và plugin.' }
+          { en: 'See everything the model is given in **Context**: tools, skills, agents, subagents, canvases, instructions, MCP servers, hooks, plugins, and extensions.', vi: 'Xem mọi thứ mà model được cung cấp trong **Context**: tool, skill, agent, subagent, canvas, instruction, MCP server, hook, plugin và extension.' }
         ],
         neverDoes: [],
         neverDoesNote: {
-          en: 'The docs do not list things this canvas never does, so this site makes no such claim.',
-          vi: 'Tài liệu không liệt kê những việc canvas này không bao giờ làm, nên site này không đưa ra khẳng định nào như vậy.'
+          en: 'The docs have no list of things this canvas never does. They only say it reads session folders, writes no files and calls only read-only session methods.',
+          vi: 'Tài liệu không có danh sách những việc canvas này không bao giờ làm. Tài liệu chỉ nói nó đọc thư mục phiên, không ghi file và chỉ gọi các phương thức phiên chỉ-đọc.'
         },
         limits: [
           { en: 'It is a preview feature: a client update can change how it opens or looks.', vi: 'Đây là tính năng preview: bản cập nhật của client có thể thay đổi cách mở hoặc hiển thị.' },

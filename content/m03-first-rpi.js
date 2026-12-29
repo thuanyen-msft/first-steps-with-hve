@@ -168,7 +168,7 @@
             'Việc bắt đầu phiên mới sau khi cài có trong hướng dẫn cài đặt. Mở một thư mục làm dự án trong App chưa được chạy thử và cũng chưa thấy tài liệu, nên hãy làm theo những gì App hiển thị.'
           ),
           source: 'urlInstall',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -246,7 +246,7 @@
             'Hướng dẫn bắt đầu của HVE cung cấp prompt kiểm tra này. Với App, nó nói chọn skill `rpi` còn hướng dẫn cài đặt ghi `/rpi`, và chưa cái nào được chạy thử ở đây.'
           ),
           source: 'urlGettingStarted',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -341,7 +341,7 @@
             'Đối chiếu với hướng dẫn Session Log. Canvas đã được mở trong ứng dụng Copilot trên một phiên đang chạy và các tab, thẻ lệnh gọi tool và bảng inspector đã được đọc. Client CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvasSessionLog',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {

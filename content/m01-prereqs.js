@@ -77,7 +77,7 @@
             'Gói Copilot và chính sách tổ chức có thể tắt CLI được nêu ở trang cài Copilot CLI. Chưa chạy với một tổ chức thật.'
           ),
           source: 'urlCliInstallDocs',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -234,7 +234,7 @@
             'Trang tải có tồn tại, nhưng trình cài đặt và màn hình chạy lần đầu chưa được chạy thử ở đây và có thể khác theo phiên bản. Hãy làm theo những gì ứng dụng hiển thị.'
           ),
           source: 'urlAppDownload',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -277,7 +277,7 @@
             'Các lệnh WinGet, Homebrew, curl và npm cùng yêu cầu Node.js 22 khớp với trang cài Copilot CLI. Chưa chạy trên mọi hệ điều hành.'
           ),
           source: 'urlCliInstallDocs',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -334,7 +334,7 @@
             'Chạy `copilot` rồi `/login` ở lần khởi động đầu được nêu ở trang cài Copilot CLI. Mẹo về chính sách tổ chức cũng từ trang đó. Chưa chạy ở đây.'
           ),
           source: 'urlCliInstallDocs',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -378,7 +378,7 @@
             'Đăng nhập từ menu **Accounts** và mở Chat khớp với hướng dẫn thiết lập Copilot của VS Code (code.visualstudio.com/docs/copilot/setup). Chưa chạy ở đây.'
           ),
           source: 'urlVscodeDownload',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -412,7 +412,7 @@
             'Gửi một tin nhắn thường là cách dùng Copilot bình thường, nhưng màn hình bắt đầu phiên ở từng client chưa được chạy thử ở đây và luồng của App có thể khác.'
           ),
           source: 'urlGettingStarted',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           { type: 'prompt', label: T('Test message', 'Tin nhắn thử'), text: HELLO },

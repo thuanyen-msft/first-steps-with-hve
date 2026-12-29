@@ -79,7 +79,7 @@
             'Khung bên cạnh của App dành cho canvas được nêu trong hướng dẫn canvas, còn Node.js 22 cho cài bằng npm nằm trong trang cài Copilot CLI. Các nút điều khiển của bài lab là của site này. Chưa chạy client nào.'
           ),
           source: 'urlCanvas',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -172,7 +172,7 @@
             'Đối chiếu với hướng dẫn RPI và hướng dẫn cài đặt: HVE Core đóng gói gì, bốn phase cốt lõi, các tệp được lưu và review với ngữ cảnh mới. Chưa chạy màn hình client nào.'
           ),
           source: 'urlRpi',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -268,7 +268,7 @@
             'Đối chiếu với các hướng dẫn canvas của HVE. Cả ba canvas đã được mở trong ứng dụng Copilot và các màn hình của chúng đã được đọc. Client CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvas',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -393,7 +393,7 @@
             'Đối chiếu với hướng dẫn cài đặt: plugin, marketplace, harness Copilot và thư mục `.copilot-tracking/`. Trạng thái preview của canvas nằm trong hướng dẫn canvas. Chưa chạy client nào.'
           ),
           source: 'urlInstall',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {
@@ -498,7 +498,7 @@
             'Danh sách vai trò theo trang chỉ mục vai trò của HVE. Các thẻ trong module vai trò là bản tóm tắt riêng của bài lab từ các hướng dẫn vai trò; thẻ UX Designer và Business Program Manager ở mức alpha.'
           ),
           source: 'urlRolesIndex',
-          verified: '2026-12-28'
+          verified: '2026-12-29'
         },
         blocks: [
           {

@@ -548,7 +548,7 @@
     if ((v.stages || []).length) {
       view.appendChild(el('ul', { class: 'role-stages', 'aria-label': ui('roleStages') }, v.stages.map(function (s) {
         return el('li', null, [
-          el('strong', { class: 'role-stage-n' }, ui('roleStageLine', { n: s.n, name: stageName(s.n) }) + ' '),
+          el('strong', { class: 'role-stage-n' }, ui('roleStageLine', { n: s.n, name: stageName(s.n) }) + ' \u2013 '),
           inline(t(s.text))
         ]);
       })));

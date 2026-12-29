@@ -3,7 +3,7 @@
   'use strict';
   var HVE = (root.HVE = root.HVE || {});
   var T = function (en, vi) { return { en: en, vi: vi }; };
-  var VERIFIED = '2026-12-28';
+  var VERIFIED = '2026-12-29';
 
   /* Small builders keep the ten steps short; every step has the same shape. */
   var S = function (n, en, vi) { return { n: n, text: T(en, vi) }; };
@@ -56,8 +56,8 @@
     optional: true,
     title: T('Role guides', 'Hướng dẫn theo vai trò'),
     summary: T(
-      'An optional guide to ten HVE role cards: nine roles and the Utility reference page. Each card shows where the role works in the nine lifecycle stages, what it owns, and who it hands work to.',
-      'Một hướng dẫn tùy chọn gồm mười thẻ vai trò của HVE: chín vai trò và trang tham khảo Utility. Mỗi thẻ cho thấy vai trò làm việc ở đâu trong chín stage của vòng đời, sở hữu những gì và bàn giao công việc cho ai.'
+      'An optional guide to ten HVE role cards: nine roles and the Utility reference page. Each card shows the role\'s primary stages among the nine lifecycle stages, what it owns, and who it hands work to.',
+      'Một hướng dẫn tùy chọn gồm mười thẻ vai trò của HVE: chín vai trò và trang tham khảo Utility. Mỗi thẻ cho thấy các stage chính của vai trò trong chín stage của vòng đời, sở hữu những gì và bàn giao công việc cho ai.'
     ),
     goal: T(
       'Find your HVE role, see where it works in the lifecycle, and know what it owns and hands off.',
@@ -128,8 +128,8 @@
             type: 'expect',
             scene: 'role-stage-map',
             text: T(
-              'The chart lines up the nine lifecycle stages with the roles that work in each one.',
-              'Biểu đồ xếp chín stage của vòng đời cùng với các vai trò làm việc ở mỗi stage.'
+              'The chart lines up the nine lifecycle stages with the roles that have each one as a primary stage.',
+              'Biểu đồ xếp chín stage của vòng đời cùng các vai trò xem stage đó là stage chính.'
             )
           },
           {
@@ -256,8 +256,8 @@
         ),
         verification: alpha(
           T(
-            'The HVE page marks the BPM guide as beta. Its "BPM vs TPM" table lists Stages 2 to 4, while both indexes and its walkthrough list 2 to 5; this card shows 2 to 5.',
-            'Trang HVE đánh dấu guide BPM là beta. Bảng "BPM vs TPM" chỉ liệt kê Stage 2 đến 4, còn cả hai trang chỉ mục và phần walkthrough liệt kê 2 đến 5; thẻ này hiển thị 2 đến 5.'
+            'The HVE page marks the BPM guide as beta. Its "BPM vs TPM" table lists Stages 2 to 4 for the BPM and 2 to 8 for the TPM, while the indexes and its walkthrough list 2 to 5, and the TPM page lists 2 to 5 and 8; this card follows the indexes and the TPM page.',
+            'Trang HVE đánh dấu guide BPM là beta. Bảng "BPM vs TPM" liệt kê Stage 2 đến 4 cho BPM và 2 đến 8 cho TPM, còn các trang chỉ mục và phần walkthrough liệt kê 2 đến 5, và trang TPM liệt kê 2 đến 5 và 8; thẻ này theo các trang chỉ mục và trang TPM.'
           ),
           'urlRoleBpm'
         ),
@@ -274,7 +274,7 @@
             S(4, 'Break business objectives into program milestones.', 'Chia mục tiêu kinh doanh thành các milestone của chương trình.'),
             S(5, 'Groom user stories with acceptance criteria using `{{skill:backlog}} mode=groom`.', 'Làm gọn user story kèm tiêu chí nghiệm thu bằng `{{skill:backlog}} mode=groom`.')
           ],
-          ['requirements', 'engagement-reporting', 'backlog', 'rpi'],
+          ['requirements', 'engagement-reporting', 'backlog', 'rpi', 'ux-design', 'design-thinking', 'git-workflow'],
           null,
           [
             T('Owns the link from business outcomes to program milestones.', 'Sở hữu mối liên kết từ kết quả kinh doanh đến các milestone của chương trình.'),
@@ -282,7 +282,7 @@
             T('Writes the user stories that planning starts from.', 'Viết các user story làm điểm xuất phát cho việc lập kế hoạch.')
           ],
           [
-            H('tpm', 'The TPM covers Stages 2 to 8 with deeper technical involvement and decomposes business requirements into work items.', 'TPM bao phủ Stage 2 đến 8 với mức tham gia kỹ thuật sâu hơn và phân rã yêu cầu kinh doanh thành work item.'),
+            H('tpm', 'The TPM covers Stages 2 to 5 and 8 with deeper technical involvement and decomposes business requirements into work items.', 'TPM bao phủ Stage 2 đến 5 và Stage 8 với mức tham gia kỹ thuật sâu hơn và phân rã yêu cầu kinh doanh thành work item.'),
             H('security-architect', 'Business requirements include compliance and security constraints; security plans check they are achievable.', 'Yêu cầu kinh doanh gồm các ràng buộc về tuân thủ và bảo mật; kế hoạch bảo mật kiểm tra xem chúng có khả thi không.')
           ],
           ['frame-run-phase-research', 'skills-more-skills']
@@ -363,7 +363,7 @@
           null,
           [
             T('Owns the user research and the design concepts that come from it.', 'Sở hữu nghiên cứu người dùng và các concept thiết kế rút ra từ đó.'),
-            T('Decides which concepts are validated by testing with real users.', 'Quyết định concept nào đã được kiểm chứng bằng cách test với người dùng thật.'),
+            T('Validates concepts by testing with real users.', 'Kiểm chứng concept bằng cách test với người dùng thật.'),
             T('Checks accessibility and critiques the design before handoff.', 'Kiểm tra khả năng truy cập và phản biện thiết kế trước khi bàn giao.')
           ],
           [
@@ -456,7 +456,7 @@
             T('Owns threat models and security plans for the product.', 'Sở hữu các threat model và kế hoạch bảo mật cho sản phẩm.'),
             T('Decides which security, privacy, supply-chain or responsible-AI risks need action.', 'Quyết định rủi ro nào về bảo mật, quyền riêng tư, chuỗi cung ứng hoặc responsible AI cần xử lý.'),
             T('Reviews code and dependencies for drift from the security plan.', 'Review code và các dependency để phát hiện sai lệch so với kế hoạch bảo mật.'),
-            T('Keeps the security models current after incidents.', 'Giữ các security model luôn cập nhật sau các sự cố.')
+            T('Keeps the security models current as the system evolves.', 'Giữ các security model luôn cập nhật khi hệ thống phát triển.')
           ],
           [
             H('tpm', 'Security requirements go into the BRD and PRD, and security models inform compliance gates.', 'Yêu cầu bảo mật đi vào BRD và PRD, còn security model làm căn cứ cho các cổng tuân thủ.'),
@@ -481,8 +481,8 @@
           'data-scientist', 'urlRoleDataScientist',
           ifYou('analyze data, build notebooks or models, or create dashboards.', 'phân tích dữ liệu, xây notebook hoặc mô hình, hay tạo dashboard.'),
           T(
-            'A Data Scientist moves from data sources to cataloged specifications, analyses and tested pipelines, with evaluation built in.',
-            'Data Scientist đi từ nguồn dữ liệu đến các đặc tả đã lập danh mục, các phân tích và pipeline đã được test, có đánh giá (evaluation) đi kèm.'
+            'A Data Scientist moves from data sources to cataloged specifications, analyses and tested pipelines, and builds an evaluation dataset when an AI system is involved.',
+            'Data Scientist đi từ nguồn dữ liệu đến các đặc tả đã lập danh mục, các phân tích và pipeline đã được test, và xây bộ dữ liệu đánh giá (evaluation) khi có hệ thống AI.'
           ),
           [
             S(2, 'Research the data sources with `{{skill:rpi}} phase=research`.', 'Nghiên cứu các nguồn dữ liệu bằng `{{skill:rpi}} phase=research`.'),
@@ -494,10 +494,10 @@
           ['data-science', 'data-engineering', 'ai-evaluation', 'rpi', 'git-workflow', 'documentation'],
           null,
           [
-            T('Owns the data sources, the specifications and the analyses built on them.', 'Sở hữu các nguồn dữ liệu, các đặc tả và các phân tích xây dựng trên đó.'),
+            T('Researches the data sources and owns the specifications and analyses built on them.', 'Nghiên cứu các nguồn dữ liệu và sở hữu các đặc tả và phân tích xây dựng trên đó.'),
             T('Decides whether the data supports a feature before building it.', 'Quyết định dữ liệu có đủ hỗ trợ một tính năng hay không trước khi xây dựng.'),
             T('Checks data quality and model results through testing and evaluation.', 'Kiểm tra chất lượng dữ liệu và kết quả mô hình qua test và evaluation.'),
-            T('Documents the work so others can reuse it.', 'Viết tài liệu cho công việc để người khác có thể dùng lại.')
+            T('Packages notebooks, dashboards and documentation for stakeholders.', 'Đóng gói notebook, dashboard và tài liệu cho các stakeholder.')
           ],
           [
             H('engineer', 'Engineers build production-grade versions of prototype analyses.', 'Engineer xây dựng phiên bản đạt chuẩn production của các phân tích mẫu.'),
@@ -536,7 +536,7 @@
           [
             T('Owns environments, infrastructure as code and the deployment pipelines.', 'Sở hữu các môi trường, infrastructure as code và các pipeline triển khai.'),
             T('Sets the SLO and telemetry plans that show whether production is healthy.', 'Đặt ra kế hoạch SLO và telemetry cho biết production có khỏe mạnh hay không.'),
-            T('Runs incident triage and root cause analysis, and escalates security breaches.', 'Thực hiện phân loại sự cố và phân tích nguyên nhân gốc, đồng thời chuyển các vụ xâm nhập bảo mật lên cấp trên.')
+            T('Runs incident triage and root cause analysis, and hands confirmed security breaches to human-led incident command.', 'Thực hiện phân loại sự cố và phân tích nguyên nhân gốc, đồng thời chuyển vụ xâm nhập bảo mật đã xác nhận cho bộ phận chỉ huy sự cố do con người dẫn dắt.')
           ],
           [
             H('security-architect', 'Security models inform operational controls, and operational security connects back to security planning.', 'Security model làm căn cứ cho các biện pháp kiểm soát vận hành, còn bảo mật vận hành nối ngược về kế hoạch bảo mật.'),
@@ -602,8 +602,8 @@
         verification: {
           status: 'documented',
           note: T(
-            'The Utility page and both indexes say it is cross-cutting and covers all stages. This site shows no stages, because it is a reference page, not a role.',
-            'Trang Utility và cả hai trang chỉ mục đều nói đây là trang dùng chung, bao phủ mọi stage. Site này không hiển thị stage nào, vì đây là trang tham khảo, không phải vai trò.'
+            'The Utility page says it serves work that spans several roles or stages, and both indexes list all stages for it. This site treats it as a reference page, not a role, and shows no stages.',
+            'Trang Utility nói nó phục vụ công việc trải rộng nhiều vai trò hoặc stage, và cả hai trang chỉ mục đều liệt kê mọi stage cho nó. Site này coi đây là trang tham khảo, không phải vai trò, và không hiển thị stage nào.'
           ),
           source: 'urlRoleUtility',
           verified: VERIFIED
