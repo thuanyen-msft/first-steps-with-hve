@@ -116,8 +116,8 @@
             type: 'callout',
             kind: 'warning',
             text: T(
-              'Do not install All together with the focused plugins. Copilot does not remove duplicates, so skills would appear twice.',
-              'Đừng cài All cùng với các plugin riêng lẻ. Copilot không loại bỏ bản trùng, nên skill sẽ xuất hiện hai lần.'
+              'Do not combine All with focused plugins or with the partner workshop’s VS Code extension. Copilot would list duplicate skills.',
+              'Đừng dùng All cùng các plugin riêng lẻ hoặc extension VS Code của workshop đối tác. Copilot sẽ hiển thị skill trùng lặp.'
             )
           },
           {
@@ -524,40 +524,7 @@
               'Canvas bạn tự mở chưa biết phiên của bạn, nên nó bắt đầu ở trang này. Trang này là bằng chứng plugin đã mang canvas theo.'
             ),
             scene: 'canvas-not-connected',
-            parts: [
-              {
-                n: 1,
-                label: T('Other sessions with RPI work', 'Các phiên khác có công việc RPI'),
-                text: T(
-                  'Lists local sessions that already have RPI work. **Show here** binds the canvas to one of them.',
-                  'Liệt kê các phiên cục bộ đã có công việc RPI. **Show here** gắn canvas với một phiên trong số đó.'
-                )
-              },
-              {
-                n: 2,
-                label: T('Ask the agent', 'Ask the agent'),
-                text: T(
-                  'Sends a one-line request naming this canvas to the chat, so Copilot connects it to a session.',
-                  'Gửi một yêu cầu một dòng nêu tên canvas này vào chat, để Copilot nối nó với một phiên.'
-                )
-              },
-              {
-                n: 3,
-                label: T('Copy request', 'Copy request'),
-                text: T(
-                  'Copies that request so you can paste it into the chat yourself.',
-                  'Sao chép yêu cầu đó để bạn tự dán vào chat.'
-                )
-              },
-              {
-                n: 4,
-                label: T('Show the sample session', 'Show the sample session'),
-                text: T(
-                  'Opens a made-up session so you can look around without touching your own work.',
-                  'Mở một phiên giả lập để bạn xem thử mà không đụng tới công việc của mình.'
-                )
-              }
-            ],
+            parts: HVE.legends['canvas-not-connected'],
             doIt: [
               T('Ask Copilot to open the RPI Workflow canvas with the prompt above.', 'Nhờ Copilot mở canvas RPI Workflow bằng prompt ở trên.'),
               T('Find the four numbered controls on the Not connected page.', 'Tìm bốn mục được đánh số trên trang Not connected.'),

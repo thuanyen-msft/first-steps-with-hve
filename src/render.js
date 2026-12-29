@@ -11,7 +11,7 @@
   /* Basics ---------------------------------------------------------------- */
 
   function lang() { return HVE.store.state().lang; }
-  function route() { return HVE.store.state().route; }
+  function route() { return HVE.store.route(); }
 
   function t(obj) {
     if (obj == null) return '';
@@ -27,7 +27,7 @@
   }
 
   function ui(key, vars) {
-    var v = HVE.ui[key];
+    var v = HVE.workshop.ui[key] || HVE.ui[key];
     return fmt(v ? t(v) : key, vars);
   }
 
@@ -380,8 +380,9 @@
       svg.setAttribute('aria-label', t(scene.alt));
       fig.appendChild(el('div', { class: 'scene' }, svg));
     }
+    if (b.shot) fig.appendChild(el('div', { class: 'scene' }, el('img', { class: 'shot', src: 'assets/shots/' + b.shot + '.jpg', alt: t(b.alt), loading: 'lazy' })));
     fig.appendChild(el('figcaption', null, [
-      el('strong', { class: 'expect-label' }, ui('expected') + ': '),
+      el('strong', { class: 'expect-label' }, ui(b.shot ? 'shot' : 'expected') + ': '),
       inline(t(b.text))
     ]));
     return fig;
@@ -500,7 +501,7 @@
   }
 
   function findStep(id) {
-    var mods = HVE.modules || [];
+    var mods = HVE.workshop.modules;
     for (var i = 0; i < mods.length; i++) {
       var steps = mods[i].steps || [];
       for (var j = 0; j < steps.length; j++) if (steps[j].id === id) return { step: steps[j], mod: mods[i], modIndex: i };

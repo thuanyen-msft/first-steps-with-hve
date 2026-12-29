@@ -37,7 +37,59 @@
 
   function plain(text) { return R.plain(text); }
 
-  function modules() { return HVE.modules; }
+  function modules() { return HVE.workshop.modules; }
+  function route() { return HVE.store.route(); }
+  function isPartner() { return HVE.workshop === HVE.workshops.partner; }
+
+  function requestedWorkshop() {
+    var name = new root.URLSearchParams(root.location.search).get('workshop');
+    return name === 'partner' ? HVE.workshops.partner : HVE.workshops.first;
+  }
+
+  function switchWorkshop() {
+    var next = requestedWorkshop();
+    if (HVE.workshop === next) return;
+    aids.close(false);
+    closeDrawer(false);
+    closeAppearance(false);
+    HVE.workshop = next;
+    spyModule = null;
+    navOpen = {};
+    navPinned = {};
+    root.scrollTo({ top: 0, behavior: 'instant' });
+    buildAll();
+    var id = hashId();
+    if (id && doc.getElementById(id)) {
+      doc.getElementById(id).scrollIntoView({ behavior: 'instant' });
+      focusTarget(id);
+    } else focusTarget('workshop-title');
+  }
+
+  function workshopLink(name, number) {
+    var current = HVE.workshop === HVE.workshops[name];
+    var url = new root.URL(root.location.href);
+    url.hash = '';
+    if (name === 'partner') url.searchParams.set('workshop', name);
+    else url.searchParams.delete('workshop');
+    var link = R.el('a', {
+      href: current ? '#top' : url.href, 'aria-current': current ? 'page' : null
+    }, [number ? R.el('span', { 'aria-hidden': 'true' }, number) : null, R.ui(name)]);
+    if (!current) link.addEventListener('click', function (e) {
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.defaultPrevented) return;
+      // Local file URLs do not always allow pushState with a changed query.
+      if (root.location.protocol === 'file:') return;
+      e.preventDefault();
+      root.history.pushState(null, '', url.href);
+      switchWorkshop();
+    });
+    return link;
+  }
+
+  function workshopMenu() {
+    return R.el('div', { class: 'workshops no-print', role: 'group', 'aria-label': R.ui('workshopMenu') }, [
+      workshopLink('first', '01'), workshopLink('partner', '02')
+    ]);
+  }
 
   function buildIndex() {
     stepIndex = {};
@@ -175,7 +227,7 @@
         R.el('span', { class: 'brand-name' }, R.ui('siteName'))
       ]),
       R.el('div', { class: 'header-controls' }, [
-        segment(R.ui('route'), HVE.store.routes.map(function (r) {
+        HVE.workshop.route ? null : segment(R.ui('route'), HVE.store.routes.map(function (r) {
           return { key: r, label: R.ui(ROUTE_KEYS[r].short) };
         }), s.route, function (r) { HVE.store.setRoute(r); }, 'btn-route-'),
         segment(R.ui('language'), HVE.store.langs.map(function (l) {
@@ -189,7 +241,7 @@
   /* Hero, routes, progress ------------------------------------------------ */
 
   function firstStepId() {
-    var flat = R.flatSteps(modules(), state().route);
+    var flat = R.flatSteps(modules(), route());
     return flat.length ? flat[0].id : 'progress';
   }
 
@@ -208,9 +260,11 @@
       var cancel = R.el('button', { type: 'button', class: 'btn btn-ghost' }, R.ui('cancel'));
       ok.addEventListener('click', function () {
         quietProgress = true;
-        try { HVE.store.resetRoute(state().route); } finally { quietProgress = false; }
+        try { HVE.store.resetRoute(); } finally { quietProgress = false; }
         R.announce(R.ui('resetDone'));
-        showButton(true);
+        // Reset removes the completion card's controls. Move focus to the remaining progress panel.
+        if (wrap.isConnected) showButton(true);
+        else goTo('progress');
       });
       cancel.addEventListener('click', function () { showButton(true); });
       wrap.appendChild(R.el('p', { class: 'reset-text', role: 'alert' }, R.ui('resetConfirm')));
@@ -223,7 +277,7 @@
   }
 
   function buildHero() {
-    var heroScene = HVE.scenes && HVE.scenes.hero;
+    var heroScene = HVE.scenes && HVE.scenes[HVE.workshop.hero];
     var art = R.el('div', { class: 'hero-art', 'aria-hidden': heroScene ? null : 'true' });
     if (heroScene) {
       var svg = heroScene.draw(R.svgHelper);
@@ -238,7 +292,7 @@
     return R.el('section', { class: 'hero', id: 'top' }, [
       R.el('div', { class: 'hero-copy' }, [
         R.el('p', { class: 'eyebrow' }, R.ui('heroEyebrow')),
-        R.el('h1', null, R.ui('heroTitle')),
+        R.el('h1', { id: 'workshop-title' }, R.ui(isPartner() ? 'partner' : 'first')),
         R.el('p', { class: 'lead' }, R.ui('heroLead')),
         R.el('div', { class: 'hero-actions' }, [cont, start]),
         R.el('p', { class: 'hero-status', 'data-hero-status': '' })
@@ -296,7 +350,7 @@
   function buildNavPrefs() {
     var s = state();
     return R.el('div', { class: 'nav-prefs', role: 'group', 'aria-label': R.ui('navSettings') }, [
-      segment(R.ui('route'), HVE.store.routes.map(function (r) {
+      HVE.workshop.route ? null : segment(R.ui('route'), HVE.store.routes.map(function (r) {
         return { key: r, label: R.ui(ROUTE_KEYS[r].short) };
       }), s.route, function (r) { HVE.store.setRoute(r); }, 'nav-route-'),
       segment(R.ui('language'), HVE.store.langs.map(function (l) {
@@ -320,17 +374,17 @@
   }
 
   function buildNav() {
-    var s = state();
     var nav = R.el('nav', { class: 'side-nav', id: 'side-nav', 'aria-label': R.ui('navLabel') });
     var closeBtn = R.el('button', { type: 'button', class: 'icon-btn nav-close', 'aria-label': R.ui('closeMenu') }, [R.el('span', { 'aria-hidden': 'true' }, '×')]);
     closeBtn.addEventListener('click', function () { closeDrawer(true); });
     nav.appendChild(closeBtn);
+    nav.appendChild(workshopMenu());
     nav.appendChild(buildNavPrefs());
     nav.appendChild(aids.navTools());
 
     var lastGroup = null;
     modules().forEach(function (mod, i) {
-      var steps = R.visibleSteps(mod, s.route);
+      var steps = R.visibleSteps(mod, route());
       if (!steps.length) return;
       var group = R.groupLabel(mod, i);
       if (group !== lastGroup) {
@@ -377,6 +431,12 @@
 
   /* Main content ---------------------------------------------------------- */
 
+  function sourceLink(guide) {
+    var item = guide ? (isPartner() ? 'urlPartner' : 'urlHveGuide') : 'urlHve';
+    return R.el('a', { href: HVE.refs.items[item].value, target: '_blank', rel: 'noopener noreferrer' },
+      R.ui(guide ? 'completeGuides' : 'footerHve'));
+  }
+
   function buildComplete() {
     return R.el('section', { class: 'complete-card', id: 'complete', tabindex: '-1', hidden: true, 'aria-labelledby': 'complete-title' }, [
       R.el('h2', { id: 'complete-title' }, R.ui('completeTitle')),
@@ -384,26 +444,28 @@
       R.el('div', { class: 'complete-skipped', 'data-complete-skipped': '' }),
       R.el('h3', null, R.ui('completeNext')),
       R.el('ul', { class: 'links' }, [
-        R.el('li', null, R.el('a', { href: HVE.refs.items.urlHve.value, target: '_blank', rel: 'noopener noreferrer' }, R.ui('footerHve'))),
-        R.el('li', null, R.el('a', { href: HVE.refs.items.urlHveGuide.value, target: '_blank', rel: 'noopener noreferrer' }, R.ui('completeGuides')))
+        R.el('li', null, workshopLink(isPartner() ? 'first' : 'partner')),
+        R.el('li', null, sourceLink(false)),
+        R.el('li', null, sourceLink(true))
       ])
     ]);
   }
 
   function buildMain() {
     var main = R.el('main', { id: 'main', tabindex: '-1' });
+    main.appendChild(workshopMenu());
     var facilitator = HVE.store.isFacilitator();
     if (facilitator) {
       main.appendChild(R.el('p', { class: 'facilitator-banner', role: 'note' }, [
         R.ui('facilitatorBanner') + '. ', R.el('a', { href: '#agenda' }, R.ui('agendaOpen'))
       ]));
     }
-    main.appendChild(R.el('p', { class: 'print-head' }, [R.ui('siteName'), R.ui(ROUTE_KEYS[state().route].name), state().lang.toUpperCase()].join(' · ')));
+    main.appendChild(R.el('p', { class: 'print-head' }, [R.ui(isPartner() ? 'partner' : 'first'), R.ui(ROUTE_KEYS[route()].name), state().lang.toUpperCase()].join(' · ')));
     main.appendChild(buildHero());
-    main.appendChild(buildRoutes());
+    if (!HVE.workshop.route) main.appendChild(buildRoutes());
     main.appendChild(aids.buildRoadmap());
-    if (facilitator) main.appendChild(R.renderAgenda(modules(), state().route));
-    var flat = R.flatSteps(modules(), state().route);
+    if (facilitator) main.appendChild(R.renderAgenda(modules(), route()));
+    var flat = R.flatSteps(modules(), route());
     var holder = R.el('div', { class: 'modules' });
     modules().forEach(function (mod, i) {
       var sec = R.renderModule(mod, i, flat);
@@ -419,7 +481,7 @@
   function labelCounts() {
     var counts = { documented: 0, alpha: 0 };
     modules().forEach(function (mod) {
-      R.visibleSteps(mod, state().route).forEach(function (step) {
+      R.visibleSteps(mod, route()).forEach(function (step) {
         if (step.verification) counts[step.verification.status === 'alpha' ? 'alpha' : 'documented'] += 1;
       });
     });
@@ -427,14 +489,14 @@
   }
 
   function buildFooter() {
-    var meta = HVE.refs.meta;
+    var meta = isPartner() ? HVE.refs.items.urlPartner : HVE.refs.meta;
     return R.el('footer', { class: 'site-footer' }, [
       R.el('p', null, R.ui('footerAttribution')),
       R.el('p', { class: 'muted' }, R.ui('footerVerified', { date: meta.verified })),
       R.el('p', { class: 'muted' }, R.ui('footerLabels', labelCounts())),
       R.el('p', { class: 'no-print' }, R.el('button', { type: 'button', class: 'btn btn-ghost btn-small', 'data-print-scope': 'all' }, R.ui('printAll'))),
       R.el('p', null, [
-        R.el('a', { href: HVE.refs.items.urlHve.value, target: '_blank', rel: 'noopener noreferrer' }, R.ui('footerHve')),
+        sourceLink(isPartner()),
         R.el('span', { class: 'no-print' }, ' · '),
         R.el('a', { class: 'no-print', href: '#top' }, R.ui('scrollTop'))
       ])
@@ -485,8 +547,7 @@
   }
 
   function refresh() {
-    var s = state();
-    var route = s.route;
+    var route = HVE.store.route();
     var P = HVE.progress;
 
     $$('input[data-check-id]').forEach(function (input) {
@@ -560,7 +621,7 @@
       $('#progress-pill').setAttribute('aria-label', R.ui('progressLabel') + ': ' + summary);
     }
 
-    HVE.store.routes.forEach(function (r) {
+    if (!HVE.workshop.route) HVE.store.routes.forEach(function (r) {
       var count = P.overall(modules(), r).all;
       var cardEl = $('#card-route-' + r + ' .route-count');
       if (cardEl) cardEl.textContent = R.ui('routeCount', { done: count.done + count.skipped, total: count.total });
@@ -591,8 +652,8 @@
     if (o.all.complete) {
       var skipped = [];
       modules().forEach(function (mod) {
-        R.visibleSteps(mod, state().route).forEach(function (step) {
-          if (HVE.progress.isRequired(mod, step) && HVE.progress.stepStatus(step, state().route) === 'skipped') skipped.push(step);
+        R.visibleSteps(mod, route()).forEach(function (step) {
+          if (HVE.progress.isRequired(mod, step) && HVE.progress.stepStatus(step, route()) === 'skipped') skipped.push(step);
         });
       });
       if (skipped.length) {
@@ -619,7 +680,7 @@
   }
 
   function goContinue() {
-    var open = HVE.progress.firstOpenStep(modules(), state().route);
+    var open = HVE.progress.firstOpenStep(modules(), route());
     goTo(open ? open.step.id : 'complete');
   }
 
@@ -840,7 +901,7 @@
 
     var s = state();
     last.lang = s.lang;
-    last.route = s.route;
+    last.route = route();
     last.prog = progressKey();
     applyTheme();
     syncNavMode();
@@ -875,7 +936,7 @@
   }
 
   function progressKey() {
-    var o = HVE.progress.overall(modules(), state().route).all;
+    var o = HVE.progress.overall(modules(), route()).all;
     return o.done + '/' + o.total + '/' + o.skipped;
   }
 
@@ -886,7 +947,7 @@
       R.announce(R.ui('pageTitle'));
       return;
     }
-    if (s.route !== last.route) {
+    if (route() !== last.route) {
       buildAll();
       return;
     }
@@ -897,7 +958,7 @@
     if (key === last.prog) return;
     last.prog = key;
     if (quietProgress) return;
-    var o = HVE.progress.overall(modules(), s.route).all;
+    var o = HVE.progress.overall(modules(), route()).all;
     R.announce(R.ui('progressText', { done: o.done, total: o.total, skipped: o.skipped }));
   }
 
@@ -922,20 +983,23 @@
       if (app0) app0.textContent = 'The lab failed to load. Reload the page.';
       return;
     }
-    var loadedCount = modules().length;
+    HVE.workshop = requestedWorkshop();
+    var first = HVE.workshops.first.modules;
+    var partner = HVE.workshops.partner.modules;
     var expectedCount = $$('script[src^="content/m"]').length;
-    contentIncomplete = loadedCount === 0 || loadedCount < expectedCount;
-    HVE.store.init(modules(), { keepUnknown: contentIncomplete });
+    contentIncomplete = !first.length || first.length < expectedCount || !partner.length;
+    HVE.store.init(first.concat(partner), { keepUnknown: contentIncomplete });
     dropLaunchParams();
     aids = HVE.aids.create({
-      R: R, state: state, modules: modules, plain: plain, goTo: goTo,
+      R: R, modules: modules, plain: plain, goTo: goTo,
       beforeOpen: function () { closeAppearance(false); closeDrawer(false); },
       currentModuleId: function () { return spyModule; },
-      routeName: function () { return R.ui(ROUTE_KEYS[state().route].name); }
+      routeName: function () { return R.ui(ROUTE_KEYS[route()].name); }
     });
     mobileQuery = root.matchMedia ? root.matchMedia('(max-width: 959px)') : null;
     buildAll();
     HVE.store.subscribe(onStoreChange);
+    root.addEventListener('popstate', switchWorkshop);
     root.addEventListener('hashchange', onHash);
     root.addEventListener('scroll', onScroll, { passive: true });
     root.addEventListener('resize', onResize, { passive: true });

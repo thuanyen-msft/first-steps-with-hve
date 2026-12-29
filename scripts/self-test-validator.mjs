@@ -36,6 +36,7 @@ function run() {
 /* A JavaScript snippet appended to the last content file; it runs after every module is registered. */
 const HELPERS = `
 var HVE = window.HVE;
+var partner = HVE.workshops.partner;
 function allSteps() { var a = []; HVE.modules.forEach(function (m) { m.steps.forEach(function (s) { a.push(s); }); }); return a; }
 function blocksOf(s) { var a = []; (function w(bs) { (bs || []).forEach(function (b) { a.push(b); if (b.type === 'byRoute') Object.keys(b.routes).forEach(function (r) { w(b.routes[r]); }); }); })(s.blocks); return a; }
 function stepWith(pred) { return allSteps().filter(pred)[0]; }
@@ -48,6 +49,9 @@ function guideBlock() { return guideStep().blocks.filter(function (b) { return b
 const snip = (body) => `\n;(function () {${HELPERS}\n${body}\n})();\n`;
 
 const bigComment = (bytes) => `\n/*${'x'.repeat(bytes)}*/\n`;
+
+/* The first expect block that shows a real screenshot. */
+const SHOT = 'allSteps().map(blocksOf).reduce(function (a, b) { return a.concat(b); }, []).filter(function (b) { return b.shot; })[0]';
 
 /* kind: 'error' (exit 1 and the message), 'warning' (exit 0 and the message), 'clean' (exit 0, nothing reported). */
 const cases = [
@@ -72,6 +76,32 @@ const cases = [
   /* Size gate (D25) */
   { name: 'size above the stop line warns', file: LAST, append: bigComment(30000), kind: 'warning', expect: 'phase-gate stop line' },
   { name: 'size above 1 MiB fails', file: LAST, append: bigComment(80000), kind: 'error', expect: 'exceeds' },
+
+  /* The workshops share IDs and storage, not navigation or facilitator data. */
+  { name: 'disconnected First Steps list', file: LAST, append: snip('HVE.workshops.first.modules = HVE.modules.slice();'), kind: 'error', expect: 'must use HVE.modules' },
+  { name: 'empty partner workshop', file: LAST, append: snip('partner.modules = [];'), kind: 'error', expect: 'expected a non-empty module list' },
+  { name: 'missing workshop menu label', file: LAST, append: snip('delete HVE.ui.partner;'), kind: 'error', expect: 'missing workshop name' },
+  { name: 'unknown workshop illustration', file: LAST, append: snip("partner.hero = 'missing';"), kind: 'error', expect: 'unknown hero scene' },
+  { name: 'First Steps locked to one client', file: LAST, append: snip("HVE.workshops.first.route = 'cli';"), kind: 'error', expect: 'must allow route selection' },
+  { name: 'wrong partner client', file: LAST, append: snip("partner.route = 'app';"), kind: 'error', expect: 'partner route must be vscode' },
+  { name: 'missing partner UI', file: LAST, append: snip('delete partner.ui;'), kind: 'error', expect: 'expected UI overrides' },
+  { name: 'unknown UI override', file: LAST, append: snip('partner.ui.typo = HVE.ui.language;'), kind: 'error', expect: 'unknown UI override' },
+  { name: 'missing partner reset warning', file: LAST, append: snip('delete partner.ui.resetConfirm;'), kind: 'error', expect: 'missing UI override resetConfirm' },
+  { name: 'untranslated partner UI', file: LAST, append: snip('delete partner.ui.pageTitle.vi;'), kind: 'error', expect: 'missing or empty "vi"' },
+  { name: 'module ID collision across workshops', file: LAST, append: snip('partner.modules[0].id = HVE.modules[0].id;'), kind: 'error', expect: 'duplicate or reserved id' },
+  { name: 'step ID collision across workshops', file: LAST, append: snip('partner.modules[0].steps[0].id = allSteps()[0].id;'), kind: 'error', expect: 'duplicate step id' },
+  { name: 'check ID collision across workshops', file: LAST, append: snip("var check = b => b.type === 'check'; blocksOf(partner.modules[0].steps[0]).find(check).id = blocksOf(allSteps()[0]).find(check).id;"), kind: 'error', expect: 'duplicate check id' },
+  { name: 'check conflicts with a content ID', file: LAST, append: snip("blocksOf(partner.modules[0].steps[0]).find(b => b.type === 'check').id = allSteps()[0].id;"), kind: 'error', expect: 'collides with a content or reserved id' },
+  { name: 'partner link to First Steps', file: LAST, append: snip("partner.modules[0].summary.en += ' [other](#start)';"), kind: 'error', expect: 'internal link target not found in this workshop' },
+  { name: 'First Steps role links to partner exercise', file: LAST, append: snip('guideBlock().practice = [partner.modules[0].steps[0].id];'), kind: 'error', expect: 'does not exist in this workshop' },
+  { name: 'partner help points outside the workshop', file: LAST, append: snip('partner.stuck[0].step = allSteps()[0].id;'), kind: 'error', expect: 'does not exist in this workshop' },
+  { name: 'missing partner troubleshooting', file: LAST, append: snip('delete partner.stuck;'), kind: 'error', expect: 'at least five' },
+  { name: 'partner agenda without preflight', file: LAST, append: snip('delete partner.modules[0].facilitator.preflight;'), kind: 'error', expect: 'no module provides facilitator.preflight' },
+  { name: 'partner module order', file: LAST, append: snip("partner.modules[0].group = 'hero';"), kind: 'error', expect: 'core module appears after a hero module' },
+  { name: 'partner module without steps', file: LAST, append: snip('partner.modules[0].steps = [];'), kind: 'error', expect: 'steps must be a non-empty array' },
+  { name: 'unreachable partner step', file: LAST, append: snip("partner.modules[0].steps[0].routes = ['cli'];"), kind: 'error', expect: 'not visible on any workshop route' },
+  { name: 'unreachable partner block', file: LAST, append: snip("partner.modules[0].steps[0].blocks.push({type:'byRoute', routes:{cli:[]}});"), kind: 'error', expect: 'route cli is unreachable' },
+  { name: 'partner needs checks only on its own route', file: LAST, append: snip("var s = partner.modules[0].steps[0]; s.blocks = [{type:'byRoute', routes:{vscode:s.blocks}}];"), kind: 'clean' },
 
   /* Content contract */
   { name: 'duplicate step id', file: LAST, append: snip('var l = allSteps(); l[1].id = l[0].id;'), kind: 'error', expect: 'duplicate step id' },
@@ -110,6 +140,11 @@ const cases = [
   { name: 'scene markers that disagree with the drawing', file: LAST, append: snip("HVE.scenes['canvas-plan'].markers = [1];"), kind: 'error', expect: 'drawn markers' },
   { name: 'scene caption without Vietnamese', file: LAST, append: snip("var d = HVE.scenes.hero.draw; HVE.scenes.hero.draw = function (h) { h.t({ en: 'x' }); return d(h); };"), kind: 'error', expect: 'a localized caption needs both en and vi' },
   { name: 'canvas fact table without limits', file: LAST, append: snip('delete HVE.refs.canvases[Object.keys(HVE.refs.canvases)[0]].limits;'), kind: 'error', expect: 'expected a non-empty array' },
+
+  /* Real screenshots */
+  { name: 'shot without a JPEG file', file: LAST, append: snip(`${SHOT}.shot = 'nope';`), kind: 'error', expect: 'has no assets/shots/nope.jpg' },
+  { name: 'shot and scene on one block', file: LAST, append: snip(`${SHOT}.scene = 'hero';`), kind: 'error', expect: 'use scene or shot, not both' },
+  { name: 'screenshot file nobody uses', addFile: ['assets/shots/unused.jpg', 'x'], kind: 'error', expect: 'screenshot is not used by any expect block' },
 
   /* Role guides (P12) */
   { name: 'role without a guide', file: LAST, append: snip('var s = guideStep(); s.blocks = s.blocks.filter(function (b) { return b.type !== "roleGuide"; });'), kind: 'error', expect: 'expected exactly one roleGuide block' },

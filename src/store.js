@@ -80,6 +80,7 @@
   function sanitize(stored) {
     var out = {
       v: 1,
+      exercise: 'assistant',
       route: 'app',
       lang: 'en',
       theme: null,
@@ -99,6 +100,12 @@
     ROUTES.forEach(function (r) {
       out.checks[r] = uniqueStrings(stored.checks && stored.checks[r], known.checks);
       out.skips[r] = uniqueStrings(stored.skips && stored.skips[r], known.steps);
+      if (!stored.exercise) {
+        // Keep installation and reference work, not credit for a different practice project.
+        var oldProject = /^(first-rpi|frame|plan|implement|review|full|skills|team-settings-file)(?:-|$)/;
+        out.checks[r] = out.checks[r].filter(function (id) { return !oldProject.test(id); });
+        out.skips[r] = out.skips[r].filter(function (id) { return !oldProject.test(id); });
+      }
     });
     return out;
   }
@@ -121,9 +128,13 @@
     emit();
   }
 
+  function currentRoute() {
+    return HVE.workshop.route || state.route;
+  }
+
   function clearSkip(stepId) {
     if (!stepId) return;
-    var list = state.skips[state.route];
+    var list = state.skips[currentRoute()];
     var i = list.indexOf(stepId);
     if (i !== -1) list.splice(i, 1);
   }
@@ -245,7 +256,7 @@
     var qLang = params.get('lang');
     var qRoute = params.get('route');
     if (LANGS.indexOf(qLang) !== -1) state.lang = qLang;
-    if (ROUTES.indexOf(qRoute) !== -1) state.route = qRoute;
+    if (!HVE.workshop.route && ROUTES.indexOf(qRoute) !== -1) state.route = qRoute;
     facilitator = params.get('facilitator') === '1';
     save();
     return state;
@@ -254,6 +265,7 @@
   HVE.store = {
     init: init,
     state: function () { return state; },
+    route: currentRoute,
     subscribe: function (fn) {
       listeners.push(fn);
       return function () { listeners = listeners.filter(function (l) { return l !== fn; }); };
@@ -313,10 +325,10 @@
     contrasts: CONTRASTS,
     accents: ACCENTS,
     depths: DEPTHS,
-    isChecked: function (id) { return state.checks[state.route].indexOf(id) !== -1; },
-    isSkipped: function (stepId) { return state.skips[state.route].indexOf(stepId) !== -1; },
+    isChecked: function (id) { return state.checks[currentRoute()].indexOf(id) !== -1; },
+    isSkipped: function (stepId) { return state.skips[currentRoute()].indexOf(stepId) !== -1; },
     setCheck: function (id, on) {
-      var list = state.checks[state.route];
+      var list = state.checks[currentRoute()];
       var i = list.indexOf(id);
       if (on && i === -1) list.push(id);
       if (!on && i !== -1) list.splice(i, 1);
@@ -325,8 +337,8 @@
     },
     /* Checks or clears every check ID of the step for the current route. */
     setStepChecked: function (step, on) {
-      var list = state.checks[state.route];
-      stepChecks(step, state.route).forEach(function (c) {
+      var list = state.checks[currentRoute()];
+      stepChecks(step, currentRoute()).forEach(function (c) {
         var i = list.indexOf(c.id);
         if (on && i === -1) list.push(c.id);
         if (!on && i !== -1) list.splice(i, 1);
@@ -335,16 +347,20 @@
       commit();
     },
     setSkipped: function (stepId, on) {
-      var list = state.skips[state.route];
+      var list = state.skips[currentRoute()];
       var i = list.indexOf(stepId);
       if (on && i === -1) list.push(stepId);
       if (!on && i !== -1) list.splice(i, 1);
       commit();
     },
-    resetRoute: function (route) {
-      if (ROUTES.indexOf(route) === -1) return;
-      state.checks[route] = [];
-      state.skips[route] = [];
+    resetRoute: function () {
+      var route = currentRoute();
+      var steps = new Set();
+      HVE.workshop.modules.forEach(function (mod) {
+        mod.steps.forEach(function (step) { steps.add(step.id); });
+      });
+      state.checks[route] = state.checks[route].filter(function (id) { return !steps.has(known.stepOf[id]); });
+      state.skips[route] = state.skips[route].filter(function (id) { return !steps.has(id); });
       commit();
     }
   };

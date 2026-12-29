@@ -2,7 +2,7 @@
 
 **English** · [Tiếng Việt](#tiếng-việt)
 
-This lab builds on two projects. This file records what was taken from each, where it came from, and under which license. The lab itself is released under the MIT License (see [LICENSE](LICENSE)).
+This file distinguishes reused assets from reference material for the two workshops. The site's own code and content are released under the [MIT License](LICENSE).
 
 ## Cue modern design tokens
 
@@ -29,6 +29,14 @@ To refresh the tokens, copy the file again from the source, keep the header comm
 
 This lab is community workshop material. It is not an official Microsoft or GitHub product.
 
+## Screenshot of the HVE canvas
+
+`assets/shots/m8-canvas.jpg` and `assets/shots/m8-review.jpg` are screenshots of the HVE Core RPI Workflow canvas (MIT, [microsoft/hve-core](https://github.com/microsoft/hve-core)) showing this lab's own practice session. It is reproduced to show learners what the canvas looks like. The other files in `assets/shots/` show the Contoso Workshop Assistant built during the practice run.
+
+## Asia Partners workshop methodology
+
+The [HVE Innovation Partner Workshop](https://github.com/asiapartners/hve-innovation/blob/596b425fa46172d7db54814b902c7eb5e1dc848f/docs/getting-started/partner-workshop.md#sample-scenario) and its companion guides inform the financial services scenario, agenda, role assignments and handoff process. `content/refs.js` links to the reviewed revision, `596b425fa46172d7db54814b902c7eb5e1dc848f`. This site supplies original Contoso exercises, prompts, synthetic records and illustrations. It does not redistribute the upstream guides, code or publishing coaches. The site's MIT license does not cover that external material.
+
 ## Format inspiration
 
 The step-by-step format is inspired by the [First Steps with GitHub Copilot](https://github.com/jamesmontemagno/first-steps-with-github-copilot) lab. No content or code was copied from it.
@@ -39,7 +47,7 @@ The step-by-step format is inspired by the [First Steps with GitHub Copilot](htt
 
 [English](#third-party-material--tài-liệu-của-bên-thứ-ba) · **Tiếng Việt**
 
-Bài lab này dựa trên hai dự án. Tệp này ghi lại đã lấy gì từ mỗi dự án, lấy từ đâu và theo giấy phép nào. Bản thân bài lab được phát hành theo giấy phép MIT (xem [LICENSE](LICENSE)).
+Tệp này phân biệt tài nguyên dùng lại với tài liệu tham khảo của hai workshop. Mã và nội dung do trang tự biên soạn được phát hành theo [giấy phép MIT](LICENSE).
 
 ### Design token Cue modern
 
@@ -65,6 +73,14 @@ Cách tiếp cận thiết kế (một chất liệu, độ nổi vừa phải, 
 | Đã kiểm tra | Mỗi thông tin có URL nguồn và ngày `verified` trong `content/refs.js`. Khi các tài liệu HVE mâu thuẫn nhau, bước sẽ nói rõ và được gắn nhãn Alpha. |
 
 Bài lab này là tài liệu workshop do cộng đồng biên soạn. Nó không phải sản phẩm chính thức của Microsoft hay GitHub.
+
+### Ảnh chụp canvas HVE
+
+`assets/shots/m8-canvas.jpg` và `assets/shots/m8-review.jpg` là ảnh chụp canvas RPI Workflow của HVE Core (MIT, [microsoft/hve-core](https://github.com/microsoft/hve-core)) đang hiển thị phiên thực hành của chính bài lab này. Ảnh được dùng để người học thấy canvas trông như thế nào. Các tệp khác trong `assets/shots/` chụp Contoso Workshop Assistant được xây trong lượt thực hành.
+
+### Phương pháp workshop của Asia Partners
+
+[HVE Innovation Partner Workshop](https://github.com/asiapartners/hve-innovation/blob/596b425fa46172d7db54814b902c7eb5e1dc848f/docs/getting-started/partner-workshop.md#sample-scenario) và các hướng dẫn đi kèm là nguồn tham khảo về tình huống dịch vụ tài chính, lịch trình, phân vai và bàn giao. `content/refs.js` liên kết tới phiên bản đã đối chiếu `596b425fa46172d7db54814b902c7eb5e1dc848f`. Bài tập Contoso, prompt, hồ sơ giả lập và hình minh họa do trang này biên soạn. Trang không phân phối lại hướng dẫn, mã hay coach đăng bán của dự án nguồn. Giấy phép MIT của trang không áp dụng cho tài liệu bên ngoài đó.
 
 ### Cảm hứng về định dạng
 

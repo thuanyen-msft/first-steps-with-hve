@@ -3,24 +3,27 @@
   'use strict';
   var HVE = (root.HVE = root.HVE || {});
   HVE.modules = HVE.modules || [];
+  HVE.workshops = {
+    first: { modules: HVE.modules, ui: {}, hero: 'hero' },
+    partner: { modules: [], ui: {}, hero: 'partner-hero', route: 'vscode' }
+  };
+  HVE.workshop = HVE.workshops.first;
 
   HVE.ui = {
-    siteName: { en: 'First Steps with HVE', vi: 'Những bước đầu với HVE' },
-    tagline: {
-      en: 'Go from zero to hero with Hypervelocity Engineering and GitHub Copilot, one checked step at a time.',
-      vi: 'Đi từ con số 0 đến thành thạo Hypervelocity Engineering với GitHub Copilot, từng bước có đánh dấu hoàn thành.'
-    },
-    pageTitle: { en: 'First Steps with HVE — hands-on workshop lab', vi: 'Những bước đầu với HVE — bài lab thực hành workshop' },
+    siteName: { en: 'HVE Workshops', vi: 'HVE Workshops' },
+    workshopMenu: { en: 'Workshops', vi: 'Các workshop' },
+    first: { en: 'First Steps with HVE', vi: 'Những bước đầu với HVE' },
+    partner: { en: 'HVE Innovation Partner Workshop', vi: 'Workshop đổi mới HVE cho đối tác' },
+    pageTitle: { en: 'First Steps with HVE · HVE Workshops', vi: 'Những bước đầu với HVE · HVE Workshops' },
     pageDescription: {
-      en: 'A bilingual, step-by-step lab that takes you from nothing installed to the full RPI workflow with the HVE Core plugins for GitHub Copilot.',
-      vi: 'Bài lab song ngữ, từng bước, đưa bạn từ máy trống đến quy trình RPI đầy đủ với plugin HVE Core cho GitHub Copilot.'
+      en: 'Learn Hypervelocity Engineering with GitHub Copilot. Build and review a workshop assistant that cites its sources.',
+      vi: 'Học Hypervelocity Engineering với GitHub Copilot. Xây dựng và review trợ lý workshop có trích dẫn nguồn.'
     },
     skipToContent: { en: 'Skip to content', vi: 'Bỏ qua đến nội dung' },
-    heroEyebrow: { en: 'Hands-on workshop lab', vi: 'Bài lab thực hành workshop' },
-    heroTitle: { en: 'Learn HVE by doing.', vi: 'Học HVE bằng cách làm.' },
+    heroEyebrow: { en: 'Learn HVE · Individual practice', vi: 'Học HVE · Thực hành cá nhân' },
     heroLead: {
-      en: 'Install the HVE Core plugins, run the RPI loop (Plan, Implement, Review, Follow-up) on a small app, then try the specialist skills. Every step has a check mark, and your progress is saved in this browser.',
-      vi: 'Cài plugin HVE Core, chạy vòng lặp RPI (Plan, Implement, Review, Follow-up) trên một ứng dụng nhỏ, rồi thử các skill chuyên biệt. Mỗi bước đều có dấu tích và tiến độ được lưu ngay trong trình duyệt này.'
+      en: 'Build Contoso Workshop Assistant with GitHub Copilot. Learn to plan, implement and review a prototype that answers learners’ questions and shows where each answer came from.',
+      vi: 'Xây dựng Contoso Workshop Assistant với GitHub Copilot. Học cách lập kế hoạch, triển khai và review một bản mẫu trả lời học viên kèm nguồn cho từng câu trả lời.'
     },
     startLab: { en: 'Start the lab', vi: 'Bắt đầu bài lab' },
     continueLab: { en: 'Continue where I left off', vi: 'Tiếp tục từ chỗ đang dừng' },
@@ -77,6 +80,7 @@
     requirements: { en: 'Before you start', vi: 'Trước khi bắt đầu' },
     instructions: { en: 'Do this', vi: 'Thực hiện' },
     expected: { en: 'What you should see', vi: 'Bạn sẽ thấy' },
+    shot: { en: 'Real screenshot', vi: 'Ảnh chụp thật' },
     verify: { en: 'Check it worked', vi: 'Kiểm tra kết quả' },
     markStepDone: { en: 'Mark step complete', vi: 'Đánh dấu hoàn thành bước' },
     markStepUndone: { en: 'Mark step incomplete', vi: 'Bỏ đánh dấu hoàn thành' },
@@ -135,8 +139,8 @@
     agendaTotal: { en: '{name}, M{from} to M{to}: {minutes} min', vi: '{name}, M{from} đến M{to}: {minutes} phút' },
     agendaBlocked: { en: 'If a learner is blocked', vi: 'Khi học viên bị kẹt' },
     agendaBlocked1: {
-      en: 'Switch the route in the header. Progress is saved per route, so the learner starts a fresh checklist there.',
-      vi: 'Đổi route ở đầu trang. Tiến độ được lưu riêng cho từng route, nên học viên bắt đầu một danh sách mới ở đó.'
+      en: 'Switch the route in the header or mobile menu. Each route keeps its own checklist.',
+      vi: 'Đổi route ở đầu trang hoặc trong menu trên điện thoại. Mỗi route có danh sách riêng.'
     },
     agendaBlocked2: {
       en: 'Use "Skip this step" where it makes sense, and open Help, Stuck?, for the common problems.',
@@ -146,10 +150,10 @@
       en: 'Canvases are optional. If one does not open, read the same file in chat or in the editor.',
       vi: 'Canvas là tùy chọn. Nếu canvas không mở, hãy đọc cùng tệp đó trong chat hoặc trong trình soạn thảo.'
     },
-    completeTitle: { en: 'You finished the lab', vi: 'Bạn đã hoàn thành bài lab' },
+    completeTitle: { en: 'First Steps with HVE complete', vi: 'Đã hoàn thành Những bước đầu với HVE' },
     completeLead: {
-      en: 'You went from nothing installed to running the full HVE workflow. Keep practicing on a real project.',
-      vi: 'Bạn đã đi từ máy trống đến chạy được quy trình HVE đầy đủ. Hãy tiếp tục luyện tập trên một dự án thật.'
+      en: 'Compare the assistant’s answers with the workshop material. Then take the same evidence-first approach to a Contoso customer project with your team.',
+      vi: 'Đối chiếu câu trả lời của trợ lý với tài liệu workshop. Sau đó cùng nhóm áp dụng cách làm dựa trên bằng chứng cho dự án khách hàng của Contoso.'
     },
     completeSkipped: { en: 'Steps you skipped', vi: 'Các bước bạn đã bỏ qua' },
     completeNext: { en: 'Where to go next', vi: 'Nên đi tiếp ở đâu' },
@@ -157,13 +161,13 @@
     resetRoute: { en: 'Reset this route', vi: 'Đặt lại route này' },
     cancel: { en: 'Cancel', vi: 'Hủy' },
     resetConfirm: {
-      en: 'Reset all check marks and skips for this route? This cannot be undone.',
-      vi: 'Đặt lại mọi dấu tích và mục bỏ qua của route này? Không thể hoàn tác.'
+      en: 'Clear the checks and skips for this route in First Steps only? This cannot be undone.',
+      vi: 'Chỉ xóa dấu tích và bước bỏ qua của route này trong Những bước đầu? Không thể hoàn tác.'
     },
     resetDone: { en: 'Progress for this route was reset.', vi: 'Đã đặt lại tiến độ của route này.' },
     storageBlocked: {
-      en: 'Your browser blocks storage, so progress is kept only until you close this tab.',
-      vi: 'Trình duyệt chặn lưu trữ, nên tiến độ chỉ được giữ đến khi bạn đóng thẻ này.'
+      en: 'Storage is blocked. Progress will be lost when you reload or leave this page.',
+      vi: 'Trình duyệt chặn lưu trữ. Tiến độ sẽ mất khi bạn tải lại hoặc rời trang này.'
     },
     routeApp: { en: 'GitHub Copilot App', vi: 'GitHub Copilot App' },
     routeCli: { en: 'Copilot CLI', vi: 'Copilot CLI' },
@@ -199,8 +203,8 @@
     /* Roadmap on the home page */
     roadmapTitle: { en: 'Your path from zero to hero', vi: 'Lộ trình từ zero đến hero' },
     roadmapHelp: {
-      en: 'Start, then the core path, then the optional hero path. Each stop opens its module.',
-      vi: 'Bắt đầu, rồi lộ trình cốt lõi, rồi lộ trình nâng cao tùy chọn. Mỗi điểm dừng mở module tương ứng.'
+      en: 'Build the prototype through M7. Continue through M10 for the full checklist. M11 and M12 are optional guides.',
+      vi: 'Xây bản mẫu đến hết M7. Làm tiếp đến hết M10 để hoàn thành danh sách. M11 và M12 là hướng dẫn tùy chọn.'
     },
     roadmapNext: { en: 'Next', vi: 'Tiếp theo' },
     roadmapDoneAll: { en: 'All done', vi: 'Đã xong hết' },

@@ -1,6 +1,6 @@
 /*
  * Reading aids (P12): the roadmap on the home page, the help dialog, and the jump palette.
- * HVE.aids.create(env) is called once by app.js. env supplies the page state (state, modules, plain, goTo),
+ * HVE.aids.create(env) is called once by app.js. env supplies the page state (modules, plain, goTo),
  * a hook that closes other overlays before a dialog opens, and the current module id.
  * Everything is built with textContent through render.js; nothing from content becomes HTML.
  * The dialogs are modal: the page behind them is inert, focus is trapped, Escape closes them, and focus returns
@@ -68,7 +68,7 @@
     var roadmap = {};
 
     function ui(key, vars) { return R.ui(key, vars); }
-    function route() { return env.state().route; }
+    function route() { return HVE.store.route(); }
 
     /* Modal shell --------------------------------------------------------- */
 
@@ -133,22 +133,24 @@
     function collect(blocks, step, out, r) {
       (blocks || []).forEach(function (b) {
         if (!b) return;
-        if (b.type === 'prompt') out.push({ step: step, kind: 'prompt', text: R.resolveTokens(R.t(b.text)) });
+        if (b.type === 'prompt') out.push({ step: step, kind: 'prompt', label: b.label, text: R.resolveTokens(R.t(b.text)) });
         else if (b.type === 'command') out.push({ step: step, kind: 'command', text: commandText(b) });
         else if (b.type === 'byRoute') collect(b.routes && b.routes[r], step, out, r);
       });
     }
 
     function promptItem(it) {
-      var pre = el('pre', { class: 'code', tabindex: '0' }, it.text);
-      var link = el('a', { class: 'help-step-link', href: '#' + it.step.id }, env.plain(R.t(it.step.title)));
+      var pre = el('pre', { class: it.kind === 'prompt' ? 'code prompt-text' : 'code', tabindex: '0' }, it.text);
+      var title = env.plain(R.t(it.step.title));
+      if (it.label) title += ' · ' + env.plain(R.t(it.label));
+      var link = el('a', { class: 'help-step-link', href: '#' + it.step.id }, title);
       link.addEventListener('click', function (e) { e.preventDefault(); closeModal(false); env.goTo(it.step.id); });
       return el('div', { class: 'help-item' }, [
         el('div', { class: 'help-item-head' }, [
           el('span', { class: 'badge' }, ui(it.kind === 'prompt' ? 'helpKindPrompt' : 'helpKindCommand')),
           link,
           R.copyButton(function () { return pre.textContent; }, function () { return pre; },
-            function () { return ui(it.kind === 'prompt' ? 'helpKindPrompt' : 'helpKindCommand').toLowerCase() + ': ' + env.plain(R.t(it.step.title)); })
+            function () { return ui(it.kind === 'prompt' ? 'helpKindPrompt' : 'helpKindCommand').toLowerCase() + ': ' + title; })
         ]),
         pre
       ]);
@@ -176,7 +178,7 @@
     }
 
     function stuckList() {
-      var data = (HVE.help && HVE.help.stuck) || [];
+      var data = HVE.workshop.stuck || (HVE.help && HVE.help.stuck) || [];
       return [el('p', { class: 'muted' }, ui('helpStuckIntro'))].concat(data.map(function (s) {
         var kids = [el('p', null, R.inline(R.t(s.a)))];
         if (doc.getElementById(s.step)) {

@@ -1,29 +1,32 @@
-# First Steps with HVE · Những bước đầu với HVE
+# HVE Workshops
 
 **English** · [Tiếng Việt](#tiếng-việt)
 
-A bilingual (English and Vietnamese), step-by-step, hands-on lab that takes a learner from nothing installed to the full RPI workflow with the [HVE Core](https://github.com/microsoft/hve-core) plugins for GitHub Copilot. Every step has check marks, so a workshop group can follow along and see their own progress. It is built for HVE workshops with English and Vietnamese speaking partners.
+Learn Hypervelocity Engineering (HVE) with GitHub Copilot through two assignments at **Contoso**, a fictional technology partner that trains developers and builds enterprise AI solutions. Choose either workshop from the menu. Both are available in English and Vietnamese.
 
-* 13 modules, M0 to M12: start, prerequisites, install, first `/rpi`, frame, plan, implement, review, full workflow with the RPI Workflow canvas, specialist skills, and team adoption, plus two optional guides: a canvas field guide (M11) and role guides (M12).
-* Three routes with their own steps and progress: Copilot App, Copilot CLI, and VS Code.
-* **Core path** (M1 to M7) is the main workshop. **Hero path** (M8 to M10) is optional depth. **M11 and M12** are optional guides: tours of the three HVE canvases (RPI Workflow, Code Review, Session Log) and one card per HVE role (what the role sees, what it owns, who it hands work to).
-* Learners build one small app, **HVE Quiz**, in a practice folder, so the demo is the same for everyone.
-* **Documented and Alpha labels.** A step that depends on HVE documentation or a client screen says how well it is checked. **Documented** means it was checked against the HVE docs, and the step shows the source and the date. **Alpha** means the feature is a preview, or the docs are incomplete or disagree; the step says why. Nothing was run end to end in the App, CLI, or VS Code clients, and the steps say so.
-* **Facilitator kit.** With `?facilitator=1`, each module shows target times, talking points, and "ask the room" checkpoints, and a workshop agenda page lists the whole day. Print buttons produce a handout for one module, the agenda, or the whole lab.
-* **Reading aids.** A prompt cheat sheet, a "Stuck?" list, and a shortcut table open from the Help button (`?`). The jump palette (`Ctrl+K`) finds any step. The Appearance menu offers light and dark themes, high contrast, an accent color, and a depth setting.
-* A static site: no build step, no runtime dependencies, no analytics, no network calls. It runs from a folder or from GitHub Pages.
+| Workshop | Who and where | What you produce |
+|---|---|---|
+| **First Steps with HVE** (default) | Individual practice with the [HVE Core](https://github.com/microsoft/hve-core) plugin in Copilot App, Copilot CLI or VS Code | A working **Contoso Workshop Assistant** prototype that answers from five fictional documents, cites the source and declines unsupported questions |
+| **HVE Innovation Partner Workshop** (`?workshop=partner`) | Teams of 4–6 with the [HVE Core - All](https://marketplace.visualstudio.com/items?itemName=ise-hve-essentials.hve-core-all) extension in VS Code locally or in GitHub Codespaces | A design for **Contoso Relationship Manager Intelligence**, a traceable backlog and an implementation and commercialization plan |
+
+In **First Steps**, M0–M7 cover setup, RPI, planning, implementation and review. Compare Copilot's answers with the source pack, then build an offline, rule-based app in `contoso-assistant` without calling a model. In M8–M10, handle a 09:45 room change without rewriting the original agenda, use specialist skills and prepare for team use. Those modules count toward the full checklist. M11–M12 are optional canvas and role guides.
+
+You can start the **partner workshop** directly. To avoid duplicate skills, use a VS Code environment without the First Steps plugin. Select **RPI Agent** in the Chat agent picker. In six modules, turn synthetic records for Northwind Traders into a bank manager's meeting brief, review the evidence and access rules, then plan a Microsoft Marketplace offer and a companion Microsoft 365 Copilot agent. The exercise stops at human review. It does not deploy resources, publish an offer or require production customer data.
+
+**Help** (`?`) collects the current workshop's prompts, troubleshooting and shortcuts. **Jump to** (`Ctrl+K` or `Cmd+K`) searches its modules and steps. **Documented** labels point to checked references. **Alpha** notes explain preview behavior or gaps in the evidence. Most pictures are illustrations, not screenshots. The ones labelled **Real screenshot** in M6 and M8 come from a First Steps practice run in the Copilot app on Windows on 2026-12-29. The CLI and VS Code clients and the partner workshop have not been run end to end.
 
 > This is community workshop material. It is not an official Microsoft or GitHub product.
 
 ## Run it locally
 
-Open `index.html` in a browser, or serve the folder (Node is only needed for the helper scripts, not for the site):
+Open `index.html` directly or serve the folder. The static site needs no build or runtime dependencies. Only the helper scripts require Node. Copilot exercises and linked resources require separate access.
 
 ```bash
 node scripts/serve.mjs          # http://127.0.0.1:8080/ and http://127.0.0.1:8080/first-steps-with-hve/
 node scripts/serve.mjs 9000     # another port
 node scripts/validate-content.mjs
 node scripts/self-test-validator.mjs
+node --test scripts/test-progress.mjs
 node scripts/check-contrast.mjs
 ```
 
@@ -33,11 +36,12 @@ URL options:
 
 | Option | Effect |
 |--------|--------|
+| `?workshop=partner` | Open the team workshop directly. Omit `workshop` for First Steps. |
 | `?lang=en` or `?lang=vi` | Choose the language (otherwise the saved choice, then the browser language) |
-| `?route=app`, `?route=cli`, `?route=vscode` | Choose the route |
+| `?route=app`, `?route=cli`, `?route=vscode` | Choose the First Steps client. Ignored in the partner workshop. |
 | `?facilitator=1` | Show target times, talking points, and "ask the room" checkpoints for each module, the pre-flight list in M0, and a link to the workshop agenda (`#agenda`) |
 
-`?facilitator=1` is a convenience, not access control: the content is public.
+Open `?facilitator=1#agenda` for First Steps (260 minutes including both guides), or `?workshop=partner&facilitator=1#agenda` for the partner workshop (270 minutes). Multiple teams replace the 90-minute M2 exercise with a 120-minute block for 300 minutes total. Print a module, the agenda or the selected workshop. Facilitator mode is a display option, not access control.
 
 ## Project structure
 
@@ -46,17 +50,21 @@ index.html                 page shell, Content Security Policy, fixed script ord
 styles.css                 theme, layout, and print rules (uses the Cue tokens; no literal colors)
 assets/cue-tokens.css      design tokens from Cue modern (generated: do not edit; see THIRD-PARTY.md)
 assets/favicon.svg         site icon
+assets/shots/*.jpg         real screenshots from the practice run (see Screenshots below)
 src/store.js               saved state: language, route, appearance, checks, skips
 src/render.js              turns content data into DOM (no innerHTML)
 src/app.js                 header, hero, navigation, progress, completion, facilitator mode, printing
 src/aids.js                roadmap, Help dialog, and jump palette
 src/art.js                 theme-aware SVG scenes for "what you should see" and the canvas panels
-content/ui.js              interface strings (en and vi)
-content/help.js            "Stuck?" answers and the shortcut table
-content/refs.js            every HVE command, URL, canvas, and role, with source and verification date; the HVE Quiz spec
-content/m00-start.js ...   one file per module: m00-start to m12-roles
+content/ui.js              workshop registry and shared interface strings (en and vi)
+content/help.js            First Steps troubleshooting and shared shortcuts
+content/refs.js            sourced commands, URLs, canvases and roles; Workshop Assistant sources and acceptance criteria
+content/legends.js         shared canvas legends and optional RPI sample tour
+content/m00-start.js ...   First Steps modules: m00-start to m12-roles
+content/partner.js         partner modules, fictional account records, UI overrides and troubleshooting
 scripts/validate-content.mjs   content checks (run before every release)
 scripts/self-test-validator.mjs   breaks one rule at a time to prove the validator catches it
+scripts/test-progress.mjs  workshop progress, reset, migration and storage tests
 scripts/check-contrast.mjs     WCAG contrast of the tokens in every theme, contrast mode, and accent
 scripts/serve.mjs          tiny local static server
 .github/workflows/deploy-pages.yml   validates, then publishes to GitHub Pages
@@ -66,20 +74,24 @@ THIRD-PARTY.md             credits and licenses of the material this site builds
 .gitignore, .gitattributes, .editorconfig   repository hygiene (.copilot-tracking/ is ignored)
 ```
 
-Content is data. A module pushes an object onto `HVE.modules`; a module has steps, and a step has blocks (`text`, `list`, `steps`, `prompt`, `command`, `code`, `callout`, `expect`, `check`, `links`, `table`, `byRoute`). Every visible string is `{ en, vi }`. Use `{{skill:rpi}}` in text to get the right slash command for the selected route, and `{{ref:key}}` for values from `content/refs.js`.
+`HVE.workshops.first.modules` points to `HVE.modules`. The team workshop uses `HVE.workshops.partner.modules`. Each module contains steps composed of blocks (`text`, `list`, `steps`, `prompt`, `command`, `code`, `callout`, `expect`, `check`, `links`, `table`, `byRoute`, `canvas`, `roleGuide`). Localize prose as `{ en, vi }`. Keep source records, test questions and commands literal. Use `{{skill:rpi}}` for the First Steps route's slash command and `{{ref:key}}` for entries in `content/refs.js`.
 
 ## Add or change content
 
-* **A step:** copy a nearby step in the module file. Give it a unique kebab-case `id`, an EN and VI `title` and `why`, its blocks, and at least one `check` with a unique `id`. Keep IDs stable once learners have progress saved, because progress is stored by ID.
-* **A module:** create `content/mNN-name.js`, then add its `<script>` tag to `index.html` in order, after the previous module.
+* **A step:** use a localized `title`, optional `why` and at least one visible `check` per supported route. Give modules, steps and checks stable, site-wide unique kebab-case IDs. Link only to anchors visible in the same workshop and route.
+* **A module:** add a First Steps script `content/mNN-name.js` to `index.html` after its predecessor, or add a team module to `content/partner.js`. Each workshop needs its own facilitator pre-flight and troubleshooting entries.
 * **A command, URL, or skill name:** change it once in `content/refs.js` and update its `verified` date after you have checked it.
-* **A verification label:** a step with a `verification` object `{ status, note, source, verified }` shows a **Documented** or **Alpha** label. `status` is `documented` or `alpha`, `note` says what was checked (or why the step is Alpha, in both languages), `source` is a key in `refs.items`, and `verified` is a date. A step with a canvas panel must have one.
+* **A verification label:** add `verification: { status, note, source, verified }` to steps that mention or show a canvas, specify `routes` or use a `byRoute` block. Use `documented` or `alpha` for `status`, explain the evidence or gap in both languages in `note`, set `source` to a key in `refs.items` and give the date in `verified`.
 * **A canvas or a role:** the canvas facts (what each view shows, what the canvas never does, limits, which clients open it) live in `HVE.refs.canvases`, and the role facts (stages, skills, plugins, hand-offs) in `HVE.refs.roles`. Edit them there, then the M11 and M12 text that quotes them.
-* **Always** run `node scripts/validate-content.mjs`, then `node scripts/self-test-validator.mjs` and `node scripts/check-contrast.mjs`. The validator fails on a missing Vietnamese string, a duplicate ID, an unknown `{{token}}`, a dead `#anchor` or scene, a content file that is not listed in `index.html`, a literal color in `styles.css`, a page over the size limit, or DOM access at load time. It only warns about a Vietnamese string identical to its English one, and about references older than 90 days. Add a case to the self-test for every new validator rule.
+* **Always** run the four checks in [Run it locally](#run-it-locally). The validator checks both workshops, localization, IDs, tokens, route-specific links, scenes, screenshots, the script manifest, Cue colors, page size and DOM-free content loading. It warns about likely untranslated strings and references older than 90 days. Add a self-test for each new validator rule.
 
 ### Page size
 
-The validator adds up the raw bytes of `index.html`, the stylesheets (including `assets/cue-tokens.css`), and the scripts. Above 1,000,000 bytes it warns, and you should stop and decide what to trim; above 1 MiB (1,048,576 bytes) it fails. README, docs, and `scripts/` are not counted.
+The validator adds up the raw bytes of `index.html`, the stylesheets (including `assets/cue-tokens.css`), and the scripts. Above 1,000,000 bytes it warns, and you should stop and decide what to trim; above 1 MiB (1,048,576 bytes) it fails. README, docs, `scripts/` and `assets/shots/` are not counted.
+
+### Screenshots
+
+An `expect` block can show a real screenshot instead of a drawing: set `shot` to a file name in `assets/shots/` without `.jpg`, and give a localized `alt`. Use `scene` or `shot`, not both. The page labels it **Real screenshot**. Add only pictures captured from a real run, crop out private details such as tokens, local URLs with keys and personal names, and keep each JPEG under 200 KB. The validator fails on a missing or unused file.
 
 ### A third language
 
@@ -112,11 +124,11 @@ Vietnamese reviewed by: ________________ on: ____________ (leave blank until a n
 
 ## Publish to GitHub Pages
 
-This repository is local-only. When you decide to publish:
+When you decide to publish:
 
-1. Create a repository on GitHub, add it as a remote, and push `main`.
+1. Use a GitHub repository with the site files on `main`.
 2. In **Settings > Pages**, set **Source** to **GitHub Actions**.
-3. The workflow `.github/workflows/deploy-pages.yml` runs on every push to `main` and on demand. It runs `node scripts/validate-content.mjs`, `node scripts/self-test-validator.mjs`, and `node scripts/check-contrast.mjs` first, so a content, validator, or contrast error never deploys, then publishes only the site files (`index.html`, `styles.css`, `assets`, `src`, `content`).
+3. The workflow `.github/workflows/deploy-pages.yml` runs on pushes to `main` and on demand. It runs the four site checks before publishing only `index.html`, `styles.css`, `assets`, `src` and `content`.
 
 All URLs are relative, so a project site such as `https://<user>.github.io/<repo>/` works.
 
@@ -124,59 +136,65 @@ All URLs are relative, so a project site such as `https://<user>.github.io/<repo
 
 The content owner is the repository maintainer: they re-check facts before each workshop, update the `verified` dates, and arrange the Vietnamese review.
 
-* [ ] Run `node scripts/validate-content.mjs` (it must exit 0), then `node scripts/self-test-validator.mjs` and `node scripts/check-contrast.mjs`.
-* [ ] Send the pre-flight from M0 (with `?facilitator=1`) to learners ahead of time: a GitHub account with Copilot access, network access to GitHub and the plugin marketplace, an installed client, and a check of the organization's Copilot policy and usage limits.
+* [ ] Run the four site checks in [Run it locally](#run-it-locally).
+* [ ] Send the selected workshop's M0 pre-flight ahead of time. Confirm Copilot access, organization policy, client setup and usage limits. For the team workshop, check workspace sharing, extension access and any Codespaces costs.
 * [ ] Re-check the facts: HVE Core changes quickly. Re-read the cited docs, then update `verified` in `content/refs.js`. The footer shows the verification date and which parts were checked.
 * [ ] Re-check the canvas guide (M11) and the role guides (M12) against the current HVE docs. The canvases are preview features, and two role pages (UX Designer and BPM) disagree with the HVE indexes; those cards are marked Alpha and say so.
-* [ ] Open each cited URL. All of them answered on the last check, but pages move, so check again.
-* [ ] Walk through M0 to M3 yourself on a clean machine for every route you will teach. The client screens (App, CLI, VS Code) were checked against the HVE documentation but not run end to end. After you have run a step in a real client and it matched, you can change its label from `alpha` to `documented` and update its `note` and `verified` date.
-* [ ] Open the site on one phone and in one browser other than Chrome, and print the agenda and one module to PDF. Automated checks used headless Chrome only; no screen reader was run.
+* [ ] Open each cited URL. Compare the partner exercise with the linked revision and check for upstream changes.
+* [ ] Rehearse setup on a clean machine for each client you will teach. For the partner workshop, confirm a second person can open the evidence and context files. Record client versions and observations separately from documentation checks.
+* [ ] Open the site on a phone and in another browser, try keyboard and screen reader navigation, and print the agenda and one module to PDF.
 * [ ] Ask a native Vietnamese speaker to review the Vietnamese and fill in the line above.
-* [ ] Decide the path: Core only, or Core plus Hero, with or without the optional M11 and M12 guides. Open `?facilitator=1#agenda` to see the day's schedule (about 260 minutes for the core, hero, and optional parts together), then print it.
+* [ ] Choose the modules or team format, allow for breaks and print the corresponding agenda.
 * [ ] Tell learners to read each tool-approval prompt before accepting it, and to work only in the practice folder.
 
 To undo a change that you have already committed, use `git revert <commit>`; do not rewrite shared history.
 
 ## Privacy and data
 
-The site makes no network requests and has no analytics. Progress is stored in this browser's `localStorage` under the key `hve-lab:v1` (language, route, theme, checked IDs, and skipped IDs). If storage is blocked, progress is kept in memory for the visit.
+The site loads local assets only, has no analytics and does not send prompts to Copilot. The learner chooses what to copy into a client. Do not paste real customer data or credentials.
+
+`localStorage` key `hve-lab:v1` holds shared language and appearance preferences, the First Steps route, the exercise version and checked or skipped IDs. Each First Steps client has its own progress. The partner checklist is separate even from First Steps on VS Code. Reset affects only the active checklist. On upgrade, earlier project-specific work is cleared once; compatible setup and reference steps remain. If storage is blocked, progress survives only until the page unloads.
 
 ## Credits and license
 
 * [microsoft/hve-core](https://github.com/microsoft/hve-core) (MIT) provides HVE Core, the plugins, and the documentation this lab teaches. Commands and names are checked against its documentation.
+* The [Asia Partners workshop guide](https://github.com/asiapartners/hve-innovation/blob/596b425fa46172d7db54814b902c7eb5e1dc848f/docs/getting-started/partner-workshop.md#sample-scenario) informs the team format and financial services scenario. This site supplies its own exercises, prompts and synthetic records.
 * The visual design uses the Cue modern design tokens from [thuanyen-msft/cue](https://github.com/thuanyen-msft/cue) (MIT, as declared in that repository's manifest; Copyright (c) 2026 ThuanYen). See [THIRD-PARTY.md](THIRD-PARTY.md).
 * The format is inspired by the [First Steps with GitHub Copilot](https://github.com/jamesmontemagno/first-steps-with-github-copilot) lab. The content here is original and not copied from it.
-* This project is community workshop material and is not an official Microsoft or GitHub product. Change the affiliation wording in `content/ui.js` (`footerAttribution`) and here if your organization needs different wording.
+* This project is community workshop material and is not an official Microsoft or GitHub product.
 * Released under the MIT License; see [LICENSE](LICENSE).
 
 ---
 
 ## Tiếng Việt
 
-[English](#first-steps-with-hve--những-bước-đầu-với-hve) · **Tiếng Việt**
+[English](#hve-workshops) · **Tiếng Việt**
 
-Một bài lab thực hành song ngữ (tiếng Anh và tiếng Việt), từng bước một, đưa người học từ máy trống đến quy trình RPI đầy đủ với các plugin [HVE Core](https://github.com/microsoft/hve-core) cho GitHub Copilot. Mỗi bước đều có dấu tích, nên cả nhóm trong workshop có thể làm theo và tự thấy tiến độ của mình. Bài lab được làm cho các workshop HVE với đối tác nói tiếng Anh và tiếng Việt.
+Học Hypervelocity Engineering (HVE) với GitHub Copilot qua hai bài thực hành tại **Contoso**, đối tác công nghệ giả định chuyên đào tạo và xây dựng giải pháp AI cho doanh nghiệp. Bạn có thể chọn một trong hai workshop ngay từ menu. Cả hai đều có bản tiếng Anh và tiếng Việt.
 
-* 13 module, từ M0 đến M12: bắt đầu, điều kiện cần, cài đặt, `/rpi` đầu tiên, làm rõ ý tưởng, lập kế hoạch, triển khai, review, quy trình đầy đủ với canvas RPI Workflow, các skill chuyên biệt, và áp dụng cho nhóm, cùng hai hướng dẫn tùy chọn: hướng dẫn nhanh về canvas (M11) và hướng dẫn theo vai trò (M12).
-* Ba route, mỗi route có bước và tiến độ riêng: Copilot App, Copilot CLI và VS Code.
-* **Lộ trình cốt lõi** (M1 đến M7) là phần chính của workshop. **Lộ trình nâng cao** (M8 đến M10) là phần tùy chọn để đi sâu hơn. **M11 và M12** là các hướng dẫn tùy chọn: tham quan ba canvas của HVE (RPI Workflow, Code Review, Session Log) và một thẻ cho mỗi vai trò HVE (vai trò nhìn thấy gì, sở hữu gì, bàn giao cho ai).
-* Người học xây một ứng dụng nhỏ tên **HVE Quiz** trong thư mục thực hành, nên bản demo giống nhau cho mọi người.
-* **Nhãn Có trong tài liệu và Alpha.** Bước nào phụ thuộc vào tài liệu HVE hoặc màn hình của client đều cho biết mức độ đã được kiểm tra. **Có trong tài liệu** nghĩa là đã đối chiếu với tài liệu HVE, và bước hiển thị nguồn cùng ngày kiểm tra. **Alpha** nghĩa là tính năng còn ở dạng preview, hoặc tài liệu chưa đầy đủ hay mâu thuẫn nhau; bước sẽ nói rõ lý do. Chưa có bước nào được chạy từ đầu đến cuối trong client App, CLI hay VS Code, và các bước cũng nói rõ điều đó.
-* **Bộ công cụ cho facilitator.** Với `?facilitator=1`, mỗi module hiển thị thời lượng mục tiêu, ý chính để trình bày và các điểm kiểm tra "hỏi cả lớp", và một trang chương trình workshop liệt kê cả buổi. Các nút in tạo tài liệu phát tay cho một module, cho chương trình, hoặc cho cả bài lab.
-* **Công cụ hỗ trợ đọc.** Bảng prompt tổng hợp, danh sách "Bị kẹt?" và bảng phím tắt mở từ nút Help (`?`). Bảng nhảy nhanh (`Ctrl+K`) tìm được mọi bước. Menu Appearance có giao diện sáng và tối, độ tương phản cao, màu nhấn và mức độ nổi.
-* Đây là trang tĩnh: không cần build, không có thư viện phụ thuộc lúc chạy, không có analytics, không gọi mạng. Chạy được từ một thư mục hoặc từ GitHub Pages.
+| Workshop | Người học và môi trường | Kết quả |
+|---|---|---|
+| **Những bước đầu với HVE** (mặc định) | Thực hành cá nhân với plugin [HVE Core](https://github.com/microsoft/hve-core) trong Copilot App, Copilot CLI hoặc VS Code | Bản mẫu **Contoso Workshop Assistant** trả lời từ năm tài liệu giả lập, dẫn nguồn và từ chối trả lời khi thiếu thông tin |
+| **Workshop đổi mới HVE cho đối tác** (`?workshop=partner`) | Nhóm 4–6 người dùng extension [HVE Core - All](https://marketplace.visualstudio.com/items?itemName=ise-hve-essentials.hve-core-all) trong VS Code trên máy hoặc GitHub Codespaces | Thiết kế **Contoso Relationship Manager Intelligence**, backlog truy vết được cùng kế hoạch triển khai và thương mại hóa |
+
+Trong **Những bước đầu**, M0–M7 hướng dẫn cài đặt, dùng RPI, lập kế hoạch, triển khai và review. Đối chiếu câu trả lời của Copilot với bộ tài liệu rồi xây ứng dụng ngoại tuyến trong `contoso-assistant` theo quy tắc cố định, không gọi model. M8–M10 xử lý thông báo đổi phòng lúc 09:45 mà không sửa lịch gốc, dùng skill chuyên biệt và chuẩn bị áp dụng cho nhóm. Ba module này tính vào tiến độ chung. M11–M12 là hướng dẫn tùy chọn về canvas và vai trò.
+
+Bạn có thể vào thẳng **workshop đối tác**. Để tránh trùng skill, dùng môi trường VS Code không có plugin của phần đầu. Chọn **RPI Agent** trong bộ chọn agent của Chat. Qua sáu module, nhóm dùng hồ sơ giả lập của Northwind Traders để thiết kế bản tin trước cuộc họp cho quản lý khách hàng tại ngân hàng, review bằng chứng và quyền truy cập, rồi lập kế hoạch cho gói Microsoft Marketplace và agent Microsoft 365 Copilot đi kèm. Bài dừng ở bước con người review, không triển khai tài nguyên, đăng bán hay yêu cầu dữ liệu khách hàng thật.
+
+**Trợ giúp** (`?`) tổng hợp prompt, cách xử lý sự cố và phím tắt. **Đi tới** (`Ctrl+K` hoặc `Cmd+K`) tìm module và bước trong workshop đang chọn. Nhãn **Có trong tài liệu** dẫn đến nguồn đã đối chiếu. Nhãn **Alpha** giải thích tính năng preview hoặc bằng chứng còn thiếu. Phần lớn hình là minh họa, không phải ảnh chụp màn hình. Các hình có nhãn **Ảnh chụp thật** ở M6 và M8 lấy từ một lượt thực hành Những bước đầu trong Copilot App trên Windows ngày 2026-12-29. Client CLI và VS Code, và workshop đối tác chưa được chạy từ đầu đến cuối.
 
 > Đây là tài liệu workshop do cộng đồng biên soạn. Nó không phải sản phẩm chính thức của Microsoft hay GitHub.
 
 ### Chạy trên máy
 
-Mở `index.html` trong trình duyệt, hoặc chạy máy chủ tĩnh (Node chỉ cần cho các script hỗ trợ, không cần cho trang web):
+Mở `index.html` trong trình duyệt hoặc chạy máy chủ tĩnh. Trang không cần build hay thư viện phụ thuộc. Chỉ các script hỗ trợ cần Node. Bài thực hành với Copilot và các liên kết ngoài cần quyền truy cập riêng.
 
 ```bash
 node scripts/serve.mjs          # http://127.0.0.1:8080/ và http://127.0.0.1:8080/first-steps-with-hve/
 node scripts/serve.mjs 9000     # cổng khác
 node scripts/validate-content.mjs
 node scripts/self-test-validator.mjs
+node --test scripts/test-progress.mjs
 node scripts/check-contrast.mjs
 ```
 
@@ -186,11 +204,12 @@ Tùy chọn trên URL:
 
 | Tùy chọn | Tác dụng |
 |----------|----------|
+| `?workshop=partner` | Mở thẳng workshop đối tác. Bỏ `workshop` để vào Những bước đầu. |
 | `?lang=en` hoặc `?lang=vi` | Chọn ngôn ngữ (nếu không có thì dùng lựa chọn đã lưu, rồi đến ngôn ngữ của trình duyệt) |
-| `?route=app`, `?route=cli`, `?route=vscode` | Chọn route |
+| `?route=app`, `?route=cli`, `?route=vscode` | Chọn client cho Những bước đầu. Không áp dụng cho workshop đối tác. |
 | `?facilitator=1` | Hiện thời lượng mục tiêu, ý chính để trình bày và các điểm kiểm tra "hỏi cả lớp" cho từng module, danh sách chuẩn bị ở M0, và liên kết đến trang chương trình workshop (`#agenda`) |
 
-`?facilitator=1` chỉ là tiện ích, không phải kiểm soát truy cập: nội dung là công khai.
+Mở `?facilitator=1#agenda` cho Những bước đầu (260 phút kể cả hai hướng dẫn) hoặc `?workshop=partner&facilitator=1#agenda` cho workshop đối tác (270 phút). Nếu có nhiều nhóm, thay bài M2 90 phút bằng bài 120 phút, tổng thời gian là 300 phút. Bạn có thể in một module, chương trình hoặc cả workshop đang chọn. Chế độ người hướng dẫn chỉ thay đổi hiển thị, không kiểm soát truy cập.
 
 ### Cấu trúc dự án
 
@@ -199,17 +218,21 @@ index.html                 khung trang, Content Security Policy, thứ tự scri
 styles.css                 giao diện, bố cục và quy tắc in (dùng token của Cue; không có màu viết cứng)
 assets/cue-tokens.css      design token từ Cue modern (tệp sinh ra: không sửa; xem THIRD-PARTY.md)
 assets/favicon.svg         biểu tượng của trang
+assets/shots/*.jpg         ảnh chụp thật từ lượt thực hành (xem mục Ảnh chụp màn hình bên dưới)
 src/store.js               trạng thái đã lưu: ngôn ngữ, route, giao diện, mục đã tích, mục đã bỏ qua
 src/render.js              biến dữ liệu nội dung thành DOM (không dùng innerHTML)
 src/app.js                 đầu trang, phần mở đầu, điều hướng, tiến độ, màn hoàn thành, chế độ facilitator, in ấn
 src/aids.js                lộ trình trang chủ, hộp thoại Help và bảng nhảy nhanh
 src/art.js                 các scene SVG theo giao diện cho phần "bạn sẽ thấy gì" và các panel canvas
-content/ui.js              chuỗi giao diện (en và vi)
-content/help.js            câu trả lời "Bị kẹt?" và bảng phím tắt
-content/refs.js            mọi lệnh, URL, canvas và vai trò của HVE kèm nguồn và ngày đối chiếu; đặc tả HVE Quiz
-content/m00-start.js ...   mỗi module một tệp: từ m00-start đến m12-roles
+content/ui.js              danh sách workshop và chuỗi giao diện chung (en và vi)
+content/help.js            xử lý sự cố cho Những bước đầu và phím tắt chung
+content/refs.js            lệnh, URL, canvas và vai trò kèm nguồn; tài liệu và tiêu chí nghiệm thu Workshop Assistant
+content/legends.js         chú thích canvas dùng chung và phần xem trước phiên RPI mẫu
+content/m00-start.js ...   module của Những bước đầu: từ m00-start đến m12-roles
+content/partner.js         module đối tác, hồ sơ giả lập, chuỗi giao diện riêng và xử lý sự cố
 scripts/validate-content.mjs   các kiểm tra nội dung (chạy trước mỗi lần phát hành)
 scripts/self-test-validator.mjs   phá từng quy tắc một để chứng minh validator bắt được
+scripts/test-progress.mjs  kiểm tra tiến độ, đặt lại, chuyển dữ liệu và lưu trữ cho hai workshop
 scripts/check-contrast.mjs     độ tương phản WCAG của các token ở mọi giao diện, chế độ tương phản và màu nhấn
 scripts/serve.mjs          máy chủ tĩnh nhỏ chạy trên máy
 .github/workflows/deploy-pages.yml   kiểm tra, rồi xuất bản lên GitHub Pages
@@ -219,20 +242,24 @@ THIRD-PARTY.md             ghi công và giấy phép của các tài liệu mà
 .gitignore, .gitattributes, .editorconfig   vệ sinh repository (.copilot-tracking/ được bỏ qua)
 ```
 
-Nội dung là dữ liệu. Một module đẩy một đối tượng vào `HVE.modules`; module có các bước, mỗi bước có các block (`text`, `list`, `steps`, `prompt`, `command`, `code`, `callout`, `expect`, `check`, `links`, `table`, `byRoute`). Mọi chuỗi hiển thị đều là `{ en, vi }`. Dùng `{{skill:rpi}}` trong văn bản để có đúng lệnh slash cho route đang chọn, và `{{ref:key}}` cho các giá trị từ `content/refs.js`.
+`HVE.workshops.first.modules` trỏ tới `HVE.modules`. Workshop đối tác dùng `HVE.workshops.partner.modules`. Mỗi module gồm các bước với các block (`text`, `list`, `steps`, `prompt`, `command`, `code`, `callout`, `expect`, `check`, `links`, `table`, `byRoute`, `canvas`, `roleGuide`). Viết nội dung theo dạng `{ en, vi }`. Giữ nguyên bản ghi nguồn, câu hỏi kiểm tra và lệnh. Dùng `{{skill:rpi}}` cho lệnh slash theo route của Những bước đầu và `{{ref:key}}` cho giá trị từ `content/refs.js`.
 
 ### Thêm hoặc sửa nội dung
 
-* **Một bước:** sao chép một bước gần đó trong tệp module. Đặt `id` kebab-case duy nhất, `title` và `why` bằng cả EN và VI, các block của bước, và ít nhất một `check` có `id` duy nhất. Giữ ổn định các ID khi người học đã có tiến độ được lưu, vì tiến độ được lưu theo ID.
-* **Một module:** tạo `content/mNN-name.js`, rồi thêm thẻ `<script>` của nó vào `index.html` theo đúng thứ tự, sau module trước đó.
+* **Một bước:** viết `title` song ngữ, `why` nếu cần và ít nhất một `check` hiển thị cho từng route hỗ trợ. Dùng ID kebab-case ổn định và duy nhất trên cả trang cho module, bước và dấu tích. Chỉ liên kết tới đích hiển thị trong cùng workshop và route.
+* **Một module:** thêm script `content/mNN-name.js` cho Những bước đầu vào `index.html` sau module trước đó hoặc thêm module nhóm trong `content/partner.js`. Mỗi workshop cần danh sách chuẩn bị và mục xử lý sự cố riêng.
 * **Một lệnh, URL hoặc tên skill:** chỉ sửa một lần trong `content/refs.js` và cập nhật ngày `verified` sau khi bạn đã kiểm tra lại.
-* **Một nhãn kiểm chứng:** bước có đối tượng `verification` `{ status, note, source, verified }` sẽ hiển thị nhãn **Có trong tài liệu** hoặc **Alpha**. `status` là `documented` hoặc `alpha`, `note` nói đã kiểm tra gì (hoặc vì sao bước là Alpha, bằng cả hai ngôn ngữ), `source` là một khóa trong `refs.items`, và `verified` là ngày. Bước có panel canvas bắt buộc phải có nhãn.
+* **Một nhãn kiểm chứng:** thêm `verification: { status, note, source, verified }` cho bước nhắc tới hoặc hiển thị canvas, khai báo `routes` hoặc dùng block `byRoute`. Đặt `status` là `documented` hoặc `alpha`, giải thích bằng chứng hoặc phần chưa xác minh bằng cả hai ngôn ngữ trong `note`, dùng khóa trong `refs.items` cho `source` và ghi ngày vào `verified`.
 * **Một canvas hoặc một vai trò:** thông tin về canvas (mỗi màn hình hiển thị gì, canvas không bao giờ làm gì, giới hạn, client nào mở được) nằm trong `HVE.refs.canvases`, còn thông tin về vai trò (stage, skill, plugin, bàn giao) nằm trong `HVE.refs.roles`. Hãy sửa ở đó, rồi sửa phần văn bản của M11 và M12 có trích dẫn chúng.
-* **Luôn luôn** chạy `node scripts/validate-content.mjs`, rồi `node scripts/self-test-validator.mjs` và `node scripts/check-contrast.mjs`. Validator báo lỗi khi thiếu chuỗi tiếng Việt, trùng ID, `{{token}}` không rõ, `#anchor` hoặc scene không tồn tại, tệp nội dung chưa được liệt kê trong `index.html`, màu viết cứng trong `styles.css`, trang vượt giới hạn dung lượng, hoặc truy cập DOM khi nạp. Validator chỉ cảnh báo khi chuỗi tiếng Việt giống hệt chuỗi tiếng Anh, và khi tham chiếu cũ hơn 90 ngày. Hãy thêm một ca kiểm thử vào self-test cho mỗi quy tắc mới của validator.
+* **Luôn luôn** chạy bốn lệnh kiểm tra ở phần [Chạy trên máy](#chạy-trên-máy). Validator kiểm tra cả hai workshop, bản dịch, ID, token, liên kết theo route, scene, ảnh chụp, danh sách script, màu Cue, dung lượng và việc nạp nội dung không cần DOM. Validator cảnh báo khi chuỗi có vẻ chưa dịch hoặc nguồn cũ hơn 90 ngày. Thêm một ca kiểm thử vào self-test cho mỗi quy tắc mới.
 
 #### Dung lượng trang
 
-Validator cộng số byte thô của `index.html`, các stylesheet (gồm `assets/cue-tokens.css`) và các script. Vượt 1.000.000 byte thì validator cảnh báo và bạn nên dừng lại quyết định cắt bớt gì; vượt 1 MiB (1.048.576 byte) thì validator báo lỗi. README, tài liệu và `scripts/` không được tính.
+Validator cộng số byte thô của `index.html`, các stylesheet (gồm `assets/cue-tokens.css`) và các script. Vượt 1.000.000 byte thì validator cảnh báo và bạn nên dừng lại quyết định cắt bớt gì; vượt 1 MiB (1.048.576 byte) thì validator báo lỗi. README, tài liệu, `scripts/` và `assets/shots/` không được tính.
+
+#### Ảnh chụp màn hình
+
+Block `expect` có thể hiện ảnh chụp thật thay cho hình vẽ: đặt `shot` là tên tệp trong `assets/shots/` (không có `.jpg`) và viết `alt` song ngữ. Chỉ dùng `scene` hoặc `shot`, không dùng cả hai. Trang gắn nhãn **Ảnh chụp thật** cho ảnh đó. Chỉ thêm ảnh chụp từ một lượt chạy thật, cắt bỏ thông tin riêng tư như token, URL cục bộ có khóa và tên người, và giữ mỗi tệp JPEG dưới 200 KB. Validator báo lỗi khi thiếu tệp hoặc có tệp không được dùng.
 
 #### Thêm ngôn ngữ thứ ba
 
@@ -246,11 +273,11 @@ Bản tiếng Việt được review bởi: ________________ ngày: ____________
 
 ### Xuất bản lên GitHub Pages
 
-Repository này chỉ nằm trên máy. Khi bạn quyết định xuất bản:
+Khi bạn quyết định xuất bản:
 
-1. Tạo một repository trên GitHub, thêm nó làm remote, rồi push nhánh `main`.
+1. Dùng repository GitHub chứa các tệp của trang trên branch `main`.
 2. Trong **Settings > Pages**, đặt **Source** là **GitHub Actions**.
-3. Workflow `.github/workflows/deploy-pages.yml` chạy mỗi lần push lên `main` và khi bạn chạy thủ công. Nó chạy `node scripts/validate-content.mjs`, `node scripts/self-test-validator.mjs` và `node scripts/check-contrast.mjs` trước, nên lỗi nội dung, validator hay độ tương phản sẽ không bao giờ được triển khai, rồi chỉ xuất bản các tệp của trang (`index.html`, `styles.css`, `assets`, `src`, `content`).
+3. Workflow `.github/workflows/deploy-pages.yml` chạy mỗi lần push lên `main` hoặc khi chạy thủ công. Workflow chạy bốn kiểm tra trước khi chỉ xuất bản `index.html`, `styles.css`, `assets`, `src` và `content`.
 
 Mọi URL đều tương đối, nên trang dự án như `https://<user>.github.io/<repo>/` chạy được.
 
@@ -258,27 +285,30 @@ Mọi URL đều tương đối, nên trang dự án như `https://<user>.github
 
 Chủ sở hữu nội dung là người bảo trì repository: họ kiểm tra lại thông tin trước mỗi workshop, cập nhật các ngày `verified` và sắp xếp việc review tiếng Việt.
 
-* [ ] Chạy `node scripts/validate-content.mjs` (phải thoát với mã 0), rồi `node scripts/self-test-validator.mjs` và `node scripts/check-contrast.mjs`.
-* [ ] Gửi trước cho người học phần chuẩn bị ở M0 (với `?facilitator=1`): tài khoản GitHub có quyền dùng Copilot, truy cập mạng tới GitHub và plugin marketplace, một client đã được cài, và kiểm tra chính sách Copilot cùng giới hạn sử dụng của tổ chức.
+* [ ] Chạy bốn lệnh kiểm tra trong [Chạy trên máy](#chạy-trên-máy).
+* [ ] Gửi trước phần chuẩn bị ở M0 của workshop đã chọn. Kiểm tra quyền Copilot, chính sách tổ chức, client và hạn mức. Với workshop nhóm, kiểm tra cách chia sẻ, quyền cài extension và chi phí Codespaces.
 * [ ] Kiểm tra lại thông tin: HVE Core thay đổi rất nhanh. Đọc lại các tài liệu được dẫn, rồi cập nhật `verified` trong `content/refs.js`. Chân trang hiển thị ngày đối chiếu và phần nào đã được kiểm tra.
 * [ ] Đối chiếu lại hướng dẫn canvas (M11) và hướng dẫn vai trò (M12) với tài liệu HVE hiện tại. Các canvas là tính năng preview, và hai trang vai trò (UX Designer và BPM) mâu thuẫn với các trang chỉ mục của HVE; các thẻ đó được đánh dấu Alpha và nói rõ điều này.
-* [ ] Mở từng URL được dẫn. Tất cả đều truy cập được ở lần kiểm tra gần nhất, nhưng các trang có thể thay đổi, nên hãy kiểm tra lại.
-* [ ] Tự làm M0 đến M3 trên một máy sạch cho từng route bạn sẽ dạy. Các màn hình của client (App, CLI, VS Code) đã được đối chiếu với tài liệu HVE nhưng chưa được chạy thử từ đầu đến cuối. Sau khi bạn đã chạy một bước trong client thật và kết quả khớp, bạn có thể đổi nhãn của bước đó từ `alpha` sang `documented` và cập nhật `note` cùng ngày `verified`.
-* [ ] Mở trang trên một điện thoại và trên một trình duyệt khác Chrome, và in chương trình cùng một module ra PDF. Các kiểm tra tự động chỉ dùng Chrome headless; chưa chạy với trình đọc màn hình.
+* [ ] Mở từng URL được dẫn. So sánh bài đối tác với phiên bản được liên kết và kiểm tra thay đổi ở nguồn.
+* [ ] Tập cài đặt trên máy sạch với từng client bạn sẽ dạy. Với workshop đối tác, xác nhận người thứ hai mở được tệp bằng chứng và ngữ cảnh. Ghi riêng phiên bản client và quan sát thực tế với kết quả đối chiếu tài liệu.
+* [ ] Mở trang trên điện thoại và một trình duyệt khác, thử điều hướng bằng bàn phím và trình đọc màn hình, rồi in chương trình cùng một module ra PDF.
 * [ ] Nhờ một người bản ngữ tiếng Việt review phần tiếng Việt và điền vào dòng ở trên.
-* [ ] Quyết định lộ trình: chỉ Core, hay Core cộng Hero, có hoặc không có các hướng dẫn tùy chọn M11 và M12. Mở `?facilitator=1#agenda` để xem lịch của cả buổi (khoảng 260 phút cho phần cốt lõi, nâng cao và tùy chọn cộng lại), rồi in ra.
+* [ ] Chọn module hoặc hình thức nhóm, dành thời gian nghỉ và in chương trình tương ứng.
 * [ ] Dặn người học đọc từng yêu cầu phê duyệt công cụ trước khi đồng ý, và chỉ làm việc trong thư mục thực hành.
 
 Để hoàn tác một thay đổi đã commit, dùng `git revert <commit>`; đừng viết lại lịch sử đã chia sẻ.
 
 ### Quyền riêng tư và dữ liệu
 
-Trang không gửi yêu cầu mạng nào và không có analytics. Tiến độ được lưu trong `localStorage` của trình duyệt này với khóa `hve-lab:v1` (ngôn ngữ, route, giao diện, ID đã tích và ID đã bỏ qua). Nếu bộ nhớ lưu trữ bị chặn, tiến độ được giữ trong bộ nhớ trong suốt lượt truy cập.
+Trang chỉ nạp tài nguyên cục bộ, không có analytics và không gửi prompt tới Copilot. Bạn tự chọn nội dung sao chép vào client. Không dán dữ liệu khách hàng thật hoặc thông tin đăng nhập.
+
+Khóa `hve-lab:v1` trong `localStorage` giữ ngôn ngữ và giao diện chung, route của Những bước đầu, phiên bản bài tập, ID đã tích hoặc bỏ qua. Mỗi client của Những bước đầu có tiến độ riêng. Danh sách của workshop đối tác tách biệt ngay cả với route VS Code. Đặt lại chỉ tác động đến danh sách đang dùng. Khi nâng cấp, tiến độ riêng của dự án cũ bị xóa một lần, các bước thiết lập và tham khảo tương thích vẫn còn. Nếu trình duyệt chặn lưu trữ, tiến độ chỉ còn đến khi rời hoặc tải lại trang.
 
 ### Ghi công và giấy phép
 
 * [microsoft/hve-core](https://github.com/microsoft/hve-core) (MIT) cung cấp HVE Core, các plugin và tài liệu mà bài lab này dạy. Các lệnh và tên được đối chiếu với tài liệu của dự án này.
+* [Hướng dẫn workshop của Asia Partners](https://github.com/asiapartners/hve-innovation/blob/596b425fa46172d7db54814b902c7eb5e1dc848f/docs/getting-started/partner-workshop.md#sample-scenario) là nguồn tham khảo cho hình thức nhóm và tình huống dịch vụ tài chính. Bài tập, prompt và hồ sơ giả lập do trang này biên soạn.
 * Thiết kế giao diện dùng các design token Cue modern từ [thuanyen-msft/cue](https://github.com/thuanyen-msft/cue) (MIT, theo khai báo trong manifest của repository đó; Copyright (c) 2026 ThuanYen). Xem [THIRD-PARTY.md](THIRD-PARTY.md).
 * Định dạng lấy cảm hứng từ bài lab [First Steps with GitHub Copilot](https://github.com/jamesmontemagno/first-steps-with-github-copilot). Nội dung ở đây là bản gốc, không sao chép từ đó.
-* Dự án này là tài liệu workshop do cộng đồng biên soạn và không phải sản phẩm chính thức của Microsoft hay GitHub. Hãy đổi cách diễn đạt về mối liên hệ trong `content/ui.js` (`footerAttribution`) và ở đây nếu tổ chức của bạn cần cách diễn đạt khác.
+* Dự án này là tài liệu workshop do cộng đồng biên soạn và không phải sản phẩm chính thức của Microsoft hay GitHub.
 * Phát hành theo giấy phép MIT; xem [LICENSE](LICENSE).

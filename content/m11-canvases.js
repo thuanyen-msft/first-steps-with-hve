@@ -104,40 +104,7 @@
               'Một tấm bản đồ nhanh của trang, để bạn biết nên nhìn vào đâu trước. Hình minh họa bốn phase cốt lõi; không có Research và các điều khiển phase tùy chọn.'
             ),
             scene: 'canvas-anatomy',
-            parts: [
-              {
-                n: 1,
-                label: T('Header', 'Header'),
-                text: T(
-                  'The session title, the `Canvas` handle, the phase rail and **Review and send** with a count. **Live** or **Follow agent** tells you whether the canvas follows the agent.',
-                  'Tên phiên, mã `Canvas`, thanh phase và **Review and send** kèm số lượng. **Live** hoặc **Follow agent** cho biết canvas có đang theo agent hay không.'
-                )
-              },
-              {
-                n: 2,
-                label: T('Outline', 'Outline'),
-                text: T(
-                  'The navigator for the phase you are reading. Press `b` to show or hide it.',
-                  'Navigator của phase bạn đang đọc. Nhấn `b` để hiện hoặc ẩn nó.'
-                )
-              },
-              {
-                n: 3,
-                label: T('Document', 'Document'),
-                text: T(
-                  'The phase\'s file as readable rows, such as `D1`, `F2`, `P01` or `P01-T02`. The IDs are links.',
-                  'Tệp của phase được hiển thị thành các dòng dễ đọc, như `D1`, `F2`, `P01` hay `P01-T02`. Các ID là liên kết.'
-                )
-              },
-              {
-                n: 4,
-                label: T('Steer panel', 'Steer panel'),
-                text: T(
-                  'Where your input waits: **Needs your input**, **Your feedback** and **Add input**. Press `s` to show or hide it.',
-                  'Nơi ý kiến của bạn chờ gửi: **Needs your input**, **Your feedback** và **Add input**. Nhấn `s` để hiện hoặc ẩn nó.'
-                )
-              }
-            ],
+            parts: HVE.legends['canvas-anatomy'],
             doIt: [
               T('Choose **Show the sample session** and find the four numbered regions.', 'Chọn **Show the sample session** và tìm bốn vùng được đánh số.'),
               T('Press `b` and `s` to hide and show the Outline and the Steer panel.', 'Nhấn `b` và `s` để ẩn và hiện Outline và Steer panel.')
@@ -204,40 +171,7 @@
               'Màn hình bạn đến sau cùng, chỉ khi Research đã chạy. Nó cho thấy agent đã tìm hiểu được gì và điều gì còn đang được tra cứu.'
             ),
             scene: 'canvas-research',
-            parts: [
-              {
-                n: 1,
-                label: T('Research summary', 'Research summary'),
-                text: T(
-                  'A summary with its readiness, so you know whether the research is finished.',
-                  'Phần tóm tắt kèm trạng thái sẵn sàng, để bạn biết research đã xong hay chưa.'
-                )
-              },
-              {
-                n: 2,
-                label: T('Findings', 'Findings'),
-                text: T(
-                  'Each finding (`F1` and so on) shows its evidence chips, `C` for code and `W` for web, and its confidence: High, Medium or Low.',
-                  'Mỗi finding (`F1` và các mã tiếp theo) hiển thị các chip bằng chứng, `C` cho code và `W` cho web, cùng độ tin cậy: High, Medium hoặc Low.'
-                )
-              },
-              {
-                n: 3,
-                label: T('Research lanes', 'Research lanes'),
-                text: T(
-                  'When helpers run the research, each one shows as queued, running, done or cancelled.',
-                  'Khi các helper chạy research, mỗi helper hiện là queued, running, done hoặc cancelled.'
-                )
-              },
-              {
-                n: 4,
-                label: T('Ask for more research', 'Ask for more research'),
-                text: T(
-                  'Opens a comment where you say what else to look into. The screen also offers **Request more research**.',
-                  'Mở một bình luận để bạn nói cần tìm hiểu thêm điều gì. Màn hình cũng có **Request more research**.'
-                )
-              }
-            ],
+            parts: HVE.legends['canvas-research'],
             doIt: [
               T('Ask Copilot to show the sample session at the Research stage, or press `5`.', 'Nhờ Copilot hiển thị phiên mẫu ở giai đoạn Research, hoặc nhấn `5`.'),
               T('Open one finding and read its evidence chips and its confidence.', 'Mở một finding và đọc các chip bằng chứng cùng độ tin cậy của nó.')
@@ -298,8 +232,8 @@
           {
             type: 'text',
             text: T(
-              'This canvas shows one review, so run one first, as in [Review HVE Quiz with code-review](#skills-code-review). When your client offers canvases, `{{skill:code-review}}` opens the canvas on the active review. To return to an earlier review, ask `{{skill:code-review}}` to reopen it from that review\'s `review-state.json`. Without canvases the review runs in chat with the same evidence. Turning canvases on is covered in [Turn on the canvas](#full-canvas-enable).',
-              'Canvas này hiển thị một lượt review, nên hãy chạy một lượt trước, như trong [Review HVE Quiz bằng code-review](#skills-code-review). Khi client có canvas, `{{skill:code-review}}` mở canvas trên lượt review đang hoạt động. Để quay lại một lượt review trước, hãy nhờ `{{skill:code-review}}` mở lại từ `review-state.json` của lượt đó. Không có canvas thì review chạy trong chat với cùng bằng chứng. Cách bật canvas nằm ở [Bật canvas](#full-canvas-enable).'
+              'This canvas shows one review, so run one first, as in [Review Contoso Workshop Assistant with code-review](#skills-code-review). When your client offers canvases, `{{skill:code-review}}` opens the canvas on the active review. To return to an earlier review, ask `{{skill:code-review}}` to reopen it from that review\'s `review-state.json`. Without canvases the review runs in chat with the same evidence. Turning canvases on is covered in [Turn on the canvas](#full-canvas-enable).',
+              'Canvas này hiển thị một lượt review, nên hãy chạy một lượt trước, như trong [Review Contoso Workshop Assistant bằng code-review](#skills-code-review). Khi client có canvas, `{{skill:code-review}}` mở canvas trên lượt review đang hoạt động. Để quay lại một lượt review trước, hãy nhờ `{{skill:code-review}}` mở lại từ `review-state.json` của lượt đó. Không có canvas thì review chạy trong chat với cùng bằng chứng. Cách bật canvas nằm ở [Bật canvas](#full-canvas-enable).'
             )
           },
           {
@@ -343,40 +277,7 @@
               'Hãy đọc phần này trước. Nó cho bạn biết bao nhiêu thay đổi đã được review và điều gì còn cần đến bạn.'
             ),
             scene: 'codereview-stages',
-            parts: [
-              {
-                n: 1,
-                label: T('Stage rail', 'Stage rail'),
-                text: T(
-                  '**Capture**, **Review** and **Outcome**, each with a status such as Done or In progress. The status comes from the review record.',
-                  '**Capture**, **Review** và **Outcome**, mỗi giai đoạn có một trạng thái như Done hoặc In progress. Trạng thái lấy từ hồ sơ review.'
-                )
-              },
-              {
-                n: 2,
-                label: T('Coverage board', 'Coverage board'),
-                text: T(
-                  'Areas move from **Needs review** through **In progress** to **Reviewed**. Blocked, skipped or stale work stays in **In progress** with a label.',
-                  'Các khu vực đi từ **Needs review** qua **In progress** đến **Reviewed**. Việc bị chặn, bị bỏ qua hoặc đã cũ vẫn ở **In progress** kèm nhãn.'
-                )
-              },
-              {
-                n: 3,
-                label: T('A Reviewed card', 'Một thẻ Reviewed'),
-                text: T(
-                  'This is coverage, not approval: every required perspective finished its files.',
-                  'Đây là độ bao phủ, không phải sự duyệt: mọi góc nhìn bắt buộc đã xong các tệp của nó.'
-                )
-              },
-              {
-                n: 4,
-                label: T('Needs you', 'Needs you'),
-                text: T(
-                  'Counts the High and Critical findings you have not marked as seen. Select it to step through them.',
-                  'Đếm các finding High và Critical mà bạn chưa đánh dấu là đã xem. Chọn nó để lần lượt xem từng finding.'
-                )
-              }
-            ],
+            parts: HVE.legends['codereview-stages'],
             doIt: [
               T('Press `1`, `2` and `3` to move between the stages.', 'Nhấn `1`, `2` và `3` để chuyển giữa các giai đoạn.'),
               T('Select a lane title on the Coverage board to list the areas in it.', 'Chọn tiêu đề một làn trên Coverage board để liệt kê các khu vực trong làn đó.')
@@ -396,40 +297,7 @@
               'Mỗi finding là một nhận định kèm bằng chứng. Đây là nơi bạn tự kiểm tra nhận định đó.'
             ),
             scene: 'codereview-findings',
-            parts: [
-              {
-                n: 1,
-                label: T('Counts bar', 'Counts bar'),
-                text: T(
-                  'Findings counted by severity and by vector, such as `functional` or `security`. Non-functional vectors stay off until you ask for them.',
-                  'Các finding được đếm theo mức độ nghiêm trọng và theo vector, như `functional` hay `security`. Các vector phi chức năng tắt cho đến khi bạn yêu cầu.'
-                )
-              },
-              {
-                n: 2,
-                label: T('A finding row', 'Một dòng finding'),
-                text: T(
-                  'The ID, the claim and a vector pill. Critical and High findings start expanded, Medium and Low start folded.',
-                  'ID, nhận định và nhãn vector. Các finding Critical và High mở sẵn, Medium và Low gập lại.'
-                )
-              },
-              {
-                n: 3,
-                label: T('Evidence chips', 'Evidence chips'),
-                text: T(
-                  'Chips jump to the diff line or the pull request detail. A finding still being verified reads **Being checked**.',
-                  'Các chip nhảy tới dòng diff hoặc chi tiết pull request. Một finding đang được kiểm chứng hiện **Being checked**.'
-                )
-              },
-              {
-                n: 4,
-                label: T('Actions', 'Actions'),
-                text: T(
-                  '**Explain**, **Investigate** and **Dispute**, plus **Draft a comment**. They are documented but were not seen on screen for a finding. Your input waits in **Review and send**.',
-                  '**Explain**, **Investigate** và **Dispute**, cùng **Draft a comment**. Chúng có trong tài liệu nhưng chưa được thấy trên màn hình ở một finding. Ý kiến của bạn chờ trong **Review and send**.'
-                )
-              }
-            ],
+            parts: HVE.legends['codereview-findings'],
             doIt: [
               T('Expand one finding and follow an evidence chip to its diff line.', 'Mở một finding và đi theo một chip bằng chứng tới dòng diff của nó.'),
               T('Mark a finding **Seen** or bookmark it. Both stay private to you.', 'Đánh dấu một finding là **Seen** hoặc bookmark nó. Cả hai chỉ riêng bạn thấy.')
@@ -502,40 +370,7 @@
               'Một nhật ký trực tiếp, dễ đọc của phiên, nằm cạnh khung chat.'
             ),
             scene: 'session-log',
-            parts: [
-              {
-                n: 1,
-                label: T('Sidebar tabs', 'Các tab của sidebar'),
-                text: T(
-                  '**Sessions**, **Outline** and **Details**. **Outline** lists the Agents (the main agent and its subagents) and each of your Prompts.',
-                  '**Sessions**, **Outline** và **Details**. **Outline** liệt kê các Agents (agent chính và các subagent của nó) và từng Prompt của bạn.'
-                )
-              },
-              {
-                n: 2,
-                label: T('Transcript', 'Transcript'),
-                text: T(
-                  'Prompts, answers and tool call cards with their **Arguments** and **Output**. A subagent call opens that subagent\'s own log.',
-                  'Các prompt, câu trả lời và thẻ tool call kèm **Arguments** và **Output**. Một lệnh gọi subagent mở nhật ký riêng của subagent đó.'
-                )
-              },
-              {
-                n: 3,
-                label: T('Inspector tabs', 'Các tab của inspector'),
-                text: T(
-                  '**Activity** counts Turns, Tool calls, Subagents, Requests and Tokens. **Context** lists what the model is given: tools, skills, agents, canvases, instructions, MCP servers, hooks and plugins.',
-                  '**Activity** đếm Turns, Tool calls, Subagents, Requests và Tokens. **Context** liệt kê những gì model được cung cấp: tool, skill, agent, canvas, instruction, MCP server, hook và plugin.'
-                )
-              },
-              {
-                n: 4,
-                label: T('Live', 'Live'),
-                text: T(
-                  'Select the **Live** chip to pause updates, and select it again to catch up. **Follow latest** keeps the feed on the newest entry.',
-                  'Chọn chip **Live** để tạm dừng cập nhật, và chọn lần nữa để bắt kịp. **Follow latest** giữ khung nhìn ở mục mới nhất.'
-                )
-              }
-            ],
+            parts: HVE.legends['session-log'],
             doIt: [
               T('Open the **Outline** tab and select one of your prompts.', 'Mở tab **Outline** và chọn một prompt của bạn.'),
               T('Expand a tool call card and read its **Arguments** and **Output**.', 'Mở rộng một thẻ tool call và đọc **Arguments** và **Output** của nó.'),

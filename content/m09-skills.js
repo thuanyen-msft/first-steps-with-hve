@@ -1,10 +1,10 @@
-/* M9: tour of the specialist skills (code-review, security, accessibility, git-workflow) against HVE Quiz, plus a reference table of the other skills. */
+/* M9: tour of the specialist skills (code-review, security, accessibility, git-workflow) against Contoso Workshop Assistant, plus a reference table of the other skills. */
 (function (root) {
   'use strict';
   var HVE = (root.HVE = root.HVE || {});
   var U = function (key) { return HVE.refs.items[key].value; };
   var T = function (en, vi) { return { en: en, vi: vi }; };
-  var Q = HVE.spec.quiz;
+  var app = HVE.spec.assistant;
 
   var skipNote = {
     type: 'callout',
@@ -22,19 +22,19 @@
     group: 'hero',
     title: { en: 'Specialist skills tour', vi: 'Tham quan các skill chuyên biệt' },
     summary: {
-      en: 'Run the code-review, security, accessibility and git-workflow skills against HVE Quiz, learn to read their reports, and see the other skills at a glance.',
-      vi: 'Chạy các skill code-review, security, accessibility và git-workflow trên HVE Quiz, học cách đọc báo cáo của chúng, và xem lướt qua các skill còn lại.'
+      en: 'Run the code-review, security, accessibility and git-workflow skills against Contoso Workshop Assistant, learn to read their reports, and see the other skills at a glance.',
+      vi: 'Chạy các skill code-review, security, accessibility và git-workflow trên Contoso Workshop Assistant, học cách đọc báo cáo của chúng, và xem lướt qua các skill còn lại.'
     },
     goal: T(
-      'Run four specialist skills on HVE Quiz and learn to read their reports, their findings and their coverage limits.',
-      'Chạy bốn skill chuyên biệt trên HVE Quiz và học cách đọc báo cáo, phát hiện và giới hạn phạm vi của chúng.'
+      'Run four specialist skills on Contoso Workshop Assistant and learn to read their reports, their findings and their coverage limits.',
+      'Chạy bốn skill chuyên biệt trên Contoso Workshop Assistant và học cách đọc báo cáo, phát hiện và giới hạn phạm vi của chúng.'
     ),
     produces: [
       T('Review, security and accessibility reports under .copilot-tracking/', 'Các báo cáo review, security và accessibility trong .copilot-tracking/'),
       T('A proposed Conventional Commit message to read', 'Một thông điệp Conventional Commit được đề xuất để đọc')
     ],
     needs: [
-      T('Module 8 done: HVE Quiz committed with Best score', 'Đã xong module 8: HVE Quiz đã commit cùng Best score'),
+      T('Module 8 done: you committed the room change', 'Đã xong module 8: bạn đã commit thay đổi về phòng'),
       T('A plan that allows each skill; skip any that is blocked', 'Một gói cho phép từng skill; bỏ qua skill nào bị chặn')
     ],
     done: [
@@ -97,8 +97,8 @@
           {
             type: 'text',
             text: {
-              en: 'In this module you run four specialist skills against the HVE Quiz you built, so you can judge every result yourself. Keep these four ideas in mind.',
-              vi: 'Trong module này bạn chạy bốn skill chuyên biệt trên HVE Quiz do chính bạn xây dựng, nên có thể tự đánh giá mọi kết quả. Hãy nhớ bốn ý sau.'
+              en: 'In this module you run four specialist skills against the Contoso Workshop Assistant you built, so you can judge every result yourself. Keep these four ideas in mind.',
+              vi: 'Trong module này bạn chạy bốn skill chuyên biệt trên Contoso Workshop Assistant do chính bạn xây dựng, nên có thể tự đánh giá mọi kết quả. Hãy nhớ bốn ý sau.'
             }
           },
           {
@@ -122,7 +122,7 @@
           {
             type: 'steps',
             items: [
-              { en: 'Open your `hve-quiz` folder in your client and start a new chat.', vi: 'Mở thư mục `hve-quiz` trong client của bạn và bắt đầu một cuộc chat mới.' },
+              { en: 'Open your `contoso-assistant` folder in your client and start a new chat.', vi: 'Mở thư mục `contoso-assistant` trong client của bạn và bắt đầu một cuộc chat mới.' },
               { en: 'Check that the four skills are available.', vi: 'Kiểm tra bốn skill có sẵn.' }
             ]
           },
@@ -172,7 +172,7 @@
             type: 'check',
             id: 'skills-orient-new-chat',
             kind: 'requirement',
-            label: { en: 'I opened `hve-quiz` in a new chat session.', vi: 'Tôi đã mở `hve-quiz` trong một phiên chat mới.' }
+            label: { en: 'I opened `contoso-assistant` in a new chat session.', vi: 'Tôi đã mở `contoso-assistant` trong một phiên chat mới.' }
           },
           {
             type: 'check',
@@ -184,10 +184,10 @@
       },
       {
         id: 'skills-code-review',
-        title: { en: 'Review HVE Quiz with code-review', vi: 'Review HVE Quiz bằng code-review' },
+        title: { en: 'Review Contoso Workshop Assistant with code-review', vi: 'Review Contoso Workshop Assistant bằng code-review' },
         why: {
-          en: 'A review against the first commit shows your quiz through the eyes of a fresh reviewer, including the security and accessibility angles you opt into.',
-          vi: 'Một lượt review so với commit đầu tiên cho thấy chiếc quiz của bạn qua mắt một người review mới, kể cả các góc nhìn bảo mật và khả năng truy cập mà bạn chọn bật.'
+          en: 'Compare the assistant with its first commit. Did updating the room change any other answer or citation?',
+          vi: 'So sánh trợ lý với commit đầu tiên. Việc đổi phòng có ảnh hưởng câu trả lời hay nguồn nào khác không?'
         },
         verification: {
           status: 'documented',
@@ -212,16 +212,16 @@
             type: 'prompt',
             label: { en: 'Code review prompt', vi: 'Prompt code review' },
             text: {
-              en: '{{skill:code-review}} Review the committed ' + Q.name + ' in this repository compared with its first commit <first-commit-hash>. Do the functional review, and also request the security and accessibility vectors. Write the review report and list its coverage limits. Do not stage, commit or post anything.',
-              vi: '{{skill:code-review}} Review ' + Q.name + ' đã commit trong repository này, so với commit đầu tiên của nó <first-commit-hash>. Thực hiện review chức năng, và yêu cầu thêm các vector security và accessibility. Ghi báo cáo review và liệt kê các giới hạn phạm vi của nó. Không staging, commit hay đăng bất cứ thứ gì.'
+              en: '{{skill:code-review}} Review the committed ' + app.name + ' in this repository compared with its first commit <first-commit-hash>. Do the functional review, and also request the security and accessibility vectors. Write the review report and list its coverage limits. Do not stage, commit or post anything.',
+              vi: '{{skill:code-review}} Review ' + app.name + ' đã commit trong repository này, so với commit đầu tiên của nó <first-commit-hash>. Thực hiện review chức năng, và yêu cầu thêm các vector security và accessibility. Ghi báo cáo review và liệt kê các giới hạn phạm vi của nó. Không staging, commit hay đăng bất cứ thứ gì.'
             }
           },
           {
             type: 'callout',
             kind: 'note',
             text: {
-              en: 'The first commit already holds the original quiz, so this review covers what changed after it, such as Best score. To review the files as they are now, ask it to review the `hve-quiz` code instead. Add `mode=guided` if you want to choose the review areas yourself.',
-              vi: 'Commit đầu tiên đã chứa chiếc quiz ban đầu, nên lượt review này bao phủ những gì thay đổi sau đó, chẳng hạn Best score. Để review các tệp ở trạng thái hiện tại, hãy yêu cầu nó review mã trong `hve-quiz`. Thêm `mode=guided` nếu bạn muốn tự chọn các mảng review.'
+              en: 'The original assistant is the baseline. Look for evidence that `announcements.md` overrides the room but not the start time. Add `mode=guided` to choose the review areas yourself.',
+              vi: 'Trợ lý ban đầu là mốc so sánh. Tìm bằng chứng cho thấy `announcements.md` chỉ thay phòng, không thay giờ bắt đầu. Thêm `mode=guided` để tự chọn các mảng review.'
             }
           },
           {
@@ -249,40 +249,7 @@
               'Nó cho thấy review đã đi đến đâu và mỗi reviewer đã bao phủ những khu vực nào.'
             ),
             scene: 'codereview-stages',
-            parts: [
-              {
-                n: 1,
-                label: T('Stage rail', 'Thanh giai đoạn'),
-                text: T(
-                  '**Capture**, **Review** and **Outcome**, each marked Done, In progress, Not started or Needs attention. Keys `1` to `3` switch between them.',
-                  '**Capture**, **Review** và **Outcome**, mỗi giai đoạn được đánh dấu Done, In progress, Not started hoặc Needs attention. Phím `1` đến `3` để chuyển qua lại.'
-                )
-              },
-              {
-                n: 2,
-                label: T('Coverage board', 'Coverage board'),
-                text: T(
-                  'Lanes for **Needs review**, **In progress** and **Reviewed**, so you can see which areas are done.',
-                  'Các làn **Needs review**, **In progress** và **Reviewed**, để bạn thấy khu vực nào đã xong.'
-                )
-              },
-              {
-                n: 3,
-                label: T('A card in Reviewed', 'Một thẻ trong Reviewed'),
-                text: T(
-                  '**Reviewed** means every required perspective finished its files. It is not human approval.',
-                  '**Reviewed** nghĩa là mọi góc nhìn bắt buộc đã xong các tệp của nó. Đó không phải sự duyệt của con người.'
-                )
-              },
-              {
-                n: 4,
-                label: T('Needs you', 'Needs you'),
-                text: T(
-                  'Counts the High and Critical findings you have not marked as seen yet.',
-                  'Đếm các phát hiện High và Critical mà bạn chưa đánh dấu là đã xem.'
-                )
-              }
-            ],
+            parts: HVE.legends['codereview-stages'],
             doIt: [
               T('Run the prompt above and look beside the chat for the Code Review canvas.', 'Chạy prompt phía trên và nhìn bên cạnh khung chat xem canvas Code Review có mở không.'),
               T('Check which stage is active and which lane your areas are in.', 'Kiểm tra giai đoạn nào đang chạy và các khu vực của bạn đang ở làn nào.')
@@ -327,7 +294,7 @@
       },
       {
         id: 'skills-security',
-        title: { en: 'Run a security review of the quiz', vi: 'Chạy review bảo mật cho chiếc quiz' },
+        title: T('Review how the assistant handles input', 'Review cách trợ lý xử lý dữ liệu nhập'),
         why: {
           en: 'Even a small client-side app shows how a security report separates what it checked from what it could not.',
           vi: 'Ngay cả một ứng dụng nhỏ chạy phía client cũng cho thấy một báo cáo bảo mật tách bạch điều đã kiểm tra với điều không thể kiểm tra.'
@@ -335,8 +302,8 @@
         verification: {
           status: 'documented',
           note: T(
-            'The note about security as an opt-in vector of the Code Review canvas comes from the HVE Code Review canvas guide. It was not run in this lab: the `+ security` request buttons were not clicked on screen. The `security` skill steps below are unchanged.',
-            'Ghi chú về security như một vector tùy chọn của canvas Code Review lấy từ hướng dẫn canvas Code Review của HVE. Nó chưa được chạy trong bài thực hành này: các nút yêu cầu `+ security` chưa được bấm trên màn hình. Các bước của skill `security` bên dưới không đổi.'
+            'The Code Review canvas guide documents the optional `+ security` review. The buttons were not tried in a live review.',
+            'Hướng dẫn canvas Code Review mô tả tùy chọn `+ security`. Các nút chưa được thử trong một lượt review thật.'
           ),
           source: 'urlCanvasCodeReview',
           verified: '2026-12-29'
@@ -345,24 +312,24 @@
           {
             type: 'steps',
             items: [
-              { en: 'Start a new chat in `hve-quiz` so the review starts from a clean context.', vi: 'Bắt đầu một cuộc chat mới trong `hve-quiz` để lượt review bắt đầu từ ngữ cảnh mới.' },
-              { en: 'Paste the prompt below and send it. `scope=.` means the current folder, which is `hve-quiz`.', vi: 'Dán prompt bên dưới và gửi đi. `scope=.` nghĩa là thư mục hiện tại, tức `hve-quiz`.' }
+              { en: 'Start a new chat in `contoso-assistant` so the review starts from a clean context.', vi: 'Bắt đầu một cuộc chat mới trong `contoso-assistant` để lượt review bắt đầu từ ngữ cảnh mới.' },
+              { en: 'Paste the prompt below and send it. `scope=.` means the current folder, which is `contoso-assistant`.', vi: 'Dán prompt bên dưới và gửi đi. `scope=.` nghĩa là thư mục hiện tại, tức `contoso-assistant`.' }
             ]
           },
           {
             type: 'prompt',
             label: { en: 'Security review prompt', vi: 'Prompt review bảo mật' },
             text: {
-              en: '{{skill:security}} mode=review scope=. assess how the app builds the page from data and handles input, how it uses localStorage, and whether it contains secrets or makes network calls. Write a report and state your coverage limits.',
-              vi: '{{skill:security}} mode=review scope=. đánh giá cách ứng dụng dựng trang từ dữ liệu và xử lý đầu vào, cách nó dùng localStorage, và liệu nó có chứa bí mật hay gọi mạng không. Viết một báo cáo và nêu rõ các giới hạn phạm vi của bạn.'
+              en: '{{skill:security}} mode=review scope=. Check that questions, answers and source names display as text, and that the offline app neither saves nor sends learner input. Report the evidence and limits of your review.',
+              vi: '{{skill:security}} mode=review scope=. Kiểm tra câu hỏi, câu trả lời và tên nguồn hiển thị dạng văn bản, ứng dụng ngoại tuyến không lưu hay gửi nội dung học viên nhập. Báo cáo bằng chứng và giới hạn của lượt review.'
             }
           },
           {
             type: 'callout',
             kind: 'note',
             text: {
-              en: 'The `security` skill has other modes too: `planning`, `drift`, `tm7` and `code-scanning`. This lab only uses `review`. It does defensive framework reviews and runs read-only in isolated subagents, so it should not edit `hve-quiz`.',
-              vi: 'Skill `security` còn có các chế độ khác: `planning`, `drift`, `tm7` và `code-scanning`. Bài thực hành này chỉ dùng `review`. Nó thực hiện các lượt review phòng thủ theo khung chuẩn và chạy chỉ đọc trong các subagent tách biệt, nên không được sửa `hve-quiz`.'
+              en: 'The `security` skill has other modes too: `planning`, `drift`, `tm7` and `code-scanning`. This lab only uses `review`. It does defensive framework reviews and runs read-only in isolated subagents, so it should not edit `contoso-assistant`.',
+              vi: 'Skill `security` còn có các chế độ khác: `planning`, `drift`, `tm7` và `code-scanning`. Bài thực hành này chỉ dùng `review`. Nó thực hiện các lượt review phòng thủ theo khung chuẩn và chạy chỉ đọc trong các subagent tách biệt, nên không được sửa `contoso-assistant`.'
             }
           },
           {
@@ -386,8 +353,8 @@
           {
             type: 'expect',
             text: {
-              en: 'A security report under `.copilot-tracking/` with findings for `hve-quiz` and a statement of what it could not check. The exact folder and file name depend on your HVE Core version. A small app may get few findings, and that is fine.',
-              vi: 'Một báo cáo bảo mật trong `.copilot-tracking/` với các phát hiện cho `hve-quiz` và phần nêu rõ điều nó không thể kiểm tra. Thư mục và tên tệp cụ thể phụ thuộc vào phiên bản HVE Core của bạn. Một ứng dụng nhỏ có thể có ít phát hiện, và điều đó hoàn toàn bình thường.'
+              en: 'A security report under `.copilot-tracking/` with findings for `contoso-assistant` and a statement of what it could not check. The exact folder and file name depend on your HVE Core version. A small app may get few findings, and that is fine.',
+              vi: 'Một báo cáo bảo mật trong `.copilot-tracking/` với các phát hiện cho `contoso-assistant` và phần nêu rõ điều nó không thể kiểm tra. Thư mục và tên tệp cụ thể phụ thuộc vào phiên bản HVE Core của bạn. Một ứng dụng nhỏ có thể có ít phát hiện, và điều đó hoàn toàn bình thường.'
             }
           },
           {
@@ -398,7 +365,7 @@
             type: 'check',
             id: 'skills-security-run',
             kind: 'requirement',
-            label: { en: 'I ran security in review mode on my `hve-quiz` folder.', vi: 'Tôi đã chạy security ở chế độ review trên thư mục `hve-quiz` của mình.' }
+            label: { en: 'I ran security in review mode on my `contoso-assistant` folder.', vi: 'Tôi đã chạy security ở chế độ review trên thư mục `contoso-assistant` của mình.' }
           },
           {
             type: 'check',
@@ -416,7 +383,7 @@
       },
       {
         id: 'skills-accessibility',
-        title: { en: 'Plan accessibility checks for the quiz', vi: 'Lập kế hoạch kiểm tra khả năng truy cập cho chiếc quiz' },
+        title: T('Plan accessibility checks for the assistant', 'Lập kế hoạch kiểm tra khả năng truy cập cho trợ lý'),
         why: {
           en: 'Accessibility depends on what a person experiences, so this skill shows how a report names what only a human can verify.',
           vi: 'Khả năng truy cập phụ thuộc vào trải nghiệm của con người, nên skill này cho thấy một báo cáo nêu ra những gì chỉ con người mới kiểm chứng được.'
@@ -424,8 +391,8 @@
         verification: {
           status: 'documented',
           note: T(
-            'The note about accessibility as an opt-in vector of the Code Review canvas comes from the HVE Code Review canvas guide. It was not run in this lab: the `+ accessibility` request buttons were not clicked on screen. The `accessibility` skill steps below are unchanged.',
-            'Ghi chú về accessibility như một vector tùy chọn của canvas Code Review lấy từ hướng dẫn canvas Code Review của HVE. Nó chưa được chạy trong bài thực hành này: các nút yêu cầu `+ accessibility` chưa được bấm trên màn hình. Các bước của skill `accessibility` bên dưới không đổi.'
+            'The Code Review canvas guide documents the optional `+ accessibility` review. The buttons were not tried in a live review.',
+            'Hướng dẫn canvas Code Review mô tả tùy chọn `+ accessibility`. Các nút chưa được thử trong một lượt review thật.'
           ),
           source: 'urlCanvasCodeReview',
           verified: '2026-12-29'
@@ -434,7 +401,7 @@
           {
             type: 'steps',
             items: [
-              { en: 'Start a new chat in `hve-quiz`.', vi: 'Bắt đầu một cuộc chat mới trong `hve-quiz`.' },
+              { en: 'Start a new chat in `contoso-assistant`.', vi: 'Bắt đầu một cuộc chat mới trong `contoso-assistant`.' },
               { en: 'Paste the prompt below and send it. It uses `planning` mode and `scope=.` (the current folder), so nothing is probed or run.', vi: 'Dán prompt bên dưới và gửi đi. Nó dùng chế độ `planning` và `scope=.` (thư mục hiện tại), nên không có gì bị thăm dò hay chạy.' },
               { en: 'This skill works in stages, so Copilot may ask a few discovery questions first. Answer them briefly, or say "use sensible defaults for a small static app".', vi: 'Skill này làm việc theo từng giai đoạn, nên Copilot có thể hỏi vài câu khám phá trước. Hãy trả lời ngắn gọn, hoặc nói "dùng các giá trị mặc định hợp lý cho một ứng dụng tĩnh nhỏ".' }
             ]
@@ -443,15 +410,15 @@
             type: 'prompt',
             label: { en: 'Accessibility planning prompt', vi: 'Prompt lập kế hoạch accessibility' },
             text: {
-              en: '{{skill:accessibility}} mode=planning scope=. map WCAG 2.2 AA criteria, keyboard flows, and manual assistive-technology verification needs for the quiz before running any probes. Write a report and state your coverage limits.',
-              vi: '{{skill:accessibility}} mode=planning scope=. lập bản đồ các tiêu chí WCAG 2.2 AA, luồng thao tác bàn phím và những việc cần kiểm chứng thủ công bằng công nghệ hỗ trợ cho chiếc quiz, trước khi chạy bất kỳ probe nào. Viết một báo cáo và nêu rõ các giới hạn phạm vi của bạn.'
+              en: '{{skill:accessibility}} mode=planning scope=. Plan manual checks for submitting a question by keyboard, hearing the new answer and citation, and noticing missing information. Map the checks to applicable criteria. State coverage limits. Do not run probes.',
+              vi: '{{skill:accessibility}} mode=planning scope=. Lập kế hoạch kiểm tra thủ công cách gửi câu hỏi bằng bàn phím, nghe câu trả lời mới kèm nguồn và nhận biết khi thiếu dữ kiện. Đối chiếu với tiêu chí áp dụng. Nêu giới hạn. Không chạy probe.'
             }
           },
           {
             type: 'text',
             text: {
-              en: 'The quiz promises that answers work with Tab, Enter or Space and show a visible focus outline. When the report lists a manual check, do one yourself and compare.',
-              vi: 'Chiếc quiz hứa rằng có thể trả lời bằng Tab, Enter hoặc Space và có viền focus nhìn thấy rõ. Khi báo cáo liệt kê một kiểm tra thủ công, hãy tự làm một kiểm tra và so sánh.'
+              en: 'Try one check yourself. Tab to the question field, enter `Where is Lab 1?` and press Enter. Can you find the new room and source without using the mouse?',
+              vi: 'Tự thử một mục. Tab tới ô câu hỏi, nhập `Where is Lab 1?` rồi nhấn Enter. Bạn có tìm được phòng mới và nguồn mà không dùng chuột không?'
             }
           },
           {
@@ -475,8 +442,8 @@
           {
             type: 'expect',
             text: {
-              en: 'An accessibility plan under `.copilot-tracking/` that maps WCAG 2.2 AA criteria and keyboard flows to the quiz and lists what needs manual assistive-technology checks. Folder and file names may differ in your version.',
-              vi: 'Một kế hoạch accessibility trong `.copilot-tracking/` ánh xạ các tiêu chí WCAG 2.2 AA và luồng thao tác bàn phím vào chiếc quiz, đồng thời liệt kê những gì cần kiểm tra thủ công bằng công nghệ hỗ trợ. Tên thư mục và tệp có thể khác ở phiên bản của bạn.'
+              en: 'An accessibility plan under `.copilot-tracking/` distinguishes the checks you can run by keyboard from those that need assistive technology and human review.',
+              vi: 'Kế hoạch accessibility trong `.copilot-tracking/` phân biệt kiểm tra bằng bàn phím với kiểm tra cần công nghệ hỗ trợ và người review.'
             }
           },
           {
@@ -487,7 +454,7 @@
             type: 'check',
             id: 'skills-accessibility-run',
             kind: 'requirement',
-            label: { en: 'I ran accessibility in planning mode on my `hve-quiz` folder.', vi: 'Tôi đã chạy accessibility ở chế độ planning trên thư mục `hve-quiz` của mình.' }
+            label: { en: 'I ran accessibility in planning mode on my `contoso-assistant` folder.', vi: 'Tôi đã chạy accessibility ở chế độ planning trên thư mục `contoso-assistant` của mình.' }
           },
           {
             type: 'check',
@@ -514,9 +481,9 @@
           {
             type: 'steps',
             items: [
-              { en: 'Start a new chat in `hve-quiz`.', vi: 'Bắt đầu một cuộc chat mới trong `hve-quiz`.' },
-              { en: 'Make one tiny, harmless edit so there is something to describe: add the comment `/* HVE Quiz */` as the first line of `styles.css`.', vi: 'Thực hiện một chỉnh sửa nhỏ, vô hại để có thứ gì đó để mô tả: thêm chú thích `/* HVE Quiz */` làm dòng đầu tiên của `styles.css`.' },
-              { en: 'In a terminal inside `hve-quiz`, stage it with `git add styles.css`. The skill reads the staged changes.', vi: 'Trong terminal bên trong `hve-quiz`, staging nó bằng `git add styles.css`. Skill đọc các thay đổi đã staging.' },
+              { en: 'Start a new chat in `contoso-assistant`.', vi: 'Bắt đầu một cuộc chat mới trong `contoso-assistant`.' },
+              { en: 'Make one tiny, harmless edit so there is something to describe: add the comment `/* Contoso Workshop Assistant */` as the first line of `styles.css`.', vi: 'Thực hiện một chỉnh sửa nhỏ, vô hại để có thứ gì đó để mô tả: thêm chú thích `/* Contoso Workshop Assistant */` làm dòng đầu tiên của `styles.css`.' },
+              { en: 'In a terminal inside `contoso-assistant`, stage it with `git add styles.css`. The skill reads the staged changes.', vi: 'Trong terminal bên trong `contoso-assistant`, staging nó bằng `git add styles.css`. Skill đọc các thay đổi đã staging.' },
               { en: 'Paste the prompt below and send it.', vi: 'Dán prompt bên dưới và gửi đi.' },
               { en: 'Read the proposed message in full. It only proposes: `action=message-only` does not touch your staging area and does not commit.', vi: 'Đọc toàn bộ thông điệp được đề xuất. Nó chỉ đề xuất: `action=message-only` không đụng đến vùng staging của bạn và không commit.' },
               { en: 'Undo the experiment: `git restore --staged styles.css`, then `git restore styles.css`.', vi: 'Hoàn tác thử nghiệm: `git restore --staged styles.css`, rồi `git restore styles.css`.' }
@@ -526,8 +493,8 @@
             type: 'prompt',
             label: { en: 'git-workflow prompt', vi: 'Prompt git-workflow' },
             text: {
-              en: '{{skill:git-workflow}} mode=commit action=message-only Propose a Conventional Commit message for the changes I staged in ' + Q.name + '. Show me the message and wait. Do not stage, commit or push anything.',
-              vi: '{{skill:git-workflow}} mode=commit action=message-only Đề xuất một thông điệp Conventional Commit cho các thay đổi tôi đã staging trong ' + Q.name + '. Cho tôi xem thông điệp và chờ. Không staging, commit hay push bất cứ thứ gì.'
+              en: '{{skill:git-workflow}} mode=commit action=message-only Propose a Conventional Commit message for the changes I staged in ' + app.name + '. Show me the message and wait. Do not stage, commit or push anything.',
+              vi: '{{skill:git-workflow}} mode=commit action=message-only Đề xuất một thông điệp Conventional Commit cho các thay đổi tôi đã staging trong ' + app.name + '. Cho tôi xem thông điệp và chờ. Không staging, commit hay push bất cứ thứ gì.'
             }
           },
           {
@@ -589,8 +556,8 @@
           {
             type: 'text',
             text: {
-              en: 'These skills are not hands-on here. Read the table, then copy a sample prompt into a chat when you want to try one on HVE Quiz or on your own project.',
-              vi: 'Các skill này không có bài thực hành ở đây. Hãy đọc bảng, rồi sao chép một prompt mẫu vào chat khi bạn muốn thử trên HVE Quiz hoặc dự án của riêng bạn.'
+              en: 'These skills are not hands-on here. Read the table, then copy a sample prompt into a chat when you want to try one on Contoso Workshop Assistant or on your own project.',
+              vi: 'Các skill này không có bài thực hành ở đây. Hãy đọc bảng, rồi sao chép một prompt mẫu vào chat khi bạn muốn thử trên Contoso Workshop Assistant hoặc dự án của riêng bạn.'
             }
           },
           {
@@ -601,52 +568,52 @@
               [
                 { en: '{{skill:requirements}}', vi: '{{skill:requirements}}' },
                 { en: 'You have an idea and need clear requirements before planning.', vi: 'Bạn có ý tưởng và cần các yêu cầu rõ ràng trước khi lập kế hoạch.' },
-                { en: '`{{skill:requirements}} Capture requirements for a timed mode in HVE Quiz, with acceptance criteria.`', vi: '`{{skill:requirements}} Ghi lại các yêu cầu cho chế độ tính giờ trong HVE Quiz, kèm tiêu chí nghiệm thu.`' }
+                T('`{{skill:requirements}} Define acceptance criteria for two conflicting room notices for the same lab.`', '`{{skill:requirements}} Xác định tiêu chí nghiệm thu khi hai thông báo mâu thuẫn về phòng của cùng một lab.`')
               ],
               [
                 { en: '{{skill:architecture}}', vi: '{{skill:architecture}}' },
                 { en: 'You need to weigh design options or record a design decision.', vi: 'Bạn cần cân nhắc các phương án thiết kế hoặc ghi lại một quyết định thiết kế.' },
-                { en: '`{{skill:architecture}} Compare two ways to store the HVE Quiz questions: inside app.js or in a separate data file.`', vi: '`{{skill:architecture}} So sánh hai cách lưu các câu hỏi của HVE Quiz: trong app.js hoặc trong một tệp dữ liệu riêng.`' }
+                T('`{{skill:architecture}} Compare embedding the source pack in app.js with loading a separate file. Keep offline use in mind.`', '`{{skill:architecture}} So sánh nhúng tài liệu vào app.js với nạp tệp riêng. Lưu ý việc dùng ngoại tuyến.`')
               ],
               [
                 { en: '{{skill:design-thinking}}', vi: '{{skill:design-thinking}}' },
                 { en: 'You are still exploring who the users are and what they need.', vi: 'Bạn vẫn đang khám phá người dùng là ai và họ cần gì.' },
-                { en: '`{{skill:design-thinking}} Help me explore who would use HVE Quiz in a team workshop and what they need.`', vi: '`{{skill:design-thinking}} Giúp tôi khám phá ai sẽ dùng HVE Quiz trong một buổi workshop nhóm và họ cần gì.`' }
+                { en: '`{{skill:design-thinking}} Help me explore who would use Contoso Workshop Assistant in a team workshop and what they need.`', vi: '`{{skill:design-thinking}} Giúp tôi khám phá ai sẽ dùng Contoso Workshop Assistant trong một buổi workshop nhóm và họ cần gì.`' }
               ],
               [
                 { en: '{{skill:backlog}}', vi: '{{skill:backlog}}' },
                 { en: 'You want work items from findings, ideas or follow-ups.', vi: 'Bạn muốn tạo các mục công việc từ phát hiện, ý tưởng hoặc việc theo dõi.' },
-                { en: '`{{skill:backlog}} Turn the follow-up items from my Best score run into backlog items.`', vi: '`{{skill:backlog}} Biến các mục theo dõi từ lượt chạy Best score của tôi thành các mục backlog.`' }
+                { en: '`{{skill:backlog}} Turn the follow-up items from my room update run into backlog items.`', vi: '`{{skill:backlog}} Biến các mục theo dõi từ lượt chạy đổi phòng của tôi thành các mục backlog.`' }
               ],
               [
                 { en: '{{skill:documentation}}', vi: '{{skill:documentation}}' },
                 { en: 'You need documentation that matches the code.', vi: 'Bạn cần tài liệu khớp với code.' },
-                { en: '`{{skill:documentation}} Write a README for HVE Quiz: what it does, how to open it, and how Best score works.`', vi: '`{{skill:documentation}} Viết một README cho HVE Quiz: nó làm gì, cách mở và cách Best score hoạt động.`' }
+                T('`{{skill:documentation}} Write a README explaining how to open the assistant, add a room notice and verify the new citation.`', '`{{skill:documentation}} Viết README hướng dẫn mở trợ lý, thêm thông báo đổi phòng và kiểm tra nguồn mới.`')
               ],
               [
                 { en: '{{skill:supply-chain}}', vi: '{{skill:supply-chain}}' },
                 { en: 'You want to check dependencies and the software supply chain.', vi: 'Bạn muốn kiểm tra các thư viện phụ thuộc và chuỗi cung ứng phần mềm.' },
-                { en: '`{{skill:supply-chain}} Review the supply-chain risks of HVE Quiz and say what you could not check.`', vi: '`{{skill:supply-chain}} Đánh giá các rủi ro chuỗi cung ứng của HVE Quiz và nêu rõ điều bạn không thể kiểm tra.`' }
+                { en: '`{{skill:supply-chain}} Review the supply-chain risks of Contoso Workshop Assistant and say what you could not check.`', vi: '`{{skill:supply-chain}} Đánh giá các rủi ro chuỗi cung ứng của Contoso Workshop Assistant và nêu rõ điều bạn không thể kiểm tra.`' }
               ],
               [
                 { en: '{{skill:privacy}}', vi: '{{skill:privacy}}' },
                 { en: 'Your app handles personal data or stores data on the device.', vi: 'Ứng dụng của bạn xử lý dữ liệu cá nhân hoặc lưu dữ liệu trên thiết bị.' },
-                { en: '`{{skill:privacy}} Review what HVE Quiz stores in the browser and what privacy questions that raises.`', vi: '`{{skill:privacy}} Xem xét HVE Quiz lưu gì trong trình duyệt và điều đó đặt ra những câu hỏi quyền riêng tư nào.`' }
+                { en: '`{{skill:privacy}} Review what Contoso Workshop Assistant stores in the browser and what privacy questions that raises.`', vi: '`{{skill:privacy}} Xem xét Contoso Workshop Assistant lưu gì trong trình duyệt và điều đó đặt ra những câu hỏi quyền riêng tư nào.`' }
               ],
               [
                 { en: '{{skill:responsible-ai}}', vi: '{{skill:responsible-ai}}' },
                 { en: 'Your app uses AI, or you plan to add AI to it.', vi: 'Ứng dụng của bạn dùng AI, hoặc bạn dự định thêm AI vào đó.' },
-                { en: '`{{skill:responsible-ai}} Assess the responsible AI risks of letting an AI write new HVE Quiz questions.`', vi: '`{{skill:responsible-ai}} Đánh giá các rủi ro AI có trách nhiệm khi để AI viết các câu hỏi mới cho HVE Quiz.`' }
+                T('`{{skill:responsible-ai}} If we replaced fixed answers with a model, how would we detect invented citations and stale rooms?`', '`{{skill:responsible-ai}} Nếu thay câu trả lời cố định bằng model, làm sao phát hiện nguồn bịa và thông tin phòng cũ?`')
               ],
               [
                 { en: '{{skill:investigation}}', vi: '{{skill:investigation}}' },
                 { en: 'You need to investigate a problem from evidence such as logs. Explicit-only: you must type the slash command yourself.', vi: 'Bạn cần điều tra một vấn đề từ bằng chứng như log. Chỉ chạy khi gọi trực tiếp: bạn phải tự gõ lệnh slash.' },
-                { en: '`{{skill:investigation}} mode=rca Investigate an incident: users report the quiz page was blank for ten minutes after a release. I will paste the deployment log as evidence.`', vi: '`{{skill:investigation}} mode=rca Điều tra một sự cố: người dùng báo trang quiz bị trống trong mười phút sau một đợt phát hành. Tôi sẽ dán log triển khai làm bằng chứng.`' }
+                T('`{{skill:investigation}} mode=rca Investigate a simulated incident: the assistant still says Room A after the 09:45 change. Tell me what evidence you need.`', '`{{skill:investigation}} mode=rca Điều tra tình huống giả lập: trợ lý vẫn báo Room A sau thay đổi lúc 09:45. Cho tôi biết cần bằng chứng gì.`')
               ],
               [
                 { en: '`/demo-setup`', vi: '`/demo-setup`' },
                 { en: 'Optional, for facilitators. It needs a customer and an industry, then sets up a repeatable local demo with a synthetic customer persona, a fast Design Thinking coach run, a static HTML prototype, a presenter guide and a demo video script, written under `.copilot-tracking/` and a prototype folder. It needs the `/design-thinking` skill. It comes from the opt-in `hve-experimentation` plugin, which the default `hve-core` bundle excludes, so install that plugin first.', vi: 'Tùy chọn, dành cho người hướng dẫn. Skill này cần một khách hàng và một ngành, rồi chuẩn bị một bản demo có thể lặp lại trên máy gồm một persona khách hàng giả lập, một phiên Design Thinking coach nhanh, một nguyên mẫu HTML tĩnh, hướng dẫn cho người trình bày và kịch bản video demo, được ghi vào `.copilot-tracking/` và một thư mục nguyên mẫu. Nó cần skill `/design-thinking`. Nó đến từ plugin `hve-experimentation` tự chọn bật, không nằm trong gói `hve-core` mặc định, nên hãy cài plugin đó trước.' },
-                { en: '`/demo-setup Customer: a community library. Industry: education. Set up a demo that shows how HVE Quiz could help their volunteers learn.`', vi: '`/demo-setup Khách hàng: một thư viện cộng đồng. Ngành: giáo dục. Chuẩn bị một bản demo cho thấy HVE Quiz có thể giúp các tình nguyện viên của họ học như thế nào.`' }
+                { en: '`/demo-setup Customer: a community library. Industry: education. Set up a demo that shows how Contoso Workshop Assistant could help their volunteers learn.`', vi: '`/demo-setup Khách hàng: một thư viện cộng đồng. Ngành: giáo dục. Chuẩn bị một bản demo cho thấy Contoso Workshop Assistant có thể giúp các tình nguyện viên của họ học như thế nào.`' }
               ]
             ]
           },
@@ -726,40 +693,7 @@
               'Nếu canvas Code Review đang mở, đây là nơi bạn đánh giá một phát hiện. Mỗi phát hiện hiển thị bằng chứng của nó và bạn có thể phản hồi.'
             ),
             scene: 'codereview-findings',
-            parts: [
-              {
-                n: 1,
-                label: T('Counts', 'Số lượng'),
-                text: T(
-                  'Findings are counted by severity and by vector. Functional is the default. Security, accessibility and others appear only if requested.',
-                  'Các phát hiện được đếm theo mức độ nghiêm trọng và theo vector. Functional là mặc định. Security, accessibility và các vector khác chỉ xuất hiện nếu được yêu cầu.'
-                )
-              },
-              {
-                n: 2,
-                label: T('A finding', 'Một phát hiện'),
-                text: T(
-                  'A card with severity, a vector pill such as `security`, its consequence and a suggested fix. Critical and High start expanded. Rejected ones sit under **Set aside**.',
-                  'Một thẻ có mức độ nghiêm trọng, nhãn vector như `security`, hậu quả và đề xuất sửa. Critical và High mở sẵn. Các phát hiện bị bác nằm dưới **Set aside**.'
-                )
-              },
-              {
-                n: 3,
-                label: T('Evidence chips', 'Chip bằng chứng'),
-                text: T(
-                  'Chips jump to the diff line or the pull request detail the finding rests on. Look there yourself first.',
-                  'Các chip nhảy tới dòng diff hoặc chi tiết pull request mà phát hiện dựa vào. Hãy tự nhìn ở đó trước.'
-                )
-              },
-              {
-                n: 4,
-                label: T('Explain, Investigate, Dispute', 'Explain, Investigate, Dispute'),
-                text: T(
-                  'Actions on a finding. They are documented in the guide but were not seen on screen. Your input waits in **Review and send**, and the skill reads it back.',
-                  'Các hành động trên một phát hiện. Chúng có trong hướng dẫn nhưng chưa được thấy trên màn hình. Đầu vào của bạn chờ trong **Review and send**, và skill đọc lại cho bạn.'
-                )
-              }
-            ],
+            parts: HVE.legends['codereview-findings'],
             doIt: [
               T('Open a finding and follow an evidence chip to the diff line.', 'Mở một phát hiện và đi theo một chip bằng chứng tới dòng diff.'),
               T('Choose **Explain** if the finding is unclear, or **Dispute** if the evidence does not support it.', 'Chọn **Explain** nếu phát hiện chưa rõ, hoặc **Dispute** nếu bằng chứng không ủng hộ nó.'),
@@ -789,8 +723,8 @@
             type: 'prompt',
             label: { en: 'Plan a fix for a confirmed finding', vi: 'Lập kế hoạch sửa một phát hiện đã xác nhận' },
             text: {
-              en: '{{skill:rpi}} phase=plan Plan a fix for this finding from a skill report on HVE Quiz: <paste the finding here>. Keep the change small. Stop before editing source files.',
-              vi: '{{skill:rpi}} phase=plan Lập kế hoạch sửa phát hiện này từ báo cáo của một skill về HVE Quiz: <dán phát hiện vào đây>. Giữ thay đổi nhỏ. Dừng lại trước khi sửa tệp nguồn.'
+              en: '{{skill:rpi}} phase=plan Plan a fix for this finding from a skill report on Contoso Workshop Assistant: <paste the finding here>. Keep the change small. Stop before editing source files.',
+              vi: '{{skill:rpi}} phase=plan Lập kế hoạch sửa phát hiện này từ báo cáo của một skill về Contoso Workshop Assistant: <dán phát hiện vào đây>. Giữ thay đổi nhỏ. Dừng lại trước khi sửa tệp nguồn.'
             }
           },
           {

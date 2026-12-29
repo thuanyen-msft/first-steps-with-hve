@@ -12,10 +12,10 @@
   var row = function (en, vi, id, label) { return [T(en, vi), link(id, label)]; };
   var ifYou = function (en, vi) { return T('Open this card if you ' + en, 'Mở thẻ này nếu bạn ' + vi); };
 
-  var promptLabel = T('Sample prompt (HVE Quiz)', 'Prompt mẫu (HVE Quiz)');
+  var promptLabel = T('Sample prompt (Contoso Workshop Assistant)', 'Prompt mẫu (Contoso Workshop Assistant)');
   var promptIntro = T(
-    'Try this only if you built HVE Quiz in the earlier modules. It asks for a written result and no code change. Read what Copilot wants to write before you allow it.',
-    'Chỉ thử prompt này nếu bạn đã xây HVE Quiz ở các module trước. Nó yêu cầu một kết quả bằng văn bản và không thay đổi code. Hãy đọc những gì Copilot muốn ghi trước khi bạn cho phép.'
+    'Try this only if you built Contoso Workshop Assistant in the earlier modules. It asks for a written result and no code change. Read what Copilot wants to write before you allow it.',
+    'Chỉ thử prompt này nếu bạn đã xây Contoso Workshop Assistant ở các module trước. Nó yêu cầu một kết quả bằng văn bản và không thay đổi code. Hãy đọc những gì Copilot muốn ghi trước khi bạn cho phép.'
   );
   var ownsLabel = T('I can say what this role owns and name one hand-off.', 'Tôi có thể nói vai trò này sở hữu những gì và gọi tên một hand-off.');
 
@@ -69,7 +69,7 @@
     ],
     needs: [
       T('Nothing to install: the role cards are read-only.', 'Không cần cài gì: các thẻ vai trò chỉ để đọc.'),
-      T('Optional: HVE Quiz from the earlier modules, for four sample prompts.', 'Tùy chọn: HVE Quiz từ các module trước, cho bốn prompt mẫu.')
+      T('Optional: Contoso Workshop Assistant from the earlier modules, for four sample prompts.', 'Tùy chọn: Contoso Workshop Assistant từ các module trước, cho bốn prompt mẫu.')
     ],
     done: [
       T('I can find my role and open its card.', 'Tôi tìm được vai trò của mình và mở thẻ của nó.'),
@@ -238,8 +238,8 @@
           ['plan-run-phase-plan', 'plan-answer-decision', 'skills-more-skills']
         )].concat(
           sample(
-            '{{skill:requirements}} mode=brd Draft business requirements for a timed mode in HVE Quiz, with acceptance criteria. Do not change the HVE Quiz code.',
-            '{{skill:requirements}} mode=brd Soạn yêu cầu kinh doanh cho chế độ tính giờ trong HVE Quiz, kèm tiêu chí nghiệm thu. Không thay đổi code của HVE Quiz.'
+            '{{skill:requirements}} mode=brd Draft requirements for trainers to correct outdated workshop information. Include acceptance criteria for citations. Do not edit code.',
+            '{{skill:requirements}} mode=brd Soạn yêu cầu để giảng viên sửa thông tin workshop đã cũ. Thêm tiêu chí nghiệm thu nguồn trích dẫn. Không sửa code.'
           ),
           ownsCheck('roles-tpm')
         )
@@ -374,8 +374,8 @@
           ['skills-accessibility']
         )].concat(
           sample(
-            '{{skill:ux-design}} mode=coach moment=critique Critique the HVE Quiz results screen for a first-time user. Do not change any files.',
-            '{{skill:ux-design}} mode=coach moment=critique Phản biện màn hình kết quả của HVE Quiz dưới góc nhìn của người dùng lần đầu. Không thay đổi tệp nào.'
+            '{{skill:ux-design}} mode=coach moment=critique Can a new learner distinguish a sourced answer from a missing one in Contoso Workshop Assistant? Critique the two states. Do not edit code.',
+            '{{skill:ux-design}} mode=coach moment=critique Học viên mới có phân biệt được câu trả lời có nguồn và câu thiếu dữ kiện trong Contoso Workshop Assistant không? Phản biện hai trạng thái. Không sửa code.'
           ),
           ownsCheck('roles-ux-designer')
         )
@@ -420,8 +420,8 @@
           ['skills-code-review', 'review-run-phase-review', 'team-settings-rules']
         )].concat(
           sample(
-            '{{skill:architecture}} mode=adr Record a design decision for HVE Quiz: keep the questions inside app.js or move them to a separate data file. Do not change the HVE Quiz code.',
-            '{{skill:architecture}} mode=adr Ghi lại một quyết định thiết kế cho HVE Quiz: giữ các câu hỏi trong app.js hay chuyển sang một tệp dữ liệu riêng. Không thay đổi code của HVE Quiz.'
+            '{{skill:architecture}} mode=adr Record a decision: embed the five documents in app.js or load them separately. Explain the effect on opening index.html offline. Do not edit code.',
+            '{{skill:architecture}} mode=adr Ghi quyết định: nhúng năm tài liệu vào app.js hay nạp riêng. Giải thích ảnh hưởng khi mở index.html ngoại tuyến. Không sửa code.'
           ),
           ownsCheck('roles-tech-lead')
         )
@@ -583,8 +583,8 @@
           ['start-what-is-hve', 'first-rpi-verify', 'plan-run-phase-plan']
         )].concat(
           sample(
-            '{{skill:rpi}} phase=walkthrough Walk me through app.js in HVE Quiz, part by part. Do not change any files.',
-            '{{skill:rpi}} phase=walkthrough Dẫn tôi đi qua app.js của HVE Quiz, từng phần một. Không thay đổi tệp nào.'
+            '{{skill:rpi}} phase=walkthrough Walk me through app.js in Contoso Workshop Assistant, part by part. Do not change any files.',
+            '{{skill:rpi}} phase=walkthrough Dẫn tôi đi qua app.js của Contoso Workshop Assistant, từng phần một. Không thay đổi tệp nào.'
           ),
           ownsCheck('roles-new-contributor')
         )

@@ -11,7 +11,7 @@
  *                the documented facts behind each canvas panel; a canvas block in a step reads its entry from here
  *   roles       { stages: [{ n, name }], list: [{ id, kind, name, file, stages, plugins, skills, canvases?, source, verified }] }
  *                the nine lifecycle stages and the HVE role guides; the role-stage-map scene and the roleGuide blocks read it
- * HVE.spec holds the one mini-app ("HVE Quiz") specification that M4 to M8 reuse; its text is localized.
+ * HVE.spec holds the practice app, its synthetic source pack and the second iteration.
  * Modules read URLs from HVE.refs.items[key].value when they build links.
  * No DOM access at load.
  */
@@ -30,6 +30,7 @@
   var CR_CANVAS = DOCS + 'agents/code-review/canvas.md';
   var SL_README = 'https://github.com/microsoft/hve-core/blob/main/plugins/base/extensions/session-log/README.md';
   var RPI_SKILL = 'https://github.com/microsoft/hve-core/blob/main/plugins/base/skills/rpi/SKILL.md';
+  var PARTNER = 'https://github.com/asiapartners/hve-innovation/blob/596b425fa46172d7db54814b902c7eb5e1dc848f/docs/getting-started/partner-workshop';
 
   function url(value, source) { return { value: value, source: source || value, verified: V }; }
   function cmd(value, source) { return { value: value, source: source, verified: V }; }
@@ -74,6 +75,15 @@
     items: {
       /* Links ---------------------------------------------------------------- */
       urlHve: url('https://github.com/microsoft/hve-core'),
+      urlPartner: url(PARTNER + '.md#sample-scenario'),
+      urlPartnerRepo: url('https://github.com/asiapartners/hve-innovation'),
+      urlPartnerSetup: url(PARTNER + '-setup.md'),
+      urlPartnerExtension: url('https://marketplace.visualstudio.com/items?itemName=ise-hve-essentials.hve-core-all', PARTNER + '-setup.md'),
+      urlPartnerRoles: url(PARTNER + '-role-tracks.md'),
+      urlPartnerTeams: url(PARTNER + '-multi-team.md'),
+      urlPartnerSolution: url(PARTNER + '-solution.md'),
+      urlPartnerPublishing: url(PARTNER + '-publishing.md'),
+      urlPartnerHandoff: url(PARTNER + '-implementation.md'),
       urlDocsSite: url('https://microsoft.github.io/hve-core/', README),
       urlReleaseV4: url('https://github.com/microsoft/hve-core/releases/tag/v4.0.0', README),
       urlInstall: url(INSTALL),
@@ -123,6 +133,7 @@
       urlAppCanvases: url('https://docs.github.com/copilot/how-tos/github-copilot-app/working-with-canvas-extensions', DOCS + 'rpi/rpi-workflow-canvas.md'),
       urlGitDownload: url('https://git-scm.com/downloads'),
       urlVscodeDownload: url('https://code.visualstudio.com/download'),
+      urlVscodeSetup: url('https://code.visualstudio.com/docs/setup/copilot'),
       urlNodeDownload: url('https://nodejs.org/en/download', CLI_DOCS),
 
       /* Names ---------------------------------------------------------------- */
@@ -138,10 +149,11 @@
       gitInit: cmd('git init', 'https://git-scm.com/docs/git-init'),
       gitStatus: cmd('git status', 'https://git-scm.com/docs/git-status'),
       gitAddAll: cmd('git add -A', 'https://git-scm.com/docs/git-add'),
-      gitCommitFirst: cmd('git commit -m "feat: add HVE Quiz"', 'https://git-scm.com/docs/git-commit'),
+      gitCommitFirst: cmd('git commit -m "feat: add workshop assistant"', 'https://git-scm.com/docs/git-commit'),
+      gitCommitMove: cmd('git commit -m "feat: apply lab room updates"', 'https://git-scm.com/docs/git-commit'),
       gitLog: cmd('git log --oneline', 'https://git-scm.com/docs/git-log'),
       gitCheckIgnore: cmd('git check-ignore -v .copilot-tracking/', 'https://git-scm.com/docs/git-check-ignore'),
-      mkdirQuiz: cmd('mkdir hve-quiz\ncd hve-quiz', 'https://github.com/jamesmontemagno/first-steps-with-github-copilot'),
+      mkdirAssistant: cmd('mkdir contoso-assistant\ncd contoso-assistant', 'https://learn.microsoft.com/powershell/module/microsoft.powershell.management/new-item'),
       gitignoreAppend: {
         byOs: {
           windows: 'Add-Content -Path .gitignore -Value ".copilot-tracking/"',
@@ -410,35 +422,43 @@
     }
   };
 
-  /* The one mini-app every module builds. Text is localized; modules reuse it so the app never drifts. */
+  /* The English source pack travels with the prompts, including in a fresh chat. */
   function bullets(list, lang) {
     return list.map(function (item) { return '- ' + item[lang]; }).join('\n');
   }
 
-  var quizRequirements = [
+  var sources = [
+    'agenda.md: Lab 1 starts at 10:00 in Room A.',
+    'prerequisites.md: Bring a laptop and browser. No Azure subscription is required.',
+    'lab-guide.md: To start Lab 1, open index.html in your browser.',
+    'faq.md: Missed a session? Read the lab guide and join the 14:00 recap.',
+    'announcements.md: 09:00 - Check-in is open at the welcome desk.'
+  ].join('\n');
+  var announcement = '09:45 - Lab 1 moves to Room B. Only the room changes.';
+  var requirements = [
     {
-      en: 'A "Question n of 10" indicator is always visible.',
-      vi: 'Luôn hiển thị chỉ báo "Câu n trên 10" (Question n of 10).'
+      en: '"When is the first lab?" gives 10:00 and "Where is Lab 1?" gives Room A. Both cite agenda.md.',
+      vi: '"When is the first lab?" trả về 10:00, "Where is Lab 1?" trả về Room A. Cả hai dẫn nguồn agenda.md.'
     },
     {
-      en: 'There are 10 multiple-choice questions about HVE and the RPI workflow; each has four options and exactly one correct answer.',
-      vi: 'Có 10 câu trắc nghiệm về HVE và quy trình RPI; mỗi câu có bốn lựa chọn và đúng một đáp án.'
+      en: '"Do I need Azure?" says no Azure subscription is required and cites prerequisites.md.',
+      vi: '"Do I need Azure?" cho biết không cần đăng ký Azure và dẫn nguồn prerequisites.md.'
     },
     {
-      en: 'Answers work with the keyboard (Tab, Enter or Space), with a visible focus outline.',
-      vi: 'Có thể trả lời bằng bàn phím (Tab, Enter hoặc Space), có viền focus nhìn thấy rõ.'
+      en: '"How do I start Lab 1?" says to open index.html in a browser and cites lab-guide.md.',
+      vi: '"How do I start Lab 1?" chỉ cách mở index.html trong trình duyệt và dẫn nguồn lab-guide.md.'
     },
     {
-      en: 'After each answer the app shows whether it was right plus a one-line explanation.',
-      vi: 'Sau mỗi câu trả lời, ứng dụng cho biết đúng hay sai kèm lời giải thích một dòng.'
+      en: '"I missed the session. How can I catch up?" points to the lab guide and the 14:00 recap, citing faq.md.',
+      vi: '"I missed the session. How can I catch up?" chỉ đến hướng dẫn lab và buổi ôn lúc 14:00, dẫn nguồn faq.md.'
     },
     {
-      en: 'A results screen shows the score and a "Restart" button that starts over.',
-      vi: 'Màn hình kết quả hiển thị điểm số và nút "Restart" để làm lại từ đầu.'
+      en: 'Empty or unsupported questions, including "Is parking free?" and "Where is Lab 2?", replace any previous answer with "Not in the workshop materials." and no citation.',
+      vi: 'Câu trống hoặc ngoài phạm vi như "Is parking free?" và "Where is Lab 2?" thay câu trả lời cũ bằng "Not in the workshop materials." và không dẫn nguồn.'
     },
     {
-      en: 'The theme follows the system light or dark setting.',
-      vi: 'Giao diện sáng hoặc tối theo cài đặt của hệ thống.'
+      en: 'Tab reaches the labelled question field and Ask button with visible focus. Enter submits. The page follows the system light or dark theme.',
+      vi: 'Tab đến ô câu hỏi có nhãn và nút Ask với viền focus rõ. Enter gửi câu hỏi. Trang theo giao diện sáng hoặc tối của hệ thống.'
     },
     {
       en: 'There are no dependencies and no network calls, and index.html opens straight from the file system.',
@@ -446,44 +466,43 @@
     }
   ];
 
-  var bestScoreRequirements = [
+  var roomRequirements = [
     {
-      en: 'The best score is saved in localStorage and shown on the start screen and the results screen.',
-      vi: 'Điểm cao nhất được lưu trong localStorage và hiển thị ở màn hình bắt đầu và màn hình kết quả.'
+      en: 'Keep Room A in agenda.md. For the same lab and field, the latest explicit announcement overrides the agenda.',
+      vi: 'Giữ Room A trong agenda.md. Với cùng lab và cùng thông tin, ưu tiên thông báo mới nhất nêu rõ thay đổi.'
     },
     {
-      en: 'It still shows after a page reload.',
-      vi: 'Điểm vẫn hiển thị sau khi tải lại trang.'
+      en: '"Where is Lab 1?" and "Which room is Lab 1 in?" now give Room B and cite announcements.md, not agenda.md.',
+      vi: '"Where is Lab 1?" và "Which room is Lab 1 in?" trả về Room B và dẫn nguồn announcements.md, không phải agenda.md.'
     },
     {
-      en: 'If storage is blocked, the app keeps working without an error.',
-      vi: 'Nếu bộ nhớ lưu trữ bị chặn, ứng dụng vẫn chạy bình thường và không báo lỗi.'
+      en: '"When is the first lab?" still gives 10:00 from agenda.md. The Azure, lab guide and catch-up answers keep their original sources.',
+      vi: '"When is the first lab?" vẫn trả về 10:00 từ agenda.md. Câu trả lời về Azure, hướng dẫn lab và học bù giữ đúng nguồn cũ.'
     },
     {
-      en: 'A "Reset best score" button clears it.',
-      vi: 'Nút "Reset best score" xóa điểm cao nhất.'
+      en: 'After asking about Room B, parking and Lab 2 still get the unsupported answer with no citation.',
+      vi: 'Sau câu hỏi về phòng, câu hỏi bãi xe và Lab 2 vẫn báo thiếu thông tin, không dẫn nguồn.'
     }
   ];
 
   HVE.spec = {
-    quiz: {
-      name: 'HVE Quiz',
-      folder: 'hve-quiz',
-      files: 'index.html, styles.css, app.js',
+    assistant: {
+      name: 'Contoso Workshop Assistant',
+      sources: sources,
       brief: {
-        en: 'Build "HVE Quiz": a small single-page quiz app made of index.html, styles.css, and app.js. It asks 10 multiple-choice questions about HVE and the RPI workflow, gives feedback after each answer, and ends with a score screen.',
-        vi: 'Xây dựng "HVE Quiz": một ứng dụng quiz một trang nhỏ gồm index.html, styles.css và app.js. Ứng dụng hỏi 10 câu trắc nghiệm về HVE và quy trình RPI, phản hồi sau mỗi câu trả lời và kết thúc bằng màn hình điểm số.'
+        en: 'Contoso trainers keep answering the same questions. Build Contoso Workshop Assistant, an English offline prototype in just index.html, styles.css and app.js. Embed these five fictional documents in app.js. Match supported questions deterministically, ignoring case and punctuation. Cite filenames and never guess. No model, backend, saved questions or external reads.\n\n' + sources,
+        vi: 'Giảng viên Contoso phải trả lời nhiều câu hỏi lặp lại. Xây dựng Contoso Workshop Assistant, bản mẫu ngoại tuyến bằng tiếng Anh chỉ gồm index.html, styles.css và app.js. Nhúng năm tài liệu giả lập sau vào app.js. Đối chiếu câu hỏi theo quy tắc cố định, bỏ qua hoa thường và dấu câu. Dẫn tên tệp, không đoán. Không lưu câu hỏi, không dùng model, backend hay đọc bên ngoài.\n\n' + sources
       },
-      requirements: quizRequirements,
-      acceptance: { en: bullets(quizRequirements, 'en'), vi: bullets(quizRequirements, 'vi') },
-      bestScore: {
-        name: 'Best score',
+      requirements: requirements,
+      acceptance: { en: bullets(requirements, 'en'), vi: bullets(requirements, 'vi') },
+      roomChange: {
+        announcement: announcement,
         summary: {
-          en: 'Add a "Best score" feature to HVE Quiz.',
-          vi: 'Thêm tính năng "Best score" (điểm cao nhất) vào HVE Quiz.'
+          en: 'Update Contoso Workshop Assistant. Append this notice to the embedded announcements.md in app.js:\n' + announcement,
+          vi: 'Cập nhật Contoso Workshop Assistant. Thêm thông báo này vào cuối announcements.md nhúng trong app.js:\n' + announcement
         },
-        requirements: bestScoreRequirements,
-        acceptance: { en: bullets(bestScoreRequirements, 'en'), vi: bullets(bestScoreRequirements, 'vi') }
+        requirements: roomRequirements,
+        acceptance: { en: bullets(roomRequirements, 'en'), vi: bullets(roomRequirements, 'vi') }
       }
     }
   };
