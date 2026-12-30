@@ -162,10 +162,10 @@
           'HVE làm việc trên thư mục mà client của bạn đang mở.'
         ),
         verification: {
-          status: 'alpha',
+          status: 'documented',
           note: T(
-            'Starting a new session after install is in the install guide. Opening a folder as an App project was not run or found documented, so follow what your App shows.',
-            'Việc bắt đầu phiên mới sau khi cài có trong hướng dẫn cài đặt. Mở một thư mục làm dự án trong App chưa được chạy thử và cũng chưa thấy tài liệu, nên hãy làm theo những gì App hiển thị.'
+            'Validated in the Copilot app during a facilitator pilot. The CLI and VS Code clients were not run.',
+            'Đã kiểm chứng trong ứng dụng Copilot qua lượt pilot của người hướng dẫn. Client CLI và VS Code chưa được chạy thử.'
           ),
           source: 'urlInstall',
           verified: '2026-12-29'
@@ -240,10 +240,10 @@
           'Prompt này chỉ đặt một câu hỏi. Nó chứng minh skill nạp được và trả lời được, mà không bắt đầu công việc nào.'
         ),
         verification: {
-          status: 'alpha',
+          status: 'documented',
           note: T(
-            'The HVE getting-started guide supplies this verification prompt. For the App it says to choose the `rpi` skill while the install guide lists `/rpi`, and neither was run here.',
-            'Hướng dẫn bắt đầu của HVE cung cấp prompt kiểm tra này. Với App, nó nói chọn skill `rpi` còn hướng dẫn cài đặt ghi `/rpi`, và chưa cái nào được chạy thử ở đây.'
+            'Validated in the Copilot app during a facilitator pilot. The CLI and VS Code clients were not run.',
+            'Đã kiểm chứng trong ứng dụng Copilot qua lượt pilot của người hướng dẫn. Client CLI và VS Code chưa được chạy thử.'
           ),
           source: 'urlGettingStarted',
           verified: '2026-12-29'

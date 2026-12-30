@@ -382,7 +382,7 @@
     }
     if (b.shot) fig.appendChild(el('div', { class: 'scene' }, el('img', { class: 'shot', src: 'assets/shots/' + b.shot + '.jpg', alt: t(b.alt), loading: 'lazy' })));
     fig.appendChild(el('figcaption', null, [
-      el('strong', { class: 'expect-label' }, ui(b.shot ? 'shot' : 'expected') + ': '),
+      el('strong', { class: 'expect-label' }, ui('expected') + ': '),
       inline(t(b.text))
     ]));
     return fig;
@@ -425,11 +425,12 @@
     return r && r.value ? r.value : '';
   }
 
+  /* Only Alpha gets a pill: it warns the learner. Documented steps just show their evidence note. */
   function verifyPill(v) {
-    var alpha = v.status === 'alpha';
-    return el('span', { class: 'pill-verify', 'data-status': alpha ? 'alpha' : 'documented' }, [
-      el('span', { class: 'pill-verify-icon', 'aria-hidden': 'true' }, alpha ? '\u03B1' : '\u2713'),
-      ui(alpha ? 'verifyAlpha' : 'verifyDocumented')
+    if (v.status !== 'alpha') return null;
+    return el('span', { class: 'pill-verify', 'data-status': 'alpha' }, [
+      el('span', { class: 'pill-verify-icon', 'aria-hidden': 'true' }, '\u03B1'),
+      ui('verifyAlpha')
     ]);
   }
 
@@ -437,11 +438,10 @@
     var alpha = v.status === 'alpha';
     var href = refUrl(v.source);
     return el('p', { class: 'verify-note', 'data-status': alpha ? 'alpha' : 'documented' }, [
-      el('strong', null, ui(alpha ? 'verifyAlpha' : 'verifyDocumented') + '. '),
+      el('strong', null, ui(alpha ? 'verifyAlpha' : 'verifyEvidence') + '. '),
       inline(t(v.note)),
       ' ',
-      href ? el('a', { href: href, target: '_blank', rel: 'noopener noreferrer' }, ui('canvasSource')) : null,
-      ' \u00B7 ' + ui('verifiedOn', { date: v.verified })
+      href ? el('a', { href: href, target: '_blank', rel: 'noopener noreferrer' }, ui('canvasSource')) : null
     ]);
   }
 
@@ -476,8 +476,9 @@
       ]);
     }));
 
-    return el('section', { class: 'canvas-panel', 'data-canvas': b.canvas, 'aria-labelledby': titleId }, [
+    return el('section', { class: 'canvas-panel', 'data-canvas': b.canvas, 'data-sample': b.sample ? 'true' : null, 'aria-labelledby': titleId }, [
       head,
+      b.sample ? el('p', { class: 'canvas-sample' }, [el('strong', null, ui('canvasSampleLabel') + '. '), ui('canvasSampleText')]) : null,
       el('p', { class: 'canvas-role' }, [el('strong', null, ui('canvasRole') + ' '), inline(t(b.role))]),
       figure,
       legend,
@@ -486,10 +487,9 @@
         el('ol', { class: 'list list-steps' }, (b.doIt || []).map(function (i) { return el('li', null, inline(t(i))); }))
       ]),
       el('p', { class: 'canvas-fallback' }, [el('strong', null, ui('canvasFallback') + ' '), inline(t(b.fallback))]),
-      el('p', { class: 'canvas-foot' }, [
-        ui('canvasIllustrative') + ' ',
-        href ? el('a', { href: href, target: '_blank', rel: 'noopener noreferrer' }, ui(info.screenshots ? 'canvasLinkShots' : 'canvasLinkDocs')) : null
-      ])
+      href ? el('p', { class: 'canvas-foot' }, [
+        el('a', { href: href, target: '_blank', rel: 'noopener noreferrer' }, ui(info.screenshots ? 'canvasLinkShots' : 'canvasLinkDocs'))
+      ]) : null
     ]);
   }
 

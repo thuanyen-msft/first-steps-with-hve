@@ -228,10 +228,10 @@
           'Ứng dụng là không gian làm việc của bạn trong route này.'
         ),
         verification: {
-          status: 'alpha',
+          status: 'documented',
           note: T(
-            'The download page exists, but the installer and first-run screens were not run here and may differ by version. Follow what the app shows.',
-            'Trang tải có tồn tại, nhưng trình cài đặt và màn hình chạy lần đầu chưa được chạy thử ở đây và có thể khác theo phiên bản. Hãy làm theo những gì ứng dụng hiển thị.'
+            'Validated in the Copilot app during a facilitator pilot. Installer and first-run screens can change between app versions, so follow what the app shows.',
+            'Đã kiểm chứng trong ứng dụng Copilot qua lượt pilot của người hướng dẫn. Trình cài đặt và màn hình chạy lần đầu có thể thay đổi theo phiên bản, nên hãy làm theo những gì ứng dụng hiển thị.'
           ),
           source: 'urlAppDownload',
           verified: '2026-12-29'
@@ -406,10 +406,10 @@
           'Một câu trả lời đơn giản chứng minh đăng nhập, gói dịch vụ và client đều hoạt động trước khi bạn thêm HVE.'
         ),
         verification: {
-          status: 'alpha',
+          status: 'documented',
           note: T(
-            'Sending a plain message is ordinary Copilot use, but the start-session screens in each client were not run here and the App flow may differ.',
-            'Gửi một tin nhắn thường là cách dùng Copilot bình thường, nhưng màn hình bắt đầu phiên ở từng client chưa được chạy thử ở đây và luồng của App có thể khác.'
+            'Validated in the Copilot app during a facilitator pilot. The start-session screens in the CLI and VS Code were not run, so follow what your client shows.',
+            'Đã kiểm chứng trong ứng dụng Copilot qua lượt pilot của người hướng dẫn. Màn hình bắt đầu phiên trong CLI và VS Code chưa được chạy thử, nên hãy làm theo những gì client của bạn hiển thị.'
           ),
           source: 'urlGettingStarted',
           verified: '2026-12-29'

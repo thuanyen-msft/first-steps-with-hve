@@ -13,7 +13,7 @@ In **First Steps**, M0–M7 cover setup, RPI, planning, implementation and revie
 
 You can start the **partner workshop** directly. To avoid duplicate skills, use a VS Code environment without the First Steps plugin. Select **RPI Agent** in the Chat agent picker. In six modules, turn synthetic records for Northwind Traders into a bank manager's meeting brief, review the evidence and access rules, then plan a Microsoft Marketplace offer and a companion Microsoft 365 Copilot agent. The exercise stops at human review. It does not deploy resources, publish an offer or require production customer data.
 
-**Help** (`?`) collects the current workshop's prompts, troubleshooting and shortcuts. **Jump to** (`Ctrl+K` or `Cmd+K`) searches its modules and steps. **Documented** labels point to checked references. **Alpha** notes explain preview behavior or gaps in the evidence. Most pictures are illustrations, not screenshots. The ones labelled **Real screenshot** in M6, M8 and M9 come from a First Steps practice run in the Copilot app on Windows on 2026-12-29 and 2026-12-30. The CLI and VS Code clients and the partner workshop have not been run end to end.
+**Help** (`?`) collects the current workshop's prompts, troubleshooting and shortcuts. **Jump to** (`Ctrl+K` or `Cmd+K`) searches its modules and steps. **Evidence** notes show what each step was checked against, with a source link. **Alpha** labels flag preview behavior or gaps in the evidence. Most pictures are illustrations. The screenshots in M6, M8, M9 and M11 are screenshots from a First Steps practice run in the Copilot app on Windows on 2026-12-29 and 2026-12-30. The CLI and VS Code clients and the partner workshop have not been run end to end.
 
 > This is community workshop material. It is not an official Microsoft or GitHub product.
 
@@ -22,7 +22,7 @@ You can start the **partner workshop** directly. To avoid duplicate skills, use 
 Open `index.html` directly or serve the folder. The static site needs no build or runtime dependencies. Only the helper scripts require Node. Copilot exercises and linked resources require separate access.
 
 ```bash
-node scripts/serve.mjs          # http://127.0.0.1:8080/ and http://127.0.0.1:8080/first-steps-with-hve/
+node scripts/serve.mjs          # http://127.0.0.1:8080/ and http://127.0.0.1:8080/first-steps-with-hve/ (reloads the page when you save a file)
 node scripts/serve.mjs 9000     # another port
 node scripts/validate-content.mjs
 node scripts/self-test-validator.mjs
@@ -91,7 +91,7 @@ The validator reports the total raw bytes of `index.html`, the linked stylesheet
 
 ### Screenshots
 
-An `expect` block can show a real screenshot instead of a drawing: set `shot` to a file name in `assets/shots/` without `.jpg`, and give a localized `alt`. Use `scene` or `shot`, not both. The page labels it **Real screenshot**. Add only pictures captured from a real run, crop out private details such as tokens, local URLs with keys and personal names, and keep each JPEG under 200 KB. The validator fails on a missing or unused file.
+An `expect` block can show a real screenshot instead of a drawing: set `shot` to a file name in `assets/shots/` without `.jpg`, and give a localized `alt`. Use `scene` or `shot`, not both. The page shows it under the same **What you should see** label as a drawing. Add only pictures captured from a real run, crop out private details such as tokens, local URLs with keys and personal names, and keep each JPEG under 200 KB. The validator fails on a missing or unused file.
 
 ### A third language
 
@@ -181,7 +181,7 @@ Trong **Những bước đầu**, M0–M7 hướng dẫn cài đặt, dùng RPI,
 
 Bạn có thể vào thẳng **workshop đối tác**. Để tránh trùng skill, dùng môi trường VS Code không có plugin của phần đầu. Chọn **RPI Agent** trong bộ chọn agent của Chat. Qua sáu module, nhóm dùng hồ sơ giả lập của Northwind Traders để thiết kế bản tin trước cuộc họp cho quản lý khách hàng tại ngân hàng, review bằng chứng và quyền truy cập, rồi lập kế hoạch cho gói Microsoft Marketplace và agent Microsoft 365 Copilot đi kèm. Bài dừng ở bước con người review, không triển khai tài nguyên, đăng bán hay yêu cầu dữ liệu khách hàng thật.
 
-**Trợ giúp** (`?`) tổng hợp prompt, cách xử lý sự cố và phím tắt. **Đi tới** (`Ctrl+K` hoặc `Cmd+K`) tìm module và bước trong workshop đang chọn. Nhãn **Có trong tài liệu** dẫn đến nguồn đã đối chiếu. Nhãn **Alpha** giải thích tính năng preview hoặc bằng chứng còn thiếu. Phần lớn hình là minh họa, không phải ảnh chụp màn hình. Các hình có nhãn **Ảnh chụp thật** ở M6, M8 và M9 lấy từ một lượt thực hành Những bước đầu trong Copilot App trên Windows ngày 2026-12-29 và 2026-12-30. Client CLI và VS Code, và workshop đối tác chưa được chạy từ đầu đến cuối.
+**Trợ giúp** (`?`) tổng hợp prompt, cách xử lý sự cố và phím tắt. **Đi tới** (`Ctrl+K` hoặc `Cmd+K`) tìm module và bước trong workshop đang chọn. Ghi chú **Dẫn chứng** cho biết mỗi bước đã được đối chiếu với gì, kèm liên kết nguồn. Nhãn **Alpha** đánh dấu tính năng preview hoặc bằng chứng còn thiếu. Phần lớn hình là minh họa. Các ảnh chụp màn hình ở M6, M8, M9 và M11 lấy từ một lượt thực hành Những bước đầu trong Copilot App trên Windows ngày 2026-12-29 và 2026-12-30. Client CLI và VS Code, và workshop đối tác chưa được chạy từ đầu đến cuối.
 
 > Đây là tài liệu workshop do cộng đồng biên soạn. Nó không phải sản phẩm chính thức của Microsoft hay GitHub.
 
@@ -190,7 +190,7 @@ Bạn có thể vào thẳng **workshop đối tác**. Để tránh trùng skill
 Mở `index.html` trong trình duyệt hoặc chạy máy chủ tĩnh. Trang không cần build hay thư viện phụ thuộc. Chỉ các script hỗ trợ cần Node. Bài thực hành với Copilot và các liên kết ngoài cần quyền truy cập riêng.
 
 ```bash
-node scripts/serve.mjs          # http://127.0.0.1:8080/ và http://127.0.0.1:8080/first-steps-with-hve/
+node scripts/serve.mjs          # http://127.0.0.1:8080/ và http://127.0.0.1:8080/first-steps-with-hve/ (tự tải lại trang khi bạn lưu tệp)
 node scripts/serve.mjs 9000     # cổng khác
 node scripts/validate-content.mjs
 node scripts/self-test-validator.mjs
@@ -259,7 +259,7 @@ Validator báo tổng số byte thô của `index.html`, các stylesheet đượ
 
 #### Ảnh chụp màn hình
 
-Block `expect` có thể hiện ảnh chụp thật thay cho hình vẽ: đặt `shot` là tên tệp trong `assets/shots/` (không có `.jpg`) và viết `alt` song ngữ. Chỉ dùng `scene` hoặc `shot`, không dùng cả hai. Trang gắn nhãn **Ảnh chụp thật** cho ảnh đó. Chỉ thêm ảnh chụp từ một lượt chạy thật, cắt bỏ thông tin riêng tư như token, URL cục bộ có khóa và tên người, và giữ mỗi tệp JPEG dưới 200 KB. Validator báo lỗi khi thiếu tệp hoặc có tệp không được dùng.
+Block `expect` có thể hiện ảnh chụp thật thay cho hình vẽ: đặt `shot` là tên tệp trong `assets/shots/` (không có `.jpg`) và viết `alt` song ngữ. Chỉ dùng `scene` hoặc `shot`, không dùng cả hai. Trang hiển thị ảnh dưới cùng nhãn **Bạn sẽ thấy** như hình vẽ. Chỉ thêm ảnh chụp từ một lượt chạy thật, cắt bỏ thông tin riêng tư như token, URL cục bộ có khóa và tên người, và giữ mỗi tệp JPEG dưới 200 KB. Validator báo lỗi khi thiếu tệp hoặc có tệp không được dùng.
 
 #### Thêm ngôn ngữ thứ ba
 

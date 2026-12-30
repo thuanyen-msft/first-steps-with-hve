@@ -28,7 +28,34 @@ const TYPES = {
   '.txt': 'text/plain; charset=utf-8'
 };
 
+// Live reload: pages served here get a tiny script that reloads them when a project file changes.
+const LIVE = '/__live';
+const LIVE_SCRIPT = `<script src="${LIVE}.js"></script>`;
+const clients = new Set();
+let reloadTimer;
+try {
+  fs.watch(root, { recursive: true }, (_event, name) => {
+    if (!name || String(name).split(/[\\/]/).some((p) => p.startsWith('.'))) return;
+    clearTimeout(reloadTimer);
+    reloadTimer = setTimeout(() => clients.forEach((c) => c.write('data: reload\n\n')), 150);
+  });
+} catch {
+  console.log('File watching is unavailable here; refresh the page by hand after edits.');
+}
+
 const server = http.createServer((req, res) => {
+  if (req.url === `${LIVE}.js` || req.url === `${SUBPATH}${LIVE}.js`) {
+    res.writeHead(200, { 'Content-Type': TYPES['.js'], 'Cache-Control': 'no-store' });
+    res.end(`new EventSource('${LIVE}').onmessage = () => location.reload();\n`);
+    return;
+  }
+  if (req.url === LIVE) {
+    res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', Connection: 'keep-alive' });
+    res.write(': connected\n\n');
+    clients.add(res);
+    req.on('close', () => clients.delete(res));
+    return;
+  }
   let pathname;
   try {
     pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
@@ -60,10 +87,22 @@ const server = http.createServer((req, res) => {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Not found');
       return;
     }
-    res.writeHead(200, {
-      'Content-Type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream',
-      'Cache-Control': 'no-store'
-    });
+    const ext = path.extname(file).toLowerCase();
+    const headers = { 'Content-Type': TYPES[ext] || 'application/octet-stream', 'Cache-Control': 'no-store' };
+    if (ext === '.html') {
+      fs.readFile(file, 'utf8', (readErr, html) => {
+        if (readErr) {
+          res.writeHead(500).end('Read error');
+          return;
+        }
+        // Local only: let the page open the reload stream. The file on disk keeps connect-src 'none'.
+        const local = html.replace("connect-src 'none'", "connect-src 'self'");
+        const body = local.includes('</body>') ? local.replace('</body>', `${LIVE_SCRIPT}</body>`) : local + LIVE_SCRIPT;
+        res.writeHead(200, headers).end(body);
+      });
+      return;
+    }
+    res.writeHead(200, headers);
     const stream = fs.createReadStream(file);
     stream.on('error', () => res.destroy());
     stream.pipe(res);
@@ -74,4 +113,5 @@ server.listen(port, '127.0.0.1', () => {
   console.log(`Serving ${root}`);
   console.log(`  http://127.0.0.1:${port}/`);
   console.log(`  http://127.0.0.1:${port}${SUBPATH}/  (Pages-style sub-path)`);
+  console.log('Pages reload by themselves when you save a file.');
 });

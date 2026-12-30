@@ -62,8 +62,8 @@
           vi: 'Các prompt xin phép là một phần của bài học: thư mục thực hành là nơi an toàn để cho phép sửa tệp, nhưng mỗi yêu cầu vẫn đáng được đọc. Chỉ commit những gì thuộc về repository; `.copilot-tracking/` ở lại trên máy bạn.'
         },
         {
-          en: 'The RPI Workflow canvas is optional in this module. Its sample session shows an Implement view that opens straight from **Show the sample session**, but a single-phase run does not open the canvas by itself: learners read their own changes log in the editor.',
-          vi: 'Canvas RPI Workflow là tùy chọn trong module này. Phiên mẫu của nó có màn hình Implement mở thẳng từ **Show the sample session**, nhưng một lần chạy một phase không tự mở canvas: người học đọc changes log của chính mình trong editor.'
+          en: 'This module does not use the RPI Workflow canvas. A single `phase=implement` run does not create an RPI session, so learners read their own changes log in the editor. They connect the canvas to their own session in M8.',
+          vi: 'Module này không dùng canvas RPI Workflow. Một lượt `phase=implement` chạy đơn lẻ không tạo phiên RPI, nên học viên đọc changes log của chính mình trong editor. Họ kết nối canvas với phiên của chính mình ở M8.'
         }
       ],
       checkpoints: [
@@ -151,13 +151,13 @@
           vi: 'Implement biến kế hoạch thành các tệp thật, tích các tác vụ trong kế hoạch và ghi một changes log để bạn kiểm tra lại.'
         },
         verification: {
-          status: 'alpha',
+          status: 'documented',
           note: T(
-            'On 2026-12-29, the Copilot App paused a relayed `phase=implement` request. It implemented the approved tasks and saved the changes log only after the participant confirmed directly in the implementation chat. The App skill picker and the CLI and VS Code routes were not tested.',
-            'Ngày 2026-12-29, Copilot App đã tạm dừng yêu cầu `phase=implement` được chuyển tiếp. App chỉ triển khai các việc đã duyệt và lưu changes log sau khi người tham gia xác nhận trực tiếp trong chat triển khai. Chưa thử bộ chọn skill trong App hay các route CLI và VS Code.'
+            'Validated in the facilitator pilot in the Copilot app: Implement created the app files, ticked only the tasks it could verify, and saved a changes log listing the manual checks still open. The CLI and VS Code clients were not run.',
+            'Đã kiểm chứng trong lượt pilot của người hướng dẫn trên ứng dụng Copilot: Implement tạo các tệp ứng dụng, chỉ tích những task nó tự kiểm chứng được, và lưu changes log liệt kê các kiểm tra thủ công còn mở. Client CLI và VS Code chưa được chạy.'
           ),
           source: 'urlFirstWorkflow',
-          verified: '2026-12-29'
+          verified: '2026-12-30'
         },
         blocks: [
           {
@@ -246,13 +246,13 @@
           vi: 'Cách duy nhất để biết ứng dụng chạy được là tự dùng nó.'
         },
         verification: {
-          status: 'alpha',
+          status: 'documented',
           note: T(
-            'Opening a local HTML file is ordinary desktop use, and no HVE document covers it. The CLI second-terminal tip and the OS open commands were not run here.',
-            'Mở một tệp HTML cục bộ là cách dùng máy tính bình thường, và không tài liệu HVE nào đề cập. Mẹo dùng terminal thứ hai ở CLI và các lệnh mở tệp theo hệ điều hành chưa được chạy thử ở đây.'
+            'Validated in the facilitator pilot: the app opened directly from its file in a browser on Windows. The CLI second-terminal tip and the macOS and Linux open commands were not run.',
+            'Đã kiểm chứng trong lượt pilot của người hướng dẫn: ứng dụng mở trực tiếp từ tệp trong trình duyệt trên Windows. Mẹo dùng terminal thứ hai ở CLI và các lệnh mở tệp trên macOS, Linux chưa được chạy thử.'
           ),
           source: 'urlFirstWorkflow',
-          verified: '2026-12-29'
+          verified: '2026-12-30'
         },
         blocks: [
           {
@@ -428,13 +428,21 @@
         verification: {
           status: 'documented',
           note: T(
-            'Checked against the HVE canvas guide. The Implement view (task board, filters, changes, change map status) was also seen in the Copilot app\'s sample session. The CLI and VS Code clients were not run.',
-            'Đối chiếu với hướng dẫn canvas của HVE. Màn hình Implement (bảng task, bộ lọc, các thay đổi, trạng thái change map) cũng đã được xem trong phiên mẫu của ứng dụng Copilot. Client CLI và VS Code chưa được chạy.'
+            'Checked against the RPI skill guide and the changes log saved in a Copilot app practice run. The CLI and VS Code clients were not run.',
+            'Đối chiếu với hướng dẫn skill RPI và changes log được lưu trong lượt thực hành bằng ứng dụng Copilot. Client CLI và VS Code chưa được chạy.'
           ),
-          source: 'urlCanvas',
+          source: 'urlRpiSkill',
           verified: '2026-12-29'
         },
         blocks: [
+          {
+            type: 'callout',
+            kind: 'note',
+            text: T(
+              'The RPI Workflow canvas does not show this work, because a single `phase=implement` run does not create an RPI session. Read the files instead. You use the canvas on your own session in [Full workflow](#full).',
+              'Canvas RPI Workflow không hiển thị phần việc này, vì một lượt `phase=implement` chạy đơn lẻ không tạo phiên RPI. Hãy đọc các tệp thay vào đó. Bạn sẽ dùng canvas với phiên của chính mình ở [Quy trình đầy đủ](#full).'
+            )
+          },
           {
             type: 'steps',
             items: [
@@ -447,12 +455,16 @@
                 vi: 'Mở tệp có tên kết thúc bằng `-changes.md` và đọc phần ghi Copilot đã tạo hoặc thay đổi những gì.'
               },
               {
+                en: 'Find `## Execution Status`. It says which tasks are done and which remain, and why.',
+                vi: 'Tìm mục `## Execution Status`. Mục này cho biết tác vụ nào đã xong, tác vụ nào còn lại, và vì sao.'
+              },
+              {
                 en: 'Look for a `## Follow-Up Items` section. It lists work that was out of scope for this plan.',
                 vi: 'Tìm mục `## Follow-Up Items`. Mục này liệt kê những việc nằm ngoài phạm vi của kế hoạch.'
               },
               {
-                en: 'Open your plan again and find the ticked checkboxes next to the finished tasks.',
-                vi: 'Mở lại kế hoạch của bạn và tìm các ô checkbox đã được tích ở những tác vụ đã xong.'
+                en: 'Open your plan again and look at the task headings. `#### [x] P01-T02` means done; `#### [ ] P01-T01` means still open.',
+                vi: 'Mở lại kế hoạch và nhìn vào các heading task. `#### [x] P01-T02` nghĩa là đã xong; `#### [ ] P01-T01` nghĩa là còn mở.'
               }
             ]
           },
@@ -460,8 +472,8 @@
             type: 'expect',
             scene: 'tracking-tree',
             text: {
-              en: 'You see a `changes` folder next to `plans`. The changes log lists the files Copilot created or changed, and the plan has ticked boxes. Headings and wording may differ: HVE Core changes quickly.',
-              vi: 'Bạn thấy thư mục `changes` nằm cạnh `plans`. Changes log liệt kê các tệp Copilot đã tạo hoặc thay đổi, và kế hoạch có các ô đã được tích. Tiêu đề và cách diễn đạt có thể khác: HVE Core thay đổi rất nhanh.'
+              en: 'You see a `changes` folder next to `plans`. The changes log lists the files Copilot created or changed. Copilot ticks only the tasks it could verify itself. Tasks that need a person to check, such as Tab order, visible focus, Enter, the light theme, or a screen reader, can stay `[ ]`, and the phase `P01` stays `[ ]` until all its tasks are done. In the pilot, only `P01-T02` was ticked after Implement. Headings and wording may differ: HVE Core changes quickly.',
+              vi: 'Bạn thấy thư mục `changes` nằm cạnh `plans`. Changes log liệt kê các tệp Copilot đã tạo hoặc thay đổi. Copilot chỉ tích những tác vụ nó tự kiểm chứng được. Các tác vụ cần người kiểm tra, như thứ tự Tab, viền focus, phím Enter, giao diện sáng hay trình đọc màn hình, có thể vẫn là `[ ]`, và phase `P01` vẫn là `[ ]` cho đến khi mọi tác vụ của nó xong. Trong lượt pilot, sau Implement chỉ có `P01-T02` được tích. Tiêu đề và cách diễn đạt có thể khác: HVE Core thay đổi rất nhanh.'
             }
           },
           {
@@ -476,46 +488,17 @@
             type: 'callout',
             kind: 'note',
             text: {
-              en: 'If a task box is still empty, look in the changes log for a reason.',
-              vi: 'Nếu một ô tác vụ vẫn trống, hãy tìm trong changes log xem có ghi lý do không.'
+              en: 'An empty box is not waiting for Review. It is waiting for evidence. Once you have checked those items yourself in [Check the acceptance list](#implement-check-acceptance), tell Copilot what you saw with the prompt below, so it records the evidence and ticks the tasks. Leave a task unticked if you could not check it, for example with a screen reader.',
+              vi: 'Một ô còn trống không phải đang chờ Review. Nó đang chờ bằng chứng. Khi bạn đã tự kiểm tra các mục đó ở [Kiểm tra danh sách nghiệm thu](#implement-check-acceptance), hãy báo Copilot những gì bạn thấy bằng prompt bên dưới, để nó ghi bằng chứng và tích các tác vụ. Hãy để trống tác vụ nào bạn không kiểm tra được, chẳng hạn với trình đọc màn hình.'
             }
           },
           {
-            type: 'text',
-            text: T(
-              'You read the changes log as a file, as in the steps above. If your client offers the RPI Workflow canvas, an Implement view shows the same work as a task board, with the changes under each task. The panel below shows that view. See [the optional preview](#implement-canvas-preview) to open it on the sample session.',
-              'Bạn đọc changes log như một tệp, như ở các bước trên. Nếu client của bạn có canvas RPI Workflow, màn hình Implement hiển thị cùng công việc đó thành một bảng task, với các thay đổi nằm dưới từng task. Panel bên dưới cho thấy màn hình này. Xem [bản xem trước tùy chọn](#implement-canvas-preview) để mở nó trên phiên mẫu.'
-            )
-          },
-          {
-            type: 'canvas',
-            canvas: 'rpi-workflow',
-            source: 'urlCanvas',
-            view: T('Implement view', 'Màn hình Implement'),
-            role: T(
-              'It shows the work as a task board with filters, the changes under each task, and a map of what is done or still needed. It shows the same facts as your changes log, laid out visually.',
-              'Nó hiển thị công việc thành một bảng task có bộ lọc, các thay đổi dưới từng task, và một bản đồ phần đã xong hoặc còn cần làm. Nó cho thấy cùng các thông tin như changes log của bạn, nhưng trình bày trực quan.'
-            ),
-            scene: 'canvas-implement',
-            parts: HVE.legends['canvas-implement'],
-            doIt: [
-              T(
-                'Read your own changes log in the editor, as in the steps above. That is the record this step checks.',
-                'Đọc changes log của chính bạn trong editor, như ở các bước trên. Đó là bản ghi mà bước này kiểm tra.'
-              ),
-              T(
-                'To see the layout, open the sample session in the optional preview, which opens at its Implement stage.',
-                'Để xem bố cục, mở phiên mẫu trong phần xem trước tùy chọn, nó mở ở giai đoạn Implement.'
-              ),
-              T(
-                'In an Implement view, expand one task to see its changes, then try the **Done** and **All** filters.',
-                'Trong màn hình Implement, mở rộng một task để xem các thay đổi của nó, rồi thử các bộ lọc **Done** và **All**.'
-              )
-            ],
-            fallback: T(
-              'Use the changes log and the ticked plan in your editor. Ask Copilot in chat which tasks are done and which are still needed.',
-              'Dùng changes log và kế hoạch đã tích trong editor. Hỏi Copilot trong chat task nào đã xong và task nào còn cần làm.'
-            )
+            type: 'prompt',
+            label: { en: 'Record your manual checks', vi: 'Ghi lại các kiểm tra thủ công' },
+            text: {
+              en: 'I checked the open items myself: [say what passed, what failed, and what I could not check]. Record this as evidence in the changes log and tick only the plan tasks that are now fully verified. Do not change source files.',
+              vi: 'Tôi đã tự kiểm tra các mục còn mở: [nêu mục nào đạt, mục nào lỗi, mục nào tôi không kiểm tra được]. Hãy ghi điều này làm bằng chứng trong changes log và chỉ tích những tác vụ trong kế hoạch giờ đã được kiểm chứng đầy đủ. Không sửa tệp nguồn.'
+            }
           },
           {
             type: 'check',
@@ -540,23 +523,12 @@
             id: 'implement-read-changes-log-ticked',
             kind: 'verify',
             label: {
-              en: 'My plan file shows ticked checkboxes for the tasks Copilot finished.',
-              vi: 'Tệp kế hoạch của tôi có các ô checkbox đã được tích ở những tác vụ Copilot đã xong.'
+              en: 'My plan shows `[x]` for the tasks Copilot verified, and the changes log explains any task still `[ ]`.',
+              vi: 'Kế hoạch của tôi có `[x]` ở những tác vụ Copilot đã kiểm chứng, và changes log giải thích các tác vụ còn `[ ]`.'
             }
           }
         ]
       },
-      HVE.canvasPreview('implement-canvas-preview', [
-        {
-          stage: 'Implement', scene: 'canvas-implement',
-          doIt: [
-            T('Open the sample session with **Show the sample session**. It opens at its Implement stage.', 'Mở phiên mẫu bằng **Show the sample session**. Nó mở ở giai đoạn Implement.'),
-            T('Find the four numbered parts, expand one task and try the **Done** filter.', 'Tìm bốn phần được đánh số, mở rộng một task và thử bộ lọc **Done**.'),
-            T('Compare with your own changes log in the editor.', 'So sánh với changes log của chính bạn trong editor.')
-          ],
-          fallback: T('Skip the canvas. Open your changes log in the editor and look for what changed under each task and any `## Follow-Up Items`.', 'Bỏ qua canvas. Mở changes log của bạn trong editor và tìm những gì đã thay đổi dưới từng task cùng mục `## Follow-Up Items` nếu có.')
-        }
-      ], T('The sample Implement view shows a task board, filters, changes under a task, and a change map.', 'Màn hình Implement của phiên mẫu hiển thị bảng task, bộ lọc, các thay đổi dưới một task và một change map.')),
       {
         id: 'implement-check-git-status',
         title: { en: 'Check what Git will see', vi: 'Kiểm tra những gì Git sẽ thấy' },

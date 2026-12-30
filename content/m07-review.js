@@ -53,8 +53,8 @@
           vi: 'Refine và Walkthrough là tùy chọn. Refine tìm cách đơn giản hóa (`RF-xxx`); Walkthrough giúp bạn hiểu code và chỉ lưu một bản ghi khi bạn ghi lại một quyết định hoặc yêu cầu một thay đổi.'
         },
         {
-          en: 'The RPI Workflow canvas is optional in this module. Its Review and Follow-up views show the same facts as the review log and the Follow-up answer, but a single-phase run does not open the canvas by itself: learners read their own review log in the editor.',
-          vi: 'Canvas RPI Workflow là tùy chọn trong module này. Các màn hình Review và Follow-up của nó cho thấy cùng các thông tin như nhật ký review và câu trả lời Follow-up, nhưng một lần chạy một phase không tự mở canvas: người học đọc nhật ký review của chính mình trong editor.'
+          en: 'This module does not use the RPI Workflow canvas. A single `phase=review` run does not create an RPI session, so learners read their own review log in the editor. They connect the canvas to their own session in M8.',
+          vi: 'Module này không dùng canvas RPI Workflow. Một lượt `phase=review` chạy đơn lẻ không tạo phiên RPI, nên học viên đọc nhật ký review của chính mình trong editor. Họ kết nối canvas với phiên của chính mình ở M8.'
         }
       ],
       checkpoints: [
@@ -81,13 +81,13 @@
           vi: 'Review mang đến một góc nhìn thứ hai từ người không viết ra code.'
         },
         verification: {
-          status: 'alpha',
+          status: 'documented',
           note: T(
-            'On 2026-12-29, a fresh Copilot App review compared the code with the plan and implementation evidence. It reported Conformant with no RV findings and left source files unchanged. We did not walk through individual findings or test the App skill picker, CLI or VS Code routes.',
-            'Ngày 2026-12-29, phiên review mới trong Copilot App đã đối chiếu code với kế hoạch và bằng chứng triển khai. Phiên báo Conformant, không có phát hiện RV và không sửa tệp nguồn. Chưa đi qua từng phát hiện hay thử bộ chọn skill trong App hoặc các route CLI và VS Code.'
+            'Validated in the facilitator pilot in the Copilot app: a fresh review saved its log under `.copilot-tracking/reviews/logs/<date>/`, created no `RV-xxx` finding, listed the open manual checks, and left source files unchanged. The CLI and VS Code clients were not run.',
+            'Đã kiểm chứng trong lượt pilot của người hướng dẫn trên ứng dụng Copilot: một phiên review mới lưu nhật ký trong `.copilot-tracking/reviews/logs/<date>/`, không tạo phát hiện `RV-xxx` nào, liệt kê các kiểm tra thủ công còn mở và không sửa tệp nguồn. Client CLI và VS Code chưa được chạy.'
           ),
           source: 'urlRpi',
-          verified: '2026-12-29'
+          verified: '2026-12-30'
         },
         blocks: [
           {
@@ -157,6 +157,32 @@
             }
           },
           {
+            type: 'callout',
+            kind: 'note',
+            title: { en: 'If there are no RV findings', vi: 'Nếu không có phát hiện RV nào' },
+            text: {
+              en: 'Zero findings is a valid result, not a failed review. The log then says no `RV-xxx` finding was created, and lists any open work under **Risks, Blockers, and Residual Work**, for example manual checks a plan task still needs. If tasks are still `[ ]`, **Next Steps** may suggest `{{skill:rpi}} phase=implement plan=...` to finish them. That means "finish the open tasks", not "something is broken". You have two ways to close them:',
+              vi: 'Không có phát hiện nào là một kết quả hợp lệ, không phải review thất bại. Khi đó nhật ký ghi rằng không có phát hiện `RV-xxx` nào được tạo, và liệt kê phần việc còn mở trong **Risks, Blockers, and Residual Work**, chẳng hạn các kiểm tra thủ công mà một task trong kế hoạch còn cần. Nếu các task vẫn là `[ ]`, mục **Next Steps** có thể gợi ý `{{skill:rpi}} phase=implement plan=...` để hoàn tất chúng. Điều đó nghĩa là "hoàn tất các task còn mở", không phải "có gì đó hỏng". Bạn có hai cách để đóng chúng:'
+            }
+          },
+          {
+            type: 'list',
+            items: [
+              {
+                en: '**Send the suggested prompt.** Copilot resumes only the unticked tasks (such as `P01-T01` and `P01-T03`) and leaves finished ones alone. It may ask to drive a browser to check keyboard and themes: read each permission request. Checks it cannot do, such as a screen reader, stay open for you.',
+                vi: '**Gửi prompt được gợi ý.** Copilot chỉ tiếp tục các task chưa được tích (như `P01-T01` và `P01-T03`) và không đụng những task đã xong. Nó có thể xin điều khiển trình duyệt để kiểm tra bàn phím và giao diện: hãy đọc từng yêu cầu xin phép. Những kiểm tra nó không làm được, như trình đọc màn hình, vẫn để mở cho bạn.'
+              },
+              {
+                en: '**Check them yourself.** Do the manual checks and record them with the prompt in [Read the changes log](#implement-read-changes-log).',
+                vi: '**Tự kiểm tra.** Làm các kiểm tra thủ công rồi ghi lại bằng prompt ở [Đọc changes log](#implement-read-changes-log).'
+              },
+              {
+                en: 'If either way changed source files, run this review again in a new chat before you continue, so the review matches the final code.',
+                vi: 'Nếu cách nào làm thay đổi tệp nguồn, hãy chạy lại review này trong một chat mới trước khi tiếp tục, để review khớp với code cuối cùng.'
+              }
+            ]
+          },
+          {
             type: 'links',
             items: [{ label: { en: 'RPI phases (HVE docs)', vi: 'Các phase của RPI (tài liệu HVE)' }, url: U('urlRpi') }]
           },
@@ -190,10 +216,10 @@
         verification: {
           status: 'documented',
           note: T(
-            'Checked against the HVE canvas guide. The Review view (assessment, a finding with Expected and Observed, the agent\'s decision card, Question this decision) was also seen in the Copilot app\'s sample session. The CLI and VS Code clients were not run.',
-            'Đối chiếu với hướng dẫn canvas của HVE. Màn hình Review (phần đánh giá, một phát hiện với Expected và Observed, thẻ quyết định của agent, Question this decision) cũng đã được xem trong phiên mẫu của ứng dụng Copilot. Client CLI và VS Code chưa được chạy.'
+            'Checked against the RPI skill guide and the review log saved in a Copilot app practice run, which was Conformant with zero findings. The CLI and VS Code clients were not run.',
+            'Đối chiếu với hướng dẫn skill RPI và nhật ký review được lưu trong lượt thực hành bằng ứng dụng Copilot, với kết quả Conformant và không có phát hiện nào. Client CLI và VS Code chưa được chạy.'
           ),
-          source: 'urlCanvas',
+          source: 'urlRpiSkill',
           verified: '2026-12-29'
         },
         blocks: [
@@ -247,43 +273,6 @@
               en: 'You see findings numbered `RV-001`, `RV-002` and so on, plus an execution status and an outcome. Your findings will be different from the picture. A short list is a valid result. If your headings or wording differ, that is fine.',
               vi: 'Bạn thấy các phát hiện được đánh số `RV-001`, `RV-002`, v.v., cùng trạng thái thực thi và kết quả. Các phát hiện của bạn sẽ khác ảnh minh họa. Một danh sách ngắn cũng là kết quả hợp lệ. Nếu tiêu đề hoặc cách diễn đạt khác đi cũng không sao.'
             }
-          },
-          {
-            type: 'text',
-            text: T(
-              'You read the review log as a file, as in the steps above. If your client offers the RPI Workflow canvas, a Review view lays the same facts out as an assessment, findings with Expected and Observed side by side, and a decision card next to each finding. The panel below shows that view. [The optional preview](#review-canvas-preview) opens it on the sample session.',
-              'Bạn đọc nhật ký review như một tệp, như ở các bước trên. Nếu client của bạn có canvas RPI Workflow, màn hình Review trình bày cùng các thông tin đó thành phần đánh giá, các phát hiện với Expected và Observed cạnh nhau, và một thẻ quyết định bên cạnh mỗi phát hiện. Panel bên dưới cho thấy màn hình này. [Bản xem trước tùy chọn](#review-canvas-preview) mở nó trên phiên mẫu.'
-            )
-          },
-          {
-            type: 'canvas',
-            canvas: 'rpi-workflow',
-            source: 'urlCanvas',
-            view: T('Review view', 'Màn hình Review'),
-            role: T(
-              'It presents an acceptance review: how it was run, how many findings of each severity, each finding with the evidence, and what the agent decided to do about it. It shows the same facts as your review log, laid out visually.',
-              'Nó trình bày một lần review nghiệm thu: lần review được chạy thế nào, có bao nhiêu phát hiện mỗi mức độ, từng phát hiện kèm bằng chứng, và agent quyết định làm gì với nó. Nó cho thấy cùng các thông tin như nhật ký review của bạn, nhưng trình bày trực quan.'
-            ),
-            scene: 'canvas-review',
-            parts: HVE.legends['canvas-review'],
-            doIt: [
-              T(
-                'Read your own review log in the editor, as in the steps above: the execution status, the outcome, and each `RV-xxx` finding.',
-                'Đọc nhật ký review của chính bạn trong editor, như ở các bước trên: trạng thái thực thi, kết quả và từng phát hiện `RV-xxx`.'
-              ),
-              T(
-                'In a Review view, find one finding and compare its Expected and Observed.',
-                'Trong màn hình Review, tìm một phát hiện và so sánh Expected với Observed của nó.'
-              ),
-              T(
-                'If you disagree with a decision, use **Question this decision**. The decision to fix or defer is still yours, in the next step.',
-                'Nếu bạn không đồng ý với một quyết định, hãy dùng **Question this decision**. Quyết định sửa hay để sau vẫn là của bạn, ở bước kế tiếp.'
-              )
-            ],
-            fallback: T(
-              'Use the review log in your editor. Ask Copilot in chat what a finding expected and what it observed instead.',
-              'Dùng nhật ký review trong editor. Hỏi Copilot trong chat một phát hiện đã mong đợi điều gì và quan sát thấy điều gì thay vào đó.'
-            )
           },
           {
             type: 'check',
@@ -549,10 +538,10 @@
         verification: {
           status: 'documented',
           note: T(
-            'Checked against the HVE canvas guide. The Optional refinement card with Refine and View, and the finding cards, were also seen in the Copilot app\'s sample session, which shows an acceptance finding. The Request and Disable controls and the `RF-xxx` layout (Current state, Remove or rework) come from the guide. The CLI and VS Code clients were not run.',
-            'Đối chiếu với hướng dẫn canvas của HVE. Thẻ Optional refinement với Refine và View, cùng các thẻ phát hiện, cũng đã được xem trong phiên mẫu của ứng dụng Copilot, phiên này hiển thị một phát hiện nghiệm thu. Các nút Request và Disable và bố cục `RF-xxx` (Current state, Remove or rework) lấy từ hướng dẫn. Client CLI và VS Code chưa được chạy.'
+            'Checked against the RPI skill guide. Optional Refine was not run in the Copilot app practice run, and the CLI and VS Code clients were not run.',
+            'Đối chiếu với hướng dẫn skill RPI. Refine tùy chọn chưa được chạy trong lượt thực hành bằng ứng dụng Copilot, và client CLI, VS Code cũng chưa được chạy.'
           ),
-          source: 'urlCanvas',
+          source: 'urlRpiSkill',
           verified: '2026-12-29'
         },
         blocks: [
@@ -602,76 +591,6 @@
               en: 'Copilot may ask permission to write the refinement record. Read each request. Treat `RF-xxx` findings like `RV-xxx` findings: decide first, change second. After any change, go through the acceptance list again and commit with a message such as `refactor: simplify answer lookup`.',
               vi: 'Copilot có thể xin phép ghi bản ghi refine. Hãy đọc từng yêu cầu. Hãy xem các phát hiện `RF-xxx` như các phát hiện `RV-xxx`: quyết định trước, thay đổi sau. Sau bất kỳ thay đổi nào, hãy đi qua lại danh sách nghiệm thu và commit với thông điệp như `refactor: simplify answer lookup`.'
             }
-          },
-          {
-            type: 'text',
-            text: T(
-              'You run Refine with the prompt above and read its record in your editor. If your client offers the RPI Workflow canvas, the Review view also holds refinement: an **Optional refinement** card to ask for Refine, and `RF-xxx` findings that show **Current state** and **Remove or rework** side by side. The panel below shows the Review view. Its drawing shows an acceptance finding, so the refinement card and `RF-xxx` layout are described but not drawn.',
-              'Bạn chạy Refine bằng prompt ở trên và đọc bản ghi của nó trong editor. Nếu client của bạn có canvas RPI Workflow, màn hình Review cũng chứa phần refine: một thẻ **Optional refinement** để yêu cầu Refine, và các phát hiện `RF-xxx` hiển thị **Current state** và **Remove or rework** cạnh nhau. Panel bên dưới cho thấy màn hình Review. Hình vẽ của nó là một phát hiện nghiệm thu, nên thẻ refine và bố cục `RF-xxx` được mô tả chứ không được vẽ.'
-            )
-          },
-          {
-            type: 'canvas',
-            canvas: 'rpi-workflow',
-            source: 'urlCanvas',
-            view: T('Review view: optional refinement', 'Màn hình Review: refine tùy chọn'),
-            role: T(
-              'It is where optional refinement sits next to the acceptance review, in one view. Use it to ask for Refine and to read the simplification findings the way you read the `RV-xxx` ones.',
-              'Đây là nơi refine tùy chọn nằm cạnh lần review nghiệm thu, trong cùng một màn hình. Dùng nó để yêu cầu Refine và đọc các phát hiện đơn giản hóa giống cách bạn đọc các phát hiện `RV-xxx`.'
-            ),
-            scene: 'canvas-review',
-            parts: [
-              {
-                n: 1,
-                label: T('Assessment and optional refinement', 'Phần đánh giá và refine tùy chọn'),
-                text: T(
-                  'The assessment band, with how each review ran and its depth. The **Optional refinement** card sits in this area: **Refine** and **View** in the sample session, and Request or Disable in the guide. It is not drawn.',
-                  'Dải đánh giá, với cách mỗi lần review chạy và độ sâu của nó. Thẻ **Optional refinement** nằm ở khu vực này: **Refine** và **View** trong phiên mẫu, và Request hoặc Disable trong hướng dẫn. Nó không được vẽ.'
-                )
-              },
-              {
-                n: 2,
-                label: T('A finding', 'Một phát hiện'),
-                text: T(
-                  'The drawing shows an acceptance finding with **Expected** and **Observed**. An `RF-xxx` refinement finding shows **Current state** and **Remove or rework** in the same place.',
-                  'Hình vẽ hiển thị một phát hiện nghiệm thu với **Expected** và **Observed**. Một phát hiện refine `RF-xxx` hiển thị **Current state** và **Remove or rework** ở cùng vị trí.'
-                )
-              },
-              {
-                n: 3,
-                label: T('The decision beside it', 'Quyết định bên cạnh'),
-                text: T(
-                  'The card beside a finding gives the decision (`RD-xxx` for review, `FD-xxx` for refine) and where the work goes next.',
-                  'Thẻ bên cạnh một phát hiện cho biết quyết định (`RD-xxx` cho review, `FD-xxx` cho refine) và công việc đi đâu tiếp theo.'
-                )
-              },
-              {
-                n: 4,
-                label: T('Question this decision', 'Question this decision'),
-                text: T(
-                  '**Question this decision** starts a comment about that finding.',
-                  '**Question this decision** bắt đầu một bình luận về phát hiện đó.'
-                )
-              }
-            ],
-            doIt: [
-              T(
-                'Run Refine with the prompt above and read your `RF-xxx` findings in the editor.',
-                'Chạy Refine bằng prompt ở trên và đọc các phát hiện `RF-xxx` của bạn trong editor.'
-              ),
-              T(
-                'On a canvas, use the **Optional refinement** card in the Review view to ask for Refine, then find a refinement finding and its decision card.',
-                'Trên canvas, dùng thẻ **Optional refinement** trong màn hình Review để yêu cầu Refine, rồi tìm một phát hiện refine và thẻ quyết định của nó.'
-              ),
-              T(
-                'Decide for each `RF-xxx` whether to apply or skip it. Use **Question this decision** if you want the agent to explain.',
-                'Quyết định áp dụng hay bỏ qua cho từng `RF-xxx`. Dùng **Question this decision** nếu bạn muốn agent giải thích.'
-              )
-            ],
-            fallback: T(
-              'Stay in chat. Run the refine prompt above and read the refinement record under `.copilot-tracking/reviews/logs/`.',
-              'Ở lại trong chat. Chạy prompt refine ở trên và đọc bản ghi refine trong `.copilot-tracking/reviews/logs/`.'
-            )
           },
           {
             type: 'check',
@@ -762,10 +681,10 @@
         verification: {
           status: 'documented',
           note: T(
-            'Checked against the HVE canvas guide. The Follow-up view (ranked items, an optional item, Select as next loop and Skip, Loops in this session) was also seen in the Copilot app\'s sample session. The CLI and VS Code clients were not run.',
-            'Đối chiếu với hướng dẫn canvas của HVE. Màn hình Follow-up (các mục được xếp hạng, một mục tùy chọn, Select as next loop và Skip, Loops in this session) cũng đã được xem trong phiên mẫu của ứng dụng Copilot. Client CLI và VS Code chưa được chạy.'
+            'Checked against the RPI skill guide. Follow-up ran in the Copilot app practice run as part of the full workflow in M8. The CLI and VS Code clients were not run.',
+            'Đối chiếu với hướng dẫn skill RPI. Follow-up đã chạy trong lượt thực hành bằng ứng dụng Copilot, như một phần của quy trình đầy đủ ở M8. Client CLI và VS Code chưa được chạy.'
           ),
-          source: 'urlCanvas',
+          source: 'urlRpiSkill',
           verified: '2026-12-29'
         },
         blocks: [
@@ -855,43 +774,6 @@
             }
           },
           {
-            type: 'text',
-            text: T(
-              'You route each finding with the table and the prompt above. If your client offers the RPI Workflow canvas, a Follow-up view ranks the work that remains and lets you pick a route from there. The panel below shows that view. [The optional preview](#review-canvas-preview) opens it on the sample session.',
-              'Bạn chọn hướng đi cho từng phát hiện bằng bảng và prompt ở trên. Nếu client của bạn có canvas RPI Workflow, màn hình Follow-up xếp hạng phần việc còn lại và cho bạn chọn hướng đi ngay tại đó. Panel bên dưới cho thấy màn hình này. [Bản xem trước tùy chọn](#review-canvas-preview) mở nó trên phiên mẫu.'
-            )
-          },
-          {
-            type: 'canvas',
-            canvas: 'rpi-workflow',
-            source: 'urlCanvas',
-            view: T('Follow-up view', 'Màn hình Follow-up'),
-            role: T(
-              'It ranks the work that remains after Review. Required items keep the session open, and optional ones never block it.',
-              'Nó xếp hạng phần việc còn lại sau Review. Các mục Required giữ phiên mở, còn các mục Optional không bao giờ chặn nó.'
-            ),
-            scene: 'canvas-followup',
-            parts: HVE.legends['canvas-followup'],
-            doIt: [
-              T(
-                'Route each finding you did not fix now with the table and the prompt above. That is a complete answer on its own.',
-                'Chọn hướng đi cho từng phát hiện chưa sửa ngay bằng bảng và prompt ở trên. Chỉ cần vậy là một câu trả lời đầy đủ.'
-              ),
-              T(
-                'In a Follow-up view, find the Required items first, then decide whether an Optional one is worth a loop.',
-                'Trong màn hình Follow-up, tìm các mục Required trước, rồi quyết định xem một mục Optional có đáng một vòng lặp không.'
-              ),
-              T(
-                'Use **Select as next loop** or **Skip**, then send the request from **Review and send**.',
-                'Dùng **Select as next loop** hoặc **Skip**, rồi gửi yêu cầu từ **Review and send**.'
-              )
-            ],
-            fallback: T(
-              'Stay in chat. List your open findings, pick a route for each, and send the follow-up prompt above.',
-              'Ở lại trong chat. Liệt kê các phát hiện còn mở, chọn một hướng đi cho từng phát hiện, và gửi prompt follow-up ở trên.'
-            )
-          },
-          {
             type: 'links',
             items: [{ label: { en: 'RPI phases (HVE docs)', vi: 'Các phase của RPI (tài liệu HVE)' }, url: U('urlRpi') }]
           },
@@ -924,26 +806,6 @@
           }
         ]
       },
-      HVE.canvasPreview('review-canvas-preview', [
-        {
-          stage: 'Review', scene: 'canvas-review',
-          doIt: [
-            T('Open the sample session and ask for its Review stage.', 'Mở phiên mẫu và yêu cầu giai đoạn Review của nó.'),
-            T('Find the four numbered parts, and compare one finding\'s Expected with its Observed.', 'Tìm bốn phần được đánh số, và so sánh Expected với Observed của một phát hiện.'),
-            T('Compare with your own review log in the editor.', 'So sánh với nhật ký review của chính bạn trong editor.')
-          ],
-          fallback: T('Skip the canvas. Open your review log in the editor and look for the execution status, the outcome, and each `RV-xxx` finding.', 'Bỏ qua canvas. Mở nhật ký review của bạn trong editor và tìm trạng thái thực thi, kết quả và từng phát hiện `RV-xxx`.')
-        },
-        {
-          stage: 'Follow-up', scene: 'canvas-followup',
-          doIt: [
-            T('Open the sample session and ask for its Follow-up stage.', 'Mở phiên mẫu và yêu cầu giai đoạn Follow-up của nó.'),
-            T('Find the Required item first, then the Optional one.', 'Tìm mục Required trước, rồi đến mục Optional.'),
-            T('Compare with the routes you picked in the Follow-up step.', 'So sánh với các hướng đi bạn đã chọn ở bước Follow-up.')
-          ],
-          fallback: T('Skip the canvas. Use the table in the Follow-up step to route your own findings, and send its follow-up prompt.', 'Bỏ qua canvas. Dùng bảng ở bước Follow-up để chọn hướng đi cho các phát hiện của chính bạn, và gửi prompt follow-up của bước đó.')
-        }
-      ], T('The sample Review view shows an assessment, a finding with Expected and Observed, and the agent\'s decision.', 'Màn hình Review của phiên mẫu hiển thị phần đánh giá, một phát hiện với Expected và Observed, và quyết định của agent.'))
     ]
   });
 })(typeof window !== 'undefined' ? window : this);

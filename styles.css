@@ -496,6 +496,11 @@ details.why > .why-summary {
 .canvas-sub { font-weight: 700; }
 .canvas-do .list-steps { margin: .4em 0 0; }
 .canvas-foot { font-size: .85rem; color: var(--muted); }
+.canvas-sample {
+  margin: 0; padding: 8px 12px; border-left: 4px solid var(--warn); border-radius: var(--radius-sm);
+  background: var(--surface-2, transparent); font-size: .9rem;
+}
+.canvas-sample strong { color: var(--warn); }
 
 .pill-verify {
   display: inline-flex; align-items: center; gap: 5px; padding: 1px 10px; border-radius: var(--cm-radius-pill);

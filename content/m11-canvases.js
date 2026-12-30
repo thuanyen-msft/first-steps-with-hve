@@ -97,6 +97,7 @@
           {
             type: 'canvas',
             canvas: 'rpi-workflow',
+            sample: true,
             source: 'urlCanvas',
             view: T('Any phase', 'Mọi phase'),
             role: T(
@@ -164,6 +165,7 @@
           {
             type: 'canvas',
             canvas: 'rpi-workflow',
+            sample: true,
             source: 'urlCanvas',
             view: T('Research (optional)', 'Research (tùy chọn)'),
             role: T(
@@ -486,6 +488,55 @@
               'Single-key shortcuts pause while you type. In the RPI Workflow canvas, open **Appearance & settings** and choose **View keyboard shortcuts** for the full list. The same menu has a **Single-key shortcuts** switch that turns the single keys off. Code Review has more keys than `1` to `3`: its guide lists them.',
               'Phím một ký tự tạm dừng khi bạn đang gõ. Trong canvas RPI Workflow, hãy mở **Appearance & settings** và chọn **View keyboard shortcuts** để xem đầy đủ. Cùng menu đó có công tắc **Single-key shortcuts** để tắt các phím một ký tự. Code Review có nhiều phím hơn `1` đến `3`: hướng dẫn của nó liệt kê các phím đó.'
             )
+          },
+          {
+            type: 'table',
+            label: T('IDs in the RPI Workflow canvas (press `l`)', 'Các ID trong canvas RPI Workflow (nhấn `l`)'),
+            head: [T('Phase', 'Phase'), T('ID', 'ID'), T('Meaning', 'Ý nghĩa')],
+            rows: [
+              [T('Research', 'Research'), T('`Q3`, `F2`, `D4`', '`Q3`, `F2`, `D4`'), T('Research question, finding, decision (with owner and status).', 'Câu hỏi research, phát hiện, quyết định (kèm người sở hữu và trạng thái).')],
+              [T('Research', 'Research'), T('`C22`, `W11`, `L1`', '`C22`, `W11`, `L1`'), T('Code evidence from the workspace, web evidence, research lane.', 'Bằng chứng từ code trong workspace, bằng chứng từ web, nhánh research.')],
+              [T('Plan', 'Plan'), T('`P01`, `P01-T02`', '`P01`, `P01-T02`'), T('Plan phase (a group of tasks with one outcome) and a task in it.', 'Phase của kế hoạch (nhóm tác vụ có một kết quả) và một tác vụ trong đó.')],
+              [T('Plan', 'Plan'), T('`FR-003`, `NFR-002`, `PC-004`', '`FR-003`, `NFR-002`, `PC-004`'), T('Functional requirement, non-functional requirement, plan critique finding.', 'Yêu cầu chức năng, yêu cầu phi chức năng, phát hiện của critique kế hoạch.')],
+              [T('Implement', 'Implement'), T('`CH-007`, `DS-002`, `AL-001`', '`CH-007`, `DS-002`, `AL-001`'), T('Change, discovery made while implementing, plan alignment.', 'Thay đổi, điều phát hiện khi triển khai, mức khớp với kế hoạch.')],
+              [T('Review', 'Review'), T('`RV-005`, `RD-012`', '`RV-005`, `RD-012`'), T('Acceptance review finding and acceptance review decision.', 'Phát hiện và quyết định của acceptance review.')],
+              [T('Review', 'Review'), T('`RF-002`, `FD-004`', '`RF-002`, `FD-004`'), T('Refinement finding (something to remove or simplify) and its decision.', 'Phát hiện của Refine (thứ cần bỏ hoặc đơn giản hóa) và quyết định về nó.')],
+              [T('Follow-up', 'Follow-up'), T('`FU-2`', '`FU-2`'), T('Work ranked for after this task, and why.', 'Việc được xếp hạng để làm sau tác vụ này, kèm lý do.')],
+              [T('Anywhere', 'Mọi nơi'), T('`FB-003`', '`FB-003`'), T('Your item: an answer, comment, suggestion or request you added in the canvas.', 'Mục của bạn: câu trả lời, bình luận, đề xuất hoặc yêu cầu bạn thêm trong canvas.')]
+            ]
+          },
+          {
+            type: 'text',
+            text: T(
+              'The same panel explains the phase status circles on the rail: **Optional** (not selected), **Scheduled**, **Running**, **Completed**, **Updating** (completed, then scheduled to run again with new information), **Disabled** and **Provided** (work supplied by you or another session). Hover an ID to preview it; click it to go there.',
+              'Cùng bảng đó giải thích các vòng trạng thái phase trên thanh phase: **Optional** (chưa chọn), **Scheduled**, **Running**, **Completed**, **Updating** (đã xong, rồi được lên lịch chạy lại với thông tin mới), **Disabled** và **Provided** (phần việc do bạn hoặc phiên khác cung cấp). Rê chuột lên một ID để xem trước; bấm vào để đi tới đó.'
+            )
+          },
+          {
+            type: 'expect',
+            shot: 'm11-badges',
+            alt: T(
+              'Levels and kinds legend: Confidence High, Medium, Low; Priority High, Medium, Low; Type Risk, Open question, Further research; Isolation Fresh subagent, Fresh session, Inline; Execution New session, Coordinator, Always subagents, No subagents.',
+              'Chú giải Levels and kinds: Confidence High, Medium, Low; Priority High, Medium, Low; Type Risk, Open question, Further research; Isolation Fresh subagent, Fresh session, Inline; Execution New session, Coordinator, Always subagents, No subagents.'
+            ),
+            text: T(
+              'The **Levels and kinds** part of the same panel. The badges stay in English in the canvas; the table below explains each one.',
+              'Phần **Levels and kinds** của cùng bảng đó. Các badge trong canvas luôn là tiếng Anh; bảng bên dưới giải thích từng badge.'
+            )
+          },
+          {
+            type: 'table',
+            label: T('Badges in the RPI Workflow canvas', 'Các badge trong canvas RPI Workflow'),
+            head: [T('Kind', 'Loại'), T('Badges', 'Badge'), T('What it tells you', 'Ý nghĩa')],
+            rows: [
+              [T('Confidence', 'Confidence (độ tin cậy)'), T('**High**, **Medium**, **Low**', '**High**, **Medium**, **Low**'), T('How sure a finding is: three bars for high, two for medium, one for low.', 'Mức chắc chắn của một phát hiện: ba vạch là cao, hai vạch là trung bình, một vạch là thấp.')],
+              [T('Priority', 'Priority (mức ưu tiên)'), T('**High**, **Medium**, **Low**', '**High**, **Medium**, **Low**'), T('How urgent a risk or open question is. The arrows, not the bars, mark priority.', 'Mức khẩn cấp của một rủi ro hoặc câu hỏi mở. Mũi tên, không phải vạch, thể hiện mức ưu tiên.')],
+              [T('Type', 'Type (kiểu)'), T('**Risk**, **Open question**, **Further research**', '**Risk**, **Open question**, **Further research**'), T('What a row under Risks and open questions is.', 'Một dòng trong mục Risks and open questions thuộc loại nào.')],
+              [T('Isolation', 'Isolation (mức tách biệt)'), T('**Fresh subagent**, **Fresh session**', '**Fresh subagent**, **Fresh session**'), T('Critique, Review or Refine ran in a fresh context, in a subagent or a new session, so it did not see the author\'s reasoning.', 'Critique, Review hoặc Refine chạy trong ngữ cảnh mới, bằng một subagent hoặc một phiên mới, nên không thấy lập luận của người viết.')],
+              [T('Isolation', 'Isolation (mức tách biệt)'), T('**Inline**', '**Inline**'), T('The phase ran in the same conversation, with the author\'s context. Ask for a fresh context if you want an independent check.', 'Phase chạy ngay trong cuộc hội thoại đó, có ngữ cảnh của người viết. Hãy yêu cầu ngữ cảnh mới nếu bạn muốn kiểm tra độc lập.')],
+              [T('Execution', 'Execution (nơi chạy)'), T('**New session**, **Coordinator**', '**New session**, **Coordinator**'), T('Where a phase runs: in a new session, or in the coordinating session.', 'Nơi một phase chạy: trong phiên mới, hoặc trong phiên điều phối (coordinator).')],
+              [T('Execution', 'Execution (nơi chạy)'), T('**Always subagents**, **No subagents**', '**Always subagents**, **No subagents**'), T('Whether the phase hands work to subagents. **Auto subagents** (seen on the phase header) lets Copilot decide.', 'Phase có giao việc cho subagent hay không. **Auto subagents** (hiện trên tiêu đề phase) để Copilot tự quyết.')]
+            ]
           },
           {
             type: 'text',

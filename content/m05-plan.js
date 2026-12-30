@@ -50,8 +50,8 @@
           vi: 'Critique là ý kiến thứ hai, không bắt buộc. Các phát hiện `PC-xxx` là lời khuyên về kế hoạch chứ không phải mệnh lệnh. Về sau, các phát hiện `RV-xxx` làm việc tương tự cho code.'
         },
         {
-          en: 'The RPI Workflow canvas is optional in this module. Its Plan view and decision cards show the same plan and decisions the learner reads in the file, and every step still works in plain chat and the editor.',
-          vi: 'Canvas RPI Workflow là tùy chọn trong module này. Màn hình Plan và các thẻ quyết định của nó hiển thị cùng kế hoạch và quyết định mà học viên đọc trong tệp, và mọi bước vẫn chạy được trong chat thông thường và editor.'
+          en: 'This module does not use the RPI Workflow canvas. A single `phase=plan` run does not create an RPI session, so learners read the plan and decisions in the file and the chat. They connect the canvas to their own session in M8.',
+          vi: 'Module này không dùng canvas RPI Workflow. Một lượt `phase=plan` chạy đơn lẻ không tạo phiên RPI, nên học viên đọc kế hoạch và các quyết định trong tệp và chat. Họ kết nối canvas với phiên của chính mình ở M8.'
         }
       ],
       checkpoints: [
@@ -82,13 +82,13 @@
           vi: 'Kế hoạch được lưu lại giúp bạn kiểm tra phạm vi trước khi có bất kỳ dòng code nào.'
         },
         verification: {
-          status: 'alpha',
+          status: 'documented',
           note: T(
-            'On 2026-12-29, `phase=plan` in a Copilot App session saved a plan without editing source files. The plan had no open decisions, so we used the assumptions prompt. The App skill picker and the CLI and VS Code routes were not tested.',
-            'Ngày 2026-12-29, `phase=plan` trong một phiên Copilot App đã lưu kế hoạch mà không sửa tệp nguồn. Kế hoạch không còn quyết định nào đang mở nên nhóm dùng prompt về các giả định. Chưa thử bộ chọn skill trong App hay các route CLI và VS Code.'
+            'Validated in the facilitator pilot in the Copilot app: `phase=plan` saved a plan under `.copilot-tracking/plans/<date>/` without editing source files. The CLI and VS Code clients were not run.',
+            'Đã kiểm chứng trong lượt pilot của người hướng dẫn trên ứng dụng Copilot: `phase=plan` lưu kế hoạch trong `.copilot-tracking/plans/<date>/` mà không sửa tệp nguồn. Client CLI và VS Code chưa được chạy.'
           ),
           source: 'urlFirstWorkflow',
-          verified: '2026-12-29'
+          verified: '2026-12-30'
         },
         blocks: [
           {
@@ -184,31 +184,35 @@
         verification: {
           status: 'documented',
           note: T(
-            'Checked against the HVE canvas guide. The Plan view was also read in the Copilot app with the sample session. The CLI and VS Code clients were not run.',
-            'Đối chiếu với hướng dẫn canvas của HVE. Màn hình Plan cũng đã được đọc trong ứng dụng Copilot cùng phiên mẫu. Client CLI và VS Code chưa được chạy.'
+            'Validated against a plan file saved in the facilitator pilot in the Copilot app, and the RPI skill guide. The CLI and VS Code clients were not run.',
+            'Đã kiểm chứng với tệp kế hoạch được lưu trong lượt pilot của người hướng dẫn trên ứng dụng Copilot, và hướng dẫn skill RPI. Client CLI và VS Code chưa được chạy.'
           ),
-          source: 'urlCanvas',
-          verified: '2026-12-29'
+          source: 'urlRpiSkill',
+          verified: '2026-12-30'
         },
         blocks: [
           {
             type: 'steps',
             items: [
               {
-                en: 'Open the plan file under `.copilot-tracking/plans/<date>/` in your editor.',
-                vi: 'Mở tệp kế hoạch trong `.copilot-tracking/plans/<date>/` bằng editor của bạn.'
+                en: 'Open the plan file under `.copilot-tracking/plans/<date>/` in your editor. Its name ends in `-plan.md`.',
+                vi: 'Mở tệp kế hoạch trong `.copilot-tracking/plans/<date>/` bằng editor của bạn. Tên tệp kết thúc bằng `-plan.md`.'
               },
               {
-                en: 'Read the **Executive Summary**. Does it describe Contoso Workshop Assistant the way you described it?',
-                vi: 'Đọc phần **Executive Summary**. Nó có mô tả Contoso Workshop Assistant đúng như bạn đã mô tả không?'
+                en: 'Read the **Executive Summary**: **Bottom line**, **Why this matters**, **Planning result**, and **Confidence and uncertainty**. Does the bottom line describe Contoso Workshop Assistant the way you described it?',
+                vi: 'Đọc phần **Executive Summary**: **Bottom line**, **Why this matters**, **Planning result** và **Confidence and uncertainty**. Dòng Bottom line có mô tả Contoso Workshop Assistant đúng như bạn đã mô tả không?'
               },
               {
-                en: 'Find the **Phase Checklist** and count the phases (`P01`, `P02`, and so on).',
-                vi: 'Tìm **Phase Checklist** và đếm số phase (`P01`, `P02`, v.v.).'
+                en: 'Read **What You May Not Know** right below it. It lists the limits the plan wants you to accept before Implement, for example that fixed rules cannot understand every way of asking.',
+                vi: 'Đọc mục **What You May Not Know** ngay bên dưới. Mục này liệt kê những giới hạn mà kế hoạch muốn bạn chấp nhận trước khi Implement, chẳng hạn quy tắc cố định không hiểu được mọi cách đặt câu hỏi.'
               },
               {
-                en: 'Find the change map, a diagram of the files the plan touches. If your plan has none, or your viewer does not render Mermaid, read the file names in the phase tasks instead.',
-                vi: 'Tìm change map, một sơ đồ các tệp mà kế hoạch đụng tới. Nếu kế hoạch của bạn không có sơ đồ này, hoặc trình xem của bạn không hiển thị Mermaid, hãy đọc tên các tệp trong các task của phase.'
+                en: 'Find the **Phase Checklist** and count the phases (`P01`, `P02`, and so on). A small prototype can have just one phase, `P01`, split into tasks such as `P01-T01`.',
+                vi: 'Tìm **Phase Checklist** và đếm số phase (`P01`, `P02`, v.v.). Một prototype nhỏ có thể chỉ có một phase là `P01`, chia thành các task như `P01-T01`.'
+              },
+              {
+                en: 'Find the change map at the top of the Phase Checklist, under **After**. It is a Mermaid diagram with one box per file. A dashed border means a new file, and the tag such as `P01` names the phase that makes the change. If your viewer does not render Mermaid, read the file names in the phase tasks instead.',
+                vi: 'Tìm change map ở đầu Phase Checklist, bên dưới **After**. Đây là sơ đồ Mermaid, mỗi tệp một ô. Viền nét đứt nghĩa là tệp mới, và nhãn như `P01` cho biết phase nào tạo thay đổi đó. Nếu trình xem của bạn không hiển thị Mermaid, hãy đọc tên các tệp trong các task của phase.'
               }
             ]
           },
@@ -216,8 +220,8 @@
             type: 'expect',
             scene: 'plan-excerpt',
             text: {
-              en: 'You see a short Executive Summary and a Phase Checklist of `Pxx` phases. Section names and layout may differ a little between HVE Core versions.',
-              vi: 'Bạn thấy một Executive Summary ngắn và một Phase Checklist gồm các phase `Pxx`. Tên mục và cách bố trí có thể khác đôi chút giữa các phiên bản HVE Core.'
+              en: 'You see a four-line Executive Summary, a What You May Not Know section, and a Phase Checklist that opens with the change map. In the practice run, the plan had one phase, `P01`, with three tasks and three new files. Your plan can have more phases, and section names can differ a little between HVE Core versions.',
+              vi: 'Bạn thấy một Executive Summary bốn dòng, mục What You May Not Know, và một Phase Checklist mở đầu bằng change map. Trong lượt thực hành, kế hoạch có một phase `P01` với ba task và ba tệp mới. Kế hoạch của bạn có thể có nhiều phase hơn, và tên mục có thể khác đôi chút giữa các phiên bản HVE Core.'
             }
           },
           {
@@ -227,43 +231,6 @@
               en: 'Look for the three files of the app: `index.html`, `styles.css`, and `app.js`. If the change map shows other files, note them for the next steps.',
               vi: 'Hãy tìm ba tệp của ứng dụng: `index.html`, `styles.css` và `app.js`. Nếu change map cho thấy tệp khác, hãy ghi chú lại để dùng ở các bước sau.'
             }
-          },
-          {
-            type: 'text',
-            text: T(
-              'You read the plan file in your editor, as above. If your client offers the RPI Workflow canvas, its Plan view opens with the same kind of top-of-plan reading. The panel below shows that view. To open a made-up sample of it, see [Preview the Plan view](#plan-canvas-preview).',
-              'Bạn đọc tệp kế hoạch trong editor, như ở trên. Nếu client của bạn có canvas RPI Workflow, màn hình Plan của nó mở đầu bằng phần đọc tương tự ở đầu kế hoạch. Panel bên dưới cho thấy màn hình đó. Để mở một bản mẫu giả lập của nó, xem [Xem trước màn hình Plan](#plan-canvas-preview).'
-            )
-          },
-          {
-            type: 'canvas',
-            canvas: 'rpi-workflow',
-            source: 'urlCanvas',
-            view: T('Plan: Summary and readiness', 'Plan: Summary và mức độ sẵn sàng'),
-            role: T(
-              'It opens with the summary and whether the plan is ready, which is the part to read first. The rest of the view is covered in the next step.',
-              'Nó mở đầu bằng phần tóm tắt và việc kế hoạch đã sẵn sàng chưa, là phần cần đọc trước. Phần còn lại của màn hình được nói ở bước kế tiếp.'
-            ),
-            scene: 'canvas-plan',
-            parts: HVE.legends['canvas-plan'],
-            doIt: [
-              T(
-                'Read the Executive Summary of your own plan in your editor, as in the steps above.',
-                'Đọc Executive Summary của kế hoạch của bạn trong editor, như ở các bước trên.'
-              ),
-              T(
-                'In a Plan view, read the summary and its readiness status before anything else.',
-                'Trong màn hình Plan, hãy đọc phần tóm tắt và trạng thái sẵn sàng trước mọi thứ khác.'
-              ),
-              T(
-                'Check whether the summary describes Contoso Workshop Assistant the way you described it.',
-                'Kiểm tra xem phần tóm tắt có mô tả Contoso Workshop Assistant đúng như bạn đã mô tả không.'
-              )
-            ],
-            fallback: T(
-              'Read the plan file in your editor, or ask Copilot in chat to summarize the saved plan in a few sentences.',
-              'Đọc tệp kế hoạch trong editor, hoặc nhờ Copilot trong chat tóm tắt kế hoạch đã lưu trong vài câu.'
-            )
           },
           {
             type: 'links',
@@ -303,18 +270,18 @@
         verification: {
           status: 'documented',
           note: T(
-            'Checked against the HVE canvas guide. The Plan view, its task IDs and its change map were also read in the Copilot app with the sample session. The CLI and VS Code clients were not run.',
-            'Đối chiếu với hướng dẫn canvas của HVE. Màn hình Plan, các mã task và change map của nó cũng đã được đọc trong ứng dụng Copilot cùng phiên mẫu. Client CLI và VS Code chưa được chạy.'
+            'Validated against a plan file saved in the facilitator pilot in the Copilot app, and the RPI skill guide. The CLI and VS Code clients were not run.',
+            'Đã kiểm chứng với tệp kế hoạch được lưu trong lượt pilot của người hướng dẫn trên ứng dụng Copilot, và hướng dẫn skill RPI. Client CLI và VS Code chưa được chạy.'
           ),
-          source: 'urlCanvas',
-          verified: '2026-12-29'
+          source: 'urlRpiSkill',
+          verified: '2026-12-30'
         },
         blocks: [
           {
             type: 'text',
             text: {
-              en: 'Each phase has an ID like `P01`. Each task inside a phase has an ID like `P01-T01`. A task lists its Goals, Requirements, Details, References, and Dependencies.',
-              vi: 'Mỗi phase có một mã như `P01`. Mỗi task bên trong phase có một mã như `P01-T01`. Một task liệt kê Goals, Requirements, Details, References và Dependencies của nó.'
+              en: 'Tasks are not separate files. Stay in the plan file you opened in the previous step, `.copilot-tracking/plans/<date>/<name>-plan.md`. Each phase is a heading such as `### [ ] P01: ...` under **Phase Checklist**, and each task is a heading below it such as `#### [ ] P01-T01: ...`. A task lists its Goals, Requirements, Details, References, and Dependencies.',
+              vi: 'Task không phải là tệp riêng. Hãy ở lại trong tệp kế hoạch bạn đã mở ở bước trước, `.copilot-tracking/plans/<date>/<tên>-plan.md`. Mỗi phase là một heading như `### [ ] P01: ...` bên dưới **Phase Checklist**, và mỗi task là một heading bên dưới nó như `#### [ ] P01-T01: ...`. Một task liệt kê Goals, Requirements, Details, References và Dependencies của nó.'
             }
           },
           {
@@ -330,10 +297,17 @@
                 { en: 'A task inside a phase.', vi: 'Một task nằm trong một phase.' }
               ],
               [
+                { en: '`FR-001`, `NFR-001`', vi: '`FR-001`, `NFR-001`' },
+                {
+                  en: 'A functional or non-functional requirement. A task names the ones it covers under **Requirements**, and the full list is in the **Functional Requirements** and **Non-Functional Requirements** sections further down.',
+                  vi: 'Một yêu cầu chức năng hoặc phi chức năng. Task ghi các mã nó đảm nhiệm trong **Requirements**, và danh sách đầy đủ nằm ở mục **Functional Requirements** và **Non-Functional Requirements** phía dưới.'
+                }
+              ],
+              [
                 { en: '`D1`, `D2`', vi: '`D1`, `D2`' },
                 {
-                  en: 'A planning decision that needs your answer. You answer one in the next step.',
-                  vi: 'Một quyết định lập kế hoạch cần bạn trả lời. Bạn sẽ trả lời một quyết định ở bước tiếp theo.'
+                  en: 'A planning decision, listed in the **Planning Decisions and Feedback** table with a status such as Confirmed, Proposed, or Deferred. The numbers can skip. You look at the decisions in the next step.',
+                  vi: 'Một quyết định lập kế hoạch, nằm trong bảng **Planning Decisions and Feedback** với trạng thái như Confirmed, Proposed hoặc Deferred. Số thứ tự có thể nhảy cách. Bạn sẽ xem các quyết định ở bước tiếp theo.'
                 }
               ]
             ]
@@ -341,11 +315,14 @@
           {
             type: 'steps',
             items: [
-              { en: 'Open one `Pxx-Txx` task in your plan.', vi: 'Mở một task `Pxx-Txx` trong kế hoạch của bạn.' },
+              {
+                en: 'In the plan file, scroll to **Phase Checklist** and find the first task heading, `P01-T01`. In VS Code you can also press `Ctrl+Shift+O` (`Cmd+Shift+O` on macOS) to jump to it.',
+                vi: 'Trong tệp kế hoạch, cuộn đến **Phase Checklist** và tìm heading task đầu tiên, `P01-T01`. Trong VS Code bạn cũng có thể nhấn `Ctrl+Shift+O` (`Cmd+Shift+O` trên macOS) để nhảy tới đó.'
+              },
               { en: 'Read its Goals, Requirements, and Details.', vi: 'Đọc Goals, Requirements và Details của nó.' },
               {
-                en: 'Pick two items from the acceptance checklist in your prompt and find the task that covers each one.',
-                vi: 'Chọn hai mục từ danh sách nghiệm thu trong prompt của bạn và tìm task đảm nhiệm từng mục.'
+                en: 'Scroll to **Acceptance Criteria** in the same file. It repeats the acceptance checklist from your prompt. Pick two items and find the task that covers each one.',
+                vi: 'Cuộn đến mục **Acceptance Criteria** trong cùng tệp. Mục này nhắc lại danh sách nghiệm thu trong prompt của bạn. Chọn hai mục và tìm task đảm nhiệm từng mục.'
               }
             ]
           },
@@ -356,43 +333,6 @@
               en: 'If an acceptance item has no task, the plan has a gap. Note it: you can raise it when you approve, or in a critique.',
               vi: 'Nếu một mục nghiệm thu không có task nào đảm nhiệm, kế hoạch đang thiếu sót. Hãy ghi chú lại: bạn có thể nêu nó khi phê duyệt, hoặc trong bước critique.'
             }
-          },
-          {
-            type: 'text',
-            text: T(
-              'You follow the IDs in the plan file in your editor. If your client offers the RPI Workflow canvas, its Plan view turns the IDs into links. The panel below shows that view, and [Preview the Plan view](#plan-canvas-preview) opens a made-up sample of it.',
-              'Bạn theo dõi các mã trong tệp kế hoạch ở editor. Nếu client của bạn có canvas RPI Workflow, màn hình Plan của nó biến các mã thành liên kết. Panel bên dưới cho thấy màn hình đó, và [Xem trước màn hình Plan](#plan-canvas-preview) mở một bản mẫu giả lập của nó.'
-            )
-          },
-          {
-            type: 'canvas',
-            canvas: 'rpi-workflow',
-            source: 'urlCanvas',
-            view: T('Plan: Phases and tasks, and Change map', 'Plan: Phases và tasks, và Change map'),
-            role: T(
-              'It lays the plan out as phases and tasks, and draws the change map. Task IDs such as `P01-T02` are links: hover over one to preview the whole task, or select it to go there.',
-              'Nó trình bày kế hoạch thành các phase và task, và vẽ change map. Các mã task như `P01-T02` là liên kết: rê chuột vào một mã để xem trước toàn bộ task, hoặc chọn để đi tới đó.'
-            ),
-            scene: 'canvas-plan',
-            parts: HVE.legends['canvas-plan'],
-            doIt: [
-              T(
-                'Open one `Pxx-Txx` task in your plan file, as in the steps above.',
-                'Mở một task `Pxx-Txx` trong tệp kế hoạch của bạn, như ở các bước trên.'
-              ),
-              T(
-                'In a Plan view, hover over a task ID to preview it, then select it to jump to the task.',
-                'Trong màn hình Plan, rê chuột vào một mã task để xem trước, rồi chọn để nhảy tới task đó.'
-              ),
-              T(
-                'In the change map, select a changed part to list its tasks, and try **Highlight** on one phase.',
-                'Trong change map, chọn một phần thay đổi để liệt kê các task của nó, và thử **Highlight** cho một phase.'
-              )
-            ],
-            fallback: T(
-              'Use the plan file in your editor. Search for `P01-T` to jump between tasks, and ask Copilot in chat which task covers an acceptance item.',
-              'Dùng tệp kế hoạch trong editor. Tìm `P01-T` để nhảy giữa các task, và hỏi Copilot trong chat task nào đảm nhiệm một mục nghiệm thu.'
-            )
           },
           {
             type: 'check',
@@ -428,10 +368,10 @@
         verification: {
           status: 'documented',
           note: T(
-            'Checked against the HVE canvas guide. The decision cards (options, Your own answer, Answer, Override, How this was decided and Correct this) were also read in the Copilot app with the sample session. The CLI and VS Code clients were not run.',
-            'Đối chiếu với hướng dẫn canvas của HVE. Các thẻ quyết định (các lựa chọn, Your own answer, Answer, Override, How this was decided và Correct this) cũng đã được đọc trong ứng dụng Copilot cùng phiên mẫu. Client CLI và VS Code chưa được chạy.'
+            'Checked against the RPI skill guide. In the Copilot app practice run the plan had no open decisions, so the assumptions fallback in this step was used instead. The CLI and VS Code clients were not run.',
+            'Đối chiếu với hướng dẫn skill RPI. Trong lượt thực hành bằng ứng dụng Copilot, kế hoạch không có quyết định nào còn bỏ ngỏ, nên đã dùng cách dự phòng đọc giả định ở bước này. Client CLI và VS Code chưa được chạy.'
           ),
-          source: 'urlCanvas',
+          source: 'urlRpiSkill',
           verified: '2026-12-29'
         },
         blocks: [
@@ -493,47 +433,6 @@
             }
           },
           {
-            type: 'text',
-            text: T(
-              'You answer in the chat, as in the steps above. If your client offers the RPI Workflow canvas, a Plan view shows each open decision as a card beside the task it shapes. The panel below shows the card. In a `{{skill:rpi}} phase=full` run you can answer on the card instead, and then choose **Answered in the canvas** if the chat asks the same question.',
-              'Bạn trả lời trong chat, như ở các bước trên. Nếu client của bạn có canvas RPI Workflow, màn hình Plan hiển thị mỗi quyết định còn bỏ ngỏ thành một thẻ cạnh task mà nó ảnh hưởng. Panel bên dưới cho thấy thẻ này. Trong lần chạy `{{skill:rpi}} phase=full`, bạn có thể trả lời trên thẻ thay vì trong chat, rồi chọn **Answered in the canvas** nếu chat hỏi cùng một câu.'
-            )
-          },
-          {
-            type: 'canvas',
-            canvas: 'rpi-workflow',
-            source: 'urlCanvas',
-            view: T('Plan: decision cards', 'Plan: các thẻ quyết định'),
-            role: T(
-              'It lets you answer a planning decision, or override one the agent made, instead of typing the reply in chat. Either way the answer is yours.',
-              'Nó cho phép bạn trả lời một quyết định lập kế hoạch, hoặc ghi đè một quyết định do agent đưa ra, thay vì gõ câu trả lời trong chat. Dù theo cách nào, câu trả lời vẫn là của bạn.'
-            ),
-            scene: 'canvas-decision',
-            parts: HVE.legends['canvas-decision'],
-            doIt: [
-              T(
-                'Answer one decision in your own words, as in the steps above. That is a complete answer on its own.',
-                'Trả lời một quyết định bằng lời của bạn, như ở các bước trên. Chỉ cần vậy là một câu trả lời đầy đủ.'
-              ),
-              T(
-                'On a canvas, choose an option, add a note with your reason, and select **Answer**. Then send it from **Review and send**.',
-                'Trên canvas, chọn một lựa chọn, thêm ghi chú nêu lý do của bạn, rồi chọn **Answer**. Sau đó gửi từ **Review and send**.'
-              ),
-              T(
-                'Once a decision is resolved, its card shows **How this was decided** and **Correct this**. Use **Correct this** if the agent understood you wrongly.',
-                'Khi một quyết định đã được giải quyết, thẻ của nó hiển thị **How this was decided** và **Correct this**. Dùng **Correct this** nếu agent hiểu sai ý bạn.'
-              ),
-              T(
-                'To change a decision the agent made for you, select **Override**.',
-                'Để đổi một quyết định mà agent đã đưa ra thay bạn, hãy chọn **Override**.'
-              )
-            ],
-            fallback: T(
-              'Answer in the chat with your choice and one reason, then ask Copilot to record it in the plan.',
-              'Trả lời trong chat bằng lựa chọn của bạn kèm một lý do, rồi nhờ Copilot ghi nó vào kế hoạch.'
-            )
-          },
-          {
             type: 'check',
             id: 'plan-answer-decision-answered',
             kind: 'requirement',
@@ -568,11 +467,11 @@
         verification: {
           status: 'documented',
           note: T(
-            'Checked against the HVE canvas guide. The Plan view\'s Critique card and the Workflow preferences drawer were also seen in the Copilot app\'s sample session. The `Pending: Request` label and Undo come from the guide: they were not clicked on screen. The CLI and VS Code clients were not run.',
-            'Đối chiếu với hướng dẫn canvas của HVE. Thẻ Critique của màn hình Plan và ngăn Workflow preferences cũng đã được xem trong phiên mẫu của ứng dụng Copilot. Nhãn `Pending: Request` và Undo lấy từ hướng dẫn: chưa được bấm thử trên màn hình. Client CLI và VS Code chưa được chạy.'
+            'Validated in the facilitator pilot in the Copilot app: Critique saved a critique file with a verdict and `PC-xxx` findings, and a follow-up `phase=plan` asked about the open decisions and revised the plan without touching source files. The CLI and VS Code clients were not run.',
+            'Đã kiểm chứng trong lượt pilot của người hướng dẫn trên ứng dụng Copilot: Critique lưu một tệp critique có kết luận và các phát hiện `PC-xxx`, rồi một lượt `phase=plan` tiếp theo hỏi về các quyết định còn mở và chỉnh kế hoạch mà không đụng tới tệp nguồn. Client CLI và VS Code chưa được chạy.'
           ),
-          source: 'urlCanvas',
-          verified: '2026-12-29'
+          source: 'urlRpiSkill',
+          verified: '2026-12-30'
         },
         blocks: [
           {
@@ -588,12 +487,20 @@
             items: [
               { en: 'Paste the prompt below and send it.', vi: 'Dán prompt bên dưới và gửi đi.' },
               {
-                en: 'Read the findings. Each one has an ID like `PC-001`.',
-                vi: 'Đọc các phát hiện. Mỗi phát hiện có một mã như `PC-001`.'
+                en: 'Open the critique file, `.copilot-tracking/reviews/plans/<date>/<name>-plan-critique.md`. Read the **Verdict** first (for example **Revise**), then the findings. Each one has an ID and a severity, like `PC-001 [High]`.',
+                vi: 'Mở tệp critique, `.copilot-tracking/reviews/plans/<date>/<tên>-plan-critique.md`. Đọc **Verdict** trước (ví dụ **Revise**), rồi đến các phát hiện. Mỗi phát hiện có mã và mức độ, như `PC-001 [High]`.'
               },
               {
-                en: 'For each finding, decide whether to act on it. Critique only reports: it never edits the plan. If you accept a finding, run `{{skill:rpi}} phase=plan` again and name the finding ID, so the plan is revised.',
-                vi: 'Với mỗi phát hiện, quyết định xem có xử lý hay không. Critique chỉ báo cáo: nó không bao giờ sửa kế hoạch. Nếu bạn chấp nhận một phát hiện, hãy chạy lại `{{skill:rpi}} phase=plan` và nêu mã của phát hiện đó để kế hoạch được chỉnh sửa.'
+                en: 'For each finding, decide whether to act on it. Critique only reports: it never edits the plan. Under **Next Steps**, Copilot suggests a prompt such as `{{skill:rpi}} phase=plan` to resolve the open decisions and revise the plan. Send it, adding the finding IDs you accept if you like.',
+                vi: 'Với mỗi phát hiện, quyết định xem có xử lý hay không. Critique chỉ báo cáo: nó không bao giờ sửa kế hoạch. Trong mục **Next Steps**, Copilot gợi ý một prompt như `{{skill:rpi}} phase=plan` để giải quyết các quyết định còn mở và chỉnh kế hoạch. Hãy gửi prompt đó, có thể thêm mã các phát hiện bạn chấp nhận.'
+              },
+              {
+                en: 'Answer the questions Copilot asks, one per open decision. It then updates the plan file and tells you which decisions it recorded. Source files stay untouched.',
+                vi: 'Trả lời các câu hỏi Copilot đặt ra, mỗi câu cho một quyết định còn mở. Sau đó Copilot cập nhật tệp kế hoạch và cho biết nó đã ghi những quyết định nào. Tệp nguồn vẫn không bị đụng tới.'
+              },
+              {
+                en: 'Copilot\'s next suggestion is `{{skill:rpi}} phase=implement plan=...`. Do not send it yet: first approve the plan in the next step.',
+                vi: 'Gợi ý tiếp theo của Copilot là `{{skill:rpi}} phase=implement plan=...`. Chưa gửi prompt đó: hãy phê duyệt kế hoạch ở bước tiếp theo trước.'
               }
             ]
           },
@@ -635,8 +542,8 @@
           {
             type: 'expect',
             text: {
-              en: 'A critique file appears under `.copilot-tracking/reviews/plans/` with `PC-xxx` findings. File names and wording can vary by version.',
-              vi: 'Một tệp critique xuất hiện trong `.copilot-tracking/reviews/plans/` cùng các phát hiện `PC-xxx`. Tên tệp và cách diễn đạt có thể khác tùy phiên bản.'
+              en: 'A critique file appears under `.copilot-tracking/reviews/plans/<date>/` with a Verdict and `PC-xxx` findings. In the pilot, the verdict was **Revise** with one High and one Medium finding. After the follow-up `phase=plan`, the plan\'s decisions table showed those decisions as **Confirmed**, and the plan noted each `PC-xxx` as resolved. File names and wording can vary by version.',
+              vi: 'Một tệp critique xuất hiện trong `.copilot-tracking/reviews/plans/<date>/` với Verdict và các phát hiện `PC-xxx`. Trong lượt pilot, kết luận là **Revise** với một phát hiện High và một phát hiện Medium. Sau lượt `phase=plan` tiếp theo, bảng quyết định của kế hoạch ghi các quyết định đó là **Confirmed**, và kế hoạch ghi rõ từng `PC-xxx` đã được xử lý. Tên tệp và cách diễn đạt có thể khác tùy phiên bản.'
             }
           },
           {
@@ -646,47 +553,6 @@
               en: 'If you changed the plan after a finding, re-read the parts that changed before you approve it.',
               vi: 'Nếu bạn đã sửa kế hoạch sau một phát hiện, hãy đọc lại những phần đã thay đổi trước khi phê duyệt.'
             }
-          },
-          {
-            type: 'text',
-            text: T(
-              'You run Critique with the prompt above and read its file in your editor. If your client offers the RPI Workflow canvas, a Plan view also has an **Optional planning phases** card with **Request** for Critique, and once Critique has run, the summary shows its verdict and a Critique card lists the review findings. The panel below shows where Critique is requested in **Workflow preferences**.',
-              'Bạn chạy Critique bằng prompt ở trên và đọc tệp của nó trong editor. Nếu client của bạn có canvas RPI Workflow, màn hình Plan còn có thẻ **Optional planning phases** với **Request** cho Critique, và sau khi Critique chạy, phần tóm tắt hiển thị kết luận của nó và một thẻ Critique liệt kê các phát hiện review. Panel bên dưới cho thấy nơi yêu cầu Critique trong **Workflow preferences**.'
-            )
-          },
-          {
-            type: 'canvas',
-            canvas: 'rpi-workflow',
-            source: 'urlCanvas',
-            view: T('Workflow preferences, and the Plan view', 'Workflow preferences, và màn hình Plan'),
-            role: T(
-              'It is where you request the optional Critique phase, a fresh-context check of the plan. The drawing shows the preferences drawer, and the Critique card with the review findings sits in the Plan view.',
-              'Đây là nơi bạn yêu cầu phase tùy chọn Critique, một lần kiểm tra kế hoạch trong ngữ cảnh mới. Hình vẽ cho thấy ngăn preferences, còn thẻ Critique với các phát hiện review nằm trong màn hình Plan.'
-            ),
-            scene: 'canvas-prefs',
-            parts: HVE.legends['canvas-prefs'],
-            doIt: [
-              T(
-                'Run Critique with the prompt above, and read the `PC-xxx` findings in the critique file in your editor.',
-                'Chạy Critique bằng prompt ở trên, và đọc các phát hiện `PC-xxx` trong tệp critique ở editor của bạn.'
-              ),
-              T(
-                'On a canvas, use **Request** next to Critique in the **Optional planning phases** card of the Plan view, or in **Workflow preferences**.',
-                'Trên canvas, dùng **Request** cạnh Critique trong thẻ **Optional planning phases** của màn hình Plan, hoặc trong **Workflow preferences**.'
-              ),
-              T(
-                'A request shows as `Pending: Request`, with **Undo**, and adds to the **Review and send** count until you send it.',
-                'Một yêu cầu hiện là `Pending: Request`, kèm **Undo**, và tăng số đếm của **Review and send** cho đến khi bạn gửi.'
-              ),
-              T(
-                'After Critique has run, find the Critique card and its review findings in the Plan view.',
-                'Sau khi Critique chạy xong, tìm thẻ Critique và các phát hiện review của nó trong màn hình Plan.'
-              )
-            ],
-            fallback: T(
-              'Stay in chat. Run the critique prompt above and read the `PC-xxx` findings in the critique file.',
-              'Ở lại trong chat. Chạy prompt critique ở trên và đọc các phát hiện `PC-xxx` trong tệp critique.'
-            )
           },
           {
             type: 'links',
@@ -712,17 +578,6 @@
           }
         ]
       },
-      HVE.canvasPreview('plan-canvas-preview', [
-        {
-          stage: 'Plan', scene: 'canvas-plan',
-          doIt: [
-            T('Open the sample session and ask for its Plan stage.', 'Mở phiên mẫu và yêu cầu giai đoạn Plan của nó.'),
-            T('Find the four numbered parts, and hover over a task ID to preview it.', 'Tìm bốn phần được đánh số, và rê chuột vào một mã task để xem trước.'),
-            T('Compare with your own plan file in the editor.', 'So sánh với tệp kế hoạch của chính bạn trong editor.')
-          ],
-          fallback: T('Skip the canvas. Open your plan file in the editor and look for the summary, the Planning Decisions, and the `Pxx-Txx` tasks.', 'Bỏ qua canvas. Mở tệp kế hoạch của bạn trong editor và tìm phần tóm tắt, Planning Decisions và các task `Pxx-Txx`.')
-        }
-      ], T('The sample Plan view shows a summary, a decision card, phases with tasks, and a change map.', 'Màn hình Plan của phiên mẫu hiển thị phần tóm tắt, một thẻ quyết định, các phase kèm task và một change map.')),
       {
         id: 'plan-approve',
         title: { en: 'Approve the plan in your own words', vi: 'Phê duyệt kế hoạch bằng lời của bạn' },
@@ -755,8 +610,8 @@
           {
             type: 'text',
             text: {
-              en: 'For example: "I read the plan and I approve it, including my answer to D1. Do not implement anything yet." Use your own words instead of copying this.',
-              vi: 'Ví dụ: "Tôi đã đọc kế hoạch và tôi phê duyệt nó, gồm cả câu trả lời của tôi cho D1. Chưa triển khai bất cứ thứ gì." Hãy dùng lời của bạn thay vì chép nguyên văn.'
+              en: 'For example: "I read the plan and I approve it, including my answers to the open decisions. Do not implement anything yet." Use your own words instead of copying this.',
+              vi: 'Ví dụ: "Tôi đã đọc kế hoạch và tôi phê duyệt nó, gồm cả các câu trả lời của tôi cho những quyết định còn mở. Chưa triển khai bất cứ thứ gì." Hãy dùng lời của bạn thay vì chép nguyên văn.'
             }
           },
           {

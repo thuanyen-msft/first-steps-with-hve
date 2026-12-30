@@ -33,7 +33,7 @@ const SCENE_IDS = [
   'role-stage-map'
 ];
 const VERIFY_STATUSES = ['documented', 'alpha'];
-const CANVAS_BLOCK_KEYS = ['type', 'canvas', 'source', 'view', 'role', 'scene', 'parts', 'doIt', 'fallback'];
+const CANVAS_BLOCK_KEYS = ['type', 'canvas', 'sample', 'source', 'view', 'role', 'scene', 'parts', 'doIt', 'fallback'];
 const ROLE_BLOCK_KEYS = ['type', 'role', 'source', 'who', 'view', 'responsibilities', 'handoffs', 'practice'];
 const ROLE_VIEW_KEYS = ['summary', 'stages', 'skills', 'canvases'];
 const ROLE_CANVASES = ['rpi-workflow', 'code-review'];

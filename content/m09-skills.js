@@ -192,8 +192,8 @@
         verification: {
           status: 'documented',
           note: T(
-            'Run in the Copilot app on 2026-12-30 against first commit 4bbf816. The canvas opened by itself. Functional and accessibility found nothing; Copilot left security blocked, so the review ended with no outcome. The CLI and VS Code were not run.',
-            'Chạy trong ứng dụng Copilot ngày 2026-12-30 với commit đầu tiên 4bbf816. Canvas tự mở. Review chức năng và accessibility không thấy vấn đề; Copilot để security bị blocked, nên review kết thúc mà không có kết quả. CLI và VS Code chưa được chạy.'
+            'Run in the Copilot app against first commit 4bbf816. The canvas opened by itself. Functional and accessibility found nothing; Copilot left security blocked, so the review ended with no outcome. In a later facilitator pilot, an optional RAI review was added from the canvas with Add and Review and send, and the card showed The agent has the request. The CLI and VS Code were not run.',
+            'Chạy trong ứng dụng Copilot với commit đầu tiên 4bbf816. Canvas tự mở. Review chức năng và accessibility không thấy vấn đề; Copilot để security bị blocked, nên review kết thúc mà không có kết quả. Trong một lần facilitator chạy thử sau đó, review RAI tùy chọn được thêm từ canvas bằng Add và Review and send, và thẻ hiện The agent has the request. CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvasCodeReview',
           verified: '2026-12-30'
@@ -271,6 +271,25 @@
               en: 'A report at `.copilot-tracking/reviews/code-reviews/<date>/<review-id>/review.md` with any findings and its coverage limits. Here security was blocked, so there was no outcome. Zero findings is not a pass. The [next step](#skills-security) covers security.',
               vi: 'Một báo cáo tại `.copilot-tracking/reviews/code-reviews/<date>/<review-id>/review.md` có các phát hiện (nếu có) và giới hạn phạm vi. Ở đây security bị blocked nên không có kết quả. Không có phát hiện không có nghĩa là đạt. [Bước tiếp theo](#skills-security) xem xét bảo mật.'
             }
+          },
+          {
+            type: 'text',
+            text: T(
+              'You can widen a running review from the canvas. Below the selected reviewers, **Optional non-functional reviews** stay off unless you request them: **RAI** (model calls, prompts, human oversight), **SSSC** (dependencies, lockfiles, SHA pinning), **Performance** and **Privacy**. **Additional functional perspectives** shows **Standards** and **Readiness**, with the reason Copilot marked them **Not needed**. Select **Add** on a card, then **Review and send**. When Copilot picks it up, the card shows **The agent has the request** and the review continues with that perspective.',
+              'Bạn có thể mở rộng một review đang chạy ngay từ canvas. Bên dưới các reviewer đã chọn, **Optional non-functional reviews** luôn tắt trừ khi bạn yêu cầu: **RAI** (lời gọi model, prompt, giám sát của con người), **SSSC** (thư viện phụ thuộc, lockfile, ghim SHA), **Performance** và **Privacy**. **Additional functional perspectives** hiện **Standards** và **Readiness**, kèm lý do Copilot đánh dấu **Not needed**. Chọn **Add** trên một thẻ, rồi **Review and send**. Khi Copilot nhận yêu cầu, thẻ hiện **The agent has the request** và review tiếp tục với góc nhìn đó.'
+            )
+          },
+          {
+            type: 'expect',
+            shot: 'm9-perspectives',
+            alt: T(
+              'Code Review canvas: Optional non-functional reviews RAI (The agent has the request), SSSC, Performance and Privacy with Add buttons, and Additional functional perspectives Standards and Readiness marked Not needed with their reasons.',
+              'Canvas Code Review: Optional non-functional reviews gồm RAI (The agent has the request), SSSC, Performance và Privacy với nút Add, và Additional functional perspectives gồm Standards và Readiness được đánh dấu Not needed kèm lý do.'
+            ),
+            text: T(
+              'Here **RAI** was added and sent, so it shows **The agent has the request**. The other cards still offer **Add**. For a small static web app, Standards and Readiness are usually **Not needed**; add one only if you have a reason.',
+              'Ở đây **RAI** đã được thêm và gửi, nên thẻ hiện **The agent has the request**. Các thẻ khác vẫn có nút **Add**. Với một ứng dụng web tĩnh nhỏ, Standards và Readiness thường là **Not needed**; chỉ thêm khi bạn có lý do.'
+            )
           },
           {
             type: 'links',

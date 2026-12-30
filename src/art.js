@@ -369,26 +369,36 @@
     },
     'plan-excerpt': {
       alt: {
-        en: 'An excerpt of a plan with an executive summary, a phase checklist, and planning decisions D1 and D2.',
-        vi: 'Đoạn trích một kế hoạch gồm phần tóm tắt, danh sách phase và các quyết định D1, D2.'
+        en: 'An excerpt of a plan: an Executive Summary with Bottom line, Why this matters, Planning result and Confidence, a What You May Not Know section, a Phase Checklist with a change map of three new files and phase P01 with tasks P01-T01 to P01-T03, and planning decisions D4 Deferred, D5 Proposed and D6 Confirmed.',
+        vi: 'Đoạn trích một kế hoạch: Executive Summary với Bottom line, Why this matters, Planning result và Confidence, mục What You May Not Know, Phase Checklist với change map gồm ba tệp mới và phase P01 cùng các task P01-T01 đến P01-T03, và các quyết định D4 Deferred, D5 Proposed, D6 Confirmed.'
       },
-      draw: scene(480, 232, function (k) {
+      draw: scene(480, 296, function (k) {
         var out = [
-          k.chrome(480, 232, 'task-plan.md'),
-          k.text(20, 60, 'Plan', 'sc-title'),
-          k.skel(20, 74, 280), k.skel(20, 90, 230),
-          k.tx(20, 124, L('Phase checklist', 'Danh sách phase'), 'sc-label'),
-          k.tx(300, 124, L('Decisions', 'Quyết định'), 'sc-label')
+          k.chrome(480, 296, 'prototype-plan.md'),
+          k.text(20, 56, 'Executive Summary', 'sc-label'),
+          k.text(270, 56, 'Phase Checklist', 'sc-label'),
+          k.text(20, 168, 'What You May Not Know', 'sc-label'),
+          k.skel(20, 178, 220), k.skel(20, 194, 180),
+          k.line(256, 44, 256, 216),
+          k.line(20, 226, 460, 226),
+          k.text(20, 248, 'Planning Decisions', 'sc-label')
         ];
-        ['P01', 'P02', 'P03'].forEach(function (id, i) {
-          var y = 138 + i * 28;
-          out.push(k.rect(20, y, 18, 18, i === 0 ? 'sc-chip-accent' : 'sc-chip', 5));
-          if (i === 0) out.push(k.tick(29, y + 9));
-          out.push(k.text(48, y + 14, id, 'sc-mono'), k.skel(88, y + 5, 150));
+        [['Bottom line', 120], ['Why this matters', 90], ['Planning result', 100], ['Confidence', 130]].forEach(function (r, i) {
+          var y = 76 + i * 22;
+          out.push(k.text(20, y, r[0], 'sc-small'), k.skel(122, y - 8, r[1]));
         });
-        ['D1', 'D2'].forEach(function (id, i) {
-          var y = 138 + i * 36;
-          out.push(k.rect(300, y, 166, 28, 'sc-chip', 8), k.text(312, y + 19, id, 'sc-mono'), k.skel(344, y + 10, 108));
+        [['index.html', 270, 76], ['styles.css', 370, 64], ['app.js', 370, 94]].forEach(function (f) {
+          out.push(k.rect(f[1], f[2], 86, 24, 'sc-chip-dashed', 6), k.text(f[1] + 8, f[2] + 16, f[0], 'sc-mono-muted'));
+        });
+        out.push(k.line(356, 84, 370, 76, 'sc-line-strong'), k.line(356, 92, 370, 106, 'sc-line-strong'));
+        out.push(k.rect(270, 130, 14, 14, 'sc-chip', 3), k.text(292, 142, 'P01', 'sc-mono'), k.skel(326, 134, 120));
+        ['P01-T01', 'P01-T02', 'P01-T03'].forEach(function (id, i) {
+          var y = 156 + i * 20;
+          out.push(k.rect(286, y, 12, 12, 'sc-chip', 3), k.text(306, y + 10, id, 'sc-mono-muted'), k.skel(370, y + 2, 76));
+        });
+        [['D4', 'Deferred', 'sc-chip'], ['D5', 'Proposed', 'sc-ring-accent'], ['D6', 'Confirmed', 'sc-fill-ok']].forEach(function (d, i) {
+          var x = 20 + i * 150;
+          out.push(k.text(x, 278, d[0], 'sc-mono'), pill(k, x + 28, 263, d[1], d[2]));
         });
         return out;
       })

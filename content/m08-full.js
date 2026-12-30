@@ -60,8 +60,8 @@
       ],
       checkpoints: [
         {
-          en: 'Checkpoint: ask the room which they would choose on a real task, **Plan with me** or **Handle it end to end**, and what would make them switch.',
-          vi: 'Điểm kiểm tra: hỏi cả lớp trong một nhiệm vụ thật họ sẽ chọn **Plan with me** hay **Handle it end to end**, và điều gì khiến họ đổi ý.'
+          en: 'Checkpoint: ask the room which they would choose on a real task, **Do each stage and wait for me** or **Do the whole loop through review**, and what would make them switch.',
+          vi: 'Điểm kiểm tra: hỏi cả lớp trong một nhiệm vụ thật họ sẽ chọn **Làm từng giai đoạn và chờ tôi xác nhận** hay **Làm trọn quy trình đến review**, và điều gì khiến họ đổi ý.'
         },
         {
           en: 'Checkpoint: ask the room who got a decision question, whether they answered it in chat or in the canvas, and why they chose that answer.',
@@ -77,6 +77,15 @@
       {
         id: 'full-set-the-scene',
         title: { en: 'Know what phase=full adds', vi: 'Hiểu phase=full bổ sung điều gì' },
+        verification: {
+          status: 'documented',
+          note: T(
+            'Validated in the facilitator pilot in the Copilot app: a bare `phase=full` without `mode=manual` asked how to run the loop, offering the five choices listed here. The CLI and VS Code clients were not run.',
+            'Đã kiểm chứng trong lượt pilot của người hướng dẫn trên ứng dụng Copilot: `phase=full` đứng một mình, không có `mode=manual`, hỏi cách chạy vòng lặp với năm lựa chọn liệt kê ở đây. Client CLI và VS Code chưa được chạy.'
+          ),
+          source: 'urlRpiSkill',
+          verified: '2026-12-30'
+        },
         why: {
           en: 'One resumable run keeps the plan, the code and the review connected, while you stay in charge of every handover.',
           vi: 'Một lượt chạy có thể tiếp tục giữ kế hoạch, code và review gắn kết với nhau, còn bạn vẫn nắm quyền ở mỗi lần chuyển giao.'
@@ -102,14 +111,34 @@
                 { en: 'Stops for your approval at every phase transition.', vi: 'Dừng lại chờ bạn duyệt ở mỗi lần chuyển phase.' }
               ],
               [
-                { en: '**Plan with me**', vi: '**Plan with me**' },
-                { en: 'Without `mode=manual`, choose this to stop before implementation, read the plan and decide.', vi: 'Khi không dùng `mode=manual`, chọn mục này để dừng trước bước triển khai, đọc kế hoạch rồi mới quyết định.' }
+                { en: '**Do each stage and wait for me**', vi: '**Làm từng giai đoạn và chờ tôi xác nhận**' },
+                { en: 'Without `mode=manual`, Copilot asks how to run the loop. This choice matches `mode=manual`: it stops at every phase transition. Choose it in this module.', vi: 'Khi không có `mode=manual`, Copilot hỏi cách chạy vòng lặp. Lựa chọn này tương đương `mode=manual`: dừng ở mỗi lần chuyển phase. Hãy chọn nó trong module này.' }
               ],
               [
-                { en: '**Handle it end to end**', vi: '**Handle it end to end**' },
-                { en: 'Carries on through implementation and review. Use it only for a task you trust.', vi: 'Tiếp tục qua triển khai và review. Chỉ dùng cho nhiệm vụ bạn tin tưởng.' }
+                { en: '**Review the plan together before implementing**', vi: '**Cùng duyệt kế hoạch trước khi triển khai**' },
+                { en: 'Stops once, before implementation, so you can read the plan and decide.', vi: 'Dừng một lần, trước bước triển khai, để bạn đọc kế hoạch rồi quyết định.' }
+              ],
+              [
+                { en: '**Continue, but ask me at key decisions**', vi: '**Tiếp tục, nhưng hỏi tôi ở các quyết định quan trọng**' },
+                { en: 'Carries on between phases and only stops for decisions.', vi: 'Đi tiếp giữa các phase và chỉ dừng khi có quyết định.' }
+              ],
+              [
+                { en: '**Do the whole loop through review**', vi: '**Làm trọn quy trình đến review**' },
+                { en: 'Carries on through implementation and review without stopping. Use it only for a task you trust.', vi: 'Đi qua triển khai và review mà không dừng. Chỉ dùng cho nhiệm vụ bạn tin tưởng.' }
+              ],
+              [
+                { en: '**Answered in the RPI Workflow canvas**', vi: '**Đã trả lời trong RPI Workflow canvas**' },
+                { en: 'Choose this only if you already answered the same question on the canvas.', vi: 'Chỉ chọn khi bạn đã trả lời cùng câu hỏi đó trên canvas.' }
               ]
             ]
+          },
+          {
+            type: 'callout',
+            kind: 'note',
+            text: {
+              en: 'The exact wording of these choices follows your chat language and HVE Core version. Match them by meaning.',
+              vi: 'Cách diễn đạt chính xác của các lựa chọn phụ thuộc ngôn ngữ chat và phiên bản HVE Core. Hãy đối chiếu theo ý nghĩa.'
+            }
           },
           {
             type: 'text',
@@ -252,8 +281,8 @@
           {
             type: 'text',
             text: {
-              en: 'When the workflow reaches a decision, the canvas shows it beside the plan. You can answer it there or in chat: see [Choose Plan with me and answer a decision](#full-answer-decision). To set optional phases or how each phase runs, see [Workflow preferences](#full-canvas-preferences).',
-              vi: 'Khi quy trình đến một quyết định, canvas hiển thị nó bên cạnh kế hoạch. Bạn có thể trả lời ở đó hoặc trong chat: xem [Chọn Plan with me và trả lời một quyết định](#full-answer-decision). Để đặt các phase tùy chọn hoặc cách mỗi phase chạy, xem [Workflow preferences](#full-canvas-preferences).'
+              en: 'When the workflow reaches a decision, the canvas shows it beside the plan. You can answer it there or in chat: see [Answer a planning decision](#full-answer-decision). To set optional phases or how each phase runs, see [Workflow preferences](#full-canvas-preferences).',
+              vi: 'Khi quy trình đến một quyết định, canvas hiển thị nó bên cạnh kế hoạch. Bạn có thể trả lời ở đó hoặc trong chat: xem [Trả lời một quyết định lập kế hoạch](#full-answer-decision). Để đặt các phase tùy chọn hoặc cách mỗi phase chạy, xem [Workflow preferences](#full-canvas-preferences).'
             }
           },
           {
@@ -373,8 +402,8 @@
             kind: 'warning',
             title: T('A pending change is not sent', 'Thay đổi đang chờ chưa được gửi'),
             text: T(
-              'Selecting **Request**, **Enable**, **Skip**, or **Disable** only queues a pending change, shown as `Pending: Request` (or `Pending: Disable`, `Pending: Skip`) with an **Undo** button. It raises the **Review and send** count. Nothing reaches Copilot until you send it, as in [Choose Plan with me and answer a decision](#full-answer-decision).',
-              'Chọn **Request**, **Enable**, **Skip** hoặc **Disable** chỉ xếp một thay đổi vào hàng chờ, hiển thị là `Pending: Request` (hoặc `Pending: Disable`, `Pending: Skip`) kèm nút **Undo**. Nó làm tăng số trên **Review and send**. Không có gì đến được Copilot cho đến khi bạn gửi, như ở [Chọn Plan with me và trả lời một quyết định](#full-answer-decision).'
+              'Selecting **Request**, **Enable**, **Skip**, or **Disable** only queues a pending change, shown as `Pending: Request` (or `Pending: Disable`, `Pending: Skip`) with an **Undo** button. It raises the **Review and send** count. Nothing reaches Copilot until you send it, as in [Answer a planning decision](#full-answer-decision).',
+              'Chọn **Request**, **Enable**, **Skip** hoặc **Disable** chỉ xếp một thay đổi vào hàng chờ, hiển thị là `Pending: Request` (hoặc `Pending: Disable`, `Pending: Skip`) kèm nút **Undo**. Nó làm tăng số trên **Review and send**. Không có gì đến được Copilot cho đến khi bạn gửi, như ở [Trả lời một quyết định lập kế hoạch](#full-answer-decision).'
             )
           },
           {
@@ -406,6 +435,18 @@
             )
           },
           {
+            type: 'expect',
+            shot: 'm8-preferences',
+            alt: T(
+              'Workflow preferences with 4 active core phases, Settings for Implement (Execution: This session, Subagents: Auto subagents, a phase instruction, Queue Implement preference), Active & pending cards for Plan, Implement, Review and Follow-up, and Save to AGENTS.md or Save to RPI skill.',
+              'Workflow preferences với 4 phase chính đang bật, Settings for Implement (Execution: This session, Subagents: Auto subagents, một chỉ dẫn cho phase, Queue Implement preference), các thẻ Active & pending cho Plan, Implement, Review và Follow-up, và Save to AGENTS.md hoặc Save to RPI skill.'
+            ),
+            text: T(
+              'Once your own session is running, the panel shows **4 active** core phases. Select a phase to open its settings: **Execution**, **Subagents**, an optional **Model** and **Phase instruction**, then **Queue Implement preference** (named after the phase). **Active & pending** lists the rule each phase follows, for example "Do not start before direct user approval of this plan."',
+              'Khi phiên của bạn đã chạy, bảng hiện **4 active** phase chính. Chọn một phase để mở phần cài đặt của nó: **Execution**, **Subagents**, **Model** và **Phase instruction** tùy chọn, rồi **Queue Implement preference** (tên nút theo phase). **Active & pending** liệt kê quy tắc mỗi phase tuân theo, ví dụ "Do not start before direct user approval of this plan."'
+            )
+          },
+          {
             type: 'links',
             items: [{ label: T('RPI Workflow canvas guide', 'Hướng dẫn canvas RPI Workflow'), url: U('urlCanvas') }]
           },
@@ -433,8 +474,8 @@
         verification: {
           status: 'documented',
           note: T(
-            'Run in the Copilot app on 2026-12-29: `phase=full mode=manual` saved resumable state and stopped for approval after Plan and Implement. Canvas auto-open is from the HVE canvas guide. The CLI and VS Code clients were not run.',
-            'Đã chạy trong ứng dụng Copilot ngày 2026-12-29: `phase=full mode=manual` lưu trạng thái để tiếp tục và dừng chờ duyệt sau Plan và Implement. Canvas tự mở: theo hướng dẫn canvas của HVE. Client CLI và VS Code chưa được chạy.'
+            'Validated in the facilitator pilot in the Copilot app: `phase=full` saved resumable state, stopped for approval at transitions, and opened the RPI Workflow canvas by itself on the learner\'s own session, with the task board, change map and phase rail live. The CLI and VS Code clients were not run.',
+            'Đã kiểm chứng trong lượt pilot của người hướng dẫn trên ứng dụng Copilot: `phase=full` lưu trạng thái để tiếp tục, dừng chờ duyệt ở mỗi lần chuyển phase, và tự mở canvas RPI Workflow trên chính phiên của học viên, với task board, change map và thanh phase cập nhật trực tiếp. Client CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvas',
           verified: '2026-12-29'
@@ -453,6 +494,14 @@
             text: {
               en: '{{skill:rpi}} phase=full mode=manual ' + move.summary.en + '\nKeep the existing three-file offline app. Change the room lookup, not the original agenda. Start with a plan.\n\nAcceptance checklist:\n' + move.acceptance.en + '\n\nWait for my approval before editing and at each phase transition. Do not commit.',
               vi: '{{skill:rpi}} phase=full mode=manual ' + move.summary.vi + '\nGiữ ứng dụng ngoại tuyến ba tệp. Sửa cách tra phòng, không sửa lịch gốc. Bắt đầu bằng kế hoạch.\n\nDanh sách nghiệm thu:\n' + move.acceptance.vi + '\n\nChờ tôi duyệt trước khi sửa và mỗi lần chuyển phase. Không commit.'
+            }
+          },
+          {
+            type: 'callout',
+            kind: 'warning',
+            text: {
+              en: 'Send the whole prompt, not just `{{skill:rpi}} phase=full`. On its own, `phase=full` picks up the plan from M5 to M7 instead of the room change, and asks how to run because `mode=manual` is missing. If that happened, choose **Skip**, start a new chat, and send the full prompt.',
+              vi: 'Hãy gửi cả prompt, không chỉ `{{skill:rpi}} phase=full`. Khi đứng một mình, `phase=full` sẽ tiếp tục kế hoạch từ M5 đến M7 thay vì việc đổi phòng, và hỏi cách chạy vì thiếu `mode=manual`. Nếu đã gặp trường hợp đó, hãy chọn **Skip**, mở chat mới và gửi cả prompt.'
             }
           },
           {
@@ -510,8 +559,8 @@
             type: 'expect',
             scene: 'rpi-rail',
             text: {
-              en: 'Copilot starts in the Plan phase and writes a plan under `.copilot-tracking/plans/`. It may ask how to proceed: choose **Plan with me**. With `mode=manual` it already stops at each transition, so you may not see that question. If the canvas is on, it opens beside the chat.',
-              vi: 'Copilot bắt đầu ở phase Plan và ghi một kế hoạch vào `.copilot-tracking/plans/`. Nó có thể hỏi cách tiếp tục: hãy chọn **Plan with me**. Với `mode=manual`, nó đã tự dừng ở mỗi lần chuyển phase, nên bạn có thể không thấy câu hỏi đó. Nếu canvas đang bật, nó mở bên cạnh khung chat.'
+              en: 'Copilot starts in the Plan phase and writes a plan under `.copilot-tracking/plans/`. With `mode=manual` it stops at each transition by itself. If it still asks how to run the loop, choose **Do each stage and wait for me**. If the canvas is on, it opens beside the chat.',
+              vi: 'Copilot bắt đầu ở phase Plan và ghi một kế hoạch vào `.copilot-tracking/plans/`. Với `mode=manual`, nó tự dừng ở mỗi lần chuyển phase. Nếu nó vẫn hỏi cách chạy vòng lặp, hãy chọn **Làm từng giai đoạn và chờ tôi xác nhận**. Nếu canvas đang bật, nó mở bên cạnh khung chat.'
             }
           },
           {
@@ -545,7 +594,7 @@
       },
       {
         id: 'full-answer-decision',
-        title: { en: 'Choose Plan with me and answer a decision', vi: 'Chọn Plan with me và trả lời một quyết định' },
+        title: { en: 'Answer a planning decision', vi: 'Trả lời một quyết định lập kế hoạch' },
         why: {
           en: 'Decisions are where your judgment shapes the plan, before any code exists.',
           vi: 'Quyết định là nơi phán đoán của bạn định hình kế hoạch, trước khi có bất kỳ dòng code nào.'
@@ -553,8 +602,8 @@
         verification: {
           status: 'documented',
           note: T(
-            'Run in the Copilot app on 2026-12-29: the decision prompt, sent in the chat, added a rule to the plan. Decision cards and Review and send come from the app\'s sample session and the HVE canvas guide. The CLI and VS Code clients were not run.',
-            'Đã chạy trong ứng dụng Copilot ngày 2026-12-29: prompt quyết định, gửi trong chat, đã thêm một quy tắc vào kế hoạch. Thẻ quyết định và Review and send lấy từ phiên mẫu và hướng dẫn canvas của HVE. Client CLI và VS Code chưa được chạy.'
+            'Run in the Copilot app: the decision prompt, sent in the chat, added a rule to the plan. Decision cards and Review and send come from the app\'s sample session and the HVE canvas guide. The CLI and VS Code clients were not run.',
+            'Đã chạy trong ứng dụng Copilot: prompt quyết định, gửi trong chat, đã thêm một quy tắc vào kế hoạch. Thẻ quyết định và Review and send lấy từ phiên mẫu và hướng dẫn canvas của HVE. Client CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvas',
           verified: '2026-12-29'
@@ -570,7 +619,7 @@
           {
             type: 'steps',
             items: [
-              { en: 'If Copilot asks how to proceed, choose **Plan with me**, so it stops before implementation.', vi: 'Nếu Copilot hỏi cách tiếp tục, hãy chọn **Plan with me** để nó dừng trước bước triển khai.' },
+              { en: 'If Copilot asks how to run the loop, choose **Do each stage and wait for me**, so it stops before implementation.', vi: 'Nếu Copilot hỏi cách chạy vòng lặp, hãy chọn **Làm từng giai đoạn và chờ tôi xác nhận** để nó dừng trước bước triển khai.' },
               { en: 'Open the plan file under `.copilot-tracking/plans/` and find the planning decisions.', vi: 'Mở tệp kế hoạch trong `.copilot-tracking/plans/` và tìm các quyết định lập kế hoạch.' },
               { en: 'Answer each open decision, in the chat or, if the canvas is on, in the canvas as shown below.', vi: 'Trả lời từng quyết định còn mở, trong chat hoặc, nếu canvas đang bật, trong canvas như hướng dẫn bên dưới.' },
               T('Look for a task for each of the four requirements. Tell Copilot what is missing.', 'Tìm task cho từng yêu cầu trong bốn yêu cầu. Báo cho Copilot nếu còn thiếu.')
@@ -628,6 +677,30 @@
             fallback: T(
               'Answer in the chat instead: name the decision (for example `D1`) and your choice, then ask Copilot to update the plan. The prompt above does this.',
               'Hãy trả lời trong chat: nêu rõ quyết định (ví dụ `D1`) và lựa chọn của bạn, rồi nhờ Copilot cập nhật kế hoạch. Prompt phía trên làm đúng việc này.'
+            )
+          },
+          {
+            type: 'expect',
+            shot: 'm8-outline',
+            alt: T(
+              'Plan outline with Filter this phase, Summary, task P03 at 1/1, Decisions 1, Requirements 6, Critique 0 and Plan record 7.',
+              'Plan outline với Filter this phase, Summary, tác vụ P03 ở 1/1, Decisions 1, Requirements 6, Critique 0 và Plan record 7.'
+            ),
+            text: T(
+              'The **Plan outline** on the left lists **Summary**, each phase such as `P03` with its task count, then **Decisions**, **Requirements**, **Critique** and **Plan record**. Select **Decisions** to jump to the cards. Your numbers and phase IDs will differ.',
+              '**Plan outline** bên trái liệt kê **Summary**, từng phase như `P03` kèm số tác vụ, rồi **Decisions**, **Requirements**, **Critique** và **Plan record**. Chọn **Decisions** để nhảy tới các thẻ. Số liệu và mã phase của bạn sẽ khác.'
+            )
+          },
+          {
+            type: 'expect',
+            shot: 'm8-decision',
+            alt: T(
+              'Decisions section with one decision card, D8, marked Resolved, labelled Your decision · Plan.',
+              'Mục Decisions với một thẻ quyết định D8, được đánh dấu Resolved, có nhãn Your decision · Plan.'
+            ),
+            text: T(
+              'After Copilot records your answer, the card shows **Resolved** and **Your decision · Plan**, with the choice on the last line. Decision numbers continue from earlier plans, so yours may not start at `D1`.',
+              'Sau khi Copilot ghi lại câu trả lời, thẻ hiện **Resolved** và **Your decision · Plan**, với lựa chọn ở dòng cuối. Số quyết định tiếp nối các kế hoạch trước, nên của bạn có thể không bắt đầu từ `D1`.'
             )
           },
           {
@@ -724,8 +797,8 @@
         verification: {
           status: 'documented',
           note: T(
-            'Run in the Copilot app on 2026-12-29: approved in the same chat, Implement changed only `app.js`, ticked both tasks and wrote the change log. The CLI and VS Code clients were not run.',
-            'Đã chạy trong ứng dụng Copilot ngày 2026-12-29: được duyệt ngay trong chat đó, Implement chỉ sửa `app.js`, đánh dấu cả hai tác vụ và ghi nhật ký thay đổi. Client CLI và VS Code chưa được chạy.'
+            'Run in the Copilot app: approved in the same chat, Implement changed only `app.js`, ticked both tasks and wrote the change log. The CLI and VS Code clients were not run.',
+            'Đã chạy trong ứng dụng Copilot: được duyệt ngay trong chat đó, Implement chỉ sửa `app.js`, đánh dấu cả hai tác vụ và ghi nhật ký thay đổi. Client CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvas',
           verified: '2026-12-29'
@@ -830,8 +903,8 @@
         verification: {
           status: 'documented',
           note: T(
-            'Run in the Copilot app on 2026-12-29: approved in the same chat, a fresh subagent logged Conformant with no findings, then Follow-up closed the session. Finding cards and ranked items come from the sample session. CLI and VS Code were not run.',
-            'Đã chạy trong ứng dụng Copilot ngày 2026-12-29: được duyệt trong chat đó, một subagent mới ghi Conformant, không có phát hiện, rồi Follow-up đóng phiên. Thẻ phát hiện và mục xếp hạng lấy từ phiên mẫu. Chưa chạy CLI và VS Code.'
+            'Run in the Copilot app during a facilitator pilot: approved in the same chat, a fresh subagent logged Conformant with no findings, and Follow-up summarized the review decisions and ranked one Optional item (earlier tasks from another plan) as Proposed. Finding cards with RV findings come from the sample session. CLI and VS Code were not run.',
+            'Đã chạy trong ứng dụng Copilot khi facilitator chạy thử: được duyệt trong cùng chat, một subagent mới ghi Conformant, không có phát hiện, và Follow-up tóm tắt các quyết định review rồi xếp một mục Optional (các tác vụ cũ của kế hoạch khác) ở trạng thái Proposed. Thẻ phát hiện có RV lấy từ phiên mẫu. Chưa chạy CLI và VS Code.'
           ),
           source: 'urlCanvas',
           verified: '2026-12-29'
@@ -872,8 +945,8 @@
             type: 'callout',
             kind: 'why',
             text: {
-              en: 'The review starts from a fresh context by default, so it judges the result and not the author reasoning. The review log keeps execution status (`Complete`, `Partial`, `Blocked`) apart from the outcome.',
-              vi: 'Review bắt đầu từ ngữ cảnh mới theo mặc định, nên nó đánh giá kết quả chứ không đánh giá lập luận của tác giả. Nhật ký review tách trạng thái thực thi (`Complete`, `Partial`, `Blocked`) khỏi kết quả đánh giá.'
+              en: 'The review starts from a fresh context by default, so it judges the result and not the author reasoning. The canvas marks this with a **Fresh subagent** or **Fresh session** badge; **Inline** means it ran in the same conversation. The review log keeps execution status (`Complete`, `Partial`, `Blocked`) apart from the outcome.',
+              vi: 'Review bắt đầu từ ngữ cảnh mới theo mặc định, nên nó đánh giá kết quả chứ không đánh giá lập luận của tác giả. Canvas đánh dấu điều này bằng badge **Fresh subagent** hoặc **Fresh session**; **Inline** nghĩa là nó chạy ngay trong cuộc hội thoại đó. Nhật ký review tách trạng thái thực thi (`Complete`, `Partial`, `Blocked`) khỏi kết quả đánh giá.'
             }
           },
           {
@@ -923,6 +996,18 @@
             text: {
               en: 'This run was **Conformant** with no findings. Yours may list findings such as `RV-001`, each with a severity. Both are valid.',
               vi: 'Lượt chạy này **Conformant**, không có phát hiện. Của bạn có thể có phát hiện như `RV-001`, kèm mức độ nghiêm trọng. Cả hai đều hợp lệ.'
+            }
+          },
+          {
+            type: 'expect',
+            shot: 'm8-followup',
+            alt: T(
+              'RPI Workflow canvas, Follow-up view: a Summary based on RD-001 and RD-002, review Complete and Conformant for P03, and Ranked follow-ups with one Optional, Proposed item with Select as next loop and Skip.',
+              'Canvas RPI Workflow, view Follow-up: Summary dựa trên RD-001 và RD-002, review Complete và Conformant cho P03, và Ranked follow-ups với một mục Optional, Proposed kèm Select as next loop và Skip.'
+            ),
+            text: {
+              en: 'Follow-up opens with a **Summary** built from the review decisions (`RD-xxx`, Acceptance review decision): execution, outcome, and any decisions still needed. Under **Ranked follow-ups**, **Required** items keep the session open and **Optional** items never block completion. Here the only item is the earlier plan\'s open tasks, marked **Optional** and **Proposed**: choose **Skip**, because it belongs to that plan, not to the room change. Hover any ID, or press `l`, to see what it means.',
+              vi: 'Follow-up mở đầu bằng **Summary** dựng từ các quyết định review (`RD-xxx`, Acceptance review decision): trạng thái thực thi, kết quả, và các quyết định còn cần. Trong **Ranked follow-ups**, mục **Required** giữ phiên mở còn mục **Optional** không bao giờ chặn việc hoàn tất. Ở đây mục duy nhất là các tác vụ còn mở của kế hoạch cũ, được đánh dấu **Optional** và **Proposed**: chọn **Skip**, vì nó thuộc kế hoạch đó chứ không thuộc việc đổi phòng. Rê chuột lên bất kỳ ID nào, hoặc nhấn `l`, để xem ý nghĩa của nó.'
             }
           },
           {
@@ -999,8 +1084,8 @@
         verification: {
           status: 'documented',
           note: T(
-            'Run in the Copilot app on 2026-12-29 after Follow-up: a new chat read the state file, plan and change log, reopened the canvas on the session, said no phase was left and edited nothing. Not connected was seen in a sample session. The CLI and VS Code were not run.',
-            'Chạy trong ứng dụng Copilot ngày 2026-12-29 sau Follow-up: một chat mới đọc tệp trạng thái, kế hoạch và nhật ký thay đổi, mở lại canvas đúng phiên, báo không còn phase nào và không sửa tệp nào. Trang Not connected được xem trong một phiên mẫu. CLI và VS Code chưa được chạy.'
+            'Run in the Copilot app after Follow-up: a new chat read the state file, plan and change log, reopened the canvas on the session, said no phase was left and edited nothing. Not connected was seen in a sample session. The CLI and VS Code were not run.',
+            'Chạy trong ứng dụng Copilot sau Follow-up: một chat mới đọc tệp trạng thái, kế hoạch và nhật ký thay đổi, mở lại canvas đúng phiên, báo không còn phase nào và không sửa tệp nào. Trang Not connected được xem trong một phiên mẫu. CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvas',
           verified: '2026-12-29'

@@ -356,13 +356,13 @@
           'Nếu `rpi` có trong danh sách, mọi module sau đều sẽ chạy được.'
         ),
         verification: {
-          status: 'alpha',
+          status: 'documented',
           note: T(
-            'The install guide verifies CLI and VS Code this way, but for the App it says to select a skill and lists `/rpi`. Typing a slash there was not run, so use the skill picker if it differs.',
-            'Hướng dẫn cài đặt kiểm tra CLI và VS Code theo cách này, nhưng với App nó nói chọn một skill và ghi `/rpi`. Gõ dấu gạch chéo ở đó chưa được chạy thử, nên hãy dùng bộ chọn skill nếu khác.'
+            'Validated in the Copilot app during a facilitator pilot. The CLI and VS Code checks follow the install guide and were not run.',
+            'Đã kiểm chứng trong ứng dụng Copilot qua lượt pilot của người hướng dẫn. Cách kiểm tra trong CLI và VS Code theo hướng dẫn cài đặt và chưa được chạy thử.'
           ),
           source: 'urlInstall',
-          verified: '2026-12-29'
+          verified: '2026-12-30'
         },
         blocks: [
           {
@@ -528,7 +528,7 @@
             doIt: [
               T('Ask Copilot to open the RPI Workflow canvas with the prompt above.', 'Nhờ Copilot mở canvas RPI Workflow bằng prompt ở trên.'),
               T('Find the four numbered controls on the Not connected page.', 'Tìm bốn mục được đánh số trên trang Not connected.'),
-              T('Select **Show the sample session** and look at the phase rail.', 'Chọn **Show the sample session** và nhìn vào thanh phase.')
+              T('Select **Show the sample session** and look at the phase rail: **Plan**, **Implement**, **Review**, and **Follow-up** in a row, then **Research** on its own after a divider. Press `1` to `5` to switch between them.', 'Chọn **Show the sample session** và nhìn vào thanh phase: **Plan**, **Implement**, **Review**, **Follow-up** nối thành một hàng, rồi **Research** đứng riêng sau một vạch ngăn. Nhấn `1` đến `5` để chuyển giữa chúng.')
             ],
             fallback: T(
               'Skip this step. Nothing later depends on it, and every step works in plain chat.',
@@ -540,6 +540,15 @@
             kind: 'tip',
             title: T('The sample session', 'Phiên mẫu'),
             text: HVE.refs.canvases['rpi-workflow'].sample
+          },
+          {
+            type: 'callout',
+            kind: 'note',
+            title: T('When the canvas shows your own work', 'Khi nào canvas hiện công việc của bạn'),
+            text: T(
+              'From M4 to M7 you run one phase at a time, such as `phase=plan` or `phase=implement`. A single phase does not create an RPI session, so the canvas has nothing of yours to show and stays on **Not connected**. That is expected. You work in chat and the files in `.copilot-tracking/` until [Full workflow](#full) in M8, where `phase=full` creates a session the canvas can follow.',
+              'Từ M4 đến M7 bạn chạy từng phase một, như `phase=plan` hay `phase=implement`. Một phase chạy đơn lẻ không tạo phiên RPI, nên canvas không có gì của bạn để hiển thị và vẫn ở trang **Not connected**. Điều đó là bình thường. Bạn làm việc trong chat và các tệp trong `.copilot-tracking/` cho đến [Quy trình đầy đủ](#full) ở M8, nơi `phase=full` tạo một phiên mà canvas theo dõi được.'
+            )
           },
           {
             type: 'callout',
@@ -568,8 +577,8 @@
             id: 'install-canvas-check-sample',
             kind: 'verify',
             label: T(
-              'I opened **Show the sample session** and can see the phase rail with Plan, Implement, Review, and Follow-up.',
-              'Tôi đã mở **Show the sample session** và thấy thanh phase có Plan, Implement, Review và Follow-up.'
+              'I opened **Show the sample session** and can see the phase rail with Plan, Implement, Review, and Follow-up, plus Research after the divider.',
+              'Tôi đã mở **Show the sample session** và thấy thanh phase có Plan, Implement, Review, Follow-up, cùng Research sau vạch ngăn.'
             )
           }
         ]
@@ -583,10 +592,10 @@
           'Skill `hve-setup` có thể kiểm tra việc cài đặt của bạn giúp bạn.'
         ),
         verification: {
-          status: 'alpha',
+          status: 'documented',
           note: T(
-            'The skill docs say it can validate an install, but the consent question and the route prompt described here were not run. Skip the step if it behaves differently.',
-            'Tài liệu skill nói nó có thể kiểm tra một bản cài, nhưng câu hỏi xin đồng ý và câu hỏi về cách cài được mô tả ở đây chưa được chạy thử. Hãy bỏ qua bước này nếu nó hoạt động khác.'
+            'Validated in the Copilot app during a facilitator pilot. The CLI and VS Code clients were not run.',
+            'Đã kiểm chứng trong ứng dụng Copilot qua lượt pilot của người hướng dẫn. Client CLI và VS Code chưa được chạy thử.'
           ),
           source: 'urlSkillHveSetup',
           verified: '2026-12-29'

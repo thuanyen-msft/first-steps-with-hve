@@ -7,69 +7,11 @@
     return { n: n, label: T(en, vi), text: T(text, translation) };
   }
 
-  HVE.canvasPreview = function (id, views, verify) {
-    var hosts = HVE.refs.canvasHosts;
-    var stages = views.map(function (v) { return v.stage; });
-    var command = '`{{skill:rpi}} phase=' + stages[0].toLowerCase() + '`';
-    var blocks = [
-      { type: 'callout', kind: 'warning', text: T(
-        'This is a fictional sample, not your ' + command + ' run. A single phase does not open the canvas automatically. Read your own files in the editor or in chat.',
-        'Đây là phiên giả lập, không phải lần chạy ' + command + ' của bạn. Một phase riêng lẻ không tự mở canvas. Đọc tệp của bạn trong editor hoặc chat.'
-      ) },
-      { type: 'byRoute', routes: {
-        app: [{ type: 'text', text: hosts.app }],
-        cli: [
-          { type: 'text', text: hosts.cli },
-          { type: 'command', label: T('Turn on experimental features in a running session', 'Bật tính năng thử nghiệm trong phiên đang chạy'), ref: 'cliExperimental' },
-          { type: 'text', text: T('The terminal layout is unverified. Skip this step if the canvas is unavailable.', 'Chưa kiểm chứng bố cục trong terminal. Bỏ qua bước này nếu không có canvas.') }
-        ],
-        vscode: [
-          { type: 'text', text: hosts.vscode },
-          { type: 'text', text: T('The sample is unverified in VS Code. Skip this step if it does not open.', 'Chưa kiểm chứng phiên mẫu trong VS Code. Bỏ qua bước này nếu không mở được.') }
-        ]
-      } },
-      { type: 'text', text: T(
-        'Ask Copilot to open the RPI Workflow canvas. Choose **Show the sample session**. It opens at **Implement**. For other stages, send the prompts below in order.',
-        'Nhờ Copilot mở canvas RPI Workflow. Chọn **Show the sample session**. Phiên mở ở **Implement**. Với các giai đoạn khác, lần lượt gửi các prompt bên dưới.'
-      ) }
-    ];
-    views.forEach(function (v) {
-      if (v.stage !== 'Implement') blocks.push({
-        type: 'prompt', label: T('Ask for the ' + v.stage + ' stage', 'Yêu cầu giai đoạn ' + v.stage),
-        text: T('Show the RPI Workflow sample session at its ' + v.stage + ' stage.', 'Hãy hiển thị phiên mẫu của canvas RPI Workflow ở giai đoạn ' + v.stage + '.')
-      });
-      blocks.push({
-        type: 'canvas', canvas: 'rpi-workflow', source: 'urlCanvas',
-        view: T(v.stage + ' view of the sample session', 'Màn hình ' + v.stage + ' của phiên mẫu'),
-        role: T('Try the controls here without changing your own work.', 'Thử các điều khiển ở đây mà không thay đổi công việc của bạn.'),
-        scene: v.scene, parts: HVE.legends[v.scene], doIt: v.doIt, fallback: v.fallback
-      });
-    });
-    blocks.push(
-      { type: 'check', id: id + '-opened', kind: 'requirement', label: T('I opened the sample session or chose to stay in chat.', 'Tôi đã mở phiên mẫu hoặc chọn tiếp tục trong chat.') },
-      { type: 'check', id: id + '-sample', kind: 'verify', label: verify }
-    );
-    return {
-      id: id, optional: true,
-      title: T('Optional: preview ' + stages.join(' and '), 'Tùy chọn: xem trước ' + stages.join(' và ')),
-      summary: T('Explore a sample in the `hve-core` plugin. Skip this step to stay in plain chat.', 'Khám phá phiên mẫu trong plugin `hve-core`. Bỏ qua bước này để dùng chat thông thường.'),
-      why: T('Compare the numbered drawing with the sample, then find the same information in your file.', 'Đối chiếu hình đánh số với phiên mẫu, rồi tìm thông tin tương ứng trong tệp của bạn.'),
-      verification: {
-        status: 'alpha', source: 'urlCanvas', verified: '2026-12-29',
-        note: T(
-          'The sample was inspected in the Copilot app, not CLI or VS Code. The guide does not say whether a manually opened canvas follows a single-phase run.',
-          'Đã xem phiên mẫu trong ứng dụng Copilot, chưa thử CLI hay VS Code. Hướng dẫn không nói liệu canvas mở thủ công có theo dõi lần chạy một phase hay không.'
-        )
-      },
-      blocks: blocks
-    };
-  };
-
   HVE.legends = {
     'canvas-anatomy': [
       part(1, 'Header and phase rail', 'Header và thanh phase',
-        'The task and its session, a badge with its handle (such as `R4P2`), the phases **Plan**, **Implement**, **Review**, and **Follow-up**, and the **Review and send** button.',
-        'Tác vụ và phiên của nó, một badge kèm mã định danh (chẳng hạn `R4P2`), các phase **Plan**, **Implement**, **Review**, **Follow-up** và nút **Review and send**.'),
+        'The task and its session, a badge with its handle (such as `R4P2`), the phases **Plan**, **Implement**, **Review**, and **Follow-up**, the optional **Research** phase after a divider, and the **Review and send** button.',
+        'Tác vụ và phiên của nó, một badge kèm mã định danh (chẳng hạn `R4P2`), các phase **Plan**, **Implement**, **Review**, **Follow-up**, phase tùy chọn **Research** sau vạch ngăn, và nút **Review and send**.'),
       part(2, 'Navigator', 'Navigator',
         'Outlines the phase you are reading. It starts minimized: select the top-left panel toggle, or press `b` or `/`, to open it.',
         'Phác thảo phase bạn đang đọc. Nó bắt đầu ở dạng thu nhỏ: chọn nút bảng ở góc trên bên trái, hoặc nhấn `b` hay `/`, để mở nó.'),
