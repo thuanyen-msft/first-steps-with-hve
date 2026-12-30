@@ -84,15 +84,6 @@
     return k.path('M' + x + ' ' + y + 'h10l-5 6z', 'sc-arrow');
   }
 
-  /* Score ring: 80 percent of the circle, starting at the top. */
-  function scoreRing(k, cx, cy, r) {
-    var c = 2 * Math.PI * r;
-    var ring = k.circle(cx, cy, r, 'sc-ring-ok');
-    ring.setAttribute('stroke-dasharray', (c * 0.8).toFixed(1) + ' ' + c.toFixed(1));
-    ring.setAttribute('transform', 'rotate(-90 ' + cx + ' ' + cy + ')');
-    return ring;
-  }
-
   /* Helpers for the canvas scenes. Control names are literal (the client shows them in English);
      captions go through k.tx so they follow the page language. */
   function L(en, vi) { return { en: en, vi: vi }; }
@@ -123,8 +114,8 @@
   HVE.scenes = {
     hero: {
       alt: {
-        en: 'A simplified Copilot chat window where the rpi skill plans a small app next to a progress checklist.',
-        vi: 'Cửa sổ chat Copilot được đơn giản hóa, trong đó skill rpi lập kế hoạch cho một ứng dụng nhỏ, cạnh một danh sách tiến độ.'
+        en: 'Illustration: Copilot plans the workshop assistant beside the RPI checklist.',
+        vi: 'Hình minh họa: Copilot lập kế hoạch cho trợ lý workshop cạnh danh sách RPI.'
       },
       draw: scene(480, 320, function (k) {
         var rows = ['Plan', 'Implement', 'Review', 'Follow-up'];
@@ -133,9 +124,10 @@
           k.line(306, 33, 306, 319),
           k.rect(56, 46, 242, 46, 'sc-chip-accent', 10),
           k.text(68, 64, HVE.render && HVE.render.skillToken ? HVE.render.skillToken('rpi') : '/rpi', 'sc-mono-on-accent'),
-          k.tx(68, 82, L('build a small quiz app', 'xây một ứng dụng quiz nhỏ'), 'sc-on-accent'),
+          k.tx(68, 82, L('build a workshop assistant', 'xây trợ lý workshop'), 'sc-on-accent'),
           k.circle(28, 108, 10, 'sc-fill-accent2'),
-          k.skel(48, 100, 220), k.skel(48, 116, 180), k.skel(48, 132, 200),
+          k.text(48, 114, 'Where is Lab 1?', 'sc-label'),
+          k.text(48, 136, 'Room A · agenda.md', 'sc-mono-muted'),
           k.rect(48, 152, 248, 62, 'sc-chip', 10),
           k.text(62, 176, 'Plan', 'sc-label'),
           k.text(62, 198, 'P01 · P02 · P03', 'sc-mono-muted'),
@@ -154,6 +146,31 @@
           out.push(k.text(352, cy + 5, label, 'sc-label'));
         });
         return out;
+      })
+    },
+    'partner-hero': {
+      alt: L(
+        'Illustrative account brief: a renewal in 12 days and a request for a fee comparison lead to a suggestion for the manager to review.',
+        'Minh họa bản tin khách hàng: còn 12 ngày tới kỳ gia hạn và có yêu cầu so sánh phí. Đề xuất cần quản lý xem xét.'
+      ),
+      draw: scene(480, 320, function (k) {
+        return [
+          k.chrome(480, 320, 'Contoso · Relationship Manager Intelligence'),
+          k.text(24, 68, 'Northwind Traders', 'sc-title'),
+          pill(k, 372, 50, 'RM-7', 'sc-fill-ok'),
+          k.line(24, 86, 456, 86),
+          k.tx(24, 116, L('Renewal in 12 days', 'Còn 12 ngày tới kỳ gia hạn')),
+          chip(k, 355, 100, 'C1 · CRM', true),
+          k.tx(24, 151, L('Fee comparison requested', 'Yêu cầu so sánh phí')),
+          chip(k, 355, 135, 'E1 · Email', true),
+          k.tx(24, 186, L('Activity down · cause unknown', 'Giao dịch giảm · chưa rõ lý do')),
+          chip(k, 355, 170, 'T1 · Data', true),
+          region(k, 20, 210, 440, 90),
+          k.tx(36, 238, L('Suggested next action', 'Đề xuất tiếp theo'), 'sc-muted'),
+          k.tx(36, 274, L('Prepare a fee comparison', 'Chuẩn bị so sánh phí'), 'sc-title'),
+          k.rect(342, 247, 104, 34, 'sc-chip-accent'),
+          k.tx(394, 269, L('Draft', 'Bản nháp'), 'sc-on-accent sc-middle')
+        ];
       })
     },
     'marketplace-app': {
@@ -469,11 +486,11 @@
         vi: 'Một thẻ quyết định với ba lựa chọn (lựa chọn đầu được đánh dấu Recommended), một ô để bạn tự viết câu trả lời và nút Answer, bên cạnh một quyết định do agent đưa ra có nút Override.'
       },
       draw: scene(480, 262, function (k) {
-        var opts = ['Flag new gaps only', 'Require a README everywhere', 'Your own answer'];
+        var opts = ['Show the fallback', 'Guess an answer', 'Your own answer'];
         var out = [
           rpiHead(k, 262),
           region(k, 10, 40, 296, 214), region(k, 314, 40, 156, 124),
-          chip(k, 24, 54, 'D1', true), k.tx(64, 68, L('Existing folders have no README', 'Thư mục hiện có chưa có README'), 'sc-small')
+          chip(k, 24, 54, 'D1', true), k.tx(64, 68, L('A question the documents miss', 'Câu hỏi tài liệu không có'), 'sc-small')
         ];
         opts.forEach(function (label, i) {
           out.push(radio(k, 52, 106 + i * 24, i === 0), k.text(68, 110 + i * 24, label, 'sc-small'));
@@ -810,24 +827,6 @@
           k.rect(114, 196, 98, 26, 'sc-chip', 13),
           k.circle(130, 209, 5, 'sc-fill-warn'),
           k.text(144, 214, 'Revise', 'sc-small')
-        );
-        return out;
-      })
-    },
-    'quiz-done': {
-      alt: {
-        en: 'The HVE Quiz results screen showing a score and a restart button.',
-        vi: 'Màn hình kết quả của HVE Quiz hiển thị điểm số và nút làm lại.'
-      },
-      draw: scene(480, 236, function (k) {
-        var dots = [[80, 96, 'sc-fill-ok'], [120, 168, 'sc-fill-warn'], [388, 92, 'sc-fill-info'], [418, 164, 'sc-fill-accent'], [58, 200, 'sc-fill-danger'], [432, 212, 'sc-fill-accent2']];
-        var out = [k.chrome(480, 236, 'HVE Quiz')];
-        dots.forEach(function (d) { out.push(k.circle(d[0], d[1], 5, d[2])); });
-        out.push(
-          k.circle(240, 108, 44, 'sc-ring-bg'),
-          scoreRing(k, 240, 108, 44),
-          k.text(240, 118, '4/5', 'sc-big'),
-          k.button(190, 172, 100, 34, 'Restart')
         );
         return out;
       })

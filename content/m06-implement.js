@@ -1,20 +1,19 @@
-/* M6 Implement: run phase=implement on the approved plan, play the app, check the acceptance list by hand, read the changes log, commit. */
+/* M6 Implement: run phase=implement, check the answers by hand, read the changes log, commit. */
 (function (root) {
   'use strict';
   var HVE = (root.HVE = root.HVE || {});
   var U = function (key) { return HVE.refs.items[key].value; };
-  var Q = HVE.spec.quiz;
-  var H = HVE.refs.canvasHosts;
+  var app = HVE.spec.assistant;
   var T = function (en, vi) { return { en: en, vi: vi }; };
 
   // One check per acceptance item, rendered from the shared spec so the list never drifts.
-  var acceptChecks = Q.requirements.map(function (item, i) {
+  var acceptChecks = app.requirements.map(function (item, i) {
     return { type: 'check', id: 'implement-accept-' + (i + 1), kind: 'verify', label: item };
   });
 
   var implementPrompt = {
-    en: '{{skill:rpi}} phase=implement Implement the approved plan for ' + Q.name + '. Look in .copilot-tracking/plans/ and use the plan for ' + Q.name + '. Work through the plan in order, tick its task checkboxes as tasks finish (never the ones that ask for a human review), and write the changes log. Stay inside the plan: if something is out of scope, record it as a follow-up item instead of doing it. At the end, list anything you could not check yourself.',
-    vi: '{{skill:rpi}} phase=implement Triển khai kế hoạch đã duyệt cho ' + Q.name + '. Hãy tìm trong .copilot-tracking/plans/ và dùng kế hoạch của ' + Q.name + '. Làm theo kế hoạch lần lượt từng phần, tích vào các ô checkbox của tác vụ khi xong từng tác vụ (không bao giờ tích các ô yêu cầu con người review) và ghi changes log. Chỉ làm trong phạm vi kế hoạch: nếu có việc nằm ngoài phạm vi, hãy ghi lại thành mục follow-up thay vì tự làm. Cuối cùng, liệt kê những gì bạn không tự kiểm tra được.'
+    en: '{{skill:rpi}} phase=implement Implement the approved plan for ' + app.name + '. Look in .copilot-tracking/plans/ and use the plan for ' + app.name + '. Work through the plan in order, tick its task checkboxes as tasks finish (never the ones that ask for a human review), and write the changes log. Stay inside the plan: if something is out of scope, record it as a follow-up item instead of doing it. At the end, list anything you could not check yourself.',
+    vi: '{{skill:rpi}} phase=implement Triển khai kế hoạch đã duyệt cho ' + app.name + '. Hãy tìm trong .copilot-tracking/plans/ và dùng kế hoạch của ' + app.name + '. Làm theo kế hoạch lần lượt từng phần, tích vào các ô checkbox của tác vụ khi xong từng tác vụ (không bao giờ tích các ô yêu cầu con người review) và ghi changes log. Chỉ làm trong phạm vi kế hoạch: nếu có việc nằm ngoài phạm vi, hãy ghi lại thành mục follow-up thay vì tự làm. Cuối cùng, liệt kê những gì bạn không tự kiểm tra được.'
   };
 
   HVE.modules = HVE.modules || [];
@@ -23,15 +22,15 @@
     group: 'core',
     title: { en: 'Implement', vi: 'Triển khai' },
     summary: {
-      en: 'Let Copilot build ' + Q.name + ' from the approved plan, play the result, check it against the acceptance list by hand, read the changes log, and commit.',
-      vi: 'Để Copilot xây ' + Q.name + ' theo kế hoạch đã duyệt, chơi thử kết quả, tự đối chiếu danh sách nghiệm thu, đọc changes log rồi commit.'
+      en: 'Build ' + app.name + ' from the approved plan. Compare answers with the source pack, read the changes log and commit.',
+      vi: 'Xây ' + app.name + ' theo kế hoạch đã duyệt. Đối chiếu câu trả lời với bộ tài liệu, đọc changes log rồi commit.'
     },
     goal: {
       en: 'Run phase=implement on your approved plan, check the app against all 7 acceptance items by hand, and commit it.',
       vi: 'Chạy phase=implement trên kế hoạch đã duyệt, tự đối chiếu ứng dụng với cả 7 mục nghiệm thu rồi commit.'
     },
     produces: [
-      T('index.html, styles.css and app.js in hve-quiz', 'index.html, styles.css và app.js trong hve-quiz'),
+      T('index.html, styles.css and app.js in contoso-assistant', 'index.html, styles.css và app.js trong contoso-assistant'),
       T('A changes log in .copilot-tracking/changes/', 'Một changes log trong .copilot-tracking/changes/'),
       T('A first Git commit of the app', 'Commit Git đầu tiên của ứng dụng')
     ],
@@ -40,7 +39,7 @@
       T('Git identity set, so the commit can succeed', 'Đã đặt Git identity để commit chạy được')
     ],
     done: [
-      T('You played all 10 questions and checked the acceptance list', 'Bạn đã chơi đủ 10 câu và kiểm tra danh sách nghiệm thu'),
+      T('You checked citations, missing answers and keyboard use', 'Bạn đã kiểm tra nguồn, câu thiếu dữ kiện và thao tác bàn phím'),
       T('git status is clean and the log shows your commit', 'git status sạch và log hiển thị commit của bạn')
     ],
     facilitator: {
@@ -95,8 +94,8 @@
             type: 'steps',
             items: [
               {
-                en: 'Open your `hve-quiz` folder in your client, the same one you used in [Plan](#plan).',
-                vi: 'Mở thư mục `hve-quiz` trong client của bạn, cùng thư mục bạn đã dùng ở module [Lập kế hoạch](#plan).'
+                en: 'Open your `contoso-assistant` folder in your client, the same one you used in [Plan](#plan).',
+                vi: 'Mở thư mục `contoso-assistant` trong client của bạn, cùng thư mục bạn đã dùng ở module [Lập kế hoạch](#plan).'
               },
               {
                 en: 'Open `.copilot-tracking/plans/` and find the plan you approved.',
@@ -129,8 +128,8 @@
             id: 'implement-before-you-start-folder',
             kind: 'requirement',
             label: {
-              en: 'I have the `hve-quiz` folder open in my client and a chat ready for Implement.',
-              vi: 'Tôi đã mở thư mục `hve-quiz` trong client và có sẵn một cuộc chat cho Implement.'
+              en: 'I have the `contoso-assistant` folder open in my client and a chat ready for Implement.',
+              vi: 'Tôi đã mở thư mục `contoso-assistant` trong client và có sẵn một cuộc chat cho Implement.'
             }
           },
           {
@@ -154,8 +153,8 @@
         verification: {
           status: 'alpha',
           note: T(
-            '`phase=implement`, the approved-changes scope and the changes log path match the first-workflow guide. The App entry form differs between the HVE docs and was not run, so the weakest claim sets this label.',
-            '`phase=implement`, phạm vi chỉ các thay đổi đã duyệt và đường dẫn changes log khớp với hướng dẫn first-workflow. Cách nhập ở App khác nhau giữa các tài liệu HVE và chưa được chạy thử, nên claim yếu nhất quyết định nhãn này.'
+            'On 2026-12-29, the Copilot App paused a relayed `phase=implement` request. It implemented the approved tasks and saved the changes log only after the participant confirmed directly in the implementation chat. The App skill picker and the CLI and VS Code routes were not tested.',
+            'Ngày 2026-12-29, Copilot App đã tạm dừng yêu cầu `phase=implement` được chuyển tiếp. App chỉ triển khai các việc đã duyệt và lưu changes log sau khi người tham gia xác nhận trực tiếp trong chat triển khai. Chưa thử bộ chọn skill trong App hay các route CLI và VS Code.'
           ),
           source: 'urlFirstWorkflow',
           verified: '2026-12-29'
@@ -165,8 +164,8 @@
             type: 'steps',
             items: [
               {
-                en: 'In the chat for `hve-quiz`, paste the prompt below and send it.',
-                vi: 'Trong cuộc chat của thư mục `hve-quiz`, dán prompt bên dưới và gửi đi.'
+                en: 'In the chat for `contoso-assistant`, paste the prompt below and send it.',
+                vi: 'Trong cuộc chat của thư mục `contoso-assistant`, dán prompt bên dưới và gửi đi.'
               },
               {
                 en: 'Read each permission request before you allow it.',
@@ -187,8 +186,8 @@
             type: 'callout',
             kind: 'warning',
             text: {
-              en: 'Copilot may ask permission to edit files and run commands in your practice folder. Read each prompt. Allow what matches the plan, such as creating the app files. Say no to anything unexpected, such as installing packages or reaching out to the network: HVE Quiz needs neither.',
-              vi: 'Copilot có thể xin phép sửa tệp và chạy lệnh trong thư mục thực hành của bạn. Hãy đọc từng yêu cầu. Cho phép những gì khớp với kế hoạch, ví dụ tạo các tệp của ứng dụng. Từ chối những gì bất ngờ, như cài thư viện hay gọi ra mạng: HVE Quiz không cần cả hai.'
+              en: 'Copilot may ask permission to edit files and run commands in your practice folder. Read each prompt. Allow what matches the plan, such as creating the app files. Say no to anything unexpected, such as installing packages or reaching out to the network: Contoso Workshop Assistant needs neither.',
+              vi: 'Copilot có thể xin phép sửa tệp và chạy lệnh trong thư mục thực hành của bạn. Hãy đọc từng yêu cầu. Cho phép những gì khớp với kế hoạch, ví dụ tạo các tệp của ứng dụng. Từ chối những gì bất ngờ, như cài thư viện hay gọi ra mạng: Contoso Workshop Assistant không cần cả hai.'
             }
           },
           {
@@ -211,8 +210,8 @@
             kind: 'note',
             title: { en: 'If your output differs', vi: 'Nếu kết quả của bạn khác' },
             text: {
-              en: 'File names, folders and wording may differ from this page: HVE Core changes quickly. If Copilot stops before every task is done, reply `Continue with the remaining unticked tasks in the plan.` If it asks which plan to use, point it to the plan for HVE Quiz.',
-              vi: 'Tên tệp, thư mục và cách diễn đạt có thể khác với trang này: HVE Core thay đổi rất nhanh. Nếu Copilot dừng trước khi xong mọi tác vụ, hãy trả lời `Tiếp tục với các tác vụ chưa được tích trong kế hoạch.` Nếu Copilot hỏi dùng kế hoạch nào, hãy chỉ vào kế hoạch của HVE Quiz.'
+              en: 'File names, folders and wording may differ from this page: HVE Core changes quickly. If Copilot stops before every task is done, reply `Continue with the remaining unticked tasks in the plan.` If it asks which plan to use, point it to the plan for Contoso Workshop Assistant.',
+              vi: 'Tên tệp, thư mục và cách diễn đạt có thể khác với trang này: HVE Core thay đổi rất nhanh. Nếu Copilot dừng trước khi xong mọi tác vụ, hãy trả lời `Tiếp tục với các tác vụ chưa được tích trong kế hoạch.` Nếu Copilot hỏi dùng kế hoạch nào, hãy chỉ vào kế hoạch của Contoso Workshop Assistant.'
             }
           },
           {
@@ -233,15 +232,15 @@
             id: 'implement-run-phase-implement-files',
             kind: 'verify',
             label: {
-              en: 'I can see `index.html`, `styles.css` and `app.js` in my `hve-quiz` folder.',
-              vi: 'Tôi thấy `index.html`, `styles.css` và `app.js` trong thư mục `hve-quiz`.'
+              en: 'I can see `index.html`, `styles.css` and `app.js` in my `contoso-assistant` folder.',
+              vi: 'Tôi thấy `index.html`, `styles.css` và `app.js` trong thư mục `contoso-assistant`.'
             }
           }
         ]
       },
       {
         id: 'implement-open-app',
-        title: { en: 'Open index.html and play', vi: 'Mở index.html và chơi thử' },
+        title: T('Open index.html and ask the assistant', 'Mở index.html và hỏi trợ lý'),
         why: {
           en: 'The only way to know the app works is to use it yourself.',
           vi: 'Cách duy nhất để biết ứng dụng chạy được là tự dùng nó.'
@@ -259,28 +258,28 @@
           {
             type: 'text',
             text: {
-              en: 'HVE Quiz has no dependencies and makes no network calls, so there is nothing to install or build. Opening the file is enough.',
-              vi: 'HVE Quiz không có thư viện phụ thuộc và không gọi mạng, nên không có gì để cài hay build. Chỉ cần mở tệp là đủ.'
+              en: 'Contoso Workshop Assistant has no dependencies and makes no network calls, so there is nothing to install or build. Opening the file is enough.',
+              vi: 'Contoso Workshop Assistant không có thư viện phụ thuộc và không gọi mạng, nên không có gì để cài hay build. Chỉ cần mở tệp là đủ.'
             }
           },
           {
             type: 'steps',
             items: [
               {
-                en: 'Open your `hve-quiz` folder in your file manager and double-click `index.html`. It opens in your browser.',
-                vi: 'Mở thư mục `hve-quiz` trong trình quản lý tệp của bạn và bấm đúp vào `index.html`. Tệp sẽ mở trong trình duyệt.'
+                en: 'Open your `contoso-assistant` folder in your file manager and double-click `index.html`. It opens in your browser.',
+                vi: 'Mở thư mục `contoso-assistant` trong trình quản lý tệp của bạn và bấm đúp vào `index.html`. Tệp sẽ mở trong trình duyệt.'
               },
               {
-                en: 'Answer the first few questions with the mouse.',
-                vi: 'Trả lời vài câu đầu bằng chuột.'
+                en: 'Type `Where is Lab 1?` and select **Ask**. Compare the answer and filename with the [source pack](#frame-test-sources).',
+                vi: 'Nhập `Where is Lab 1?` rồi chọn **Ask**. Đối chiếu câu trả lời và tên tệp với [bộ tài liệu](#frame-test-sources).'
               },
               {
-                en: 'Answer the next few with the keyboard: Tab to move, then Enter or Space to choose.',
-                vi: 'Trả lời vài câu tiếp theo bằng bàn phím: Tab để di chuyển, rồi Enter hoặc Space để chọn.'
+                en: 'Use the keyboard to replace the question with `Is parking free?` and press Enter. Check that the previous room and citation disappear.',
+                vi: 'Dùng bàn phím đổi câu hỏi thành `Is parking free?` rồi nhấn Enter. Kiểm tra phòng và nguồn cũ đã biến mất.'
               },
               {
-                en: 'Finish all 10 questions and look at the results screen.',
-                vi: 'Làm hết 10 câu và xem màn hình kết quả.'
+                en: 'Try `WHERE IS LAB 1` without punctuation, then `Where is Lab 2?`. Only the first question has a known room.',
+                vi: 'Thử `WHERE IS LAB 1` không có dấu câu, rồi `Where is Lab 2?`. Chỉ câu đầu có thông tin phòng.'
               }
             ]
           },
@@ -300,8 +299,8 @@
                   type: 'callout',
                   kind: 'note',
                   text: {
-                    en: 'On the CLI route, open a second terminal in `hve-quiz` for this command, so Copilot keeps running in the first one.',
-                    vi: 'Với CLI, hãy mở một terminal thứ hai trong `hve-quiz` để chạy lệnh này, để Copilot vẫn chạy ở terminal đầu.'
+                    en: 'On the CLI route, open a second terminal in `contoso-assistant` for this command, so Copilot keeps running in the first one.',
+                    vi: 'Với CLI, hãy mở một terminal thứ hai trong `contoso-assistant` để chạy lệnh này, để Copilot vẫn chạy ở terminal đầu.'
                   }
                 }
               ]
@@ -311,25 +310,29 @@
             type: 'callout',
             kind: 'tip',
             text: {
-              en: 'Only if double-clicking does not work for you, serve the folder with a static server (this one needs Python), then open `http://localhost:8000` in your browser. Stop the server with `Ctrl+C`.',
-              vi: 'Chỉ khi bấm đúp không mở được, hãy chạy một máy chủ tĩnh (static server) cho thư mục này (lệnh dưới cần có Python), rồi mở `http://localhost:8000` trong trình duyệt. Dừng máy chủ bằng `Ctrl+C`.'
+              en: 'If double-clicking fails, try **Open file** in your browser. For comparison, run this optional Python server in the practice folder, open `http://127.0.0.1:8000` and stop it with `Ctrl+C`. A server-only result fails the offline check.',
+              vi: 'Nếu bấm đúp không được, thử **Open file** trong trình duyệt. Để so sánh, chạy máy chủ Python tùy chọn này trong thư mục thực hành, mở `http://127.0.0.1:8000` rồi dừng bằng `Ctrl+C`. Nếu chỉ chạy qua máy chủ thì chưa đạt yêu cầu ngoại tuyến.'
             }
           },
           {
             type: 'command',
             label: { en: 'Optional static server', vi: 'Máy chủ tĩnh tùy chọn' },
             byOs: {
-              windows: 'python -m http.server 8000',
-              mac: 'python3 -m http.server 8000',
-              linux: 'python3 -m http.server 8000'
+              windows: 'python -m http.server 8000 --bind 127.0.0.1',
+              mac: 'python3 -m http.server 8000 --bind 127.0.0.1',
+              linux: 'python3 -m http.server 8000 --bind 127.0.0.1'
             }
           },
           {
             type: 'expect',
-            scene: 'quiz-done',
+            shot: 'm6-answers',
+            alt: {
+              en: 'Lab 1 shows Room A from agenda.md; parking and Lab 2 show the fallback with no source.',
+              vi: 'Lab 1 hiện Room A từ agenda.md; bãi xe và Lab 2 hiện câu thiếu dữ kiện, không kèm nguồn.'
+            },
             text: {
-              en: 'You see "Question 1 of 10" with four options. After each answer the app says right or wrong with a one-line explanation, and the last screen shows your score and a "Restart" button. The quiz text stays in English in both site languages, so it matches the checklist. Colors and layout may differ from the picture: the design came from your plan.',
-              vi: 'Bạn thấy "Question 1 of 10" cùng bốn lựa chọn. Sau mỗi câu, ứng dụng cho biết đúng hay sai kèm một dòng giải thích, và màn hình cuối hiển thị điểm số cùng nút "Restart". Chữ trong ứng dụng luôn bằng tiếng Anh ở cả hai ngôn ngữ của trang, nên khớp với danh sách nghiệm thu. Màu sắc và bố cục có thể khác ảnh minh họa: thiết kế đến từ kế hoạch của bạn.'
+              en: 'Lab 1 returns **Room A** with `agenda.md`. Parking and Lab 2 return **Not in the workshop materials.** with no source. Your styling may differ.',
+              vi: 'Lab 1 trả về **Room A** kèm `agenda.md`. Bãi xe và Lab 2 trả về **Not in the workshop materials.** không kèm nguồn. Giao diện của bạn có thể khác.'
             }
           },
           {
@@ -346,8 +349,8 @@
             id: 'implement-open-app-finished',
             kind: 'verify',
             label: {
-              en: 'I answered all 10 questions and reached the results screen.',
-              vi: 'Tôi đã trả lời cả 10 câu và thấy màn hình kết quả.'
+              en: 'I saw a cited answer, a clean fallback, and no invented room for Lab 2.',
+              vi: 'Tôi đã thấy câu có nguồn, câu thiếu dữ kiện không kèm nguồn cũ và không có phòng bịa cho Lab 2.'
             }
           }
         ]
@@ -371,18 +374,30 @@
             type: 'list',
             items: [
               {
-                en: '**Keyboard:** click the page background, press Tab to move through the options, then Enter or Space to answer. A focus outline must be visible at every stop.',
-                vi: '**Bàn phím:** bấm vào nền trang, nhấn Tab để đi qua các lựa chọn, rồi Enter hoặc Space để trả lời. Viền focus phải nhìn thấy ở mỗi điểm dừng.'
+                en: '**Keyboard:** Tab into the field, type `Do I need Azure?` and press Enter. Tab to **Ask** and try Space. Check the focus outline at each stop.',
+                vi: '**Bàn phím:** nhấn Tab tới ô nhập, gõ `Do I need Azure?` rồi nhấn Enter. Tab tới **Ask** và thử Space. Kiểm tra viền focus mỗi lần dừng.'
               },
               {
                 en: '**Light or dark theme:** switch your system setting between light and dark, then look at the app again (reload the page if it does not change).',
                 vi: '**Giao diện sáng hoặc tối:** đổi cài đặt của hệ thống giữa sáng và tối rồi nhìn lại ứng dụng (tải lại trang nếu nó chưa đổi).'
               },
               {
-                en: '**No dependencies, no network calls:** open `index.html` in a text editor. It should only load `styles.css` and `app.js`, with no script or stylesheet coming from a web address.',
-                vi: '**Không phụ thuộc, không gọi mạng:** mở `index.html` bằng trình soạn thảo. Nó chỉ nên nạp `styles.css` và `app.js`, không có script hay stylesheet nào đến từ địa chỉ web.'
+                en: '**Offline:** inspect the five embedded documents in `app.js`. In your browser’s Network panel, reload the local file and ask a question. Expect only local files and no outgoing request.',
+                vi: '**Ngoại tuyến:** xem năm tài liệu nhúng trong `app.js`. Mở bảng Network, tải lại tệp cục bộ và đặt câu hỏi. Chỉ thấy tệp cục bộ, không có yêu cầu ra ngoài.'
               }
             ]
+          },
+          {
+            type: 'expect',
+            shot: 'm6-themes',
+            alt: {
+              en: 'Light and dark themes, both showing 10:00 from agenda.md.',
+              vi: 'Giao diện sáng và tối, cả hai hiện 10:00 từ agenda.md.'
+            },
+            text: {
+              en: 'Both themes keep the answer, source and focus outline readable.',
+              vi: 'Cả hai giao diện đều giữ câu trả lời, nguồn và viền focus dễ đọc.'
+            }
           }
         ].concat(acceptChecks, [
           {
@@ -482,40 +497,7 @@
               'Nó hiển thị công việc thành một bảng task có bộ lọc, các thay đổi dưới từng task, và một bản đồ phần đã xong hoặc còn cần làm. Nó cho thấy cùng các thông tin như changes log của bạn, nhưng trình bày trực quan.'
             ),
             scene: 'canvas-implement',
-            parts: [
-              {
-                n: 1,
-                label: T('Task board', 'Task board'),
-                text: T(
-                  'The next task ready to start, the task the agent is on with its latest activity, and the task finished last.',
-                  'Task kế tiếp sẵn sàng bắt đầu, task agent đang làm kèm hoạt động mới nhất, và task vừa hoàn thành gần nhất.'
-                )
-              },
-              {
-                n: 2,
-                label: T('Filters', 'Bộ lọc'),
-                text: T(
-                  '**Phases and tasks** shows work in progress by default. Switch to **Backlog**, **Done** or **All**.',
-                  '**Phases and tasks** mặc định hiển thị công việc đang làm. Chuyển sang **Backlog**, **Done** hoặc **All**.'
-                )
-              },
-              {
-                n: 3,
-                label: T('Changes', 'Các thay đổi'),
-                text: T(
-                  'An expanded task shows its changes with files and validation, and its discoveries.',
-                  'Một task được mở rộng hiển thị các thay đổi của nó kèm tệp và cách kiểm tra, cùng các phát hiện của nó.'
-                )
-              },
-              {
-                n: 4,
-                label: T('Change map status', 'Trạng thái change map'),
-                text: T(
-                  'The change map marks each part as done, in progress, or still needed.',
-                  'Change map đánh dấu mỗi phần là đã xong, đang làm hoặc còn cần làm.'
-                )
-              }
-            ],
+            parts: HVE.legends['canvas-implement'],
             doIt: [
               T(
                 'Read your own changes log in the editor, as in the steps above. That is the record this step checks.',
@@ -564,178 +546,17 @@
           }
         ]
       },
-      {
-        id: 'implement-canvas-preview',
-        optional: true,
-        title: T('Optional: preview the Implement view', 'Tùy chọn: xem trước màn hình Implement'),
-        summary: T(
-          'Open the RPI Workflow sample session to see an Implement view with a task board, filters, changes and a change map. Skip this step to stay in plain chat.',
-          'Mở phiên mẫu của RPI Workflow để xem một màn hình Implement với bảng task, bộ lọc, các thay đổi và một change map. Bỏ qua bước này để dùng chat thông thường.'
-        ),
-        why: T(
-          'Seeing the layout once makes the changes log you read in the editor easier to follow.',
-          'Xem bố cục một lần giúp bạn dễ theo dõi changes log mà bạn đọc trong editor.'
-        ),
-        verification: {
-          status: 'alpha',
-          note: T(
-            'The sample session and its Implement view were read in the Copilot app, and the claims about them follow the HVE canvas guide. The docs do not say whether a canvas you open follows a manual single-phase run, so this step is labelled by that weakest claim. The CLI and VS Code routes were not run.',
-            'Phiên mẫu và màn hình Implement của nó đã được đọc trong ứng dụng Copilot, và các nhận định về chúng theo hướng dẫn canvas của HVE. Tài liệu không nói liệu canvas do bạn tự mở có theo dõi một lần chạy một phase thủ công hay không, nên bước này mang nhãn theo nhận định yếu nhất đó. Các cách dùng CLI và VS Code chưa được chạy.'
-          ),
-          source: 'urlCanvas',
-          verified: '2026-12-29'
-        },
-        blocks: [
-          {
-            type: 'callout',
-            kind: 'note',
-            text: T(
-              'This step is optional. Skip it if canvases are not available to you: nothing later depends on it.',
-              'Bước này là tùy chọn. Hãy bỏ qua nếu bạn không dùng được canvas: không có gì ở phía sau phụ thuộc vào nó.'
-            )
-          },
-          {
-            type: 'text',
-            text: T(
-              'The RPI Workflow canvas comes with the `hve-core` plugin and has a made-up sample session. Open it next to your own work to see how Implement is laid out: a task board, filters, the changes under each task, and a change map.',
-              'Canvas RPI Workflow đi kèm plugin `hve-core` và có một phiên mẫu giả lập. Hãy mở nó cạnh công việc của bạn để xem Implement được trình bày thế nào: một bảng task, các bộ lọc, các thay đổi dưới từng task và một change map.'
-            )
-          },
-          {
-            type: 'callout',
-            kind: 'warning',
-            text: T(
-              'The canvas shows the made-up sample, not your own run. A single-phase run such as `{{skill:rpi}} phase=implement` does not open the canvas by itself, and the docs do not say that a canvas you open follows it. To read your own changes log, use your editor or ask Copilot in chat.',
-              'Canvas hiển thị phiên mẫu giả lập, không phải lần chạy của bạn. Một lần chạy một phase như `{{skill:rpi}} phase=implement` không tự mở canvas, và tài liệu không nói rằng canvas do bạn mở sẽ theo dõi nó. Để đọc changes log của chính bạn, hãy dùng editor hoặc hỏi Copilot trong chat.'
-            )
-          },
-          {
-            type: 'byRoute',
-            routes: {
-              app: [{ type: 'text', text: H.app }],
-              cli: [
-                { type: 'text', text: H.cli },
-                { type: 'command', label: T('Turn on experimental features in a running session', 'Bật tính năng thử nghiệm trong phiên đang chạy'), ref: 'cliExperimental' },
-                {
-                  type: 'text',
-                  text: T(
-                    'Where the canvas appears in a terminal client was not checked for this site. If you cannot find it, skip this step.',
-                    'Vị trí canvas xuất hiện trong client terminal chưa được kiểm tra cho site này. Nếu không tìm thấy, hãy bỏ qua bước này.'
-                  )
-                }
-              ],
-              vscode: [
-                { type: 'text', text: H.vscode },
-                {
-                  type: 'text',
-                  text: T(
-                    'The sample session in VS Code was not checked for this site. If it does not open, skip this step.',
-                    'Phiên mẫu trong VS Code chưa được kiểm tra cho site này. Nếu nó không mở, hãy bỏ qua bước này.'
-                  )
-                }
-              ]
-            }
-          },
-          {
-            type: 'steps',
-            items: [
-              T(
-                'Ask Copilot to open the RPI Workflow canvas, then choose **Show the sample session**. It opens at its Implement stage, so you need no extra request.',
-                'Nhờ Copilot mở canvas RPI Workflow, rồi chọn **Show the sample session**. Nó mở ở giai đoạn Implement, nên bạn không cần yêu cầu thêm.'
-              ),
-              T(
-                'Read the view with the numbered panel below.',
-                'Đọc màn hình bằng panel có đánh số bên dưới.'
-              ),
-              T(
-                'Expand one task to see its changes, then try the **Done** filter.',
-                'Mở rộng một task để xem các thay đổi của nó, rồi thử bộ lọc **Done**.'
-              )
-            ]
-          },
-          {
-            type: 'canvas',
-            canvas: 'rpi-workflow',
-            source: 'urlCanvas',
-            view: T('Implement view of the sample session', 'Màn hình Implement của phiên mẫu'),
-            role: T(
-              'It is a made-up session you can read safely. It does not follow your own manual run, so your changes log stays the one to read.',
-              'Đây là một phiên giả lập mà bạn có thể đọc an toàn. Nó không theo dõi lần chạy thủ công của bạn, nên changes log của bạn vẫn là bản để đọc.'
-            ),
-            scene: 'canvas-implement',
-            parts: [
-              {
-                n: 1,
-                label: T('Task board', 'Task board'),
-                text: T(
-                  'Backlog, In progress and Done tasks side by side.',
-                  'Các task Backlog, In progress và Done cạnh nhau.'
-                )
-              },
-              {
-                n: 2,
-                label: T('Filters', 'Bộ lọc'),
-                text: T(
-                  'Show In progress, Backlog, Done or All tasks.',
-                  'Hiển thị task In progress, Backlog, Done hoặc All.'
-                )
-              },
-              {
-                n: 3,
-                label: T('Changes of a task', 'Các thay đổi của một task'),
-                text: T(
-                  'The files a task changed, and how it was checked.',
-                  'Các tệp mà một task đã thay đổi, và cách nó được kiểm tra.'
-                )
-              },
-              {
-                n: 4,
-                label: T('Change map status', 'Trạng thái change map'),
-                text: T(
-                  'Each part marked as done, in progress, or still needed.',
-                  'Mỗi phần được đánh dấu là đã xong, đang làm hoặc còn cần làm.'
-                )
-              }
-            ],
-            doIt: [
-              T(
-                'Open the sample session with **Show the sample session**. It opens at its Implement stage.',
-                'Mở phiên mẫu bằng **Show the sample session**. Nó mở ở giai đoạn Implement.'
-              ),
-              T(
-                'Find the four numbered parts, and expand one task.',
-                'Tìm bốn phần được đánh số và mở rộng một task.'
-              ),
-              T(
-                'Compare with your own changes log in the editor.',
-                'So sánh với changes log của chính bạn trong editor.'
-              )
-            ],
-            fallback: T(
-              'Skip the canvas. Open your changes log in the editor and look for what changed under each task and any `## Follow-Up Items`.',
-              'Bỏ qua canvas. Mở changes log của bạn trong editor và tìm những gì đã thay đổi dưới từng task cùng mục `## Follow-Up Items` nếu có.'
-            )
-          },
-          {
-            type: 'check',
-            id: 'implement-canvas-preview-opened',
-            kind: 'requirement',
-            label: T(
-              'I opened the sample session\'s Implement view, or I chose to stay in plain chat.',
-              'Tôi đã mở màn hình Implement của phiên mẫu, hoặc tôi chọn ở lại với chat thông thường.'
-            )
-          },
-          {
-            type: 'check',
-            id: 'implement-canvas-preview-sample',
-            kind: 'verify',
-            label: T(
-              'The sample Implement view shows a task board, filters, changes under a task, and a change map.',
-              'Màn hình Implement của phiên mẫu hiển thị bảng task, bộ lọc, các thay đổi dưới một task và một change map.'
-            )
-          }
-        ]
-      },
+      HVE.canvasPreview('implement-canvas-preview', [
+        {
+          stage: 'Implement', scene: 'canvas-implement',
+          doIt: [
+            T('Open the sample session with **Show the sample session**. It opens at its Implement stage.', 'Mở phiên mẫu bằng **Show the sample session**. Nó mở ở giai đoạn Implement.'),
+            T('Find the four numbered parts, expand one task and try the **Done** filter.', 'Tìm bốn phần được đánh số, mở rộng một task và thử bộ lọc **Done**.'),
+            T('Compare with your own changes log in the editor.', 'So sánh với changes log của chính bạn trong editor.')
+          ],
+          fallback: T('Skip the canvas. Open your changes log in the editor and look for what changed under each task and any `## Follow-Up Items`.', 'Bỏ qua canvas. Mở changes log của bạn trong editor và tìm những gì đã thay đổi dưới từng task cùng mục `## Follow-Up Items` nếu có.')
+        }
+      ], T('The sample Implement view shows a task board, filters, changes under a task, and a change map.', 'Màn hình Implement của phiên mẫu hiển thị bảng task, bộ lọc, các thay đổi dưới một task và một change map.')),
       {
         id: 'implement-check-git-status',
         title: { en: 'Check what Git will see', vi: 'Kiểm tra những gì Git sẽ thấy' },
@@ -747,8 +568,8 @@
           {
             type: 'text',
             text: {
-              en: 'Open a terminal in `hve-quiz` (on the CLI route, use a second terminal so Copilot keeps running) and run this command.',
-              vi: 'Mở một terminal trong `hve-quiz` (với CLI, hãy dùng terminal thứ hai để Copilot vẫn chạy) rồi chạy lệnh này.'
+              en: 'Open a terminal in `contoso-assistant` (on the CLI route, use a second terminal so Copilot keeps running) and run this command.',
+              vi: 'Mở một terminal trong `contoso-assistant` (với CLI, hãy dùng terminal thứ hai để Copilot vẫn chạy) rồi chạy lệnh này.'
             }
           },
           { type: 'command', label: { en: 'See what changed', vi: 'Xem những gì đã thay đổi' }, ref: 'gitStatus' },
@@ -789,8 +610,8 @@
             id: 'implement-check-git-status-ran',
             kind: 'requirement',
             label: {
-              en: 'I ran `git status` in my `hve-quiz` folder.',
-              vi: 'Tôi đã chạy `git status` trong thư mục `hve-quiz`.'
+              en: 'I ran `git status` in my `contoso-assistant` folder.',
+              vi: 'Tôi đã chạy `git status` trong thư mục `contoso-assistant`.'
             }
           },
           {
@@ -815,8 +636,8 @@
           {
             type: 'text',
             text: {
-              en: 'Run these three commands in order, in the terminal you opened in `hve-quiz`.',
-              vi: 'Chạy ba lệnh này theo thứ tự, trong terminal bạn đã mở ở `hve-quiz`.'
+              en: 'Run these three commands in order, in the terminal you opened in `contoso-assistant`.',
+              vi: 'Chạy ba lệnh này theo thứ tự, trong terminal bạn đã mở ở `contoso-assistant`.'
             }
           },
           { type: 'command', label: { en: '1. Stage everything', vi: '1. Đưa mọi thay đổi vào staging' }, ref: 'gitAddAll' },
@@ -833,8 +654,8 @@
           {
             type: 'expect',
             text: {
-              en: '`git log --oneline` shows one line with a short hash and the message `feat: add HVE Quiz`.',
-              vi: '`git log --oneline` hiển thị một dòng gồm mã băm ngắn và thông điệp `feat: add HVE Quiz`.'
+              en: '`git log --oneline` shows one line with a short hash and the message `feat: add workshop assistant`.',
+              vi: '`git log --oneline` hiển thị một dòng gồm mã băm ngắn và thông điệp `feat: add workshop assistant`.'
             }
           },
           {

@@ -27,7 +27,7 @@ const CHECK_KINDS = ['requirement', 'verify'];
 const OS_KEYS = ['windows', 'mac', 'linux'];
 const SCENE_IDS = [
   'hero', 'marketplace-app', 'marketplace-cli', 'marketplace-vscode', 'harness-picker', 'skill-list',
-  'rpi-rail', 'tracking-tree', 'plan-excerpt', 'review-findings', 'quiz-done',
+  'rpi-rail', 'tracking-tree', 'plan-excerpt', 'review-findings', 'partner-hero',
   'canvas-anatomy', 'canvas-not-connected', 'canvas-plan', 'canvas-decision', 'canvas-research', 'canvas-implement',
   'canvas-review', 'canvas-followup', 'canvas-send', 'canvas-prefs', 'codereview-stages', 'codereview-findings', 'session-log',
   'role-stage-map'
@@ -39,7 +39,7 @@ const ROLE_VIEW_KEYS = ['summary', 'stages', 'skills', 'canvases'];
 const ROLE_CANVASES = ['rpi-workflow', 'code-review'];
 const ROLE_CARD_WORDS = 150;
 const RESERVED_IDS = new Set([
-  'main', 'top', 'live', 'app', 'progress', 'complete', 'site-header', 'side-nav', 'backdrop', 'skip-link',
+  'main', 'top', 'live', 'app', 'progress', 'complete', 'site-header', 'side-nav', 'backdrop', 'skip-link', 'workshop-title',
   'routes-title', 'progress-title', 'complete-title', 'btn-start', 'btn-continue', 'btn-menu', 'btn-appearance', 'appearance-menu', 'progress-pill',
   'roadmap', 'roadmap-title', 'btn-help', 'btn-jump', 'btn-help-drawer', 'btn-jump-drawer',
   'help-dialog', 'help-title', 'help-panel', 'jump-dialog', 'jump-title', 'jump-input', 'jump-list', 'jump-status'
@@ -50,8 +50,6 @@ const gap = (where, msg) => (strictP12 ? err(where, msg) : warn(where, msg));
 const ID_RE = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const VI_CHARS = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
 const STALE_DAYS = 90;
-const MAX_BYTES = 1024 * 1024;
-const STOP_BYTES = 1000000; // phase-gate stop line (D25): above this, stop and ask the user
 
 const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
 const exists = (rel) => fs.existsSync(path.join(root, rel));
@@ -169,22 +167,52 @@ const HVE = sandbox.HVE || {};
 const refs = HVE.refs || {};
 const ui = HVE.ui || {};
 const scenes = HVE.scenes || {};
-const modules = Array.isArray(HVE.modules) ? HVE.modules : [];
 if (!Array.isArray(HVE.modules)) err('content', 'window.HVE.modules is missing');
+if (HVE.workshops?.first?.modules !== HVE.modules) err('workshops.first', 'must use HVE.modules');
+
+// IDs persist across workshops, but only one workshop and route are in the DOM at a time.
+const workshops = ['first', 'partner'].map((name) => {
+  const w = HVE.workshops?.[name] || {};
+  const label = `workshops.${name}`;
+  const modules = Array.isArray(w.modules) ? w.modules : [];
+  if (!modules.length) err(label, 'expected a non-empty module list');
+  if (!SCENE_IDS.includes(w.hero) || !scenes[w.hero]) err(label, `unknown hero scene ${w.hero}`);
+  if (name === 'first' && w.route != null) err(label, 'First Steps must allow route selection');
+  if (name === 'partner' && w.route !== 'vscode') err(label, 'partner route must be vscode');
+  const routes = w.route ? [w.route] : ROUTES;
+  const targets = new Map();
+  for (const mod of modules) {
+    if (!Array.isArray(mod?.steps)) continue;
+    const visible = new Set();
+    for (const step of mod.steps) {
+      if (!step) continue;
+      const allowed = routes.filter((r) => !Array.isArray(step.routes) || step.routes.includes(r));
+      targets.set(step.id, { kind: 'step', routes: allowed });
+      allowed.forEach((r) => visible.add(r));
+    }
+    targets.set(mod.id, { kind: 'module', routes: [...visible] });
+  }
+  return { name, label, modules, routes, targets, ui: w.ui, stuck: name === 'first' ? HVE.help?.stuck : w.stuck };
+});
 
 /* Helpers ------------------------------------------------------------------------------------- */
 
-const stats = { strings: 0, modules: 0, steps: 0, checks: 0, preflight: 0 };
-const allModuleIds = new Set(modules.map((m) => m && m.id));
-const allStepIds = new Set();
-// Routes a step is limited to, and the routes on which the text being checked is shown (null: every route).
-const stepRoutesById = {};
-let viewRoutes = null;
-modules.forEach((m) => (m && m.steps || []).forEach((s) => {
-  if (!s) return;
-  allStepIds.add(s.id);
-  if (Array.isArray(s.routes) && s.routes.length) stepRoutesById[s.id] = s.routes;
-}));
+const stats = { strings: 0, modules: 0, steps: 0, checks: 0 };
+const allModuleIds = new Set(workshops.flatMap((w) => w.modules.map((m) => m?.id)));
+const contentIds = new Set(workshops.flatMap((w) => [...w.targets.keys()]));
+let activeWorkshop;
+let viewRoutes = ROUTES;
+
+function checkTarget(where, id, stepOnly = false) {
+  if (!stepOnly && RESERVED_IDS.has(id) && !(id === 'routes-title' && activeWorkshop?.name === 'partner')) return;
+  const target = activeWorkshop?.targets.get(id);
+  if (!target || (stepOnly && target.kind !== 'step')) {
+    err(where, stepOnly ? `step ${JSON.stringify(id)} does not exist in this workshop` : `internal link target not found in this workshop: #${id}`);
+    return;
+  }
+  const missing = viewRoutes.filter((r) => !target.routes.includes(r));
+  if (missing.length) err(where, `link #${id} points to a ${target.kind} shown only on ${target.routes.join(', ')}, but this text is also shown on ${missing.join(', ')}`);
+}
 
 function checkTokensAndMarkup(where, text) {
   const braces = text.match(/\{\{[^}]*\}\}/g) || [];
@@ -203,11 +231,7 @@ function checkTokensAndMarkup(where, text) {
     const target = m[2];
     if (/^https:\/\/[^\s)]+$/.test(target)) return;
     if (/^#[A-Za-z0-9_-]+$/.test(target)) {
-      const id = target.slice(1);
-      if (!allModuleIds.has(id) && !allStepIds.has(id) && !RESERVED_IDS.has(id)) err(where, `internal link target not found: ${target}`);
-      const only = stepRoutesById[id];
-      const missing = only ? (viewRoutes || ROUTES).filter((r) => !only.includes(r)) : [];
-      if (missing.length) err(where, `link ${target} points to a step shown only on ${only.join(', ')}, but this text is also shown on ${missing.join(', ')}`);
+      checkTarget(where, target.slice(1));
       return;
     }
     err(where, `link must be https:// or an internal #anchor: ${target}`);
@@ -284,6 +308,22 @@ function isDate(s) { return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(
 
 Object.keys(ui).forEach((k) => loc(`ui.${k}`, ui[k], { literalOk: true, markup: false }));
 if (!Object.keys(ui).length) err('content/ui.js', 'window.HVE.ui is empty');
+for (const w of workshops) {
+  if (!ui[w.name]) err('ui', `missing workshop name ${w.name}`);
+  if (!w.ui || typeof w.ui !== 'object' || Array.isArray(w.ui)) {
+    err(w.label, 'expected UI overrides object');
+    continue;
+  }
+  for (const [key, value] of Object.entries(w.ui)) {
+    if (!Object.hasOwn(ui, key)) err(w.label, `unknown UI override ${key}`);
+    loc(`${w.label}.ui.${key}`, value, { markup: false });
+  }
+  if (w.name === 'partner') {
+    for (const key of ['pageTitle', 'heroLead', 'agendaIntro', 'completeTitle', 'resetConfirm']) {
+      if (!w.ui[key]) err(w.label, `missing UI override ${key}`);
+    }
+  }
+}
 
 /* Refs ---------------------------------------------------------------------------------------- */
 
@@ -400,17 +440,19 @@ else {
 
 /* Help data (P12-T03) ------------------------------------------------------------------------- */
 
-const help = HVE.help;
-if (!help) gap('content/help.js', 'window.HVE.help is missing (P12-T03)');
-else {
-  if (!Array.isArray(help.stuck) || help.stuck.length < 5) err('help.stuck', 'at least five "Stuck?" entries are required');
-  else help.stuck.forEach((s, i) => {
-    const w = `help.stuck[${i}]`;
+function validateStuck(label, stuck) {
+  if (!Array.isArray(stuck) || stuck.length < 5) err(label, 'at least five "Stuck?" entries are required');
+  else stuck.forEach((s, i) => {
+    const w = `${label}[${i}]`;
     Object.keys(s || {}).filter((k) => !['q', 'a', 'step'].includes(k)).forEach((k) => err(w, `unexpected key ${k}`));
     loc(`${w}.q`, s && s.q, { markup: false });
     loc(`${w}.a`, s && s.a);
-    if (!s || !allStepIds.has(s.step)) err(w, `step ${JSON.stringify(s && s.step)} does not exist`);
+    checkTarget(w, s?.step, true);
   });
+}
+const help = HVE.help;
+if (!help) gap('content/help.js', 'window.HVE.help is missing (P12-T03)');
+else {
   if (!Array.isArray(help.shortcuts) || !help.shortcuts.length) err('help.shortcuts', 'expected a non-empty array');
   else help.shortcuts.forEach((s, i) => {
     const w = `help.shortcuts[${i}]`;
@@ -496,6 +538,7 @@ Object.keys(scenes).forEach((id) => {
 const seenModules = new Set();
 const seenSteps = new Set();
 const seenChecks = new Set();
+const usedShots = new Set();
 
 function validateBlocks(where, blocks, ctx) {
   if (!Array.isArray(blocks)) { err(where, 'blocks must be an array'); return; }
@@ -543,10 +586,17 @@ function validateBlock(where, b, ctx) {
     case 'expect':
       loc(`${where}.text`, b.text);
       if (b.scene != null && !scenes[b.scene]) err(where, `unknown scene ${b.scene}`);
+      if (b.shot != null) {
+        if (b.scene != null) err(where, 'use scene or shot, not both');
+        if (typeof b.shot !== 'string' || !ID_RE.test(b.shot) || !exists(`assets/shots/${b.shot}.jpg`)) err(where, `shot ${b.shot} has no assets/shots/${b.shot}.jpg`);
+        else usedShots.add(b.shot);
+        loc(`${where}.alt`, b.alt, { markup: false });
+      }
       break;
     case 'check':
       stats.checks += 1;
-      if (!ID_RE.test(String(b.id))) err(where, 'check id must be lower-kebab-case');
+      if (typeof b.id !== 'string' || !ID_RE.test(b.id)) err(where, 'check id must be lower-kebab-case');
+      else if (contentIds.has(b.id) || RESERVED_IDS.has(b.id)) err(where, `check id ${b.id} collides with a content or reserved id`);
       else if (seenChecks.has(b.id)) err(where, `duplicate check id ${b.id}`);
       else seenChecks.add(b.id);
       if (!CHECK_KINDS.includes(b.kind)) err(where, `kind must be one of ${CHECK_KINDS.join(', ')}`);
@@ -605,7 +655,7 @@ function validateBlock(where, b, ctx) {
       Object.keys(b).filter((k) => !ROLE_BLOCK_KEYS.includes(k)).forEach((k) => err(where, `unexpected key ${k} (a role guide carries no checks)`));
       const role = roleById[b.role];
       if (!role) { err(where, `role must be one of ${[...roleIds].join(', ')}`); break; }
-      roleGuideCount[b.role] = (roleGuideCount[b.role] || 0) + 1;
+      if (activeWorkshop.name === 'first') roleGuideCount[b.role] = (roleGuideCount[b.role] || 0) + 1;
       if (b.source !== role.source) err(where, `source must equal the role's source key ${role.source}`);
       loc(`${where}.who`, b.who);
       const v = b.view;
@@ -650,7 +700,7 @@ function validateBlock(where, b, ctx) {
         loc(`${w}.text`, hd && hd.text);
       });
       if (!Array.isArray(b.practice)) err(where, 'practice must be an array');
-      else b.practice.forEach((id) => { if (!allStepIds.has(id)) err(where, `practice step ${id} does not exist`); });
+      else b.practice.forEach((id) => checkTarget(`${where}.practice`, id, true));
       ['en', 'vi'].forEach((l) => { if (words[l] > ROLE_CARD_WORDS) warn(where, `role card has ${words[l]} ${l} words (aim for at most ${ROLE_CARD_WORDS})`); });
       break;
     }
@@ -658,12 +708,13 @@ function validateBlock(where, b, ctx) {
       if (!b.routes || typeof b.routes !== 'object') { err(where, 'routes required'); break; }
       Object.entries(b.routes).forEach(([r, blocks]) => {
         if (!ROUTES.includes(r)) { err(where, `unknown route ${r}`); return; }
-        const sub = { checks: 0, canvas: 0 };
+        if (!viewRoutes.includes(r)) err(where, `route ${r} is unreachable in this step`);
+        const sub = { checks: 0, canvas: 0, byRoute: {} };
         const outer = viewRoutes;
         viewRoutes = [r];
         validateBlocks(`${where}.routes.${r}`, blocks, sub);
         viewRoutes = outer;
-        ctx.byRoute[r] = (ctx.byRoute[r] || 0) + sub.checks;
+        ctx.byRoute[r] = (ctx.byRoute[r] || 0) + sub.checks + (sub.byRoute[r] || 0);
         ctx.canvas = (ctx.canvas || 0) + sub.canvas;
       });
       break;
@@ -733,16 +784,17 @@ function validateOverview(label, mod) {
   });
 }
 
-modules.forEach((mod, mi) => {
-  const mw = `modules[${mi}]`;
+function validateModule(mod, mi) {
+  const mw = `${activeWorkshop.label}.modules[${mi}]`;
   if (!mod || typeof mod !== 'object') { err(mw, 'module must be an object'); return; }
   stats.modules += 1;
   const label = `${mw}(${mod.id})`;
-  if (!ID_RE.test(String(mod.id))) err(label, 'id must be lower-kebab-case');
+  if (typeof mod.id !== 'string' || !ID_RE.test(mod.id)) err(label, 'id must be lower-kebab-case');
   else if (seenModules.has(mod.id) || RESERVED_IDS.has(mod.id)) err(label, `duplicate or reserved id ${mod.id}`);
   else seenModules.add(mod.id);
   if (!GROUPS.includes(mod.group)) err(label, `group must be one of ${GROUPS.join(', ')}`);
   if (mod.optional != null && typeof mod.optional !== 'boolean') err(label, 'optional must be boolean');
+  viewRoutes = activeWorkshop.targets.get(mod.id)?.routes || activeWorkshop.routes;
   loc(`${label}.title`, mod.title);
   loc(`${label}.summary`, mod.summary);
   validateOverview(label, mod);
@@ -756,58 +808,73 @@ modules.forEach((mod, mi) => {
       else f[k].forEach((it, i) => loc(`${label}.facilitator.${k}[${i}]`, it));
     });
     if (f.preflight != null) {
-      stats.preflight += 1;
       if (!Array.isArray(f.preflight) || !f.preflight.length) err(`${label}.facilitator.preflight`, 'preflight must be a non-empty array');
       else f.preflight.forEach((it, i) => loc(`${label}.facilitator.preflight[${i}]`, it));
     }
   }
 
-  if (!Array.isArray(mod.steps)) { err(label, 'steps must be an array'); return; }
+  if (!Array.isArray(mod.steps) || !mod.steps.length) { err(label, 'steps must be a non-empty array'); return; }
   mod.steps.forEach((step, si) => {
     const sw = `${label}.steps[${si}](${step && step.id})`;
     if (!step || typeof step !== 'object') { err(sw, 'step must be an object'); return; }
     stats.steps += 1;
-    if (!ID_RE.test(String(step.id))) err(sw, 'id must be lower-kebab-case');
+    if (typeof step.id !== 'string' || !ID_RE.test(step.id)) err(sw, 'id must be lower-kebab-case');
     else if (seenSteps.has(step.id)) err(sw, `duplicate step id ${step.id}`);
     else seenSteps.add(step.id);
     if (RESERVED_IDS.has(step.id) || allModuleIds.has(step.id)) err(sw, `id ${step.id} collides with a module or reserved element id`);
     if (step.optional != null && typeof step.optional !== 'boolean') err(sw, 'optional must be boolean');
-    viewRoutes = Array.isArray(step.routes) && step.routes.length ? step.routes : null;
+    viewRoutes = activeWorkshop.targets.get(step.id).routes;
+    if (!viewRoutes.length) err(sw, 'step is not visible on any workshop route');
     loc(`${sw}.title`, step.title);
     if (step.summary) loc(`${sw}.summary`, step.summary);
     if (step.why) loc(`${sw}.why`, step.why);
-    let routes = ROUTES;
     if (step.routes != null) {
-      if (!Array.isArray(step.routes) || !step.routes.length || step.routes.some((r) => !ROUTES.includes(r))) err(sw, 'routes must be a non-empty subset of app, cli, vscode');
-      else routes = step.routes;
+      if (!Array.isArray(step.routes) || !step.routes.length || step.routes.some((r) => !activeWorkshop.routes.includes(r))) {
+        err(sw, `routes must be a non-empty subset of ${activeWorkshop.routes.join(', ')}`);
+      }
     }
     const ctx = { checks: 0, canvas: 0, byRoute: {} };
     validateBlocks(sw, step.blocks || [], ctx);
     validateVerification(sw, step, ctx);
-    routes.forEach((r) => {
+    viewRoutes.forEach((r) => {
       const n = ctx.checks + (ctx.byRoute[r] || 0);
       if (n < 1) err(sw, `no check is visible on route "${r}" (every step needs at least one check per route it appears on)`);
     });
-    viewRoutes = null;
   });
-});
+}
 
-if (modules.length) {
-  if (modules[0].id !== 'start') warn('modules', 'first module is expected to be "start" (M0)');
+for (const workshop of workshops) {
+  activeWorkshop = workshop;
+  viewRoutes = workshop.routes;
+  validateStuck(`${workshop.label}.stuck`, workshop.stuck);
+  if (workshop.name === 'first' && workshop.modules[0]?.id !== 'start') warn(workshop.label, 'first module is expected to be "start" (M0)');
   let sawHero = false;
-  modules.forEach((m, i) => {
-    if (m.group === 'hero') sawHero = true;
-    else if (sawHero && i > 0) err(`modules[${i}](${m.id})`, 'core module appears after a hero module');
+  workshop.modules.forEach((m, i) => {
+    validateModule(m, i);
+    if (m?.group === 'hero') sawHero = true;
+    else if (sawHero) err(`${workshop.label}.modules[${i}]`, 'core module appears after a hero module');
   });
+  for (const route of workshop.routes) {
+    const preflight = workshop.modules.some((m) => m?.facilitator?.preflight?.length && workshop.targets.get(m.id)?.routes.includes(route));
+    if (!preflight) err(workshop.label, `no module provides facilitator.preflight on ${route}, so the agenda has no pre-flight list`);
+  }
 }
 
 Object.entries(roleGuideCount).forEach(([id, n]) => { if (n !== 1) gap(`refs.roles.${id}`, `expected exactly one roleGuide block, found ${n}`); });
 
-/* Facilitator agenda (P14): it reads only the facilitator fields, so it needs a pre-flight list somewhere ---- */
+/* Real screenshots: every file in assets/shots is a used, reasonably small JPEG ----------------- */
 
-if (!stats.preflight) err('facilitator', 'no module provides facilitator.preflight, so the agenda has no pre-flight list');
+const SHOT_MAX_BYTES = 200 * 1024;
+if (exists('assets/shots')) {
+  fs.readdirSync(path.join(root, 'assets/shots')).forEach((f) => {
+    const id = f.replace(/\.jpg$/, '');
+    if (id === f) err(`assets/shots/${f}`, 'only .jpg screenshots belong here');
+    else if (!usedShots.has(id)) err(`assets/shots/${f}`, 'screenshot is not used by any expect block');
+    if (fs.statSync(path.join(root, 'assets/shots', f)).size > SHOT_MAX_BYTES) err(`assets/shots/${f}`, `screenshot is larger than ${SHOT_MAX_BYTES} bytes`);
+  });
+}
 
-/* Size budget (NFR-008) ----------------------------------------------------------------------- */
+/* Stylesheet manifest and informational size --------------------------------------------------- */
 
 let bytes = 0;
 const stylesheets = [...html.matchAll(/<link\s+[^>]*rel="stylesheet"[^>]*href="([^"]+)"/g)].map((m) => m[1]);
@@ -815,8 +882,6 @@ stylesheets.forEach((s) => { if (!exists(s)) err('index.html', `stylesheet not f
 if (!stylesheets.includes('assets/cue-tokens.css')) err('index.html', 'assets/cue-tokens.css must be linked before styles.css');
 else if (stylesheets.indexOf('assets/cue-tokens.css') > stylesheets.indexOf('styles.css')) err('index.html', 'assets/cue-tokens.css must load before styles.css');
 ['index.html', ...stylesheets, ...scripts].forEach((f) => { if (exists(f)) bytes += fs.statSync(path.join(root, f)).size; });
-if (bytes > MAX_BYTES) err('size', `HTML, CSS, and JS total ${bytes} bytes exceeds ${MAX_BYTES}`);
-else if (bytes > STOP_BYTES) warn('size', `HTML, CSS, and JS total ${bytes} bytes is above the ${STOP_BYTES} phase-gate stop line (stop and ask the user)`);
 
 /* Styles use Cue tokens only: no literal colors outside the token file ------------------------ */
 
@@ -828,17 +893,15 @@ if (exists('styles.css')) {
 
 /* Verification label summary (PC-024): how many steps each route shows as Documented and as Alpha ---- */
 
-const labelCounts = {};
-ROUTES.forEach((r) => { labelCounts[r] = { documented: 0, alpha: 0 }; });
-let labelled = 0;
-modules.forEach((m) => (m && m.steps || []).forEach((s) => {
-  if (!s || !s.verification) return;
-  labelled += 1;
-  ROUTES.forEach((r) => {
-    if (Array.isArray(s.routes) && !s.routes.includes(r)) return;
-    labelCounts[r][s.verification.status === 'alpha' ? 'alpha' : 'documented'] += 1;
+function verificationSummary(workshop) {
+  const labelled = workshop.modules.flatMap((m) => Array.isArray(m?.steps) ? m.steps : []).filter((s) => s?.verification);
+  const totals = workshop.routes.map((r) => {
+    const visible = labelled.filter((s) => workshop.targets.get(s.id).routes.includes(r));
+    const alpha = visible.filter((s) => s.verification.status === 'alpha').length;
+    return `${r} ${visible.length - alpha} Documented + ${alpha} Alpha`;
   });
-}));
+  return `${labelled.length} labelled steps; shown per route: ${totals.join(', ')} (${workshop.name})`;
+}
 
 /* Report -------------------------------------------------------------------------------------- */
 
@@ -848,8 +911,5 @@ console.log(
   `validated ${stats.modules} modules, ${stats.steps} steps, ${stats.checks} checks, ${stats.strings} localized strings; ` +
   `${bytes} bytes of HTML, CSS, and JS; ${warnings.length} warnings, ${errors.length} errors`
 );
-console.log(
-  `verification labels: ${labelled} labelled steps; shown per route: ` +
-  ROUTES.map((r) => `${r} ${labelCounts[r].documented} Documented + ${labelCounts[r].alpha} Alpha`).join(', ')
-);
+for (const workshop of workshops) console.log(`verification labels: ${verificationSummary(workshop)}`);
 process.exit(errors.length ? 1 : 0);

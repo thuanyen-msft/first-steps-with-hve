@@ -181,8 +181,8 @@
             kind: 'warning',
             title: T('Without this, commits fail', 'Thiếu bước này, commit sẽ lỗi'),
             text: T(
-              'If Git does not know who you are, `git commit` stops with "Author identity unknown". On a shared or borrowed computer, do not change global settings: ask your facilitator, or set the same two values without `--global` inside the `hve-quiz` repository in module 3.',
-              'Nếu Git không biết bạn là ai, `git commit` sẽ dừng với lỗi "Author identity unknown". Trên máy dùng chung hoặc máy mượn, đừng đổi cài đặt toàn cục: hãy hỏi facilitator, hoặc đặt hai giá trị tương tự không có `--global` bên trong repository `hve-quiz` ở module 3.'
+              'If Git does not know who you are, `git commit` stops with "Author identity unknown". On a shared or borrowed computer, do not change global settings: ask your facilitator, or set the same two values without `--global` inside the `contoso-assistant` repository in module 3.',
+              'Nếu Git không biết bạn là ai, `git commit` sẽ dừng với lỗi "Author identity unknown". Trên máy dùng chung hoặc máy mượn, đừng đổi cài đặt toàn cục: hãy hỏi facilitator, hoặc đặt hai giá trị tương tự không có `--global` bên trong repository `contoso-assistant` ở module 3.'
             )
           },
           {
@@ -207,8 +207,8 @@
           {
             type: 'text',
             text: T(
-              'Any current Chrome, Edge, Firefox, or Safari works. No extra software is needed, because HVE Quiz is plain HTML, CSS, and JavaScript.',
-              'Chrome, Edge, Firefox hoặc Safari bản mới đều dùng được. Không cần thêm phần mềm nào, vì HVE Quiz chỉ là HTML, CSS và JavaScript thuần.'
+              'Any current Chrome, Edge, Firefox, or Safari works. No extra software is needed, because Contoso Workshop Assistant is plain HTML, CSS, and JavaScript.',
+              'Chrome, Edge, Firefox hoặc Safari bản mới đều dùng được. Không cần thêm phần mềm nào, vì Contoso Workshop Assistant chỉ là HTML, CSS và JavaScript thuần.'
             )
           },
           {
@@ -374,19 +374,19 @@
         verification: {
           status: 'documented',
           note: T(
-            'Signing in from the **Accounts** menu and opening Chat match the VS Code Copilot setup guide (code.visualstudio.com/docs/copilot/setup). Not run here.',
-            'Đăng nhập từ menu **Accounts** và mở Chat khớp với hướng dẫn thiết lập Copilot của VS Code (code.visualstudio.com/docs/copilot/setup). Chưa chạy ở đây.'
+            'The VS Code setup guide covers signing in from **Accounts** or **Chat**. Not run here.',
+            'Hướng dẫn VS Code mô tả cách đăng nhập từ **Accounts** hoặc **Chat**. Chưa chạy ở đây.'
           ),
-          source: 'urlVscodeDownload',
-          verified: '2026-12-29'
+          source: 'urlVscodeSetup',
+          verified: HVE.refs.items.urlVscodeSetup.verified
         },
         blocks: [
           {
             type: 'steps',
             items: [
               T('Install the current VS Code if you do not have it, and update it if it is old.', 'Cài VS Code bản mới nếu bạn chưa có, và cập nhật nếu bản đang dùng đã cũ.'),
-              T('Sign in to GitHub from the **Accounts** menu in VS Code.', 'Đăng nhập GitHub từ menu **Accounts** trong VS Code.'),
-              T('Open the **Chat** view from the title bar or the Command Palette.', 'Mở khung **Chat** từ thanh tiêu đề hoặc Command Palette.')
+              T('In **Accounts**, choose **Sign in to use GitHub Copilot**. Use the GitHub account with Copilot access.', 'Trong **Accounts**, chọn **Sign in to use GitHub Copilot**. Dùng tài khoản GitHub có quyền truy cập Copilot.'),
+              T('Open **Chat** with **Toggle Chat** and confirm the Copilot icon in the status bar shows you are signed in.', 'Mở **Chat** bằng **Toggle Chat** và kiểm tra biểu tượng Copilot trên thanh trạng thái cho biết bạn đã đăng nhập.')
             ]
           },
           { type: 'links', items: [{ label: T('Download VS Code', 'Tải VS Code'), url: U('urlVscodeDownload') }] },

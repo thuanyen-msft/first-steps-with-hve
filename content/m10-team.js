@@ -118,16 +118,16 @@
           {
             type: 'text',
             text: {
-              en: '**Practice in your own folder.** You will create the file locally in `hve-quiz` and not commit it.',
-              vi: '**Thực hành trong thư mục của bạn.** Bạn sẽ tạo tệp trên máy trong `hve-quiz` và không commit nó.'
+              en: '**Practice in your own folder.** You will create the file locally in `contoso-assistant` and not commit it.',
+              vi: '**Thực hành trong thư mục của bạn.** Bạn sẽ tạo tệp trên máy trong `contoso-assistant` và không commit nó.'
             }
           },
           {
             type: 'steps',
             items: [
               {
-                en: 'Open your `hve-quiz` folder in your client.',
-                vi: 'Mở thư mục `hve-quiz` trong client của bạn.'
+                en: 'Open your `contoso-assistant` folder in your client.',
+                vi: 'Mở thư mục `contoso-assistant` trong client của bạn.'
               },
               {
                 en: 'Create the folder `.github/copilot` with the command below, or with your editor.',
@@ -163,8 +163,8 @@
             id: 'team-settings-file-created',
             kind: 'requirement',
             label: {
-              en: 'I created `.github/copilot/settings.json` in my `hve-quiz` folder with the snippet.',
-              vi: 'Tôi đã tạo `.github/copilot/settings.json` trong thư mục `hve-quiz` với đoạn mã mẫu.'
+              en: 'I created `.github/copilot/settings.json` in my `contoso-assistant` folder with the snippet.',
+              vi: 'Tôi đã tạo `.github/copilot/settings.json` trong thư mục `contoso-assistant` với đoạn mã mẫu.'
             }
           },
           {

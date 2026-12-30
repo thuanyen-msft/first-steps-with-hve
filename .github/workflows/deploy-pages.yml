@@ -1,7 +1,6 @@
 name: Deploy to GitHub Pages
 
-# Validates the lab content, then publishes only the site files (not scripts or docs).
-# This repository is local-only until you decide to publish. Setting up Pages is described in README.md.
+# Validate both workshops before publishing only the site files (not scripts or docs).
 
 on:
   push:
@@ -27,11 +26,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Validate lab content
+      - name: Validate workshops
         run: |
           node --version
           node scripts/validate-content.mjs
           node scripts/self-test-validator.mjs
+          node --test scripts/test-progress.mjs
           node scripts/check-contrast.mjs
 
       - name: Assemble site

@@ -1,10 +1,10 @@
-/* M4 Frame the idea: sharpen the HVE Quiz idea with Challenge and optional Research before planning. */
+/* M4 Frame the idea: sharpen the Contoso Workshop Assistant idea with Challenge and optional Research before planning. */
 (function (root) {
   'use strict';
   var HVE = (root.HVE = root.HVE || {});
   var U = function (key) { return HVE.refs.items[key].value; }; // URLs and literal commands from content/refs.js
-  var Q = HVE.spec.quiz;                                        // the one mini-app specification
-  var H = HVE.refs.canvasHosts;                                 // how each client opens canvases
+  var app = HVE.spec.assistant;
+  var experiment = app.sources + '\n\nWhere is Lab 1?\nDo I need Azure?\nIs parking free?';
   var T = function (en, vi) { return { en: en, vi: vi }; };
   HVE.modules = HVE.modules || [];
   HVE.modules.push({
@@ -12,19 +12,20 @@
     group: 'core',
     title: { en: 'Frame the idea', vi: 'Làm rõ ý tưởng' },
     summary: {
-      en: 'Sharpen the HVE Quiz idea with Challenge, and optionally Research, before you plan.',
-      vi: 'Làm ý tưởng HVE Quiz sắc nét hơn bằng Challenge, và tùy chọn Research, trước khi lập kế hoạch.'
+      en: 'Try answering as the assistant. Use Challenge and, optionally, Research to decide what counts as a trustworthy answer.',
+      vi: 'Thử trả lời như một trợ lý. Dùng Challenge và tùy chọn Research để xác định khi nào câu trả lời đáng tin.'
     },
     goal: T(
-      'Sharpen the HVE Quiz idea with a Challenge phase, and optionally Research, without writing any source code.',
-      'Làm ý tưởng HVE Quiz sắc nét hơn bằng phase Challenge, và tùy chọn Research, mà không viết mã nguồn nào.'
+      'Sharpen the Contoso Workshop Assistant idea with a Challenge phase, and optionally Research, without writing any source code.',
+      'Làm ý tưởng Contoso Workshop Assistant sắc nét hơn bằng phase Challenge, và tùy chọn Research, mà không viết mã nguồn nào.'
     ),
     produces: [
+      T('A comparison of AI answers with their sources', 'Đối chiếu câu trả lời của AI với nguồn'),
       T('A Challenge file in .copilot-tracking/challenges/', 'Một tệp Challenge trong .copilot-tracking/challenges/'),
       T('Optional: a research file in .copilot-tracking/research/', 'Tùy chọn: một tệp research trong .copilot-tracking/research/')
     ],
     needs: [
-      T('Module 3 done: hve-quiz is open in a session', 'Đã xong module 3: hve-quiz đang mở trong một phiên'),
+      T('Module 3 done: contoso-assistant is open in a session', 'Đã xong module 3: contoso-assistant đang mở trong một phiên'),
       T('A new chat for this phase', 'Một cuộc chat mới cho phase này')
     ],
     done: [
@@ -57,8 +58,8 @@
       ],
       checkpoints: [
         {
-          en: 'Checkpoint: ask the room which Challenge question made them rethink part of the HVE Quiz idea, and what they answered.',
-          vi: 'Điểm kiểm tra: hỏi cả lớp câu hỏi Challenge nào khiến họ nghĩ lại về một phần ý tưởng HVE Quiz, và họ đã trả lời thế nào.'
+          en: 'Checkpoint: ask the room which Challenge question made them rethink part of the Contoso Workshop Assistant idea, and what they answered.',
+          vi: 'Điểm kiểm tra: hỏi cả lớp câu hỏi Challenge nào khiến họ nghĩ lại về một phần ý tưởng Contoso Workshop Assistant, và họ đã trả lời thế nào.'
         },
         {
           en: 'Checkpoint: ask the room whether anyone skipped a question, and why.',
@@ -85,8 +86,8 @@
         verification: {
           status: 'documented',
           note: T(
-            'The Challenge and Research phases, their saved folders and the `C#` and `W#` evidence labels match the RPI guide. No client was run, and the skip wording is this lab\'s own prompt.',
-            'Các phase Challenge và Research, thư mục lưu và nhãn bằng chứng `C#`, `W#` khớp với hướng dẫn RPI. Chưa chạy client nào, và cách nói về việc bỏ qua là prompt riêng của bài lab.'
+            'The 2026-12-29 Copilot App run saved a partial Challenge: we skipped a question and carried an ambiguity into Plan. Optional Research, the App skill picker, and the CLI and VS Code routes were not tested. For saved paths and the `C#` and `W#` evidence labels, see the RPI guide.',
+            'Lượt chạy Copilot App ngày 2026-12-29 đã lưu một bản Challenge chưa hoàn chỉnh: nhóm bỏ qua một câu hỏi và chuyển một điểm chưa rõ sang Plan. Chưa thử Research tùy chọn, bộ chọn skill trong App hay các route CLI và VS Code. Xem hướng dẫn RPI để biết đường dẫn lưu và nhãn bằng chứng `C#`, `W#`.'
           ),
           source: 'urlRpi',
           verified: '2026-12-29'
@@ -95,8 +96,8 @@
           {
             type: 'text',
             text: {
-              en: 'In [M3](#first-rpi) you only asked a question. From here you start real work on HVE Quiz, but you still write no code. Before Plan, RPI has two optional phases that only read, think, and write notes.',
-              vi: 'Ở [M3](#first-rpi) bạn mới chỉ đặt một câu hỏi. Từ đây bạn bắt đầu làm việc thật với HVE Quiz, nhưng vẫn chưa viết dòng code nào. Trước Plan, RPI có hai phase tùy chọn chỉ đọc, suy nghĩ và ghi chú.'
+              en: 'In [M3](#first-rpi) you only asked a question. From here you start real work on Contoso Workshop Assistant, but you still write no code. Before Plan, RPI has two optional phases that only read, think, and write notes.',
+              vi: 'Ở [M3](#first-rpi) bạn mới chỉ đặt một câu hỏi. Từ đây bạn bắt đầu làm việc thật với Contoso Workshop Assistant, nhưng vẫn chưa viết dòng code nào. Trước Plan, RPI có hai phase tùy chọn chỉ đọc, suy nghĩ và ghi chú.'
             }
           },
           {
@@ -135,7 +136,7 @@
           {
             type: 'steps',
             items: [
-              { en: 'Open your `hve-quiz` folder in your client.', vi: 'Mở thư mục `hve-quiz` trong client của bạn.' },
+              { en: 'Open your `contoso-assistant` folder in your client.', vi: 'Mở thư mục `contoso-assistant` trong client của bạn.' },
               {
                 en: 'Start a new chat, so the answer from M3 does not clutter this phase.',
                 vi: 'Bắt đầu một cuộc chat mới, để câu trả lời ở M3 không lẫn vào phase này.'
@@ -166,9 +167,53 @@
             id: 'frame-what-and-why-ready',
             kind: 'requirement',
             label: {
-              en: 'My `hve-quiz` folder is open in my client, in a new chat.',
-              vi: 'Thư mục `hve-quiz` của tôi đang mở trong client, trong một cuộc chat mới.'
+              en: 'My `contoso-assistant` folder is open in my client, in a new chat.',
+              vi: 'Thư mục `contoso-assistant` của tôi đang mở trong client, trong một cuộc chat mới.'
             }
+          }
+        ]
+      },
+      {
+        id: 'frame-test-sources',
+        title: T('Test Copilot against five workshop documents', 'Thử Copilot với năm tài liệu workshop'),
+        why: T(
+          'A convincing answer can still be wrong. Decide what evidence you expect before you read the AI response.',
+          'Câu trả lời thuyết phục vẫn có thể sai. Hãy xác định trước bằng chứng cần có rồi mới đọc câu trả lời của AI.'
+        ),
+        blocks: [
+          {
+            type: 'text',
+            text: T(
+              'Read the five fictional documents below. Predict the room, the Azure requirement and whether parking is free. These are the complete documents, not files to download.',
+              'Đọc năm tài liệu giả lập dưới đây. Dự đoán phòng học, yêu cầu Azure và việc đỗ xe có miễn phí không. Đây là toàn văn, không cần tải tệp.'
+            )
+          },
+          { type: 'code', label: T('Contoso source pack', 'Bộ tài liệu Contoso'), value: app.sources },
+          {
+            type: 'prompt',
+            label: T('Send in Copilot Chat without a skill', 'Gửi vào Copilot Chat không dùng skill'),
+            text: T(
+              'Act as Contoso Workshop Assistant. Use only these documents. Answer the three questions in English with the source filename for each answer. For missing facts say "Not in the workshop materials." without a citation. No tools or edits.\n\n' + experiment,
+              'Đóng vai Contoso Workshop Assistant. Chỉ dùng các tài liệu này. Trả lời ba câu hỏi bằng tiếng Anh kèm tên tệp nguồn cho từng câu. Nếu thiếu dữ kiện, nói "Not in the workshop materials." và không dẫn nguồn. Không dùng công cụ hay sửa tệp.\n\n' + experiment
+            )
+          },
+          {
+            type: 'expect',
+            text: T(
+              'Room A (`agenda.md`), no Azure subscription (`prerequisites.md`), then no parking information. If Copilot invents a price or a source, record that as a failed case. Start a fresh chat for Challenge.',
+              'Room A (`agenda.md`), không cần đăng ký Azure (`prerequisites.md`), rồi không có thông tin bãi xe. Nếu Copilot bịa giá hoặc nguồn, ghi lại ca chưa đạt. Mở chat mới cho Challenge.'
+            )
+          },
+          {
+            type: 'callout', kind: 'note',
+            text: T(
+              'Copilot is the AI in this experiment. To make its behavior easy to test, the app you build next uses fixed matching rules and the same English sources embedded in `app.js`. It does not call a model.',
+              'Copilot là AI trong thử nghiệm này. Để dễ kiểm tra hành vi, ứng dụng tiếp theo dùng quy tắc cố định và cùng bộ nguồn tiếng Anh nhúng trong `app.js`, không gọi model.'
+            )
+          },
+          {
+            type: 'check', id: 'frame-sources-compared', kind: 'verify',
+            label: T('I checked the two citations and noted how Copilot handled missing evidence.', 'Tôi đã kiểm tra hai nguồn và ghi cách Copilot xử lý khi thiếu bằng chứng.')
           }
         ]
       },
@@ -176,8 +221,8 @@
         id: 'frame-run-phase-challenge',
         title: { en: 'Challenge the idea', vi: 'Thử thách ý tưởng' },
         summary: {
-          en: 'Let Copilot question the HVE Quiz idea, one question at a time.',
-          vi: 'Để Copilot đặt câu hỏi về ý tưởng HVE Quiz, mỗi lượt một câu.'
+          en: 'Let Copilot question the Contoso Workshop Assistant idea, one question at a time.',
+          vi: 'Để Copilot đặt câu hỏi về ý tưởng Contoso Workshop Assistant, mỗi lượt một câu.'
         },
         why: {
           en: 'A sharp question now is cheaper than a wrong assumption buried inside a plan.',
@@ -215,8 +260,8 @@
             type: 'prompt',
             label: { en: 'Challenge prompt', vi: 'Prompt Challenge' },
             text: {
-              en: '{{skill:rpi}} phase=challenge ' + Q.brief.en + '\n\nChallenge this idea. Ask me one question at a time. I may skip any question.',
-              vi: '{{skill:rpi}} phase=challenge ' + Q.brief.vi + '\n\nHãy thử thách ý tưởng này. Hỏi tôi từng câu một. Tôi có thể bỏ qua bất kỳ câu nào.'
+              en: '{{skill:rpi}} phase=challenge ' + app.brief.en + '\n\nChallenge this idea. Ask me one question at a time. I may skip any question.',
+              vi: '{{skill:rpi}} phase=challenge ' + app.brief.vi + '\n\nHãy thử thách ý tưởng này. Hỏi tôi từng câu một. Tôi có thể bỏ qua bất kỳ câu nào.'
             }
           },
           {
@@ -274,40 +319,7 @@
               'Đây là nơi bạn yêu cầu hoặc bỏ qua phase tùy chọn Challenge. Bạn không cần nó cho bước này: bạn chạy Challenge bằng prompt ở trên.'
             ),
             scene: 'canvas-prefs',
-            parts: [
-              {
-                n: 1,
-                label: T('Phase picker', 'Bộ chọn phase'),
-                text: T(
-                  'The core phases (**Plan**, **Implement**, **Review**, **Follow-up**) and the optional ones (**Challenge**, **Critique**, **Refine**, **Research**). On the phase rail, Challenge and Critique sit beneath Plan.',
-                  'Các phase cốt lõi (**Plan**, **Implement**, **Review**, **Follow-up**) và các phase tùy chọn (**Challenge**, **Critique**, **Refine**, **Research**). Trên thanh phase, Challenge và Critique nằm bên dưới Plan.'
-                )
-              },
-              {
-                n: 2,
-                label: T('Settings for Challenge', 'Settings for Challenge'),
-                text: T(
-                  'Choose **Request** before or during planning, or **Skip** if a Challenge already started from `AGENTS.md`.',
-                  'Chọn **Request** trước hoặc trong lúc lập kế hoạch, hoặc **Skip** nếu một Challenge đã bắt đầu từ `AGENTS.md`.'
-                )
-              },
-              {
-                n: 3,
-                label: T('Where it runs', 'Nơi phase chạy'),
-                text: T(
-                  'Pick **This session**, **New session** or **Coordinator**, the subagent posture, and optionally a model.',
-                  'Chọn **This session**, **New session** hoặc **Coordinator**, cách dùng subagent và tùy chọn một model.'
-                )
-              },
-              {
-                n: 4,
-                label: T('Save', 'Lưu'),
-                text: T(
-                  'Changes stay with the active session unless you choose **Save to AGENTS.md** or **Save to RPI skill**, which ask the session to write your preferences down.',
-                  'Thay đổi chỉ áp dụng cho phiên đang dùng, trừ khi bạn chọn **Save to AGENTS.md** hoặc **Save to RPI skill**, các nút này nhờ phiên ghi các tùy chọn của bạn xuống.'
-                )
-              }
-            ],
+            parts: HVE.legends['canvas-prefs'],
             doIt: [
               T(
                 'Run Challenge from the chat with the prompt above, and answer its questions there.',
@@ -363,8 +375,8 @@
             type: 'steps',
             items: [
               {
-                en: 'In your editor or file explorer, open the `.copilot-tracking/challenges/` folder inside `hve-quiz`.',
-                vi: 'Trong editor hoặc trình quản lý tệp, mở thư mục `.copilot-tracking/challenges/` bên trong `hve-quiz`.'
+                en: 'In your editor or file explorer, open the `.copilot-tracking/challenges/` folder inside `contoso-assistant`.',
+                vi: 'Trong editor hoặc trình quản lý tệp, mở thư mục `.copilot-tracking/challenges/` bên trong `contoso-assistant`.'
               },
               { en: 'Open the newest file.', vi: 'Mở tệp mới nhất.' },
               {
@@ -375,7 +387,7 @@
           },
           {
             type: 'command',
-            label: { en: 'Or list the files from a separate terminal, inside `hve-quiz`', vi: 'Hoặc liệt kê các tệp từ một terminal riêng, bên trong `hve-quiz`' },
+            label: { en: 'Or list the files from a separate terminal, inside `contoso-assistant`', vi: 'Hoặc liệt kê các tệp từ một terminal riêng, bên trong `contoso-assistant`' },
             byOs: {
               windows: 'Get-ChildItem -Recurse .copilot-tracking\\challenges',
               mac: 'ls -R .copilot-tracking/challenges',
@@ -395,8 +407,8 @@
             kind: 'note',
             title: { en: 'If your output differs', vi: 'Nếu kết quả của bạn khác' },
             text: {
-              en: 'The exact file names, folder layout, and wording depend on your HVE Core version, and HVE Core changes quickly. Look for any new file under `.copilot-tracking/`. If you cannot find one, check that your client is in the `hve-quiz` folder and ask Copilot where it saved the notes.',
-              vi: 'Tên tệp, cách bố trí thư mục và cách diễn đạt chính xác phụ thuộc vào phiên bản HVE Core của bạn, và HVE Core thay đổi rất nhanh. Hãy tìm bất kỳ tệp mới nào trong `.copilot-tracking/`. Nếu không thấy, hãy kiểm tra client đang ở thư mục `hve-quiz` và hỏi Copilot nó đã lưu ghi chú ở đâu.'
+              en: 'The exact file names, folder layout, and wording depend on your HVE Core version, and HVE Core changes quickly. Look for any new file under `.copilot-tracking/`. If you cannot find one, check that your client is in the `contoso-assistant` folder and ask Copilot where it saved the notes.',
+              vi: 'Tên tệp, cách bố trí thư mục và cách diễn đạt chính xác phụ thuộc vào phiên bản HVE Core của bạn, và HVE Core thay đổi rất nhanh. Hãy tìm bất kỳ tệp mới nào trong `.copilot-tracking/`. Nếu không thấy, hãy kiểm tra client đang ở thư mục `contoso-assistant` và hỏi Copilot nó đã lưu ghi chú ở đâu.'
             }
           },
           {
@@ -427,10 +439,10 @@
       {
         id: 'frame-run-phase-research',
         optional: true,
-        title: { en: 'Research quiz patterns', vi: 'Tìm hiểu các mẫu quiz' },
+        title: T('Research how to match questions', 'Nghiên cứu cách đối chiếu câu hỏi'),
         summary: {
-          en: 'Collect evidence about accessible, dependency-free quiz patterns before you plan.',
-          vi: 'Thu thập bằng chứng về các mẫu quiz dễ tiếp cận và không cần thư viện phụ thuộc trước khi lập kế hoạch.'
+          en: 'Compare two ways to handle a question that almost matches a known one.',
+          vi: 'So sánh hai cách xử lý một câu hỏi gần giống câu đã biết.'
         },
         why: {
           en: 'Evidence beats guesses, and Research changes no source files.',
@@ -463,8 +475,8 @@
                 vi: 'Đọc câu trả lời, rồi mở tệp research mà nó chỉ tới. Copilot gắn nhãn `C#` cho bằng chứng từ mã nguồn của bạn và `W#` cho bằng chứng từ web.'
               },
               {
-                en: 'Run the command below from a separate terminal, inside `hve-quiz`.',
-                vi: 'Chạy lệnh bên dưới từ một terminal riêng, bên trong `hve-quiz`.'
+                en: 'Run the command below from a separate terminal, inside `contoso-assistant`.',
+                vi: 'Chạy lệnh bên dưới từ một terminal riêng, bên trong `contoso-assistant`.'
               }
             ]
           },
@@ -472,8 +484,8 @@
             type: 'prompt',
             label: { en: 'Research prompt', vi: 'Prompt Research' },
             text: {
-              en: '{{skill:rpi}} phase=research What are good patterns for an accessible multiple-choice quiz built as a plain HTML, CSS, and JavaScript page with no dependencies? Cover keyboard use and focus, feedback after each answer, and light and dark themes that follow the system setting. Research only: do not create or change any source files.',
-              vi: '{{skill:rpi}} phase=research Những mẫu nào phù hợp để xây dựng một trang quiz trắc nghiệm dễ tiếp cận chỉ bằng HTML, CSS và JavaScript thuần, không có thư viện phụ thuộc? Hãy tìm hiểu cách dùng bàn phím và focus, cách phản hồi sau mỗi câu trả lời, và giao diện sáng hoặc tối theo cài đặt của hệ thống. Chỉ nghiên cứu: không tạo hoặc sửa bất kỳ tệp nguồn nào.'
+              en: '{{skill:rpi}} phase=research Compare matching normalized full questions with matching keywords in an offline HTML/CSS/JS assistant. How do we cite the source for Lab 1 without guessing a room for Lab 2? Cover keyboard submission and announcing changed answers. Cite evidence. Do not edit source files.',
+              vi: '{{skill:rpi}} phase=research So sánh khớp cả câu sau chuẩn hóa với khớp từ khóa cho trợ lý HTML/CSS/JS ngoại tuyến. Làm sao dẫn nguồn Lab 1 mà không đoán phòng Lab 2? Xem xét gửi bằng bàn phím và thông báo câu trả lời mới. Dẫn bằng chứng. Không sửa tệp nguồn.'
             }
           },
           {
@@ -509,40 +521,7 @@
               'Nó hiển thị những gì một tệp research chứa: Research tìm thấy gì, được chứng minh đến đâu và cách yêu cầu thêm. Đây là cách đọc, không phải cách chạy research.'
             ),
             scene: 'canvas-research',
-            parts: [
-              {
-                n: 1,
-                label: T('Summary', 'Tóm tắt'),
-                text: T(
-                  'The headline result and its readiness, for example **Ready**. The view also lists what you may not know and the questions Research asked.',
-                  'Kết quả chính và mức độ sẵn sàng của nó, ví dụ **Ready**. Màn hình cũng liệt kê những điều bạn có thể chưa biết và các câu hỏi mà Research đặt ra.'
-                )
-              },
-              {
-                n: 2,
-                label: T('Findings and evidence', 'Phát hiện và bằng chứng'),
-                text: T(
-                  'Each finding has evidence chips such as `C5` (your code) or `W2` (the web), and a confidence level. Open a chip to read its claim and source.',
-                  'Mỗi phát hiện có các chip bằng chứng như `C5` (code của bạn) hoặc `W2` (web), và một mức độ tin cậy. Mở một chip để đọc nội dung và nguồn của nó.'
-                )
-              },
-              {
-                n: 3,
-                label: T('Research lanes', 'Research lanes'),
-                text: T(
-                  'When research helpers run, each shows as queued, running, done or cancelled.',
-                  'Khi các trợ lý research chạy, mỗi trợ lý hiện là queued, running, done hoặc cancelled.'
-                )
-              },
-              {
-                n: 4,
-                label: T('Ask for more research', 'Ask for more research'),
-                text: T(
-                  '**Ask for more research** opens a comment where you say what else to look into.',
-                  '**Ask for more research** mở một bình luận để bạn nói cần tìm hiểu thêm điều gì.'
-                )
-              }
-            ],
+            parts: HVE.legends['canvas-research'],
             doIt: [
               T(
                 'Open your own research file and find one `C#` and one `W#` label in it.',
@@ -586,186 +565,17 @@
           }
         ]
       },
-      {
-        id: 'frame-canvas-preview',
-        optional: true,
-        title: T('Optional: preview the Research view', 'Tùy chọn: xem trước màn hình Research'),
-        summary: T(
-          'Open the RPI Workflow sample session to see how the canvas lays out research. Skip this step to stay in plain chat.',
-          'Mở phiên mẫu của RPI Workflow để xem canvas trình bày research ra sao. Bỏ qua bước này để dùng chat thông thường.'
-        ),
-        why: T(
-          'Seeing the layout once makes the research file you read in the editor easier to follow.',
-          'Xem bố cục một lần giúp bạn dễ theo dõi tệp research mà bạn đọc trong editor.'
-        ),
-        verification: {
-          status: 'alpha',
-          note: T(
-            'The sample session and its Research view were read in the Copilot app, and the claims about them follow the HVE canvas guide. The docs do not say whether a canvas you open follows a manual single-phase run, so this step is labelled by that weakest claim. The CLI and VS Code routes were not run.',
-            'Phiên mẫu và màn hình Research của nó đã được đọc trong ứng dụng Copilot, và các nhận định về chúng theo hướng dẫn canvas của HVE. Tài liệu không nói liệu canvas do bạn tự mở có theo dõi một lần chạy một phase thủ công hay không, nên bước này mang nhãn theo nhận định yếu nhất đó. Các cách dùng CLI và VS Code chưa được chạy.'
-          ),
-          source: 'urlCanvas',
-          verified: '2026-12-29'
-        },
-        blocks: [
-          {
-            type: 'callout',
-            kind: 'note',
-            text: T(
-              'This step is optional. Skip it if canvases are not available to you: nothing later depends on it.',
-              'Bước này là tùy chọn. Hãy bỏ qua nếu bạn không dùng được canvas: không có gì ở phía sau phụ thuộc vào nó.'
-            )
-          },
-          {
-            type: 'text',
-            text: T(
-              'The RPI Workflow canvas comes with the `hve-core` plugin and has a made-up sample session. Open it next to your own work to see how research is laid out: a summary, findings with evidence chips, and lanes.',
-              'Canvas RPI Workflow đi kèm plugin `hve-core` và có một phiên mẫu giả lập. Hãy mở nó cạnh công việc của bạn để xem research được trình bày thế nào: phần tóm tắt, các phát hiện kèm chip bằng chứng và các làn.'
-            )
-          },
-          {
-            type: 'callout',
-            kind: 'warning',
-            text: T(
-              'The canvas shows the made-up sample, not your own run. A single-phase run such as `{{skill:rpi}} phase=research` does not open the canvas by itself, and the docs do not say that a canvas you open follows it. To read your own research file, use your editor or ask Copilot in chat.',
-              'Canvas hiển thị phiên mẫu giả lập, không phải lần chạy của bạn. Một lần chạy một phase như `{{skill:rpi}} phase=research` không tự mở canvas, và tài liệu không nói rằng canvas do bạn mở sẽ theo dõi nó. Để đọc tệp research của chính bạn, hãy dùng editor hoặc hỏi Copilot trong chat.'
-            )
-          },
-          {
-            type: 'byRoute',
-            routes: {
-              app: [{ type: 'text', text: H.app }],
-              cli: [
-                { type: 'text', text: H.cli },
-                { type: 'command', label: T('Turn on experimental features in a running session', 'Bật tính năng thử nghiệm trong phiên đang chạy'), ref: 'cliExperimental' },
-                {
-                  type: 'text',
-                  text: T(
-                    'Where the canvas appears in a terminal client was not checked for this site. If you cannot find it, skip this step.',
-                    'Vị trí canvas xuất hiện trong client terminal chưa được kiểm tra cho site này. Nếu không tìm thấy, hãy bỏ qua bước này.'
-                  )
-                }
-              ],
-              vscode: [
-                { type: 'text', text: H.vscode },
-                {
-                  type: 'text',
-                  text: T(
-                    'The sample session in VS Code was not checked for this site. If it does not open, skip this step.',
-                    'Phiên mẫu trong VS Code chưa được kiểm tra cho site này. Nếu nó không mở, hãy bỏ qua bước này.'
-                  )
-                }
-              ]
-            }
-          },
-          {
-            type: 'steps',
-            items: [
-              T(
-                'Ask Copilot to open the RPI Workflow canvas, then choose **Show the sample session**. It opens at its Implement stage.',
-                'Nhờ Copilot mở canvas RPI Workflow, rồi chọn **Show the sample session**. Nó mở ở giai đoạn Implement.'
-              ),
-              T(
-                'Send the request below to see the sample session at its Research stage.',
-                'Gửi yêu cầu bên dưới để xem phiên mẫu ở giai đoạn Research.'
-              ),
-              T(
-                'Read the view with the numbered panel below.',
-                'Đọc màn hình bằng panel có đánh số bên dưới.'
-              )
-            ]
-          },
-          {
-            type: 'prompt',
-            label: T('Ask for the Research stage', 'Yêu cầu giai đoạn Research'),
-            text: T(
-              'Show the RPI Workflow sample session at its Research stage.',
-              'Hãy hiển thị phiên mẫu của canvas RPI Workflow ở giai đoạn Research.'
-            )
-          },
-          {
-            type: 'canvas',
-            canvas: 'rpi-workflow',
-            source: 'urlCanvas',
-            view: T('Research view of the sample session', 'Màn hình Research của phiên mẫu'),
-            role: T(
-              'It is a made-up session you can read safely. It does not follow your own manual run.',
-              'Đây là một phiên giả lập mà bạn có thể đọc an toàn. Nó không theo dõi lần chạy thủ công của bạn.'
-            ),
-            scene: 'canvas-research',
-            parts: [
-              {
-                n: 1,
-                label: T('Summary', 'Tóm tắt'),
-                text: T(
-                  'A completed-research banner and the summary with its readiness.',
-                  'Một biểu ngữ research đã hoàn tất và phần tóm tắt kèm mức độ sẵn sàng.'
-                )
-              },
-              {
-                n: 2,
-                label: T('Findings', 'Phát hiện'),
-                text: T(
-                  'Findings with evidence chips (`C` for code, `W` for the web) and a confidence level.',
-                  'Các phát hiện kèm chip bằng chứng (`C` cho code, `W` cho web) và mức độ tin cậy.'
-                )
-              },
-              {
-                n: 3,
-                label: T('Research lanes', 'Research lanes'),
-                text: T(
-                  'Each research helper as queued, running or done.',
-                  'Mỗi trợ lý research ở trạng thái queued, running hoặc done.'
-                )
-              },
-              {
-                n: 4,
-                label: T('Ask for more research', 'Ask for more research'),
-                text: T(
-                  'Opens a comment for what else to look into.',
-                  'Mở một bình luận để nói cần tìm hiểu thêm điều gì.'
-                )
-              }
-            ],
-            doIt: [
-              T(
-                'Open the sample session and ask for its Research stage.',
-                'Mở phiên mẫu và yêu cầu giai đoạn Research của nó.'
-              ),
-              T(
-                'Find the four numbered parts, and open one evidence chip.',
-                'Tìm bốn phần được đánh số và mở một chip bằng chứng.'
-              ),
-              T(
-                'Compare with your own research file in the editor.',
-                'So sánh với tệp research của chính bạn trong editor.'
-              )
-            ],
-            fallback: T(
-              'Skip the canvas. Open your research file in the editor and look for the summary, the findings, and the `C#` and `W#` labels.',
-              'Bỏ qua canvas. Mở tệp research của bạn trong editor và tìm phần tóm tắt, các phát hiện và nhãn `C#`, `W#`.'
-            )
-          },
-          {
-            type: 'check',
-            id: 'frame-canvas-preview-opened',
-            kind: 'requirement',
-            label: T(
-              'I opened the sample session\'s Research view, or I chose to stay in plain chat.',
-              'Tôi đã mở màn hình Research của phiên mẫu, hoặc tôi chọn ở lại với chat thông thường.'
-            )
-          },
-          {
-            type: 'check',
-            id: 'frame-canvas-preview-sample',
-            kind: 'verify',
-            label: T(
-              'The sample Research view shows a summary, findings with evidence chips, and Research lanes.',
-              'Màn hình Research của phiên mẫu hiển thị phần tóm tắt, các phát hiện kèm chip bằng chứng và Research lanes.'
-            )
-          }
-        ]
-      },
+      HVE.canvasPreview('frame-canvas-preview', [
+        {
+          stage: 'Research', scene: 'canvas-research',
+          doIt: [
+            T('Open the sample session and ask for its Research stage.', 'Mở phiên mẫu và yêu cầu giai đoạn Research của nó.'),
+            T('Find the four numbered parts, and open one evidence chip.', 'Tìm bốn phần được đánh số và mở một chip bằng chứng.'),
+            T('Compare with your own research file in the editor.', 'So sánh với tệp research của chính bạn trong editor.')
+          ],
+          fallback: T('Skip the canvas. Open your research file in the editor and look for the summary, the findings, and the `C#` and `W#` labels.', 'Bỏ qua canvas. Mở tệp research của bạn trong editor và tìm phần tóm tắt, các phát hiện và nhãn `C#`, `W#`.')
+        }
+      ], T('The sample Research view shows a summary, findings with evidence chips, and Research lanes.', 'Màn hình Research của phiên mẫu hiển thị phần tóm tắt, các phát hiện kèm chip bằng chứng và Research lanes.')),
       {
         id: 'frame-carry-forward',
         title: { en: 'Take your decisions into Plan', vi: 'Mang các quyết định sang bước Plan' },
@@ -781,16 +591,16 @@
           {
             type: 'text',
             text: {
-              en: 'Write one or two sentences in your own words, in a notes app or on paper. Keep them outside `hve-quiz`: the folder stays free of source files until Implement.',
-              vi: 'Viết một hoặc hai câu bằng lời của bạn, trong ứng dụng ghi chú hoặc trên giấy. Giữ chúng bên ngoài `hve-quiz`: thư mục này sẽ không có tệp nguồn nào cho đến khi Implement.'
+              en: 'Write one or two sentences in your own words, in a notes app or on paper. Keep them outside `contoso-assistant`: the folder stays free of source files until Implement.',
+              vi: 'Viết một hoặc hai câu bằng lời của bạn, trong ứng dụng ghi chú hoặc trên giấy. Giữ chúng bên ngoài `contoso-assistant`: thư mục này sẽ không có tệp nguồn nào cho đến khi Implement.'
             }
           },
           {
             type: 'list',
             items: [
               {
-                en: 'One thing Challenge made clearer about HVE Quiz.',
-                vi: 'Một điều Challenge đã làm rõ hơn về HVE Quiz.'
+                en: 'One thing Challenge made clearer about Contoso Workshop Assistant.',
+                vi: 'Một điều Challenge đã làm rõ hơn về Contoso Workshop Assistant.'
               },
               {
                 en: 'One decision or open question you want the plan to settle.',

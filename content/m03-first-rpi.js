@@ -11,15 +11,15 @@
     group: 'core',
     title: T('Your first {{skill:rpi}}', '{{skill:rpi}} đầu tiên của bạn'),
     summary: T(
-      'Create the practice folder for HVE Quiz, keep tracking files out of Git, and see `{{skill:rpi}}` answer.',
-      'Tạo thư mục thực hành cho HVE Quiz, giữ các tệp theo dõi ngoài Git, và xem `{{skill:rpi}}` trả lời.'
+      'Create the practice folder for Contoso Workshop Assistant, keep tracking files out of Git, and see `{{skill:rpi}}` answer.',
+      'Tạo thư mục thực hành cho Contoso Workshop Assistant, giữ các tệp theo dõi ngoài Git, và xem `{{skill:rpi}}` trả lời.'
     ),
     goal: T(
-      'Create the hve-quiz practice repository, keep tracking files out of Git, and watch {{skill:rpi}} answer a question without starting work.',
-      'Tạo repository thực hành hve-quiz, giữ các tệp theo dõi ngoài Git, và xem {{skill:rpi}} trả lời một câu hỏi mà không bắt đầu công việc.'
+      'Create the contoso-assistant practice repository, keep tracking files out of Git, and watch {{skill:rpi}} answer a question without starting work.',
+      'Tạo repository thực hành contoso-assistant, giữ các tệp theo dõi ngoài Git, và xem {{skill:rpi}} trả lời một câu hỏi mà không bắt đầu công việc.'
     ),
     produces: [
-      T('An hve-quiz folder that is a Git repository', 'Thư mục hve-quiz là một Git repository'),
+      T('A contoso-assistant folder that is a Git repository', 'Thư mục contoso-assistant là một Git repository'),
       T('A .gitignore that ignores .copilot-tracking/', 'Tệp .gitignore bỏ qua .copilot-tracking/')
     ],
     needs: [
@@ -62,8 +62,8 @@
         id: 'first-rpi-folder',
         title: T('Create the practice folder', 'Tạo thư mục thực hành'),
         why: T(
-          'You build HVE Quiz in its own empty folder, away from anything important.',
-          'Bạn xây HVE Quiz trong một thư mục trống riêng, tách khỏi mọi thứ quan trọng.'
+          'You build Contoso Workshop Assistant in its own empty folder, away from anything important.',
+          'Bạn xây Contoso Workshop Assistant trong một thư mục trống riêng, tách khỏi mọi thứ quan trọng.'
         ),
         blocks: [
           {
@@ -73,12 +73,12 @@
               T('Run the commands below. They create the folder and go into it.', 'Chạy các lệnh bên dưới. Chúng tạo thư mục và đi vào trong đó.')
             ]
           },
-          { type: 'command', label: T('Create and enter `hve-quiz`', 'Tạo và vào thư mục `hve-quiz`'), ref: 'mkdirQuiz' },
+          { type: 'command', label: T('Create and enter `contoso-assistant`', 'Tạo và vào thư mục `contoso-assistant`'), ref: 'mkdirAssistant' },
           {
             type: 'check',
             id: 'first-rpi-folder-created',
             kind: 'requirement',
-            label: T('I created an empty folder named `hve-quiz` and my terminal is inside it.', 'Tôi đã tạo một thư mục trống tên `hve-quiz` và terminal của tôi đang ở trong đó.')
+            label: T('I created an empty folder named `contoso-assistant` and my terminal is inside it.', 'Tôi đã tạo một thư mục trống tên `contoso-assistant` và terminal của tôi đang ở trong đó.')
           }
         ]
       },
@@ -178,7 +178,7 @@
                 {
                   type: 'steps',
                   items: [
-                    T('In the Copilot App, open the `hve-quiz` folder as your project.', 'Trong Copilot App, mở thư mục `hve-quiz` làm dự án của bạn.'),
+                    T('In the Copilot App, open the `contoso-assistant` folder as your project.', 'Trong Copilot App, mở thư mục `contoso-assistant` làm dự án của bạn.'),
                     T('Start a **new session** in that project so the installed plugin is loaded.', 'Bắt đầu một **phiên mới** trong dự án đó để plugin đã cài được nạp.')
                   ]
                 },
@@ -186,14 +186,14 @@
                   type: 'check',
                   id: 'first-rpi-open-app',
                   kind: 'verify',
-                  label: T('My app session is open in the `hve-quiz` folder.', 'Phiên trong app của tôi đang mở ở thư mục `hve-quiz`.')
+                  label: T('My app session is open in the `contoso-assistant` folder.', 'Phiên trong app của tôi đang mở ở thư mục `contoso-assistant`.')
                 }
               ],
               cli: [
                 {
                   type: 'steps',
                   items: [
-                    T('Make sure your terminal is still inside `hve-quiz`.', 'Đảm bảo terminal của bạn vẫn đang ở trong `hve-quiz`.'),
+                    T('Make sure your terminal is still inside `contoso-assistant`.', 'Đảm bảo terminal của bạn vẫn đang ở trong `contoso-assistant`.'),
                     T('Run `copilot` there. The folder you start it in is the folder it works on.', 'Chạy `copilot` tại đó. Thư mục bạn khởi chạy nó chính là thư mục nó làm việc.')
                   ]
                 },
@@ -202,14 +202,14 @@
                   type: 'check',
                   id: 'first-rpi-open-cli',
                   kind: 'verify',
-                  label: T('I started `copilot` from inside the `hve-quiz` folder.', 'Tôi đã chạy `copilot` từ bên trong thư mục `hve-quiz`.')
+                  label: T('I started `copilot` from inside the `contoso-assistant` folder.', 'Tôi đã chạy `copilot` từ bên trong thư mục `contoso-assistant`.')
                 }
               ],
               vscode: [
                 {
                   type: 'steps',
                   items: [
-                    T('In VS Code choose **File > Open Folder** and select `hve-quiz`.', 'Trong VS Code chọn **File > Open Folder** và chọn `hve-quiz`.'),
+                    T('In VS Code choose **File > Open Folder** and select `contoso-assistant`.', 'Trong VS Code chọn **File > Open Folder** và chọn `contoso-assistant`.'),
                     T('Start a **new chat** and check that the title begins with **Copilot**, not **Local**.', 'Bắt đầu một **cuộc chat mới** và kiểm tra tiêu đề bắt đầu bằng **Copilot**, không phải **Local**.')
                   ]
                 },
@@ -217,7 +217,7 @@
                   type: 'check',
                   id: 'first-rpi-open-vscode',
                   kind: 'verify',
-                  label: T('VS Code has `hve-quiz` open and my chat title starts with **Copilot**.', 'VS Code đang mở `hve-quiz` và tiêu đề chat của tôi bắt đầu bằng **Copilot**.')
+                  label: T('VS Code has `contoso-assistant` open and my chat title starts with **Copilot**.', 'VS Code đang mở `contoso-assistant` và tiêu đề chat của tôi bắt đầu bằng **Copilot**.')
                 }
               ]
             }
@@ -296,7 +296,7 @@
             type: 'check',
             id: 'first-rpi-verify-sent',
             kind: 'requirement',
-            label: T('I sent the verification prompt in my `hve-quiz` session.', 'Tôi đã gửi prompt kiểm tra trong phiên `hve-quiz` của mình.')
+            label: T('I sent the verification prompt in my `contoso-assistant` session.', 'Tôi đã gửi prompt kiểm tra trong phiên `contoso-assistant` của mình.')
           },
           {
             type: 'check',
@@ -369,40 +369,7 @@
               'Nó trình bày phiên `{{skill:rpi}}` đầu tiên của bạn dưới dạng nhật ký: prompt của bạn, những gì Copilot đã gọi và những gì nó được cung cấp.'
             ),
             scene: 'session-log',
-            parts: [
-              {
-                n: 1,
-                label: T('Sidebar tabs', 'Các tab thanh bên'),
-                text: T(
-                  '**Sessions** switches between recorded sessions, **Outline** lists the agents and your prompts, and **Details** is the third tab.',
-                  '**Sessions** chuyển giữa các phiên đã ghi, **Outline** liệt kê các agent và prompt của bạn, còn **Details** là tab thứ ba.'
-                )
-              },
-              {
-                n: 2,
-                label: T('Transcript', 'Bản ghi'),
-                text: T(
-                  'Your prompt, each tool call Copilot made with its arguments and output, and any subagent it started.',
-                  'Prompt của bạn, từng lệnh gọi tool mà Copilot đã thực hiện cùng đối số và kết quả, và mọi subagent nó đã khởi động.'
-                )
-              },
-              {
-                n: 3,
-                label: T('Inspector', 'Inspector'),
-                text: T(
-                  '**Activity** counts turns, tool calls, and subagents. **Context** lists what the model is given, such as tools, skills, instructions, and plugins.',
-                  '**Activity** đếm các lượt, lệnh gọi tool và subagent. **Context** liệt kê những gì model được cung cấp, như tool, skill, instruction và plugin.'
-                )
-              },
-              {
-                n: 4,
-                label: T('Live', 'Live'),
-                text: T(
-                  'The log refreshes while it is visible. Select **Live** to pause the updates.',
-                  'Nhật ký tự làm mới khi đang hiển thị. Chọn **Live** để tạm dừng cập nhật.'
-                )
-              }
-            ],
+            parts: HVE.legends['session-log'],
             doIt: [
               T('Ask Copilot to open the Session Log canvas with the prompt above.', 'Nhờ Copilot mở canvas Session Log bằng prompt ở trên.'),
               T('Find your verification prompt in the transcript, then open a tool call card if there is one.', 'Tìm prompt kiểm tra của bạn trong bản ghi, rồi mở một thẻ lệnh gọi tool nếu có.'),

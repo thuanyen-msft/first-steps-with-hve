@@ -24,7 +24,7 @@
     ],
     needs: [T('Only a web browser', 'Chỉ cần một trình duyệt web')],
     done: [
-      T('You chose a language and a route in the header', 'Bạn đã chọn ngôn ngữ và route ở đầu trang'),
+      T('You chose a language and a route', 'Bạn đã chọn ngôn ngữ và route'),
       T('You can name the four core phases', 'Bạn nêu được tên bốn phase cốt lõi')
     ],
     facilitator: {
@@ -37,8 +37,8 @@
       ],
       talkingPoints: [
         T(
-          'Show the header once: language, route, theme, progress. Progress is saved per route in this browser only, so switching route starts a fresh checklist.',
-          'Chỉ cho cả lớp thanh đầu trang một lần: ngôn ngữ, route, giao diện, tiến độ. Tiến độ được lưu riêng cho từng route và chỉ trong trình duyệt này, nên đổi route sẽ bắt đầu một danh sách mới.'
+          'Show how to change language, route and appearance. On phones, open **Menu** for language and route. Each route has its own checklist in this browser.',
+          'Chỉ cách đổi ngôn ngữ, route và giao diện. Trên điện thoại, mở **Menu** để đổi ngôn ngữ và route. Mỗi route có danh sách riêng trong trình duyệt này.'
         ),
         T(
           'Agree on the target: Core path (M1 to M7) for everyone, Hero path (M8 to M10) for those who finish early.',
@@ -65,8 +65,8 @@
         id: 'start-how-it-works',
         title: T('How this lab works', 'Cách dùng bài lab này'),
         summary: T(
-          'A short tour of the controls, then you will not need to think about them again.',
-          'Một vòng làm quen ngắn với các nút điều khiển, sau đó bạn sẽ không cần để ý đến chúng nữa.'
+          'Contoso is a fictional technology partner that runs training and builds enterprise AI solutions. Today you are helping its trainers.',
+          'Contoso là đối tác công nghệ giả định, chuyên đào tạo và xây dựng giải pháp AI cho doanh nghiệp. Hôm nay bạn hỗ trợ đội đào tạo.'
         ),
         why: T(
           'Every step ends with check marks, so knowing how they work keeps you from getting lost.',
@@ -83,11 +83,20 @@
         },
         blocks: [
           {
+            type: 'callout',
+            kind: 'note',
+            title: T('Contoso Workshop Assistant', 'Trợ lý workshop của Contoso'),
+            text: T(
+              '“Where is Lab 1?” Learners keep asking, and trainers keep looking up the same agenda. Test how Copilot answers from five short documents. Build an offline prototype that cites a source or says it does not know. Then the room changes.',
+              '“Lab 1 ở đâu?” Học viên hỏi liên tục, giảng viên phải tra lịch nhiều lần. Thử cho Copilot trả lời từ năm tài liệu ngắn. Xây bản mẫu ngoại tuyến biết dẫn nguồn hoặc nói khi không biết. Sau đó phòng học thay đổi.'
+            )
+          },
+          {
             type: 'steps',
             items: [
               T(
-                'Choose your language with the **EN / VI** buttons in the header. Your check marks stay when you switch.',
-                'Chọn ngôn ngữ bằng nút **EN / VI** ở đầu trang. Các dấu tích của bạn được giữ nguyên khi đổi ngôn ngữ.'
+                'Use **EN / VI** in the header or the mobile **Menu**. Both workshops share your language and appearance, but keep separate checklists.',
+                'Dùng **EN / VI** ở đầu trang hoặc trong **Menu** trên điện thoại. Hai workshop dùng chung ngôn ngữ và giao diện nhưng có danh sách riêng.'
               ),
               T(
                 'Choose your route with the **App / CLI / VS Code** buttons. Steps, commands, and prompts change to match, and progress is tracked separately for each route.',
@@ -144,13 +153,13 @@
             type: 'check',
             id: 'start-how-it-works-language',
             kind: 'requirement',
-            label: T('I chose my language (EN or VI) in the header.', 'Tôi đã chọn ngôn ngữ (EN hoặc VI) ở đầu trang.')
+            label: T('I chose my language (EN or VI).', 'Tôi đã chọn ngôn ngữ (EN hoặc VI).')
           },
           {
             type: 'check',
             id: 'start-how-it-works-route',
             kind: 'requirement',
-            label: T('I chose my route (App, CLI, or VS Code) in the header.', 'Tôi đã chọn route (App, CLI hoặc VS Code) ở đầu trang.')
+            label: T('I chose my route (App, CLI, or VS Code).', 'Tôi đã chọn route (App, CLI hoặc VS Code).')
           }
         ]
       },
@@ -309,40 +318,7 @@
               'Nó cho thấy một canvas trông như thế nào, lấy canvas RPI Workflow làm ví dụ. Hai canvas còn lại xuất hiện ở các module sau.'
             ),
             scene: 'canvas-anatomy',
-            parts: [
-              {
-                n: 1,
-                label: T('Header and phase rail', 'Header và thanh phase'),
-                text: T(
-                  'Shows which session you are in and which phase you are reading: Plan, Implement, Review, or Follow-up.',
-                  'Cho biết bạn đang ở phiên nào và đang đọc phase nào: Plan, Implement, Review hoặc Follow-up.'
-                )
-              },
-              {
-                n: 2,
-                label: T('Navigator', 'Navigator'),
-                text: T(
-                  'A short outline of the phase, so you can jump to one part of its file.',
-                  'Một bản phác thảo ngắn của phase, để bạn nhảy tới một phần của tệp.'
-                )
-              },
-              {
-                n: 3,
-                label: T('Document', 'Document'),
-                text: T(
-                  'The saved file of that phase, shown as rows you can read and comment on.',
-                  'Tệp đã lưu của phase đó, hiển thị thành các dòng để bạn đọc và bình luận.'
-                )
-              },
-              {
-                n: 4,
-                label: T('Steering panel', 'Steering panel'),
-                text: T(
-                  'Where your answers and comments wait until you choose to send them to the chat.',
-                  'Nơi các câu trả lời và bình luận của bạn chờ cho đến khi bạn chọn gửi cho chat.'
-                )
-              }
-            ],
+            parts: HVE.legends['canvas-anatomy'],
             doIt: [
               T('Match each number in the picture to its label in the list.', 'Ghép từng số trong hình với nhãn của nó trong danh sách.'),
               T('Decide which of the three canvases you would open first for your own work.', 'Quyết định bạn sẽ mở canvas nào trong ba canvas trước tiên cho công việc của mình.')
@@ -431,13 +407,22 @@
         id: 'start-roadmap',
         title: T('Your roadmap from zero to hero', 'Lộ trình của bạn từ con số 0 đến hero'),
         summary: T(
-          'You build one small app, HVE Quiz, and use it to learn every phase.',
-          'Bạn xây một ứng dụng nhỏ, HVE Quiz, và dùng nó để học từng phase.'
+          'Use Contoso Workshop Assistant to practice each phase. The partner workshop has its own checklist and needs no previous steps.',
+          'Dùng Contoso Workshop Assistant để luyện từng phase. Workshop cho đối tác có danh sách riêng và không yêu cầu hoàn thành phần này.'
         ),
         why: T(
           'Seeing the whole path first makes it easier to pace yourself.',
           'Nhìn thấy toàn bộ lộ trình trước giúp bạn dễ phân bổ sức hơn.'
         ),
+        verification: {
+          status: 'documented',
+          note: T(
+            'The HVE guide describes the RPI Workflow canvas as a preview. The module order and progress rules are specific to this workshop.',
+            'Hướng dẫn HVE mô tả canvas RPI Workflow là tính năng preview. Thứ tự module và cách tính tiến độ là quy ước của workshop này.'
+          ),
+          source: 'urlCanvas',
+          verified: HVE.refs.items.urlCanvas.verified
+        },
         blocks: [
           {
             type: 'table',
@@ -451,12 +436,17 @@
               [
                 T('Core path', 'Lộ trình Core'),
                 T('[M4 Frame](#frame), [M5 Plan](#plan), [M6 Implement](#implement), [M7 Review](#review)', '[M4 Làm rõ](#frame), [M5 Lập kế hoạch](#plan), [M6 Triển khai](#implement), [M7 Review](#review)'),
-                T('Run one full pass of Plan, Implement, Review, and Follow-up on HVE Quiz.', 'Chạy trọn một vòng Plan, Implement, Review và Follow-up trên HVE Quiz.')
+                T('Run one full pass of Plan, Implement, Review, and Follow-up on Contoso Workshop Assistant.', 'Chạy trọn một vòng Plan, Implement, Review và Follow-up trên Contoso Workshop Assistant.')
               ],
               [
                 T('Hero path', 'Lộ trình Hero'),
-                T('[M8 Full workflow](#full), [M9 Skills tour](#skills), [M10 Team](#team), optional M11 and M12 (see the left navigation)', '[M8 Quy trình đầy đủ](#full), [M9 Tham quan skill](#skills), [M10 Nhóm](#team), tùy chọn M11 và M12 (xem thanh điều hướng bên trái)'),
+                T('[M8 Full workflow](#full), [M9 Skills tour](#skills), [M10 Team](#team)', '[M8 Quy trình đầy đủ](#full), [M9 Tham quan skill](#skills), [M10 Nhóm](#team)'),
                 T('Use the resumable full workflow, the specialist skills, and share a setup with your team.', 'Dùng quy trình đầy đủ có thể tiếp tục, các skill chuyên biệt, và chia sẻ cấu hình với nhóm.')
+              ],
+              [
+                T('Optional guides', 'Hướng dẫn tùy chọn'),
+                T('[M11 Canvases](#canvases), [M12 Roles](#roles)', '[M11 Canvas](#canvases), [M12 Vai trò](#roles)'),
+                T('Look up a canvas control or a role’s responsibilities.', 'Tra cứu nút điều khiển trên canvas hoặc trách nhiệm của một vai trò.')
               ]
             ]
           },
@@ -464,8 +454,8 @@
             type: 'callout',
             kind: 'tip',
             text: T(
-              'Short on time? Finish the Core path (M1 to M7) first. The Hero path is a bonus. The progress cards at the top of the page show Core and Hero separately.',
-              'Ít thời gian? Hãy hoàn thành lộ trình Core (M1 đến M7) trước. Lộ trình Hero là phần thưởng thêm. Các thẻ tiến độ ở đầu trang hiển thị Core và Hero riêng biệt.'
+              'Short on time? Stop after M7 with a reviewed prototype. For the full checklist, finish the required steps through M10. Select the percentage in the header to see [progress](#progress) by path.',
+              'Ít thời gian? Dừng sau M7 với bản mẫu đã review. Để hoàn thành danh sách, làm các bước bắt buộc đến hết M10. Chọn phần trăm ở đầu trang để xem [tiến độ](#progress) theo lộ trình.'
             )
           },
           {
@@ -473,8 +463,8 @@
             id: 'start-roadmap-seen',
             kind: 'verify',
             label: T(
-              'I can see the Core path (M1 to M7) and the Hero path (M8 to M12) in the left navigation.',
-              'Tôi thấy lộ trình Core (M1 đến M7) và lộ trình Hero (M8 đến M12) ở thanh điều hướng bên trái.'
+              'I can find the Core path (M1–M7), the Hero exercises (M8–M10) and the optional guides (M11–M12).',
+              'Tôi tìm được lộ trình cốt lõi (M1–M7), bài nâng cao (M8–M10) và hướng dẫn tùy chọn (M11–M12).'
             )
           }
         ]
@@ -531,8 +521,8 @@
             type: 'list',
             items: [
               T(
-                'Work in a **disposable practice folder** (you create `hve-quiz` in module 3), never in a real project.',
-                'Làm việc trong một **thư mục thực hành dùng một lần** (bạn sẽ tạo `hve-quiz` ở module 3), không bao giờ làm trong dự án thật.'
+                'Work in a **disposable practice folder** (you create `contoso-assistant` in module 3), never in a real project.',
+                'Làm việc trong một **thư mục thực hành dùng một lần** (bạn sẽ tạo `contoso-assistant` ở module 3), không bao giờ làm trong dự án thật.'
               ),
               T(
                 'Copilot may ask permission to run a command or edit a file. **Read each approval prompt before you accept it.** The practice folder is the right place to say yes.',
