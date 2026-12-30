@@ -83,11 +83,11 @@ THIRD-PARTY.md             credits and licenses of the material this site builds
 * **A command, URL, or skill name:** change it once in `content/refs.js` and update its `verified` date after you have checked it.
 * **A verification label:** add `verification: { status, note, source, verified }` to steps that mention or show a canvas, specify `routes` or use a `byRoute` block. Use `documented` or `alpha` for `status`, explain the evidence or gap in both languages in `note`, set `source` to a key in `refs.items` and give the date in `verified`.
 * **A canvas or a role:** the canvas facts (what each view shows, what the canvas never does, limits, which clients open it) live in `HVE.refs.canvases`, and the role facts (stages, skills, plugins, hand-offs) in `HVE.refs.roles`. Edit them there, then the M11 and M12 text that quotes them.
-* **Always** run the four checks in [Run it locally](#run-it-locally). The validator checks both workshops, localization, IDs, tokens, route-specific links, scenes, screenshots, the script manifest, Cue colors, page size and DOM-free content loading. It warns about likely untranslated strings and references older than 90 days. Add a self-test for each new validator rule.
+* **Always** run the four checks in [Run it locally](#run-it-locally). The validator checks both workshops, localization, IDs, tokens, route-specific links, scenes, screenshots, the script manifest, Cue colors and DOM-free content loading. It warns about likely untranslated strings and references older than 90 days. Add a self-test for each new validator rule.
 
 ### Page size
 
-The validator adds up the raw bytes of `index.html`, the stylesheets (including `assets/cue-tokens.css`), and the scripts. Above 1,000,000 bytes it warns, and you should stop and decide what to trim; above 1 MiB (1,048,576 bytes) it fails. README, docs, `scripts/` and `assets/shots/` are not counted.
+The validator reports the total raw bytes of `index.html`, the linked stylesheets (including `assets/cue-tokens.css`), and the scripts loaded by the page. The total is informational and does not block validation or deployment. README, docs, `scripts/` and `assets/shots/` are not counted. The per-screenshot limit still applies.
 
 ### Screenshots
 
@@ -251,11 +251,11 @@ THIRD-PARTY.md             ghi công và giấy phép của các tài liệu mà
 * **Một lệnh, URL hoặc tên skill:** chỉ sửa một lần trong `content/refs.js` và cập nhật ngày `verified` sau khi bạn đã kiểm tra lại.
 * **Một nhãn kiểm chứng:** thêm `verification: { status, note, source, verified }` cho bước nhắc tới hoặc hiển thị canvas, khai báo `routes` hoặc dùng block `byRoute`. Đặt `status` là `documented` hoặc `alpha`, giải thích bằng chứng hoặc phần chưa xác minh bằng cả hai ngôn ngữ trong `note`, dùng khóa trong `refs.items` cho `source` và ghi ngày vào `verified`.
 * **Một canvas hoặc một vai trò:** thông tin về canvas (mỗi màn hình hiển thị gì, canvas không bao giờ làm gì, giới hạn, client nào mở được) nằm trong `HVE.refs.canvases`, còn thông tin về vai trò (stage, skill, plugin, bàn giao) nằm trong `HVE.refs.roles`. Hãy sửa ở đó, rồi sửa phần văn bản của M11 và M12 có trích dẫn chúng.
-* **Luôn luôn** chạy bốn lệnh kiểm tra ở phần [Chạy trên máy](#chạy-trên-máy). Validator kiểm tra cả hai workshop, bản dịch, ID, token, liên kết theo route, scene, ảnh chụp, danh sách script, màu Cue, dung lượng và việc nạp nội dung không cần DOM. Validator cảnh báo khi chuỗi có vẻ chưa dịch hoặc nguồn cũ hơn 90 ngày. Thêm một ca kiểm thử vào self-test cho mỗi quy tắc mới.
+* **Luôn luôn** chạy bốn lệnh kiểm tra ở phần [Chạy trên máy](#chạy-trên-máy). Validator kiểm tra cả hai workshop, bản dịch, ID, token, liên kết theo route, scene, ảnh chụp, danh sách script, màu Cue và việc nạp nội dung không cần DOM. Validator cảnh báo khi chuỗi có vẻ chưa dịch hoặc nguồn cũ hơn 90 ngày. Thêm một ca kiểm thử vào self-test cho mỗi quy tắc mới.
 
 #### Dung lượng trang
 
-Validator cộng số byte thô của `index.html`, các stylesheet (gồm `assets/cue-tokens.css`) và các script. Vượt 1.000.000 byte thì validator cảnh báo và bạn nên dừng lại quyết định cắt bớt gì; vượt 1 MiB (1.048.576 byte) thì validator báo lỗi. README, tài liệu, `scripts/` và `assets/shots/` không được tính.
+Validator báo tổng số byte thô của `index.html`, các stylesheet được liên kết (gồm `assets/cue-tokens.css`) và các script mà trang tải. Số này chỉ để theo dõi, không làm kiểm tra hay xuất bản thất bại. README, tài liệu, `scripts/` và `assets/shots/` không được tính. Giới hạn cho từng ảnh chụp vẫn áp dụng.
 
 #### Ảnh chụp màn hình
 

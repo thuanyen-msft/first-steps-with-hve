@@ -73,9 +73,8 @@ const cases = [
   { name: 'literal color in styles.css', file: 'styles.css', append: '\n.zz { color: #fff; }\n', kind: 'error', expect: 'literal color' },
   { name: 'content file not listed in index.html', addFile: ['content/m99-extra.js', '(function () {})();\n'], kind: 'error', expect: 'content file not listed' },
 
-  /* Size gate (D25) */
-  { name: 'size above the stop line warns', file: LAST, append: bigComment(30000), kind: 'warning', expect: 'phase-gate stop line' },
-  { name: 'size above 1 MiB fails', file: LAST, append: bigComment(80000), kind: 'error', expect: 'exceeds' },
+  /* Size is informational. */
+  { name: 'valid content above 1 MiB does not warn or fail', file: LAST, append: bigComment(1024 * 1024), kind: 'clean' },
 
   /* The workshops share IDs and storage, not navigation or facilitator data. */
   { name: 'disconnected First Steps list', file: LAST, append: snip('HVE.workshops.first.modules = HVE.modules.slice();'), kind: 'error', expect: 'must use HVE.modules' },

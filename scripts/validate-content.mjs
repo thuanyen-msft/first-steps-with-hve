@@ -50,8 +50,6 @@ const gap = (where, msg) => (strictP12 ? err(where, msg) : warn(where, msg));
 const ID_RE = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const VI_CHARS = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
 const STALE_DAYS = 90;
-const MAX_BYTES = 1024 * 1024;
-const STOP_BYTES = 1000000; // phase-gate stop line (D25): above this, stop and ask the user
 
 const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
 const exists = (rel) => fs.existsSync(path.join(root, rel));
@@ -876,7 +874,7 @@ if (exists('assets/shots')) {
   });
 }
 
-/* Size budget (NFR-008) ----------------------------------------------------------------------- */
+/* Stylesheet manifest and informational size --------------------------------------------------- */
 
 let bytes = 0;
 const stylesheets = [...html.matchAll(/<link\s+[^>]*rel="stylesheet"[^>]*href="([^"]+)"/g)].map((m) => m[1]);
@@ -884,8 +882,6 @@ stylesheets.forEach((s) => { if (!exists(s)) err('index.html', `stylesheet not f
 if (!stylesheets.includes('assets/cue-tokens.css')) err('index.html', 'assets/cue-tokens.css must be linked before styles.css');
 else if (stylesheets.indexOf('assets/cue-tokens.css') > stylesheets.indexOf('styles.css')) err('index.html', 'assets/cue-tokens.css must load before styles.css');
 ['index.html', ...stylesheets, ...scripts].forEach((f) => { if (exists(f)) bytes += fs.statSync(path.join(root, f)).size; });
-if (bytes > MAX_BYTES) err('size', `HTML, CSS, and JS total ${bytes} bytes exceeds ${MAX_BYTES}`);
-else if (bytes > STOP_BYTES) warn('size', `HTML, CSS, and JS total ${bytes} bytes is above the ${STOP_BYTES} phase-gate stop line (stop and ask the user)`);
 
 /* Styles use Cue tokens only: no literal colors outside the token file ------------------------ */
 

@@ -83,8 +83,8 @@
         verification: {
           status: 'alpha',
           note: T(
-            'Fresh-context review, what it reads and the review log path match the RPI guide. The one-by-one findings walk-through and the App entry form are not documented and were not run.',
-            'Review trong ngữ cảnh mới, những gì nó đọc và đường dẫn nhật ký review khớp với hướng dẫn RPI. Việc dẫn đi qua từng phát hiện và cách nhập ở App không có trong tài liệu và chưa được chạy thử.'
+            'On 2026-12-29, a fresh Copilot App review compared the code with the plan and implementation evidence. It reported Conformant with no RV findings and left source files unchanged. We did not walk through individual findings or test the App skill picker, CLI or VS Code routes.',
+            'Ngày 2026-12-29, phiên review mới trong Copilot App đã đối chiếu code với kế hoạch và bằng chứng triển khai. Phiên báo Conformant, không có phát hiện RV và không sửa tệp nguồn. Chưa đi qua từng phát hiện hay thử bộ chọn skill trong App hoặc các route CLI và VS Code.'
           ),
           source: 'urlRpi',
           verified: '2026-12-29'

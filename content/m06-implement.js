@@ -153,8 +153,8 @@
         verification: {
           status: 'alpha',
           note: T(
-            '`phase=implement`, the approved-changes scope and the changes log path match the first-workflow guide. The App entry form differs between the HVE docs and was not run, so the weakest claim sets this label.',
-            '`phase=implement`, phạm vi chỉ các thay đổi đã duyệt và đường dẫn changes log khớp với hướng dẫn first-workflow. Cách nhập ở App khác nhau giữa các tài liệu HVE và chưa được chạy thử, nên claim yếu nhất quyết định nhãn này.'
+            'On 2026-12-29, the Copilot App paused a relayed `phase=implement` request. It implemented the approved tasks and saved the changes log only after the participant confirmed directly in the implementation chat. The App skill picker and the CLI and VS Code routes were not tested.',
+            'Ngày 2026-12-29, Copilot App đã tạm dừng yêu cầu `phase=implement` được chuyển tiếp. App chỉ triển khai các việc đã duyệt và lưu changes log sau khi người tham gia xác nhận trực tiếp trong chat triển khai. Chưa thử bộ chọn skill trong App hay các route CLI và VS Code.'
           ),
           source: 'urlFirstWorkflow',
           verified: '2026-12-29'

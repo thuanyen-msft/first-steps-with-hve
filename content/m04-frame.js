@@ -86,8 +86,8 @@
         verification: {
           status: 'documented',
           note: T(
-            'The Challenge and Research phases, their saved folders and the `C#` and `W#` evidence labels match the RPI guide. No client was run, and the skip wording is this lab\'s own prompt.',
-            'Các phase Challenge và Research, thư mục lưu và nhãn bằng chứng `C#`, `W#` khớp với hướng dẫn RPI. Chưa chạy client nào, và cách nói về việc bỏ qua là prompt riêng của bài lab.'
+            'The 2026-12-29 Copilot App run saved a partial Challenge: we skipped a question and carried an ambiguity into Plan. Optional Research, the App skill picker, and the CLI and VS Code routes were not tested. For saved paths and the `C#` and `W#` evidence labels, see the RPI guide.',
+            'Lượt chạy Copilot App ngày 2026-12-29 đã lưu một bản Challenge chưa hoàn chỉnh: nhóm bỏ qua một câu hỏi và chuyển một điểm chưa rõ sang Plan. Chưa thử Research tùy chọn, bộ chọn skill trong App hay các route CLI và VS Code. Xem hướng dẫn RPI để biết đường dẫn lưu và nhãn bằng chứng `C#`, `W#`.'
           ),
           source: 'urlRpi',
           verified: '2026-12-29'

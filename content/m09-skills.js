@@ -38,7 +38,7 @@
       T('A plan that allows each skill; skip any that is blocked', 'Một gói cho phép từng skill; bỏ qua skill nào bị chặn')
     ],
     done: [
-      T('You can state one finding and one coverage limit per report', 'Bạn nêu được một phát hiện và một giới hạn phạm vi cho mỗi báo cáo'),
+      T('State one finding (or none) and one coverage limit per report', 'Nêu kết quả (có hay không có phát hiện) và một giới hạn của mỗi báo cáo'),
       T('Nothing was staged, committed or posted without your consent', 'Không có gì được staging, commit hay đăng khi chưa có sự đồng ý của bạn')
     ],
     facilitator: {
@@ -381,7 +381,7 @@
             type: 'check',
             id: 'skills-security-limit',
             kind: 'verify',
-            label: { en: 'I can state one finding from the report and one limit of what it covered.', vi: 'Tôi nêu được một phát hiện trong báo cáo và một giới hạn về những gì nó đã bao phủ.' }
+            label: { en: 'I can state one finding, or that there were none, and one limit on what was reviewed.', vi: 'Tôi nêu được một phát hiện hoặc xác nhận không có phát hiện nào, cùng một giới hạn về phạm vi review.' }
           }
         ]
       },
