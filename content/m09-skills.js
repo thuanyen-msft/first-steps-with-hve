@@ -192,11 +192,11 @@
         verification: {
           status: 'documented',
           note: T(
-            'Checked against the HVE Code Review canvas guide and the code-review skill reference, which names a commit, a branch comparison and staged or unstaged local changes as review scopes. The stage rail, the coverage board and the Needs you counter were seen in the Copilot app\'s sample review. A real review of your own repository was not opened in the canvas, and the CLI and VS Code clients were not run.',
-            'Đối chiếu với hướng dẫn canvas Code Review của HVE và tài liệu skill code-review, nơi nêu một commit, một phép so sánh nhánh và các thay đổi cục bộ đã staging hoặc chưa staging là các phạm vi review. Thanh giai đoạn, coverage board và bộ đếm Needs you đã được xem trong lượt review mẫu của ứng dụng Copilot. Một lượt review thật trên repository của bạn chưa được mở trong canvas, và client CLI và VS Code chưa được chạy.'
+            'Run in the Copilot app on 2026-12-30 against first commit 4bbf816. The canvas opened by itself. Functional and accessibility found nothing; Copilot left security blocked, so the review ended with no outcome. The CLI and VS Code were not run.',
+            'Chạy trong ứng dụng Copilot ngày 2026-12-30 với commit đầu tiên 4bbf816. Canvas tự mở. Review chức năng và accessibility không thấy vấn đề; Copilot để security bị blocked, nên review kết thúc mà không có kết quả. CLI và VS Code chưa được chạy.'
           ),
           source: 'urlCanvasCodeReview',
-          verified: '2026-12-29'
+          verified: '2026-12-30'
         },
         blocks: [
           {
@@ -262,10 +262,14 @@
           skipNote,
           {
             type: 'expect',
-            scene: 'review-findings',
+            shot: 'm9-review',
+            alt: T(
+              'Code Review canvas for 4bbf816 to e4d2849: the Lab 1 room area is Blocked, and Outcome says No outcome yet because security is blocked.',
+              'Canvas Code Review cho 4bbf816 đến e4d2849: khu vực Lab 1 room bị Blocked, và Outcome ghi No outcome yet vì security bị blocked.'
+            ),
             text: {
-              en: 'A report at `.copilot-tracking/reviews/code-reviews/<date>/<review-id>/review.md` with findings and a section on coverage limits. If no tests were run, expect the report to say so rather than claim tests passed. Your wording and file name may differ.',
-              vi: 'Một báo cáo tại `.copilot-tracking/reviews/code-reviews/<date>/<review-id>/review.md` có các phát hiện và một phần về giới hạn phạm vi. Nếu không có test nào được chạy, hãy mong báo cáo nói rõ điều đó thay vì khẳng định test đã qua. Cách diễn đạt và tên tệp của bạn có thể khác.'
+              en: 'A report at `.copilot-tracking/reviews/code-reviews/<date>/<review-id>/review.md` with any findings and its coverage limits. Here security was blocked, so there was no outcome. Zero findings is not a pass. The [next step](#skills-security) covers security.',
+              vi: 'Một báo cáo tại `.copilot-tracking/reviews/code-reviews/<date>/<review-id>/review.md` có các phát hiện (nếu có) và giới hạn phạm vi. Ở đây security bị blocked nên không có kết quả. Không có phát hiện không có nghĩa là đạt. [Bước tiếp theo](#skills-security) xem xét bảo mật.'
             }
           },
           {
@@ -288,7 +292,7 @@
             type: 'check',
             id: 'skills-code-review-limit',
             kind: 'verify',
-            label: { en: 'I can state one finding from the report and one limit of what it covered or ran.', vi: 'Tôi nêu được một phát hiện trong báo cáo và một giới hạn về những gì nó đã bao phủ hoặc đã chạy.' }
+            label: { en: 'I can state one finding, or that there were none, and one limit of what it covered or ran.', vi: 'Tôi nêu được một phát hiện, hoặc rằng không có phát hiện nào, và một giới hạn về những gì nó đã bao phủ hoặc đã chạy.' }
           }
         ]
       },

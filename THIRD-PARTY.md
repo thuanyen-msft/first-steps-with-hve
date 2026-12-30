@@ -31,7 +31,7 @@ This lab is community workshop material. It is not an official Microsoft or GitH
 
 ## Screenshot of the HVE canvas
 
-`assets/shots/m8-canvas.jpg` and `assets/shots/m8-review.jpg` are screenshots of the HVE Core RPI Workflow canvas (MIT, [microsoft/hve-core](https://github.com/microsoft/hve-core)) showing this lab's own practice session. It is reproduced to show learners what the canvas looks like. The other files in `assets/shots/` show the Contoso Workshop Assistant built during the practice run.
+`assets/shots/m8-canvas.jpg` and `assets/shots/m8-review.jpg` are screenshots of the HVE Core RPI Workflow canvas, and `assets/shots/m9-review.jpg` of the HVE Core Code Review canvas (MIT, [microsoft/hve-core](https://github.com/microsoft/hve-core)), showing this lab's own practice session. They are reproduced to show learners what the canvases look like. The other files in `assets/shots/` show the Contoso Workshop Assistant built during the practice run.
 
 ## Asia Partners workshop methodology
 
@@ -76,7 +76,7 @@ Bài lab này là tài liệu workshop do cộng đồng biên soạn. Nó khôn
 
 ### Ảnh chụp canvas HVE
 
-`assets/shots/m8-canvas.jpg` và `assets/shots/m8-review.jpg` là ảnh chụp canvas RPI Workflow của HVE Core (MIT, [microsoft/hve-core](https://github.com/microsoft/hve-core)) đang hiển thị phiên thực hành của chính bài lab này. Ảnh được dùng để người học thấy canvas trông như thế nào. Các tệp khác trong `assets/shots/` chụp Contoso Workshop Assistant được xây trong lượt thực hành.
+`assets/shots/m8-canvas.jpg` và `assets/shots/m8-review.jpg` là ảnh chụp canvas RPI Workflow, còn `assets/shots/m9-review.jpg` là ảnh chụp canvas Code Review của HVE Core (MIT, [microsoft/hve-core](https://github.com/microsoft/hve-core)), đang hiển thị phiên thực hành của chính bài lab này. Ảnh được dùng để người học thấy các canvas trông như thế nào. Các tệp khác trong `assets/shots/` chụp Contoso Workshop Assistant được xây trong lượt thực hành.
 
 ### Phương pháp workshop của Asia Partners
 
