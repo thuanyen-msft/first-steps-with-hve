@@ -199,12 +199,19 @@
     items.forEach(function (it) {
       var b = R.el('button', {
         type: 'button', class: 'segment-btn', id: idPrefix + it.key,
+        title: it.title, 'aria-label': it.title, lang: it.lang,
         'aria-pressed': it.key === current ? 'true' : 'false'
       }, it.label);
       b.addEventListener('click', function () { onPick(it.key); });
       group.appendChild(b);
     });
     return group;
+  }
+
+  function languagePicker(prefix) {
+    return segment(R.ui('language'), HVE.workshop.langs.map(function (code) {
+      return { key: code, lang: code, label: code.toUpperCase(), title: HVE.languages[code] };
+    }), HVE.store.lang(), HVE.store.setLang, prefix);
   }
 
   function buildHeader() {
@@ -230,9 +237,7 @@
         HVE.workshop.route ? null : segment(R.ui('route'), HVE.store.routes.map(function (r) {
           return { key: r, label: R.ui(ROUTE_KEYS[r].short) };
         }), s.route, function (r) { HVE.store.setRoute(r); }, 'btn-route-'),
-        segment(R.ui('language'), HVE.store.langs.map(function (l) {
-          return { key: l, label: l.toUpperCase() };
-        }), s.lang, function (l) { HVE.store.setLang(l); }, 'btn-lang-')
+        languagePicker('btn-lang-')
       ]),
       R.el('div', { class: 'header-tools' }, aids.headerTools().concat([buildAppearance(), pill]))
     ]);
@@ -353,9 +358,7 @@
       HVE.workshop.route ? null : segment(R.ui('route'), HVE.store.routes.map(function (r) {
         return { key: r, label: R.ui(ROUTE_KEYS[r].short) };
       }), s.route, function (r) { HVE.store.setRoute(r); }, 'nav-route-'),
-      segment(R.ui('language'), HVE.store.langs.map(function (l) {
-        return { key: l, label: l.toUpperCase() };
-      }), s.lang, function (l) { HVE.store.setLang(l); }, 'nav-lang-')
+      languagePicker('nav-lang-')
     ]);
   }
 
@@ -460,7 +463,7 @@
         R.ui('facilitatorBanner') + '. ', R.el('a', { href: '#agenda' }, R.ui('agendaOpen'))
       ]));
     }
-    main.appendChild(R.el('p', { class: 'print-head' }, [R.ui(isPartner() ? 'partner' : 'first'), R.ui(ROUTE_KEYS[route()].name), state().lang.toUpperCase()].join(' · ')));
+    main.appendChild(R.el('p', { class: 'print-head' }, [R.ui(isPartner() ? 'partner' : 'first'), R.ui(ROUTE_KEYS[route()].name), HVE.store.lang().toUpperCase()].join(' · ')));
     main.appendChild(buildHero());
     if (!HVE.workshop.route) main.appendChild(buildRoutes());
     main.appendChild(aids.buildRoadmap());
@@ -871,8 +874,7 @@
   /* Build and update ------------------------------------------------------ */
 
   function updateDocument() {
-    var s = state();
-    doc.documentElement.setAttribute('lang', s.lang);
+    doc.documentElement.setAttribute('lang', HVE.store.lang());
     doc.title = R.ui('pageTitle');
     var meta = $('meta[name="description"]');
     if (meta) meta.setAttribute('content', R.ui('pageDescription'));
@@ -894,13 +896,13 @@
     drawerOpen = false;
 
     app.appendChild(buildHeader());
-    var layout = R.el('div', { class: 'layout' }, [buildNav(), R.el('div', { class: 'backdrop', id: 'backdrop', hidden: true }), buildMain()]);
+    var layout = R.el('div', { class: 'layout' }, [
+      buildNav(), R.el('div', { class: 'backdrop', id: 'backdrop', hidden: true }), buildMain(), buildFooter()
+    ]);
     app.appendChild(layout);
-    app.appendChild(buildFooter());
     $('#backdrop').addEventListener('click', function () { closeDrawer(true); });
 
-    var s = state();
-    last.lang = s.lang;
+    last.lang = HVE.store.lang();
     last.route = route();
     last.prog = progressKey();
     applyTheme();
@@ -941,8 +943,7 @@
   }
 
   function onStoreChange() {
-    var s = state();
-    if (s.lang !== last.lang) {
+    if (HVE.store.lang() !== last.lang) {
       buildAll();
       R.announce(R.ui('pageTitle'));
       return;

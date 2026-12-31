@@ -105,6 +105,11 @@ const cases = [
   /* Content contract */
   { name: 'duplicate step id', file: LAST, append: snip('var l = allSteps(); l[1].id = l[0].id;'), kind: 'error', expect: 'duplicate step id' },
   { name: 'missing Vietnamese string', file: LAST, append: snip('delete HVE.modules[0].steps[0].title.vi;'), kind: 'error', expect: 'missing or empty "vi"' },
+  { name: 'invalid native language name', file: LAST, append: snip('HVE.languages.th = 42;'), kind: 'error', expect: 'expected language codes with native names' },
+  { name: 'unknown workshop language', file: LAST, append: snip("partner.langs.push('xx');"), kind: 'error', expect: 'expected distinct registered languages' },
+  { name: 'missing Korean lesson', file: LAST, append: snip('delete HVE.modules[0].steps[0].title.ko;'), kind: 'error', expect: 'missing or empty "ko"' },
+  { name: 'missing Thai screenshot caption', file: LAST, append: snip(`delete ${SHOT}.alt.th;`), kind: 'error', expect: 'missing or empty "th"' },
+  { name: 'localized placeholder lost', file: LAST, append: snip("HVE.ui.progressText.th = 'เสร็จแล้ว';"), kind: 'error', expect: 'placeholders, tokens and link targets must match English' },
   { name: 'unknown skill token', file: LAST, append: snip("HVE.modules[0].steps[0].title.en += ' {{skill:nope}}';"), kind: 'error', expect: 'unknown skill token' },
   { name: 'dead internal link', file: LAST, append: snip("HVE.modules[1].summary.en += ' [x](#nowhere)';"), kind: 'error', expect: 'internal link target not found' },
   { name: 'non-https link', file: LAST, append: snip("HVE.modules[1].summary.en += ' [x](http://example.test)';"), kind: 'error', expect: 'link must be https://' },
@@ -137,7 +142,7 @@ const cases = [
   { name: 'canvas legend does not match the scene markers', file: LAST, append: snip('canvasBlock().parts[0].n = 99;'), kind: 'error', expect: 'legend numbers' },
   { name: 'canvas panel on a scene without markers', file: LAST, append: snip("canvasBlock().scene = 'hero';"), kind: 'error', expect: 'draws no numbered markers' },
   { name: 'scene markers that disagree with the drawing', file: LAST, append: snip("HVE.scenes['canvas-plan'].markers = [1];"), kind: 'error', expect: 'drawn markers' },
-  { name: 'scene caption without Vietnamese', file: LAST, append: snip("var d = HVE.scenes.hero.draw; HVE.scenes.hero.draw = function (h) { h.t({ en: 'x' }); return d(h); };"), kind: 'error', expect: 'a localized caption needs both en and vi' },
+  { name: 'scene caption without Thai', file: LAST, append: snip("var d = HVE.scenes.hero.draw; HVE.scenes.hero.draw = function (h) { h.t({ en: 'x', vi: 'x', ko: 'x' }); return d(h); };"), kind: 'error', expect: 'missing localized caption (th)' },
   { name: 'canvas fact table without limits', file: LAST, append: snip('delete HVE.refs.canvases[Object.keys(HVE.refs.canvases)[0]].limits;'), kind: 'error', expect: 'expected a non-empty array' },
 
   /* Real screenshots */

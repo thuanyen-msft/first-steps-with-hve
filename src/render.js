@@ -10,7 +10,7 @@
 
   /* Basics ---------------------------------------------------------------- */
 
-  function lang() { return HVE.store.state().lang; }
+  function lang() { return HVE.store.lang(); }
   function route() { return HVE.store.route(); }
 
   function t(obj) {
@@ -212,7 +212,7 @@
       it.panel.setAttribute('role', 'tabpanel');
       it.panel.setAttribute('aria-labelledby', tabId);
       var b = el('button', {
-        type: 'button', class: 'tab', role: 'tab', id: tabId, 'aria-controls': panelId
+        type: 'button', class: 'tab', role: 'tab', id: tabId, 'aria-controls': panelId, lang: it.lang
       }, it.label);
       b.addEventListener('click', function () { select(it.key, false); });
       b.addEventListener('keydown', function (e) {
@@ -277,23 +277,19 @@
     var card = el('div', { class: 'card prompt' });
     var head = el('div', { class: 'card-head' });
     if (b.label) head.appendChild(el('span', { class: 'card-title' }, inline(t(b.label))));
-    var pre = {
-      en: el('pre', { class: 'code prompt-text', tabindex: '0', lang: 'en' }, resolveTokens(b.text.en)),
-      vi: el('pre', { class: 'code prompt-text', tabindex: '0', lang: 'vi' }, resolveTokens(b.text.vi))
-    };
-    var promptTabs = { en: ui('promptTabEn'), vi: ui('promptTabVi') };
+    var pre = {};
+    var items = HVE.workshop.langs.map(function (code) {
+      pre[code] = el('pre', { class: 'code prompt-text', tabindex: '0', lang: code }, resolveTokens(b.text[code]));
+      return { key: code, lang: code, label: HVE.languages[code], panel: pre[code] };
+    });
     var copyBtn;
-    var tb = tabs(ui('promptLanguage'), [
-      { key: 'en', label: promptTabs.en, panel: pre.en },
-      { key: 'vi', label: promptTabs.vi, panel: pre.vi }
-    ], lang(), function () { if (copyBtn) copyBtn.refreshName(); });
+    var tb = tabs(ui('promptLanguage'), items, lang(), function () { if (copyBtn) copyBtn.refreshName(); });
     head.appendChild(tb.list);
     copyBtn = copyButton(function () { return pre[tb.get()].textContent; }, function () { return pre[tb.get()]; },
-      function () { return copyName(ui('helpKindPrompt').toLowerCase(), b.label, promptTabs[tb.get()]); });
+      function () { return copyName(ui('helpKindPrompt').toLowerCase(), b.label, HVE.languages[tb.get()]); });
     head.appendChild(copyBtn);
     card.appendChild(head);
-    card.appendChild(pre.en);
-    card.appendChild(pre.vi);
+    items.forEach(function (item) { card.appendChild(item.panel); });
     return card;
   }
 
