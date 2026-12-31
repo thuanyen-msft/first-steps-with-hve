@@ -22,7 +22,7 @@ To refresh the tokens, copy the file again from the source, keep the header comm
 
 | | |
 |---|---|
-| What | The commands, skill names, plugin names, canvas behavior, and role descriptions that the lab teaches. They are quoted or summarized by this lab, not copied in bulk. |
+| What | The commands, skill names, plugin names, example requests, canvas behavior, and role descriptions that the lab teaches. They are quoted or summarized by this lab, not copied in bulk. |
 | Source | [microsoft/hve-core](https://github.com/microsoft/hve-core) and its documentation |
 | License | MIT |
 | Checked | Each fact has a source URL and a `verified` date in `content/refs.js`. Where the HVE documents disagree, the step says so and is labelled Alpha. |
@@ -67,7 +67,7 @@ Cách tiếp cận thiết kế (một chất liệu, độ nổi vừa phải, 
 
 | | |
 |---|---|
-| Nội dung | Các lệnh, tên skill, tên plugin, hành vi của canvas và mô tả vai trò mà bài lab dạy. Bài lab trích dẫn hoặc tóm tắt chúng, không sao chép hàng loạt. |
+| Nội dung | Các lệnh, tên skill, tên plugin, yêu cầu mẫu, hành vi của canvas và mô tả vai trò mà bài lab dạy. Bài lab trích dẫn hoặc tóm tắt chúng, không sao chép hàng loạt. |
 | Nguồn | [microsoft/hve-core](https://github.com/microsoft/hve-core) và tài liệu của nó |
 | Giấy phép | MIT |
 | Đã kiểm tra | Mỗi thông tin có URL nguồn và ngày `verified` trong `content/refs.js`. Khi các tài liệu HVE mâu thuẫn nhau, bước sẽ nói rõ và được gắn nhãn Alpha. |

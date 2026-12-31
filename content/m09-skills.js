@@ -24,10 +24,10 @@
     group: 'hero',
     title: { en: 'Specialist skills tour', vi: 'Tham quan các skill chuyên biệt', ko: '전문 스킬 둘러보기', th: 'สำรวจสกิลเฉพาะทาง' },
     summary: {
-      en: 'Run the code-review, security, accessibility and git-workflow skills against Contoso Workshop Assistant, learn to read their reports, and see the other skills at a glance.',
-      vi: 'Chạy các skill code-review, security, accessibility và git-workflow trên Contoso Workshop Assistant, học cách đọc báo cáo của chúng, và xem lướt qua các skill còn lại.',
-      ko: 'Contoso Workshop Assistant에서 code-review, security, accessibility, git-workflow 스킬을 실행하고 보고서 읽는 법을 익힌 뒤 다른 스킬도 한눈에 살펴보세요.',
-      th: 'ลองใช้สกิล code-review, security, accessibility และ git-workflow กับ Contoso Workshop Assistant เรียนรู้วิธีอ่านรายงาน แล้วดูภาพรวมของสกิลอื่นๆ'
+      en: 'Run the code-review, security, accessibility and git-workflow skills against Contoso Workshop Assistant, learn to read their reports, then see the other skills, the plugin behind each, and five habits to keep.',
+      vi: 'Chạy các skill code-review, security, accessibility và git-workflow trên Contoso Workshop Assistant, học cách đọc báo cáo của chúng, rồi xem các skill còn lại, plugin chứa từng skill và năm thói quen nên giữ.',
+      ko: 'Contoso Workshop Assistant에서 code-review, security, accessibility, git-workflow 스킬을 실행하고 보고서 읽는 법을 익힌 뒤 다른 스킬과 각 스킬이 들어 있는 플러그인, 지켜야 할 습관 다섯 가지를 살펴보세요.',
+      th: 'ลองใช้สกิล code-review, security, accessibility และ git-workflow กับ Contoso Workshop Assistant เรียนรู้วิธีอ่านรายงาน แล้วดูสกิลอื่นๆ ปลั๊กอินของแต่ละสกิล และนิสัย 5 ข้อที่ควรรักษาไว้'
     },
     goal: T(
       'Run four specialist skills on Contoso Workshop Assistant and learn to read their reports, their findings and their coverage limits.',
@@ -45,10 +45,11 @@
     ],
     done: [
       T('State one finding (or none) and one coverage limit per report', 'Nêu kết quả (có hay không có phát hiện) và một giới hạn của mỗi báo cáo', '보고서마다 지적 사항 한 가지(없으면 없다고)와 검토 범위의 한계 한 가지 설명하기', 'บอกข้อค้นพบหนึ่งข้อ (หรือบอกว่าไม่พบ) และข้อจำกัดของขอบเขตการตรวจหนึ่งข้อในแต่ละรายงาน'),
-      T('Nothing was staged, committed or posted without your consent', 'Không có gì được staging, commit hay đăng khi chưa có sự đồng ý của bạn', '동의 없이 스테이징, 커밋, 게시한 내용이 없음', 'ไม่มีการสเตจ คอมมิต หรือโพสต์โดยไม่ได้รับความยินยอมจากคุณ')
+      T('Nothing was staged, committed or posted without your consent', 'Không có gì được staging, commit hay đăng khi chưa có sự đồng ý của bạn', '동의 없이 스테이징, 커밋, 게시한 내용이 없음', 'ไม่มีการสเตจ คอมมิต หรือโพสต์โดยไม่ได้รับความยินยอมจากคุณ'),
+      T('Name the plugin behind two skills and one habit you will keep', 'Nêu plugin chứa hai skill và một thói quen bạn sẽ giữ', '스킬 두 개가 들어 있는 플러그인과 앞으로 지킬 습관 하나 말하기', 'ระบุปลั๊กอินที่มีสกิลสองตัว และนิสัยหนึ่งข้อที่จะรักษาไว้')
     ],
     facilitator: {
-      minutes: 30,
+      minutes: 40,
       talkingPoints: [
         {
           en: 'RPI is one skill among many. The specialist skills each have their own modes, scopes and reports, and you reach for one when the question is narrower than a whole workflow.',
@@ -73,6 +74,12 @@
           vi: 'Các skill thay đổi Git, như `git-workflow`, xin xác nhận rõ ràng trước mỗi thay đổi cấu hình cục bộ, staging, commit, push hoặc thao tác từ xa. Hãy đọc đề xuất trước khi xác nhận.',
           ko: '`git-workflow`처럼 Git을 변경하는 스킬은 로컬 설정 변경, 스테이징, 커밋, 푸시, 원격 변경을 할 때마다 명시적 확인을 요청합니다. 확인하기 전에 제안을 읽으세요.',
           th: 'สกิลที่เปลี่ยนแปลง Git เช่น `git-workflow` จะขอให้คุณยืนยันอย่างชัดเจนทุกครั้งก่อนเปลี่ยนการตั้งค่าในเครื่อง สเตจ คอมมิต พุช หรือแก้ไขที่รีโมต อ่านข้อเสนอก่อนยืนยัน'
+        },
+        {
+          en: 'Skills live in plugins, and in VS Code the plugin decides the slash command. Walk the plugin map once, then point at the five habits to keep after the workshop. Design Thinking is optional, for teams still unsure who their users are.',
+          vi: 'Skill nằm trong các plugin, và ở VS Code plugin quyết định lệnh slash. Cùng xem bảng plugin một lượt, rồi chỉ vào năm thói quen nên giữ sau workshop. Design Thinking là tùy chọn, dành cho nhóm vẫn chưa rõ người dùng của mình là ai.',
+          ko: '스킬은 플러그인 안에 있고 VS Code에서는 플러그인이 슬래시 명령을 결정합니다. 플러그인 표를 한 번 훑고 워크숍 이후에도 지킬 습관 다섯 가지를 짚어 주세요. Design Thinking은 사용자가 누구인지 아직 불분명한 팀을 위한 선택 사항입니다.',
+          th: 'สกิลอยู่ในปลั๊กอิน และใน VS Code ปลั๊กอินเป็นตัวกำหนดคำสั่งสแลช พาดูตารางปลั๊กอินหนึ่งรอบ แล้วชี้ไปที่นิสัย 5 ข้อที่ควรทำต่อหลังจบเวิร์กช็อป Design Thinking เป็นทางเลือกสำหรับทีมที่ยังไม่แน่ใจว่าผู้ใช้คือใคร'
         }
       ],
       checkpoints: [
@@ -93,6 +100,12 @@
           vi: 'Điểm kiểm tra: hỏi cả lớp skill nào họ sẽ thêm đầu tiên vào quy trình của nhóm mình, và ai là người duyệt kết quả của nó.',
           ko: '확인 질문: 팀의 일상 업무에 가장 먼저 추가할 스킬과 결과를 승인할 사람이 누구인지 참가자들에게 물어보세요.',
           th: 'จุดตรวจ: ถามผู้เข้าร่วมว่าจะเพิ่มสกิลใดในงานประจำของทีมก่อน และใครจะเป็นผู้อนุมัติผล'
+        },
+        {
+          en: 'Checkpoint: ask the room which plugin they would install first, and why.',
+          vi: 'Điểm kiểm tra: hỏi cả lớp họ sẽ cài plugin nào đầu tiên, và vì sao.',
+          ko: '확인 질문: 참가자들에게 가장 먼저 설치할 플러그인과 그 이유를 물어보세요.',
+          th: 'จุดตรวจ: ถามผู้เข้าร่วมว่าจะติดตั้งปลั๊กอินใดก่อน และเพราะเหตุใด'
         }
       ]
     },
@@ -737,7 +750,7 @@
               ],
               [
                 { en: '`/demo-setup`', vi: '`/demo-setup`', ko: '`/demo-setup`', th: '`/demo-setup`' },
-                { en: 'Optional, for facilitators. It needs a customer and an industry, then sets up a repeatable local demo with a synthetic customer persona, a fast Design Thinking coach run, a static HTML prototype, a presenter guide and a demo video script, written under `.copilot-tracking/` and a prototype folder. It needs the `/design-thinking` skill. It comes from the opt-in `hve-experimentation` plugin, which the default `hve-core` bundle excludes, so install that plugin first.', vi: 'Tùy chọn, dành cho người hướng dẫn. Skill này cần một khách hàng và một ngành, rồi chuẩn bị một bản demo có thể lặp lại trên máy gồm một persona khách hàng giả lập, một phiên Design Thinking coach nhanh, một nguyên mẫu HTML tĩnh, hướng dẫn cho người trình bày và kịch bản video demo, được ghi vào `.copilot-tracking/` và một thư mục nguyên mẫu. Nó cần skill `/design-thinking`. Nó đến từ plugin `hve-experimentation` tự chọn bật, không nằm trong gói `hve-core` mặc định, nên hãy cài plugin đó trước.', ko: '진행자용 선택 스킬입니다. 고객과 업종을 지정하면 가상 고객 페르소나, 짧은 Design Thinking 코치 세션, 정적 HTML 프로토타입, 발표자 가이드, 데모 영상 대본을 포함한 반복 가능한 로컬 데모를 구성합니다. 결과는 `.copilot-tracking/`과 프로토타입 폴더에 저장됩니다. `/design-thinking` 스킬이 필요합니다. 기본 `hve-core` 번들에 없는 선택형 `hve-experimentation` 플러그인에 포함돼 있으므로 이 플러그인을 먼저 설치하세요.', th: 'สกิลเสริมสำหรับผู้จัด ระบุลูกค้าและอุตสาหกรรมเพื่อสร้างเดโมในเครื่องที่ทำซ้ำได้ มีบุคลิกลูกค้าสมมติ เซสชันสั้นกับโค้ช Design Thinking ต้นแบบ HTML แบบสถิต คู่มือผู้นำเสนอ และบทวิดีโอเดโม บันทึกใน `.copilot-tracking/` และโฟลเดอร์ต้นแบบ ต้องใช้สกิล `/design-thinking` สกิลนี้มาจากปลั๊กอินเสริม `hve-experimentation` ซึ่งไม่รวมในชุด `hve-core` เริ่มต้น จึงต้องติดตั้งปลั๊กอินนั้นก่อน' },
+                { en: 'Optional, for facilitators. It needs a customer and an industry, then sets up a repeatable local demo with a synthetic customer persona, a fast Design Thinking coach run, a static HTML prototype, a presenter guide and a demo video script, written under `.copilot-tracking/` and a prototype folder. It needs the `/design-thinking` skill. It comes from the opt-in `hve-experimentation` plugin, which the default `hve-core` bundle excludes, so install that plugin first.', vi: 'Tùy chọn, dành cho người hướng dẫn. Skill này cần một khách hàng và một ngành, rồi chuẩn bị một bản demo có thể lặp lại trên máy gồm một persona khách hàng giả lập, một phiên Design Thinking coach nhanh, một prototype HTML tĩnh, hướng dẫn cho người trình bày và kịch bản video demo, được ghi vào `.copilot-tracking/` và một thư mục prototype. Nó cần skill `/design-thinking`. Nó đến từ plugin `hve-experimentation` tự chọn bật, không nằm trong gói `hve-core` mặc định, nên hãy cài plugin đó trước.', ko: '진행자용 선택 스킬입니다. 고객과 업종을 지정하면 가상 고객 페르소나, 짧은 Design Thinking 코치 세션, 정적 HTML 프로토타입, 발표자 가이드, 데모 영상 대본을 포함한 반복 가능한 로컬 데모를 구성합니다. 결과는 `.copilot-tracking/`과 프로토타입 폴더에 저장됩니다. `/design-thinking` 스킬이 필요합니다. 기본 `hve-core` 번들에 없는 선택형 `hve-experimentation` 플러그인에 포함돼 있으므로 이 플러그인을 먼저 설치하세요.', th: 'สกิลเสริมสำหรับผู้จัด ระบุลูกค้าและอุตสาหกรรมเพื่อสร้างเดโมในเครื่องที่ทำซ้ำได้ มีบุคลิกลูกค้าสมมติ เซสชันสั้นกับโค้ช Design Thinking ต้นแบบ HTML แบบสถิต คู่มือผู้นำเสนอ และบทวิดีโอเดโม บันทึกใน `.copilot-tracking/` และโฟลเดอร์ต้นแบบ ต้องใช้สกิล `/design-thinking` สกิลนี้มาจากปลั๊กอินเสริม `hve-experimentation` ซึ่งไม่รวมในชุด `hve-core` เริ่มต้น จึงต้องติดตั้งปลั๊กอินนั้นก่อน' },
                 { en: '`/demo-setup Customer: a community library. Industry: education. Set up a demo that shows how Contoso Workshop Assistant could help their volunteers learn.`', vi: '`/demo-setup Khách hàng: một thư viện cộng đồng. Ngành: giáo dục. Chuẩn bị một bản demo cho thấy Contoso Workshop Assistant có thể giúp các tình nguyện viên của họ học như thế nào.`', ko: '`/demo-setup Customer: 지역 도서관. Industry: 교육. Contoso Workshop Assistant가 이 도서관 자원봉사자들의 학습을 어떻게 도울 수 있는지 보여 주는 데모를 준비해 줘.`', th: '`/demo-setup Customer: ห้องสมุดชุมชน Industry: การศึกษา เตรียมเดโมที่แสดงว่า Contoso Workshop Assistant จะช่วยให้อาสาสมัครของห้องสมุดเรียนรู้ได้อย่างไร`' }
               ]
             ]
@@ -774,6 +787,400 @@
             id: 'skills-more-skills-picked',
             kind: 'requirement',
             label: { en: 'I chose one skill from the table that I would try on my own project and noted its sample prompt.', vi: 'Tôi đã chọn một skill trong bảng mà tôi sẽ thử trên dự án của mình và ghi lại prompt mẫu của nó.', ko: '표에서 내 프로젝트에 써 볼 스킬을 하나 고르고 예시 프롬프트를 기록했습니다.', th: 'ฉันเลือกสกิลจากตารางหนึ่งตัวเพื่อลองกับโปรเจกต์ของฉันและจดพรอมต์ตัวอย่างไว้แล้ว' }
+          }
+        ]
+      },
+      {
+        id: 'skills-plugin-map',
+        title: { en: 'Map each skill to its plugin', vi: 'Xem mỗi skill thuộc plugin nào', ko: '스킬별 플러그인 확인하기', th: 'ดูว่าแต่ละสกิลอยู่ในปลั๊กอินใด' },
+        why: {
+          en: 'Knowing which plugin carries a skill tells you what to install and which command to type.',
+          vi: 'Biết plugin nào chứa một skill giúp bạn biết cần cài gì và gõ lệnh nào.',
+          ko: '스킬이 어느 플러그인에 들어 있는지 알면 무엇을 설치하고 어떤 명령을 입력할지 알 수 있습니다.',
+          th: 'เมื่อรู้ว่าสกิลอยู่ในปลั๊กอินใด คุณก็รู้ว่าต้องติดตั้งอะไรและพิมพ์คำสั่งใด'
+        },
+        verification: {
+          status: 'documented',
+          note: T(
+            'The skill, plugin and request columns match the HVE Core README example-prompts table and the plugin page, read on 2026-12-31. Nothing was run against a live marketplace.',
+            'Các cột skill, plugin và yêu cầu khớp với bảng prompt mẫu trong README của HVE Core và trang plugin, đọc ngày 2026-12-31. Chưa chạy với marketplace thật.',
+            '스킬, 플러그인, 요청 열은 2026-12-31에 확인한 HVE Core README의 예시 프롬프트 표와 플러그인 페이지와 일치합니다. 실제 마켓플레이스에서는 실행하지 않았습니다.',
+            'คอลัมน์สกิล ปลั๊กอิน และคำขอตรงกับตารางพรอมต์ตัวอย่างใน README ของ HVE Core และหน้าปลั๊กอิน ซึ่งอ่านเมื่อ 2026-12-31 ไม่ได้ทดลองรันกับมาร์เก็ตเพลสจริง'
+          ),
+          source: 'urlExamplePrompts',
+          verified: '2026-12-31'
+        },
+        blocks: [
+          {
+            type: 'text',
+            text: {
+              en: 'Each skill comes from a plugin. This table follows the example requests in the HVE Core README, so you can see which skill answers each request and which plugin carries it.',
+              vi: 'Mỗi skill đến từ một plugin. Bảng này theo các yêu cầu mẫu trong README của HVE Core, để bạn thấy skill nào đáp ứng từng yêu cầu và plugin nào chứa nó.',
+              ko: '모든 스킬은 어떤 플러그인에 들어 있습니다. 이 표는 HVE Core README의 예시 요청을 따라 각 요청을 처리하는 스킬과 그 스킬이 들어 있는 플러그인을 보여 줍니다.',
+              th: 'สกิลทุกตัวมาจากปลั๊กอินใดปลั๊กอินหนึ่ง ตารางนี้อิงคำขอตัวอย่างใน README ของ HVE Core เพื่อให้เห็นว่าสกิลใดตอบคำขอแต่ละข้อและอยู่ในปลั๊กอินใด'
+            }
+          },
+          {
+            type: 'table',
+            label: { en: 'Example requests, the skill that handles each and its plugin', vi: 'Các yêu cầu mẫu, skill xử lý từng yêu cầu và plugin của skill đó', ko: '예시 요청, 요청을 처리하는 스킬과 해당 플러그인', th: 'คำขอตัวอย่าง สกิลที่จัดการแต่ละคำขอ และปลั๊กอินของสกิลนั้น' },
+            head: [{ en: 'Example request', vi: 'Yêu cầu mẫu', ko: '예시 요청', th: 'คำขอตัวอย่าง' }, { en: 'Skill', vi: 'Skill', ko: '스킬', th: 'สกิล' }, { en: 'Plugin', vi: 'Plugin', ko: '플러그인', th: 'ปลั๊กอิน' }],
+            rows: [
+              [
+                T('Draft a PRD from `docs/brd-payments.md` with FR/NFR IDs and acceptance criteria.', 'Soạn PRD từ `docs/brd-payments.md` với ID FR/NFR và tiêu chí nghiệm thu.', '`docs/brd-payments.md`로 FR/NFR ID와 인수 기준이 포함된 PRD 초안을 작성해 줘.', 'ร่าง PRD จาก `docs/brd-payments.md` พร้อมรหัส FR/NFR และเกณฑ์การยอมรับ'),
+                { en: '`{{skill:requirements}}`', vi: '`{{skill:requirements}}`', ko: '`{{skill:requirements}}`', th: '`{{skill:requirements}}`' },
+                { en: '`hve-planning`', vi: '`hve-planning`', ko: '`hve-planning`', th: '`hve-planning`' }
+              ],
+              [
+                T('Write an ADR comparing Redis and Postgres caching with tradeoffs and consequences.', 'Viết ADR so sánh caching bằng Redis và Postgres, nêu rõ tradeoff và hệ quả.', 'Redis와 Postgres 캐싱을 비교하는 ADR을 장단점과 결과까지 포함해 작성해 줘.', 'เขียน ADR เปรียบเทียบการแคชด้วย Redis กับ Postgres พร้อมข้อแลกเปลี่ยนและผลที่ตามมา'),
+                { en: '`{{skill:architecture}}`', vi: '`{{skill:architecture}}`', ko: '`{{skill:architecture}}`', th: '`{{skill:architecture}}`' },
+                { en: '`hve-planning`', vi: '`hve-planning`', ko: '`hve-planning`', th: '`hve-planning`' }
+              ],
+              [
+                T('Coach our team through brainstorming for night-shift technicians and prep an RPI handoff.', 'Coach nhóm chúng tôi brainstorm cho các kỹ thuật viên ca đêm và chuẩn bị RPI handoff.', '야간 근무 기술자를 위한 브레인스토밍을 팀이 진행하도록 코칭하고 RPI 인계를 준비해 줘.', 'โค้ชทีมของเราระดมความคิดสำหรับช่างเทคนิคกะดึก และเตรียมส่งต่องานให้ RPI'),
+                { en: '`{{skill:design-thinking}}`', vi: '`{{skill:design-thinking}}`', ko: '`{{skill:design-thinking}}`', th: '`{{skill:design-thinking}}`' },
+                { en: '`hve-planning`', vi: '`hve-planning`', ko: '`hve-planning`', th: '`hve-planning`' }
+              ],
+              [
+                T('Run a defensive STRIDE threat model and OWASP review on `src/auth/`.', 'Chạy defensive STRIDE threat model và review OWASP cho `src/auth/`.', '`src/auth/`에 방어 관점의 STRIDE 위협 모델링과 OWASP 검토를 실행해 줘.', 'สร้างแบบจำลองภัยคุกคาม STRIDE เชิงป้องกัน และตรวจตาม OWASP สำหรับ `src/auth/`'),
+                { en: '`{{skill:security}}`', vi: '`{{skill:security}}`', ko: '`{{skill:security}}`', th: '`{{skill:security}}`' },
+                { en: '`hve-trust-and-safety`', vi: '`hve-trust-and-safety`', ko: '`hve-trust-and-safety`', th: '`hve-trust-and-safety`' }
+              ],
+              [
+                T('Map user data flows in `src/profiles/` and check DPIA triggers and retention gaps.', 'Vẽ sơ đồ data flow của người dùng trong `src/profiles/` và kiểm tra DPIA trigger cùng retention gap.', '`src/profiles/`의 사용자 데이터 흐름을 정리하고 DPIA 필요 조건과 보존 기간 공백을 점검해 줘.', 'ทำแผนผังการไหลของข้อมูลผู้ใช้ใน `src/profiles/` และตรวจเงื่อนไขที่ต้องทำ DPIA กับช่องว่างด้านระยะเวลาเก็บข้อมูล'),
+                { en: '`{{skill:privacy}}`', vi: '`{{skill:privacy}}`', ko: '`{{skill:privacy}}`', th: '`{{skill:privacy}}`' },
+                { en: '`hve-trust-and-safety`', vi: '`hve-trust-and-safety`', ko: '`hve-trust-and-safety`', th: '`hve-trust-and-safety`' }
+              ],
+              [
+                T('Audit our modal dialog against WCAG 2.2 and ARIA APG and build a coverage matrix.', 'Audit modal dialog của chúng tôi theo WCAG 2.2 và ARIA APG, rồi lập coverage matrix.', '모달 대화상자를 WCAG 2.2와 ARIA APG 기준으로 점검하고 검토 범위 매트릭스를 만들어 줘.', 'ตรวจกล่องโต้ตอบโมดัลของเราตาม WCAG 2.2 และ ARIA APG แล้วสร้างเมทริกซ์ขอบเขตการตรวจ'),
+                { en: '`{{skill:accessibility}}`', vi: '`{{skill:accessibility}}`', ko: '`{{skill:accessibility}}`', th: '`{{skill:accessibility}}`' },
+                { en: '`hve-trust-and-safety`', vi: '`hve-trust-and-safety`', ko: '`hve-trust-and-safety`', th: '`hve-trust-and-safety`' }
+              ],
+              [
+                T('Decompose `docs/prd-auth.md` into GitHub issues with a dry-run preview before writing.', 'Chia `docs/prd-auth.md` thành các GitHub issue, xem trước bằng dry-run trước khi ghi.', '`docs/prd-auth.md`를 GitHub 이슈로 분해하되 작성하기 전에 드라이런 미리보기를 보여 줘.', 'แตก `docs/prd-auth.md` เป็น GitHub issue โดยแสดงตัวอย่างแบบ dry-run ก่อนเขียนจริง'),
+                { en: '`{{skill:backlog}}`', vi: '`{{skill:backlog}}`', ko: '`{{skill:backlog}}`', th: '`{{skill:backlog}}`' },
+                { en: '`hve-delivery`', vi: '`hve-delivery`', ko: '`hve-delivery`', th: '`hve-delivery`' }
+              ],
+              [
+                T('Open a pull request for this branch and inspect the failing pipeline build.', 'Mở pull request cho branch này và kiểm tra build pipeline đang fail.', '이 브랜치로 끌어오기 요청을 열고 실패한 파이프라인 빌드를 살펴봐 줘.', 'เปิดคำขอดึงโค้ดสำหรับสาขานี้ และตรวจ build ของ pipeline ที่ล้มเหลว'),
+                { en: '`{{skill:git-workflow}}`', vi: '`{{skill:git-workflow}}`', ko: '`{{skill:git-workflow}}`', th: '`{{skill:git-workflow}}`' },
+                { en: '`hve-delivery`', vi: '`hve-delivery`', ko: '`hve-delivery`', th: '`hve-delivery`' }
+              ],
+              [
+                T('Check `docs/` for drift against recent code changes and validate Markdown links.', 'Kiểm tra `docs/` xem có drift so với các thay đổi code gần đây không và validate các liên kết Markdown.', '`docs/`가 최근 코드 변경과 어긋난 곳이 없는지 확인하고 Markdown 링크를 검증해 줘.', 'ตรวจว่า `docs/` ไม่ตรงกับการเปลี่ยนแปลงโค้ดล่าสุดหรือไม่ และตรวจลิงก์ Markdown'),
+                { en: '`{{skill:documentation}}`', vi: '`{{skill:documentation}}`', ko: '`{{skill:documentation}}`', th: '`{{skill:documentation}}`' },
+                { en: '`hve-delivery`', vi: '`hve-delivery`', ko: '`hve-delivery`', th: '`hve-delivery`' }
+              ],
+              [
+                T('Review my current branch diff with functional checks and opt into the security vector.', 'Review diff của branch hiện tại với các functional check và bật thêm security vector.', '현재 브랜치의 변경 사항을 기능 검토로 검토하고 보안 검토도 함께 선택해 줘.', 'ตรวจ diff ของสาขาปัจจุบันด้วยการตรวจการทำงาน และเลือกตรวจด้านความปลอดภัยเพิ่มด้วย'),
+                { en: '`{{skill:code-review}}`', vi: '`{{skill:code-review}}`', ko: '`{{skill:code-review}}`', th: '`{{skill:code-review}}`' },
+                T('`hve-base` (add `hve-trust-and-safety` for the security vector)', '`hve-base` (thêm `hve-trust-and-safety` cho vector security)', '`hve-base` (보안 검토에는 `hve-trust-and-safety` 추가)', '`hve-base` (เพิ่ม `hve-trust-and-safety` สำหรับการตรวจด้านความปลอดภัย)')
+              ],
+              [
+                T('Plan a change to check top-level docs folders for missing READMEs. Stop before editing files.', 'Lập kế hoạch thay đổi để kiểm tra các thư mục docs cấp cao nhất xem thiếu README nào. Dừng lại trước khi sửa tệp.', '최상위 docs 폴더에 README가 빠진 곳이 있는지 확인하는 변경을 계획해 줘. 파일을 편집하기 전에 멈춰 줘.', 'วางแผนการเปลี่ยนแปลงเพื่อตรวจว่าโฟลเดอร์ docs ระดับบนสุดขาด README หรือไม่ และหยุดก่อนแก้ไขไฟล์'),
+                { en: '`{{skill:rpi}} phase=plan`', vi: '`{{skill:rpi}} phase=plan`', ko: '`{{skill:rpi}} phase=plan`', th: '`{{skill:rpi}} phase=plan`' },
+                { en: '`hve-base`', vi: '`hve-base`', ko: '`hve-base`', th: '`hve-base`' }
+              ]
+            ]
+          },
+          {
+            type: 'text',
+            text: {
+              en: 'Three rules go with the map.',
+              vi: 'Ba quy tắc đi kèm với bảng này.',
+              ko: '이 표와 함께 알아 둘 규칙이 세 가지 있습니다.',
+              th: 'มีกฎ 3 ข้อที่ควรรู้ควบคู่กับตารางนี้'
+            }
+          },
+          {
+            type: 'list',
+            items: [
+              {
+                en: 'Install **All** (`hve-core`) or the focused plugins, never both. See the [install module](#install).',
+                vi: 'Cài **All** (`hve-core`) hoặc các plugin riêng lẻ, không bao giờ cài cả hai. Xem [module cài đặt](#install).',
+                ko: '**All**(`hve-core`) 또는 분야별 플러그인 중 하나만 설치하고 둘을 함께 설치하지 마세요. [설치 모듈](#install)을 참조하세요.',
+                th: 'ติดตั้ง **All** (`hve-core`) หรือปลั๊กอินเฉพาะด้านอย่างใดอย่างหนึ่ง ไม่ติดตั้งทั้งสองแบบ ดู[โมดูลการติดตั้ง](#install)'
+              },
+              {
+                en: 'In VS Code the slash command carries the plugin name: `/hve-core:requirements` with All, and `/hve-planning:requirements` with the focused `hve-planning` plugin. For the VS Code client, the Skill column shows the All form, so with focused plugins replace `hve-core` with the plugin named in the Plugin column.',
+                vi: 'Trong VS Code, lệnh slash có kèm tên plugin: `/hve-core:requirements` với All và `/hve-planning:requirements` với plugin riêng lẻ `hve-planning`. Với client VS Code, cột Skill hiển thị dạng All, nên nếu dùng plugin riêng lẻ, hãy thay `hve-core` bằng plugin ghi ở cột Plugin.',
+                ko: 'VS Code에서는 슬래시 명령에 플러그인 이름이 붙습니다. All이면 `/hve-core:requirements`, 분야별 `hve-planning` 플러그인이면 `/hve-planning:requirements`입니다. VS Code 클라이언트에서는 스킬 열에 All 기준의 명령이 표시되므로, 분야별 플러그인을 설치했다면 `hve-core`를 플러그인 열에 적힌 플러그인 이름으로 바꾸세요.',
+                th: 'ใน VS Code คำสั่งสแลชมีชื่อปลั๊กอินนำหน้า ถ้าใช้ All จะเป็น `/hve-core:requirements` และถ้าใช้ปลั๊กอินเฉพาะด้าน `hve-planning` จะเป็น `/hve-planning:requirements` ไคลเอนต์ VS Code จะแสดงรูปแบบของ All ในคอลัมน์สกิล ดังนั้นหากใช้ปลั๊กอินเฉพาะด้าน ให้เปลี่ยน `hve-core` เป็นปลั๊กอินที่ระบุในคอลัมน์ปลั๊กอิน'
+              },
+              {
+                en: '`{{skill:investigation}}` (`hve-delivery`) and the `hve-experimentation` skills (`/caveman`, `/copilot-otel-metrics`, `/demo-setup`, `/mural`) never start on their own. Type the slash command yourself. `hve-experimentation` is opt-in, and the default `hve-core` bundle excludes it.',
+                vi: '`{{skill:investigation}}` (`hve-delivery`) và các skill của `hve-experimentation` (`/caveman`, `/copilot-otel-metrics`, `/demo-setup`, `/mural`) không bao giờ tự chạy. Bạn phải tự gõ lệnh slash. `hve-experimentation` là plugin opt-in, và bundle `hve-core` mặc định không bao gồm nó.',
+                ko: '`{{skill:investigation}}`(`hve-delivery`)과 `hve-experimentation` 스킬(`/caveman`, `/copilot-otel-metrics`, `/demo-setup`, `/mural`)은 저절로 실행되지 않습니다. 슬래시 명령을 직접 입력하세요. `hve-experimentation`은 선택형 플러그인이며 기본 `hve-core` 번들에는 포함되지 않습니다.',
+                th: '`{{skill:investigation}}` (`hve-delivery`) และสกิลของ `hve-experimentation` (`/caveman`, `/copilot-otel-metrics`, `/demo-setup`, `/mural`) จะไม่เริ่มทำงานเอง ต้องพิมพ์คำสั่งสแลชเอง `hve-experimentation` เป็นปลั๊กอินเสริมที่ต้องเลือกเปิดเอง และชุด `hve-core` เริ่มต้นไม่รวมไว้'
+              }
+            ]
+          },
+          {
+            type: 'links',
+            items: [
+              { label: { en: 'HVE Core example prompts', vi: 'Prompt mẫu của HVE Core', ko: 'HVE Core 예시 프롬프트', th: 'พรอมต์ตัวอย่างของ HVE Core' }, url: U('urlExamplePrompts') },
+              { label: { en: 'HVE Core plugins', vi: 'Các plugin của HVE Core', ko: 'HVE Core 플러그인', th: 'ปลั๊กอินของ HVE Core' }, url: U('urlPlugins') }
+            ]
+          },
+          {
+            type: 'check',
+            id: 'skills-plugin-map-named',
+            kind: 'requirement',
+            label: { en: 'I named the plugin behind two skills I plan to use on my own project.', vi: 'Tôi đã nêu plugin chứa hai skill mà tôi định dùng cho dự án của mình.', ko: '내 프로젝트에 쓸 계획인 스킬 두 개가 어느 플러그인에 들어 있는지 말할 수 있습니다.', th: 'ฉันระบุได้ว่าสกิลสองตัวที่ตั้งใจใช้กับโปรเจกต์ของฉันอยู่ในปลั๊กอินใด' }
+          }
+        ]
+      },
+      {
+        id: 'skills-habits',
+        title: { en: 'Five habits to keep', vi: 'Năm thói quen nên giữ', ko: '지켜야 할 습관 다섯 가지', th: 'นิสัย 5 ข้อที่ควรรักษาไว้' },
+        why: {
+          en: 'A short list is easier to keep than a whole course.',
+          vi: 'Một danh sách ngắn dễ nhớ hơn cả một khóa học.',
+          ko: '짧은 목록이 전체 과정보다 기억하기 쉽습니다.',
+          th: 'รายการสั้นๆ จำได้ง่ายกว่าทั้งหลักสูตร'
+        },
+        verification: {
+          status: 'documented',
+          note: T(
+            'The habits draw on the HVE Core README and on this workshop\'s own modules, which each habit links to. Nothing new was run for this step.',
+            'Các thói quen dựa trên README của HVE Core và các module của workshop này, và mỗi thói quen đều có liên kết tới module đó. Bước này không chạy thêm gì mới.',
+            '이 습관들은 HVE Core README와 이 워크숍의 모듈을 바탕으로 하며 각 습관에서 해당 모듈로 연결됩니다. 이 단계를 위해 새로 실행한 것은 없습니다.',
+            'นิสัยเหล่านี้อิงจาก README ของ HVE Core และโมดูลต่างๆ ในเวิร์กช็อปนี้ ซึ่งแต่ละข้อมีลิงก์ไปยังโมดูลนั้น ไม่ได้รันอะไรเพิ่มสำหรับขั้นตอนนี้'
+          ),
+          source: 'urlHve',
+          verified: '2026-12-31'
+        },
+        blocks: [
+          {
+            type: 'text',
+            text: {
+              en: 'These five habits are the most important things to take away from this workshop. Each one links back to the module that taught it.',
+              vi: 'Năm thói quen này là những điều quan trọng nhất bạn nên mang theo sau workshop. Mỗi thói quen có liên kết về module đã dạy nó.',
+              ko: '이 다섯 가지 습관은 워크숍을 마친 뒤에도 꼭 가져가야 할 가장 중요한 내용입니다. 각 습관에는 해당 내용을 다룬 모듈 링크가 있습니다.',
+              th: 'นิสัย 5 ข้อนี้คือสิ่งสำคัญที่สุดที่ควรนำติดตัวไปหลังจบเวิร์กช็อป แต่ละข้อมีลิงก์กลับไปยังโมดูลที่สอน'
+            }
+          },
+          {
+            type: 'table',
+            label: { en: 'Five habits with the reason for each and the module that taught it', vi: 'Năm thói quen kèm lý do và module đã dạy từng thói quen', ko: '습관 다섯 가지와 각각의 이유 및 해당 내용을 다룬 모듈', th: 'นิสัย 5 ข้อ พร้อมเหตุผลและโมดูลที่สอนแต่ละข้อ' },
+            head: [{ en: 'Habit', vi: 'Thói quen', ko: '습관', th: 'นิสัย' }, { en: 'Why', vi: 'Lý do', ko: '이유', th: 'เหตุผล' }, { en: 'Learned in', vi: 'Đã học ở', ko: '배운 곳', th: 'เรียนรู้ใน' }],
+            rows: [
+              [
+                T('Plan first, and ask it to stop before editing source files.', 'Lập kế hoạch trước và yêu cầu dừng lại trước khi sửa tệp nguồn.', '먼저 계획을 세우고 소스 파일을 편집하기 전에 멈추라고 요청하세요.', 'วางแผนก่อน และขอให้หยุดก่อนแก้ไขไฟล์ซอร์ส'),
+                T('You can read the plan before any file changes.', 'Bạn đọc được kế hoạch trước khi có tệp nào thay đổi.', '파일이 바뀌기 전에 계획을 읽어 볼 수 있습니다.', 'คุณอ่านแผนได้ก่อนที่ไฟล์ใดจะเปลี่ยน'),
+                T('[Plan](#plan)', '[Lập kế hoạch](#plan)', '[계획 세우기](#plan)', '[วางแผน](#plan)')
+              ],
+              [
+                T('Approve in your own words. `mode=manual` keeps you as the gate at every phase.', 'Phê duyệt bằng lời của bạn. `mode=manual` giữ bạn làm người quyết định ở mỗi phase.', '자신의 말로 승인하세요. `mode=manual`은 모든 단계에서 여러분이 관문 역할을 하도록 합니다.', 'อนุมัติด้วยคำพูดของคุณเอง `mode=manual` ให้คุณเป็นผู้ตัดสินใจในทุกเฟส'),
+                T('Approval is a human act, so nothing moves to the next phase until you say so.', 'Phê duyệt là việc của con người, nên không có gì chuyển sang phase tiếp theo cho đến khi bạn đồng ý.', '승인은 사람이 하는 일이므로 여러분이 허락하기 전에는 다음 단계로 넘어가지 않습니다.', 'การอนุมัติเป็นหน้าที่ของคน จึงไม่มีอะไรเดินหน้าไปเฟสถัดไปจนกว่าคุณจะอนุญาต'),
+                T('[Plan](#plan), [Full workflow](#full)', '[Lập kế hoạch](#plan), [Quy trình đầy đủ](#full)', '[계획 세우기](#plan), [전체 워크플로](#full)', '[วางแผน](#plan), [เวิร์กโฟลว์เต็มรูปแบบ](#full)')
+              ],
+              [
+                T('Review in a fresh context, then judge each finding yourself.', 'Review trong ngữ cảnh mới, rồi tự đánh giá từng phát hiện.', '새 컨텍스트에서 검토하고 각 지적 사항은 직접 판단하세요.', 'ตรวจทานในบริบทใหม่ แล้วพิจารณาข้อค้นพบแต่ละข้อด้วยตัวเอง'),
+                T('A reviewer that did not write the code shares none of its blind spots, and a report is evidence, not a verdict.', 'Người review không viết code thì không có điểm mù của người viết, và báo cáo là bằng chứng, không phải phán quyết.', '코드를 작성하지 않은 검토자는 작성자의 사각지대를 공유하지 않으며, 보고서는 근거이지 최종 판정이 아닙니다.', 'ผู้ตรวจที่ไม่ได้เขียนโค้ดจะไม่มีจุดบอดเดียวกับผู้เขียน และรายงานคือหลักฐาน ไม่ใช่คำตัดสิน'),
+                T('[Review and refine](#review), [Read skill reports with care](#skills-orient)', '[Review và tinh chỉnh](#review), [Đọc báo cáo của skill một cách cẩn trọng](#skills-orient)', '[검토 및 다듬기](#review), [스킬 보고서 꼼꼼히 읽기](#skills-orient)', '[ทบทวนและปรับปรุง](#review), [อ่านรายงานของสกิลอย่างละเอียด](#skills-orient)')
+              ],
+              [
+                T('Keep `.copilot-tracking/` out of commits and resume from its saved state file.', 'Giữ `.copilot-tracking/` ngoài các commit và tiếp tục từ tệp trạng thái đã lưu.', '`.copilot-tracking/`은 커밋에 넣지 말고 저장된 상태 파일에서 이어서 작업하세요.', 'เก็บ `.copilot-tracking/` ไว้นอกคอมมิต และทำต่อจากไฟล์สถานะที่บันทึกไว้'),
+                T('The plan, change log and state file hold the work, and the ignore rule keeps them out of your commits.', 'Kế hoạch, nhật ký thay đổi và tệp trạng thái lưu giữ công việc, còn quy tắc ignore giữ chúng ngoài các commit của bạn.', '계획, 변경 기록, 상태 파일에 작업 내용이 담기고 무시 규칙이 이를 커밋에서 제외합니다.', 'แผน บันทึกการเปลี่ยนแปลง และไฟล์สถานะเก็บงานไว้ และกฎ ignore ช่วยกันไม่ให้ไฟล์เหล่านี้เข้าไปในคอมมิต'),
+                T('[First RPI](#first-rpi), [Full workflow](#full)', '[RPI đầu tiên](#first-rpi), [Quy trình đầy đủ](#full)', '[첫 RPI](#first-rpi), [전체 워크플로](#full)', '[เริ่มใช้ RPI ครั้งแรก](#first-rpi), [เวิร์กโฟลว์เต็มรูปแบบ](#full)')
+              ],
+              [
+                T('Use one plugin setup, install the name your catalog lists, and read the workflows before you rely on them.', 'Dùng một cách thiết lập plugin, cài đúng tên mà catalog của bạn liệt kê, và đọc các workflow trước khi tin cậy chúng.', '플러그인 구성은 하나만 사용하고, 카탈로그에 표시된 이름으로 설치하고, 의존하기 전에 워크플로를 읽어 보세요.', 'ใช้การตั้งค่าปลั๊กอินแบบเดียว ติดตั้งตามชื่อที่แค็ตตาล็อกของคุณแสดง และอ่านเวิร์กโฟลว์ก่อนพึ่งพา'),
+                T('One setup keeps the skill list clear, and your own catalog decides the plugin name to install.', 'Một cách thiết lập giúp danh sách skill rõ ràng, và catalog của bạn quyết định tên plugin cần cài.', '구성을 하나로 유지하면 스킬 목록이 명확하고, 설치할 플러그인 이름은 여러분의 카탈로그가 정합니다.', 'การตั้งค่าแบบเดียวทำให้รายการสกิลชัดเจน และแค็ตตาล็อกของคุณเป็นตัวกำหนดชื่อปลั๊กอินที่ต้องติดตั้ง'),
+                T('[Install module](#install)', '[Module cài đặt](#install)', '[설치 모듈](#install)', '[โมดูลการติดตั้ง](#install)')
+              ]
+            ]
+          },
+          {
+            type: 'callout',
+            kind: 'warning',
+            text: {
+              en: 'HVE Core changes quickly, and a plugin installed from source has no release attestation. Review the workflows before you rely on them in production.',
+              vi: 'HVE Core thay đổi nhanh, và plugin cài từ mã nguồn không có release attestation. Hãy xem lại các workflow trước khi dựa vào chúng trong môi trường production.',
+              ko: 'HVE Core는 빠르게 바뀌며 소스에서 설치한 플러그인에는 릴리스 증명이 없습니다. 운영 환경에서 의존하기 전에 워크플로를 검토하세요.',
+              th: 'HVE Core เปลี่ยนแปลงเร็ว และปลั๊กอินที่ติดตั้งจากซอร์สไม่มีหลักฐานรับรองรีลีส ควรตรวจสอบเวิร์กโฟลว์ก่อนพึ่งพาในระบบจริง'
+            }
+          },
+          {
+            type: 'links',
+            items: [
+              { label: { en: 'HVE Core on GitHub', vi: 'HVE Core trên GitHub', ko: 'GitHub의 HVE Core', th: 'HVE Core บน GitHub' }, url: U('urlHve') },
+              { label: { en: 'RPI skill reference', vi: 'Tài liệu tham chiếu skill RPI', ko: 'RPI 스킬 참조', th: 'ข้อมูลอ้างอิงสกิล RPI' }, url: U('urlRpi') }
+            ]
+          },
+          {
+            type: 'check',
+            id: 'skills-habits-chosen',
+            kind: 'requirement',
+            label: { en: 'I picked one habit for my own project and can name the module that showed it.', vi: 'Tôi đã chọn một thói quen cho dự án của mình và nêu được module đã chỉ ra nó.', ko: '내 프로젝트에 적용할 습관 하나를 골랐고 그 습관을 다룬 모듈을 말할 수 있습니다.', th: 'ฉันเลือกนิสัยหนึ่งข้อสำหรับโปรเจกต์ของฉัน และบอกได้ว่าโมดูลใดสอนเรื่องนี้' }
+          }
+        ]
+      },
+      {
+        id: 'skills-design-thinking',
+        optional: true,
+        title: { en: 'Explore users with Design Thinking', vi: 'Khám phá người dùng bằng Design Thinking', ko: 'Design Thinking으로 사용자 탐색하기', th: 'สำรวจผู้ใช้ด้วย Design Thinking' },
+        why: {
+          en: 'Planning goes better when you know who the app is for and what they need.',
+          vi: 'Việc lập kế hoạch tốt hơn khi bạn biết ứng dụng dành cho ai và họ cần gì.',
+          ko: '앱이 누구를 위한 것이고 무엇이 필요한지 알면 계획이 더 잘 세워집니다.',
+          th: 'การวางแผนจะดีขึ้นเมื่อรู้ว่าแอปนี้สร้างให้ใคร และเขาต้องการอะไร'
+        },
+        verification: {
+          status: 'documented',
+          note: T(
+            'The modes, spaces and state-file folder come from the HVE Core skill page, the Design Thinking guide, the coach guide and the skill\'s SKILL.md, read on 2026-12-31. No coaching session was run, so the questions and file names you see may differ.',
+            'Các mode, space và thư mục lưu trạng thái lấy từ trang skill của HVE Core, hướng dẫn Design Thinking, hướng dẫn coach và SKILL.md của skill, đọc ngày 2026-12-31. Chưa chạy phiên coaching nào, nên câu hỏi và tên tệp bạn thấy có thể khác.',
+            '모드, 영역, 상태 파일 폴더는 2026-12-31에 확인한 HVE Core 스킬 페이지, Design Thinking 가이드, 코치 가이드, 스킬의 SKILL.md에서 가져왔습니다. 코칭 세션은 직접 실행하지 않았으므로 실제 질문과 파일 이름은 다를 수 있습니다.',
+            'โหมด ส่วนต่างๆ และโฟลเดอร์เก็บสถานะมาจากหน้าสกิลของ HVE Core คู่มือ Design Thinking คู่มือโค้ช และ SKILL.md ของสกิล ซึ่งอ่านเมื่อ 2026-12-31 ไม่ได้รันเซสชันโค้ช คำถามและชื่อไฟล์ที่คุณเห็นอาจต่างออกไป'
+          ),
+          source: 'urlSkillDesignThinking',
+          verified: '2026-12-31'
+        },
+        blocks: [
+          {
+            type: 'text',
+            text: {
+              en: '`{{skill:design-thinking}}` coaches you through nine methods in three spaces, so you know who you are building for before you plan. It comes from the `hve-planning` plugin, which All includes (see the [plugin map](#skills-plugin-map)). This step is optional, and the coaching changes no source files.',
+              vi: '`{{skill:design-thinking}}` hướng dẫn bạn qua chín method trong ba space, để bạn biết mình đang xây cho ai trước khi lập kế hoạch. Skill này đến từ plugin `hve-planning`, mà All đã bao gồm (xem [bảng plugin](#skills-plugin-map)). Bước này là tùy chọn, và phiên coaching không thay đổi tệp nguồn nào.',
+              ko: '`{{skill:design-thinking}}`는 세 영역의 아홉 가지 방법을 따라 코칭해 주므로 계획을 세우기 전에 누구를 위해 만드는지 알 수 있습니다. 이 스킬은 All에 포함된 `hve-planning` 플러그인에서 제공됩니다([플러그인 표](#skills-plugin-map) 참조). 이 단계는 선택 사항이며 코칭은 소스 파일을 바꾸지 않습니다.',
+              th: '`{{skill:design-thinking}}` พาคุณทำตาม 9 วิธีใน 3 ส่วน เพื่อให้รู้ว่าสร้างให้ใครก่อนวางแผน สกิลนี้มาจากปลั๊กอิน `hve-planning` ซึ่ง All รวมไว้แล้ว (ดู[ตารางปลั๊กอิน](#skills-plugin-map)) ขั้นตอนนี้เป็นทางเลือก และการโค้ชไม่เปลี่ยนไฟล์ซอร์ส'
+            }
+          },
+          {
+            type: 'list',
+            items: [
+              {
+                en: '**Problem space** (methods 1 to 3): observe and interview people, keeping outputs rough. It ends with a problem statement.',
+                vi: '**Problem space** (method 1 đến 3): quan sát và phỏng vấn mọi người, giữ kết quả ở mức thô. Kết thúc bằng một problem statement.',
+                ko: '**문제 영역(Problem)**(방법 1~3): 사람들을 관찰하고 인터뷰하며 결과물은 거칠게 유지합니다. 문제 정의서로 마무리됩니다.',
+                th: '**ส่วนปัญหา (Problem)** (วิธีที่ 1-3): สังเกตและสัมภาษณ์ผู้คนโดยเก็บผลลัพธ์แบบหยาบๆ จบด้วยข้อความปัญหา (problem statement)'
+              },
+              {
+                en: '**Solution space** (methods 4 to 6): group ideas, ask stakeholders which to test, and try rough prototypes. It ends with scrappy prototypes.',
+                vi: '**Solution space** (method 4 đến 6): nhóm các ý tưởng, hỏi stakeholder nên thử ý nào và thử các prototype thô. Kết thúc bằng các prototype thô sơ.',
+                ko: '**해결 영역(Solution)**(방법 4~6): 아이디어를 묶고 이해관계자에게 어떤 것을 시험할지 물으며 거친 프로토타입을 시도합니다. 간단한 프로토타입으로 마무리됩니다.',
+                th: '**ส่วนวิธีแก้ (Solution)** (วิธีที่ 4-6): จัดกลุ่มไอเดีย ถามผู้มีส่วนได้ส่วนเสียว่าควรทดสอบข้อใด และลองต้นแบบแบบหยาบ จบด้วยต้นแบบขั้นต้น'
+              },
+              {
+                en: '**Implementation space** (methods 7 to 9): build working prototypes, test before rollout and track adoption. It ends with deployment-ready refinement.',
+                vi: '**Implementation space** (method 7 đến 9): xây prototype hoạt động được, kiểm thử trước khi rollout và theo dõi mức độ chấp nhận. Kết thúc bằng bản tinh chỉnh sẵn sàng triển khai.',
+                ko: '**구현 영역(Implementation)**(방법 7~9): 동작하는 프로토타입을 만들고 출시 전에 테스트하며 도입 현황을 추적합니다. 배포 준비를 마친 개선안으로 마무리됩니다.',
+                th: '**ส่วนการนำไปใช้ (Implementation)** (วิธีที่ 7-9): สร้างต้นแบบที่ใช้งานได้ ทดสอบก่อนนำออกใช้ และติดตามการนำไปใช้ จบด้วยการปรับปรุงที่พร้อมใช้งานจริง'
+              }
+            ]
+          },
+          {
+            type: 'text',
+            text: {
+              en: 'The skill has five modes. This step uses `coach`.',
+              vi: 'Skill này có năm mode. Bước này dùng `coach`.',
+              ko: '이 스킬에는 모드가 다섯 가지 있습니다. 이 단계에서는 `coach`를 사용합니다.',
+              th: 'สกิลนี้มี 5 โหมด ขั้นตอนนี้ใช้โหมด `coach`'
+            }
+          },
+          {
+            type: 'list',
+            items: [
+              {
+                en: '`mode=coach`: work through a project one method at a time. This is the default.',
+                vi: '`mode=coach`: làm việc qua một dự án, từng method một. Đây là mode mặc định.',
+                ko: '`mode=coach`: 프로젝트를 방법 하나씩 따라가며 진행합니다. 기본 모드입니다.',
+                th: '`mode=coach`: ทำโปรเจกต์ไปทีละวิธี เป็นโหมดเริ่มต้น'
+              },
+              {
+                en: '`mode=learn`: study the framework with a tutor.',
+                vi: '`mode=learn`: học framework cùng một gia sư.',
+                ko: '`mode=learn`: 튜터와 함께 프레임워크를 공부합니다.',
+                th: '`mode=learn`: เรียนรู้เฟรมเวิร์กกับติวเตอร์'
+              },
+              {
+                en: '`mode=export`: send the results to FigJam or Figma Design. It needs the figma MCP server.',
+                vi: '`mode=export`: gửi kết quả sang FigJam hoặc Figma Design. Cần máy chủ MCP figma.',
+                ko: '`mode=export`: 결과물을 FigJam이나 Figma Design으로 보냅니다. figma MCP 서버가 필요합니다.',
+                th: '`mode=export`: ส่งผลลัพธ์ไปยัง FigJam หรือ Figma Design ต้องมีเซิร์ฟเวอร์ MCP ชื่อ figma'
+              },
+              {
+                en: '`mode=customer-cards`: render customer-card slide YAML. It needs Python 3.12 or later and uv.',
+                vi: '`mode=customer-cards`: tạo YAML slide thẻ khách hàng. Cần Python 3.12 trở lên và uv.',
+                ko: '`mode=customer-cards`: 고객 카드 슬라이드 YAML을 생성합니다. Python 3.12 이상과 uv가 필요합니다.',
+                th: '`mode=customer-cards`: สร้าง YAML สไลด์การ์ดลูกค้า ต้องมี Python 3.12 ขึ้นไปและ uv'
+              },
+              {
+                en: '`mode=rpi-handoff`: prepare findings for `{{skill:rpi}} phase=research`.',
+                vi: '`mode=rpi-handoff`: chuẩn bị các phát hiện cho `{{skill:rpi}} phase=research`.',
+                ko: '`mode=rpi-handoff`: 조사 결과를 `{{skill:rpi}} phase=research`로 넘길 수 있게 준비합니다.',
+                th: '`mode=rpi-handoff`: เตรียมข้อค้นพบสำหรับ `{{skill:rpi}} phase=research`'
+              }
+            ]
+          },
+          {
+            type: 'text',
+            text: {
+              en: 'In a new chat in your `contoso-assistant` folder, paste the prompt below. It starts method 1, Scope Conversations, and the project name decides where the coaching notes are saved.',
+              vi: 'Trong một chat mới ở thư mục `contoso-assistant` của bạn, hãy dán prompt bên dưới. Nó bắt đầu method 1, Scope Conversations, và tên dự án quyết định nơi lưu các ghi chú coaching.',
+              ko: '`contoso-assistant` 폴더에서 새 채팅을 열고 아래 프롬프트를 붙여 넣으세요. 방법 1인 Scope Conversations가 시작되며 프로젝트 이름에 따라 코칭 메모의 저장 위치가 정해집니다.',
+              th: 'ในแชตใหม่ที่โฟลเดอร์ `contoso-assistant` ให้วางพรอมต์ด้านล่าง พรอมต์นี้เริ่มวิธีที่ 1 คือ Scope Conversations และชื่อโปรเจกต์กำหนดตำแหน่งที่เก็บบันทึกการโค้ช'
+            }
+          },
+          {
+            type: 'prompt',
+            label: { en: 'Start a Design Thinking coaching session', vi: 'Bắt đầu một phiên coaching Design Thinking', ko: 'Design Thinking 코칭 세션 시작하기', th: 'เริ่มเซสชันโค้ช Design Thinking' },
+            text: {
+              en: '{{skill:design-thinking}} mode=coach project-slug=contoso-workshop-assistant method=1 Help me scope who would use Contoso Workshop Assistant in a team workshop and what they need.',
+              vi: '{{skill:design-thinking}} mode=coach project-slug=contoso-workshop-assistant method=1 Giúp tôi xác định phạm vi: ai sẽ dùng Contoso Workshop Assistant trong một buổi workshop nhóm và họ cần gì.',
+              ko: '{{skill:design-thinking}} mode=coach project-slug=contoso-workshop-assistant method=1 팀 워크숍에서 누가 Contoso Workshop Assistant를 사용할지, 무엇이 필요한지 범위를 정하도록 도와줘.',
+              th: '{{skill:design-thinking}} mode=coach project-slug=contoso-workshop-assistant method=1 ช่วยกำหนดขอบเขตว่าใครจะใช้ Contoso Workshop Assistant ในเวิร์กช็อปของทีมและเขาต้องการอะไร'
+            }
+          },
+          {
+            type: 'expect',
+            text: {
+              en: 'Copilot may show a caution about the coaching, then asks scoping questions that you answer. It saves coaching notes under `.copilot-tracking/dt/contoso-workshop-assistant/` and changes no source files. File names and wording vary by version.',
+              vi: 'Copilot có thể hiện một lưu ý về phiên coaching, rồi đặt các câu hỏi về phạm vi để bạn trả lời. Nó lưu ghi chú coaching trong `.copilot-tracking/dt/contoso-workshop-assistant/` và không thay đổi tệp nguồn nào. Tên tệp và cách diễn đạt khác nhau tùy phiên bản.',
+              ko: 'Copilot이 코칭에 관한 주의 문구를 보여 줄 수 있으며 이어서 범위를 묻는 질문을 하면 답하세요. 코칭 메모는 `.copilot-tracking/dt/contoso-workshop-assistant/` 아래에 저장되고 소스 파일은 바뀌지 않습니다. 파일 이름과 문구는 버전에 따라 다릅니다.',
+              th: 'Copilot อาจแสดงข้อควรระวังเกี่ยวกับการโค้ช แล้วถามคำถามเรื่องขอบเขตให้คุณตอบ ระบบจะบันทึกบันทึกการโค้ชไว้ใน `.copilot-tracking/dt/contoso-workshop-assistant/` โดยไม่เปลี่ยนไฟล์ซอร์ส ชื่อไฟล์และถ้อยคำจะต่างกันตามเวอร์ชัน'
+            }
+          },
+          {
+            type: 'text',
+            text: {
+              en: 'When you have a problem statement you trust, run `mode=rpi-handoff`. It prepares the findings, and you then start research with `{{skill:rpi}} phase=research`, as in [Frame the idea](#frame).',
+              vi: 'Khi bạn có một phát biểu vấn đề mà bạn tin cậy, hãy chạy `mode=rpi-handoff`. Nó chuẩn bị các phát hiện, rồi bạn bắt đầu research bằng `{{skill:rpi}} phase=research`, như ở [Làm rõ ý tưởng](#frame).',
+              ko: '신뢰할 수 있는 문제 정의서가 생기면 `mode=rpi-handoff`를 실행하세요. 조사 결과가 정리되면 [아이디어 구체화하기](#frame)에서처럼 `{{skill:rpi}} phase=research`로 조사를 시작합니다.',
+              th: 'เมื่อมีข้อความปัญหาที่คุณเชื่อถือได้ ให้รัน `mode=rpi-handoff` ระบบจะเตรียมข้อค้นพบให้ แล้วคุณเริ่มการค้นคว้าด้วย `{{skill:rpi}} phase=research` เหมือนใน[กำหนดกรอบแนวคิด](#frame)'
+            }
+          },
+          {
+            type: 'callout',
+            kind: 'warning',
+            text: {
+              en: 'Answer from real people and real observations, not guesses. As a workshop precaution, describe them without names or other personal customer data. Coaching saves local notes under `.copilot-tracking/`, which stays out of your commits. Read each file-write request before you accept it.',
+              vi: 'Hãy trả lời dựa trên con người và quan sát thực tế, không phải phỏng đoán. Để phòng ngừa trong workshop, hãy mô tả họ mà không nêu tên hay dữ liệu cá nhân của khách hàng. Phiên coaching lưu ghi chú cục bộ trong `.copilot-tracking/`, thư mục này không nằm trong các commit của bạn. Hãy đọc từng yêu cầu ghi tệp trước khi chấp nhận.',
+              ko: '추측이 아니라 실제 사람과 관찰한 내용을 바탕으로 답하세요. 워크숍에서는 안전을 위해 고객 이름이나 개인 정보 없이 설명하세요. 코칭은 `.copilot-tracking/` 아래에 로컬 메모를 저장하며 이 폴더는 커밋에서 제외됩니다. 파일 쓰기 요청은 수락하기 전에 매번 읽으세요.',
+              th: 'ตอบจากคนจริงและสิ่งที่สังเกตได้จริง ไม่ใช่การเดา เพื่อความระมัดระวังในเวิร์กช็อป ให้อธิบายโดยไม่ระบุชื่อหรือข้อมูลส่วนบุคคลของลูกค้า การโค้ชจะบันทึกโน้ตไว้ในเครื่องที่ `.copilot-tracking/` ซึ่งไม่เข้าไปในคอมมิตของคุณ อ่านทุกคำขอเขียนไฟล์ก่อนยอมรับ'
+            }
+          },
+          {
+            type: 'links',
+            items: [
+              { label: { en: 'Design Thinking guide', vi: 'Hướng dẫn Design Thinking', ko: 'Design Thinking 가이드', th: 'คู่มือ Design Thinking' }, url: U('urlDesignThinking') },
+              { label: { en: 'design-thinking skill reference', vi: 'Tài liệu tham chiếu skill design-thinking', ko: 'design-thinking 스킬 참조', th: 'ข้อมูลอ้างอิงสกิล design-thinking' }, url: U('urlSkillDesignThinking') },
+              { label: { en: 'Design Thinking coach guide', vi: 'Hướng dẫn Design Thinking coach', ko: 'Design Thinking 코치 가이드', th: 'คู่มือโค้ช Design Thinking' }, url: U('urlDesignThinkingCoach') },
+              { label: { en: 'design-thinking SKILL.md', vi: 'SKILL.md của design-thinking', ko: 'design-thinking SKILL.md', th: 'SKILL.md ของ design-thinking' }, url: U('urlSkillMdDesignThinking') }
+            ]
+          },
+          {
+            type: 'check',
+            id: 'skills-design-thinking-ran',
+            kind: 'requirement',
+            label: { en: 'I ran the coach, answered its first question, found the notes under `.copilot-tracking/dt/`, and no source files changed.', vi: 'Tôi đã chạy coach, trả lời câu hỏi đầu tiên của nó, tìm thấy các ghi chú trong `.copilot-tracking/dt/`, và không có tệp nguồn nào thay đổi.', ko: '코치를 실행해 첫 질문에 답했고 `.copilot-tracking/dt/` 아래에서 메모를 찾았으며 소스 파일은 바뀌지 않았습니다.', th: 'ฉันรันโค้ช ตอบคำถามแรก พบโน้ตใน `.copilot-tracking/dt/` และไม่มีไฟล์ซอร์สเปลี่ยน' }
+          },
+          {
+            type: 'check',
+            id: 'skills-design-thinking-handoff',
+            kind: 'verify',
+            label: { en: 'I can name the mode that hands Design Thinking findings to RPI.', vi: 'Tôi nêu được mode chuyển các phát hiện Design Thinking sang RPI.', ko: 'Design Thinking 결과를 RPI로 넘기는 모드를 말할 수 있습니다.', th: 'ฉันระบุโหมดที่ส่งต่อข้อค้นพบจาก Design Thinking ให้ RPI ได้' }
           }
         ]
       },

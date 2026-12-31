@@ -41,7 +41,7 @@ URL options:
 | `?route=app`, `?route=cli`, `?route=vscode` | Choose the First Steps client. Ignored in the partner workshop. |
 | `?facilitator=1` | Show target times, talking points, and "ask the room" checkpoints for each module, the pre-flight list in M0, and a link to the workshop agenda (`#agenda`) |
 
-Open `?facilitator=1#agenda` for First Steps (260 minutes including both guides), or `?workshop=partner&facilitator=1#agenda` for the partner workshop (270 minutes). Multiple teams replace the 90-minute M2 exercise with a 120-minute block for 300 minutes total. Print a module, the agenda or the selected workshop. Facilitator mode is a display option, not access control.
+Open `?facilitator=1#agenda` for First Steps (270 minutes including both guides), or `?workshop=partner&facilitator=1#agenda` for the partner workshop (270 minutes). Multiple teams replace the 90-minute M2 exercise with a 120-minute block for 300 minutes total. Print a module, the agenda or the selected workshop. Facilitator mode is a display option, not access control.
 
 ## Project structure
 
@@ -103,11 +103,11 @@ Translate ordinary First Steps summaries into every registered language; copying
 
 Use the `:root` tokens in `styles.css` for typography, gutters, panel and well padding, control sizes and block spacing. Adjust responsive tokens there rather than adding per-workshop CSS or editing generated Cue tokens.
 
-Tables, roadmaps and module overviews reflow based on their available width, not the browser window. Keep table headings short and localized: they become labels in stacked rows. Check `#skills-more-skills` with the sidebar visible and hidden, especially the longer VS Code commands. Look for split words as well as horizontal scrolling.
+Tables, roadmaps and module overviews reflow based on their available width, not the browser window. Keep table headings short and localized: they become labels in stacked rows. Check `#skills-more-skills` and `#skills-plugin-map` with the sidebar visible and hidden, especially the longer VS Code commands. Look for split words as well as horizontal scrolling.
 
 ## Vietnamese terminology
 
-Keep these in English: HVE, RPI, plugin, skill, marketplace, canvas, harness, prompt, commit, branch, repository, terminal, CLI, VS Code, Copilot, GitHub, Git, subagent, localStorage, and every command, flag, file name, path, and ID. Slash commands and flags (`/rpi`, `phase=plan`) stay literal inside Vietnamese prompts; only the natural-language request is translated. Address the reader as "bạn".
+Keep these in English: HVE, RPI, plugin, skill, marketplace, canvas, harness, prompt, commit, branch, repository, terminal, CLI, VS Code, Copilot, GitHub, Git, subagent, localStorage, and every command, flag, file name, path, and ID. Also keep professional terms that Vietnamese engineers normally say in English, for example handoff, coach, brainstorm, review, workflow, prototype, stakeholder, problem statement, threat model, data flow, dry-run, drift, coverage matrix, opt-in and bundle. Translate a term only when a natural Vietnamese word is in common use. Slash commands and flags (`/rpi`, `phase=plan`) stay literal inside Vietnamese prompts; only the natural-language request is translated. Address the reader as "bạn".
 
 | English | Vietnamese |
 |---------|------------|
@@ -217,7 +217,7 @@ Tùy chọn trên URL:
 | `?route=app`, `?route=cli`, `?route=vscode` | Chọn client cho Những bước đầu. Không áp dụng cho workshop đối tác. |
 | `?facilitator=1` | Hiện thời lượng mục tiêu, ý chính để trình bày và các điểm kiểm tra "hỏi cả lớp" cho từng module, danh sách chuẩn bị ở M0, và liên kết đến trang chương trình workshop (`#agenda`) |
 
-Mở `?facilitator=1#agenda` cho Những bước đầu (260 phút kể cả hai hướng dẫn) hoặc `?workshop=partner&facilitator=1#agenda` cho workshop đối tác (270 phút). Nếu có nhiều nhóm, thay bài M2 90 phút bằng bài 120 phút, tổng thời gian là 300 phút. Bạn có thể in một module, chương trình hoặc cả workshop đang chọn. Chế độ người hướng dẫn chỉ thay đổi hiển thị, không kiểm soát truy cập.
+Mở `?facilitator=1#agenda` cho Những bước đầu (270 phút kể cả hai hướng dẫn) hoặc `?workshop=partner&facilitator=1#agenda` cho workshop đối tác (270 phút). Nếu có nhiều nhóm, thay bài M2 90 phút bằng bài 120 phút, tổng thời gian là 300 phút. Bạn có thể in một module, chương trình hoặc cả workshop đang chọn. Chế độ người hướng dẫn chỉ thay đổi hiển thị, không kiểm soát truy cập.
 
 ### Cấu trúc dự án
 
@@ -279,7 +279,7 @@ Hãy dịch phần tóm tắt thông thường của First Steps sang mọi ngô
 
 Dùng token trong `:root` của `styles.css` để chỉnh kiểu chữ, lề, khoảng đệm, kích thước nút và khoảng cách giữa các block. Điều chỉnh token theo kích thước màn hình thay vì viết CSS riêng cho từng workshop hoặc sửa tệp Cue được tạo tự động.
 
-Bảng, lộ trình và phần tổng quan module tự điều chỉnh theo chiều rộng thực tế của từng phần, không phải của cửa sổ trình duyệt. Viết tiêu đề cột ngắn gọn bằng từng ngôn ngữ vì tiêu đề sẽ trở thành nhãn khi các ô xếp dọc. Kiểm tra `#skills-more-skills` khi hiện và ẩn thanh bên, nhất là các lệnh dài trong VS Code. Chú ý cả từ bị ngắt giữa chừng lẫn thanh cuộn ngang.
+Bảng, lộ trình và phần tổng quan module tự điều chỉnh theo chiều rộng thực tế của từng phần, không phải của cửa sổ trình duyệt. Viết tiêu đề cột ngắn gọn bằng từng ngôn ngữ vì tiêu đề sẽ trở thành nhãn khi các ô xếp dọc. Kiểm tra `#skills-more-skills` và `#skills-plugin-map` khi hiện và ẩn thanh bên, nhất là các lệnh dài trong VS Code. Chú ý cả từ bị ngắt giữa chừng lẫn thanh cuộn ngang.
 
 ### Thuật ngữ tiếng Việt
 
