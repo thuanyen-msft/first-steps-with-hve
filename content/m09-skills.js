@@ -941,10 +941,10 @@
         verification: {
           status: 'documented',
           note: T(
-            'The habits draw on the HVE Core README and on this workshop\'s own modules, which each habit links to. Nothing new was run for this step.',
-            'Năm thói quen này dựa trên README của HVE Core và nội dung workshop. Mỗi thói quen đều có liên kết đến module tương ứng. Bạn không cần chạy thêm lệnh nào ở bước này.',
-            '이 습관들은 HVE Core README와 이 워크숍의 모듈을 바탕으로 하며 각 습관에서 해당 모듈로 연결됩니다. 이 단계를 위해 새로 실행한 것은 없습니다.',
-            'นิสัยเหล่านี้อิงจาก README ของ HVE Core และโมดูลต่างๆ ในเวิร์กช็อปนี้ ซึ่งแต่ละข้อมีลิงก์ไปยังโมดูลนั้น ไม่ได้รันอะไรเพิ่มสำหรับขั้นตอนนี้'
+            'The habits draw on the HVE Core README and on this workshop\'s own modules, which each habit links to.',
+            'Năm thói quen này dựa trên README của HVE Core và nội dung workshop. Mỗi thói quen đều có liên kết đến module tương ứng.',
+            '이 습관들은 HVE Core README와 이 워크숍의 모듈을 바탕으로 하며 각 습관에서 해당 모듈로 연결됩니다.',
+            'นิสัยเหล่านี้อิงจาก README ของ HVE Core และโมดูลต่างๆ ในเวิร์กช็อปนี้ ซึ่งแต่ละข้อมีลิงก์ไปยังโมดูลนั้น'
           ),
           source: 'urlHve',
           verified: '2026-12-31'

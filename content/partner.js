@@ -36,7 +36,7 @@
     jumpPlaceholder: T('Try “evidence” or “pricing”', 'Thử “bằng chứng” hoặc “giá”'),
     helpPromptsIntro: T('Copy a team prompt or open its step. Select the named agent in VS Code first.', 'Sao chép prompt của nhóm hoặc mở bước tương ứng. Chọn đúng agent trong VS Code trước.'),
     printAll: T('Print the workshop', 'In toàn bộ nội dung workshop'),
-    completeTitle: T('Partner workshop checklist complete', 'Đã hoàn thành mọi mục trong danh sách của workshop đối tác'),
+    completeTitle: T('Partner workshop checklist complete', 'Bạn đã đến cuối danh sách kiểm tra của workshop đối tác'),
     completeLead: T('Review the handoff with the people who own the decisions. Completing this checklist does not approve a deployment or listing.', 'Cùng người ra quyết định xem lại hồ sơ bàn giao. Hoàn tất danh sách không đồng nghĩa với duyệt triển khai hay đăng bán.'),
     completeGuides: T('Asia Partners workshop guide', 'Hướng dẫn workshop của Asia Partners'),
     resetRoute: T('Reset partner workshop', 'Đặt lại workshop đối tác'),
