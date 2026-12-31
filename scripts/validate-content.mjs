@@ -4,7 +4,7 @@
  *
  * Loads the content files and the SVG scene registry in a vm context that has no DOM, so any file that
  * touches document, location, or navigator at load time fails. Then checks the content contract:
- * EN/VI parity, IDs, block shapes, tokens, scene and ref references, facilitator fields, and a few
+ * Workshop language parity, IDs, block shapes, tokens, scene and ref references, facilitator fields, and a few
  * static safety rules for the runtime. Exit code is non-zero on any error; warnings do not fail.
  *
  * Usage: node scripts/validate-content.mjs
@@ -33,7 +33,7 @@ const SCENE_IDS = [
   'role-stage-map'
 ];
 const VERIFY_STATUSES = ['documented', 'alpha'];
-const CANVAS_BLOCK_KEYS = ['type', 'canvas', 'source', 'view', 'role', 'scene', 'parts', 'doIt', 'fallback'];
+const CANVAS_BLOCK_KEYS = ['type', 'canvas', 'sample', 'source', 'view', 'role', 'scene', 'parts', 'doIt', 'fallback'];
 const ROLE_BLOCK_KEYS = ['type', 'role', 'source', 'who', 'view', 'responsibilities', 'handoffs', 'practice'];
 const ROLE_VIEW_KEYS = ['summary', 'stages', 'skills', 'canvases'];
 const ROLE_CANVASES = ['rpi-workflow', 'code-review'];
@@ -167,6 +167,11 @@ const HVE = sandbox.HVE || {};
 const refs = HVE.refs || {};
 const ui = HVE.ui || {};
 const scenes = HVE.scenes || {};
+const languages = Object.keys(HVE.languages || {});
+if (!languages.includes('en') || languages.some((code) =>
+  !/^[a-z]{2}$/.test(code) || typeof HVE.languages[code] !== 'string' || !HVE.languages[code].trim())) {
+  err('languages', 'expected language codes with native names and an English fallback');
+}
 if (!Array.isArray(HVE.modules)) err('content', 'window.HVE.modules is missing');
 if (HVE.workshops?.first?.modules !== HVE.modules) err('workshops.first', 'must use HVE.modules');
 
@@ -174,6 +179,10 @@ if (HVE.workshops?.first?.modules !== HVE.modules) err('workshops.first', 'must 
 const workshops = ['first', 'partner'].map((name) => {
   const w = HVE.workshops?.[name] || {};
   const label = `workshops.${name}`;
+  const langs = Array.isArray(w.langs) ? w.langs : [];
+  if (!langs.includes('en') || new Set(langs).size !== langs.length || langs.some((code) => !languages.includes(code))) {
+    err(label, 'expected distinct registered languages including English');
+  }
   const modules = Array.isArray(w.modules) ? w.modules : [];
   if (!modules.length) err(label, 'expected a non-empty module list');
   if (!SCENE_IDS.includes(w.hero) || !scenes[w.hero]) err(label, `unknown hero scene ${w.hero}`);
@@ -192,7 +201,7 @@ const workshops = ['first', 'partner'].map((name) => {
     }
     targets.set(mod.id, { kind: 'module', routes: [...visible] });
   }
-  return { name, label, modules, routes, targets, ui: w.ui, stuck: name === 'first' ? HVE.help?.stuck : w.stuck };
+  return { name, label, langs, modules, routes, targets, hero: w.hero, ui: w.ui, stuck: name === 'first' ? HVE.help?.stuck : w.stuck };
 });
 
 /* Helpers ------------------------------------------------------------------------------------- */
@@ -279,15 +288,86 @@ function lintVi(where, vi) {
   VI_TERM_RULES.forEach(([re, msg]) => { const m = re.exec(text); if (m) warn(where, `terminology: ${msg} (found "${m[0]}")`); });
 }
 
+// Word order may change, but substitutions, route commands and links must survive translation.
+function references(text) {
+  return (text.match(/\{\{[^}]+\}\}|\{\w+\}|\]\([^)]+\)/g) || []).sort().join(' ');
+}
+
+function invocationOptions(text) {
+  const command = /^\s*\{\{skill:[A-Za-z0-9_-]+\}\}(?:\s+|$)/.exec(text);
+  if (!command) return null;
+  const options = [];
+  let rest = text.slice(command[0].length);
+  let match;
+  while ((match = /^([A-Za-z][A-Za-z0-9_-]*=[^\s]+)(?:\s+|$)/.exec(rest))) {
+    options.push(match[1]);
+    rest = rest.slice(match[0].length);
+  }
+  return options.sort();
+}
+
+function validateInvocationOptions(where, value) {
+  if (typeof value?.en !== 'string') return;
+  const english = invocationOptions(value.en);
+  if (english === null) return;
+  (activeWorkshop?.langs || languages).filter((lang) => lang !== 'en').forEach((lang) => {
+    if (typeof value[lang] !== 'string') return;
+    const translated = invocationOptions(value[lang]);
+    if (translated === null || translated.join('\n') !== english.join('\n')) {
+      err(`${where}.${lang}`, 'skill invocation options must match English');
+    }
+  });
+}
+
+function validatePromptSource(where, value, langs) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) {
+    err(where, 'expected a localized prompt source');
+    return;
+  }
+  langs.forEach((lang) => {
+    if (typeof value[lang] !== 'string' || !value[lang].trim()) {
+      err(where, `missing or empty "${lang}"`);
+    }
+  });
+}
+
+function validatePromptSourceList(where, value, langs) {
+  if (!Array.isArray(value) || !value.length) {
+    err(where, 'expected a non-empty list of localized prompt sources');
+    return;
+  }
+  value.forEach((item, i) => validatePromptSource(`${where}[${i}]`, item, langs));
+}
+
+const firstWorkshopLanguages = workshops.find((workshop) => workshop.name === 'first')?.langs;
+const firstLanguages = firstWorkshopLanguages?.length ? firstWorkshopLanguages : languages;
+const assistant = HVE.spec?.assistant;
+if (!assistant) err('refs.spec.assistant', 'missing localized prompt sources');
+else {
+  validatePromptSource('refs.spec.assistant.brief', assistant.brief, firstLanguages);
+  validatePromptSourceList('refs.spec.assistant.requirements', assistant.requirements, firstLanguages);
+  validatePromptSource('refs.spec.assistant.acceptance', assistant.acceptance, firstLanguages);
+  const roomChange = assistant.roomChange;
+  if (!roomChange) err('refs.spec.assistant.roomChange', 'missing localized prompt sources');
+  else {
+    validatePromptSource('refs.spec.assistant.roomChange.summary', roomChange.summary, firstLanguages);
+    validatePromptSourceList('refs.spec.assistant.roomChange.requirements', roomChange.requirements, firstLanguages);
+    validatePromptSource('refs.spec.assistant.roomChange.acceptance', roomChange.acceptance, firstLanguages);
+  }
+}
+
 function loc(where, v, opts = {}) {
-  const { literalOk = false, markup = true } = opts;
-  if (!v || typeof v !== 'object' || Array.isArray(v)) { err(where, 'expected { en, vi }'); return; }
-  const extra = Object.keys(v).filter((k) => k !== 'en' && k !== 'vi');
+  const { literalOk = false, markup = true, langs = activeWorkshop?.langs || languages } = opts;
+  if (!v || typeof v !== 'object' || Array.isArray(v)) { err(where, `expected { ${langs.join(', ')} }`); return; }
+  const extra = Object.keys(v).filter((k) => !languages.includes(k));
   if (extra.length) err(where, `unexpected keys: ${extra.join(', ')}`);
-  ['en', 'vi'].forEach((lang) => {
+  langs.forEach((lang) => {
     if (typeof v[lang] !== 'string' || !v[lang].trim()) { err(where, `missing or empty "${lang}"`); return; }
     stats.strings += 1;
     if (markup) checkTokensAndMarkup(`${where}.${lang}`, v[lang]);
+    if (lang !== 'en' && typeof v.en === 'string' && references(v[lang]) !== references(v.en)) {
+      err(`${where}.${lang}`, 'placeholders, tokens and link targets must match English');
+    }
   });
   if (typeof v.vi === 'string') lintVi(`${where}.vi`, v.vi);
   if (typeof v.en === 'string' && typeof v.vi === 'string') {
@@ -299,6 +379,16 @@ function loc(where, v, opts = {}) {
     const words = vi.split(/\s+/).filter(Boolean).length;
     if (!literalOk && words >= 6 && !VI_CHARS.test(vi)) warn(where, 'vi has no Vietnamese diacritics (probably English)');
     if (!literalOk && VI_CHARS.test(en)) warn(where, 'en contains Vietnamese characters (swapped?)');
+  }
+  if (!literalOk && where.endsWith('.summary') && typeof v.en === 'string') {
+    const en = stripTokensForParity(v.en);
+    langs.filter((lang) => lang !== 'en' && lang !== 'vi').forEach((lang) => {
+      if (typeof v[lang] !== 'string') return;
+      const translated = stripTokensForParity(v[lang]);
+      if (en && en.length > 12 && /\s/.test(en) && en.toLowerCase() === translated.toLowerCase()) {
+        warn(`${where}.${lang}`, `${lang} equals en (probably untranslated)`);
+      }
+    });
   }
 }
 
@@ -316,7 +406,7 @@ for (const w of workshops) {
   }
   for (const [key, value] of Object.entries(w.ui)) {
     if (!Object.hasOwn(ui, key)) err(w.label, `unknown UI override ${key}`);
-    loc(`${w.label}.ui.${key}`, value, { markup: false });
+    loc(`${w.label}.ui.${key}`, value, { markup: false, langs: w.langs });
   }
   if (w.name === 'partner') {
     for (const key of ['pageTitle', 'heroLead', 'agendaIntro', 'completeTitle', 'resetConfirm']) {
@@ -463,10 +553,14 @@ else {
 
 /* Scenes -------------------------------------------------------------------------------------- */
 
+function sceneLanguages(id) {
+  return workshops.find((w) => w.hero === id)?.langs || languages;
+}
+
 SCENE_IDS.forEach((id) => {
   const sc = scenes[id];
   if (!sc) { err(`scenes.${id}`, 'missing scene'); return; }
-  loc(`scenes.${id}.alt`, sc.alt, { literalOk: true, markup: false });
+  loc(`scenes.${id}.alt`, sc.alt, { literalOk: true, markup: false, langs: sceneLanguages(id) });
   if (typeof sc.draw !== 'function') err(`scenes.${id}`, 'draw must be a function');
 });
 Object.keys(scenes).forEach((id) => { if (!SCENE_IDS.includes(id)) warn(`scenes.${id}`, 'scene ID is not in the contract list'); });
@@ -474,7 +568,7 @@ Object.keys(scenes).forEach((id) => { if (!SCENE_IDS.includes(id)) warn(`scenes.
 // The role grid is drawn from refs.roles; its alt text is static, so it must name every stage and every role.
 if (scenes['role-stage-map'] && roles && Array.isArray(roles.list) && Array.isArray(roles.stages)) {
   const alt = scenes['role-stage-map'].alt || {};
-  ['en', 'vi'].forEach((lang) => {
+  languages.forEach((lang) => {
     const text = String(alt[lang] || '').toLowerCase();
     roles.stages.forEach((s) => { if (s && s.name && !text.includes(String(s.name[lang]).toLowerCase())) err('scenes.role-stage-map.alt', `${lang} alt must name stage "${s.name[lang]}"`); });
     roles.list.filter((r) => r && r.kind === 'role' && r.name).forEach((r) => {
@@ -488,7 +582,7 @@ if (scenes['role-stage-map'] && roles && Array.isArray(roles.list) && Array.isAr
 
 /*
  * Marker parity (PC-025): draw every scene with a recording stub helper, once per language. The stub proves that
- * draw() works without a DOM, that every localized caption has both languages, and that the numbered markers a scene
+ * draw() works without a DOM, that every caption has the workshop's languages, and that the numbered markers a scene
  * draws are exactly the numbers it declares. The canvas block then ties its legend to those numbers.
  */
 function recordScene(sc, lang, problems) {
@@ -498,7 +592,7 @@ function recordScene(sc, lang, problems) {
     svg: (w, ht, kids) => mk('svg', { viewBox: `0 0 ${w} ${ht}` }, kids),
     text: (x, y, str, cls) => mk('text', { x, y, class: cls }, [str]),
     t: (v) => {
-      if (!v || typeof v.en !== 'string' || !v.en.trim() || typeof v.vi !== 'string' || !v.vi.trim()) problems.push('a localized caption needs both en and vi');
+      if (typeof v?.[lang] !== 'string' || !v[lang].trim()) problems.push('missing localized caption');
       return v ? v[lang] : '';
     }
   };
@@ -522,7 +616,7 @@ Object.keys(scenes).forEach((id) => {
     return;
   }
   sceneMarkers[id] = declared;
-  ['en', 'vi'].forEach((lang) => {
+  sceneLanguages(id).forEach((lang) => {
     const problems = [];
     let drawn;
     try { drawn = recordScene(sc, lang, problems); } catch (e) { err(`scenes.${id}`, `draw failed without a DOM (${lang}): ${e.message}`); return; }
@@ -557,6 +651,7 @@ function validateBlock(where, b, ctx) {
     case 'prompt':
       if (b.label) loc(`${where}.label`, b.label);
       loc(`${where}.text`, b.text);
+      validateInvocationOptions(`${where}.text`, b.text);
       break;
     case 'command': {
       if (b.label) loc(`${where}.label`, b.label);
@@ -659,8 +754,8 @@ function validateBlock(where, b, ctx) {
       if (b.source !== role.source) err(where, `source must equal the role's source key ${role.source}`);
       loc(`${where}.who`, b.who);
       const v = b.view;
-      const words = { en: 0, vi: 0 };
-      const count = (x) => ['en', 'vi'].forEach((l) => { if (x && typeof x[l] === 'string') words[l] += x[l].split(/\s+/).filter(Boolean).length; });
+      const words = Object.fromEntries(activeWorkshop.langs.map((l) => [l, 0]));
+      const count = (x) => activeWorkshop.langs.forEach((l) => { if (typeof x?.[l] === 'string') words[l] += wordCount(x[l]); });
       count(b.who);
       if (!v || typeof v !== 'object') err(where, 'view required');
       else {
@@ -701,7 +796,7 @@ function validateBlock(where, b, ctx) {
       });
       if (!Array.isArray(b.practice)) err(where, 'practice must be an array');
       else b.practice.forEach((id) => checkTarget(`${where}.practice`, id, true));
-      ['en', 'vi'].forEach((l) => { if (words[l] > ROLE_CARD_WORDS) warn(where, `role card has ${words[l]} ${l} words (aim for at most ${ROLE_CARD_WORDS})`); });
+      activeWorkshop.langs.forEach((l) => { if (words[l] > ROLE_CARD_WORDS) warn(where, `role card has ${words[l]} ${l} words (aim for at most ${ROLE_CARD_WORDS})`); });
       break;
     }
     case 'byRoute': {
@@ -728,7 +823,7 @@ function localizedText(node, out = []) {
   if (Array.isArray(node)) node.forEach((n) => localizedText(n, out));
   else if (node && typeof node === 'object') {
     Object.entries(node).forEach(([k, v]) => {
-      if ((k === 'en' || k === 'vi') && typeof v === 'string') out.push(v);
+      if (activeWorkshop.langs.includes(k) && typeof v === 'string') out.push(v);
       else localizedText(v, out);
     });
   }
@@ -748,7 +843,7 @@ function validateVerification(sw, step, ctx) {
     const reasons = [];
     if (step.routes != null) reasons.push('has routes');
     if (hasByRoute(step.blocks)) reasons.push('has a byRoute block');
-    if (localizedText({ title: step.title, summary: step.summary, why: step.why, blocks: step.blocks }).some((s) => /canvas/i.test(s))) reasons.push('mentions canvases');
+    if (localizedText({ title: step.title, summary: step.summary, why: step.why, blocks: step.blocks }).some((s) => /canvas|캔버스|แคนวาส/i.test(s))) reasons.push('mentions canvases');
     if (ctx.canvas > 0) err(sw, 'a step with a canvas panel needs a verification label');
     else if (reasons.length) gap(sw, `step needs a verification label (${reasons.join(', ')})`);
     return;
@@ -772,14 +867,14 @@ function validateOverview(label, mod) {
   if (mod.goal == null) gap(label, 'missing overview field goal');
   else {
     loc(`${label}.goal`, mod.goal);
-    ['en', 'vi'].forEach((l) => { if (mod.goal && wordCount(mod.goal[l]) > 30) warn(`${label}.goal`, `${l} goal is longer than 30 words`); });
+    activeWorkshop.langs.forEach((l) => { if (mod.goal && wordCount(mod.goal[l]) > 30) warn(`${label}.goal`, `${l} goal is longer than 30 words`); });
   }
   ['produces', 'needs', 'done'].forEach((k) => {
     if (mod[k] == null) { gap(label, `missing overview field ${k}`); return; }
     if (!Array.isArray(mod[k]) || mod[k].length < 1 || mod[k].length > 3) { err(`${label}.${k}`, 'expected 1 to 3 items'); return; }
     mod[k].forEach((it, i) => {
       loc(`${label}.${k}[${i}]`, it);
-      ['en', 'vi'].forEach((l) => { if (it && wordCount(it[l]) > 18) warn(`${label}.${k}[${i}]`, `${l} item is longer than 18 words`); });
+      activeWorkshop.langs.forEach((l) => { if (it && wordCount(it[l]) > 18) warn(`${label}.${k}[${i}]`, `${l} item is longer than 18 words`); });
     });
   });
 }

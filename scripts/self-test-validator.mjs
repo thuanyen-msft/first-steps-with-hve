@@ -105,6 +105,11 @@ const cases = [
   /* Content contract */
   { name: 'duplicate step id', file: LAST, append: snip('var l = allSteps(); l[1].id = l[0].id;'), kind: 'error', expect: 'duplicate step id' },
   { name: 'missing Vietnamese string', file: LAST, append: snip('delete HVE.modules[0].steps[0].title.vi;'), kind: 'error', expect: 'missing or empty "vi"' },
+  { name: 'invalid native language name', file: LAST, append: snip('HVE.languages.th = 42;'), kind: 'error', expect: 'expected language codes with native names' },
+  { name: 'unknown workshop language', file: LAST, append: snip("partner.langs.push('xx');"), kind: 'error', expect: 'expected distinct registered languages' },
+  { name: 'missing Korean lesson', file: LAST, append: snip('delete HVE.modules[0].steps[0].title.ko;'), kind: 'error', expect: 'missing or empty "ko"' },
+  { name: 'missing Thai screenshot caption', file: LAST, append: snip(`delete ${SHOT}.alt.th;`), kind: 'error', expect: 'missing or empty "th"' },
+  { name: 'localized placeholder lost', file: LAST, append: snip("HVE.ui.progressText.th = 'เสร็จแล้ว';"), kind: 'error', expect: 'placeholders, tokens and link targets must match English' },
   { name: 'unknown skill token', file: LAST, append: snip("HVE.modules[0].steps[0].title.en += ' {{skill:nope}}';"), kind: 'error', expect: 'unknown skill token' },
   { name: 'dead internal link', file: LAST, append: snip("HVE.modules[1].summary.en += ' [x](#nowhere)';"), kind: 'error', expect: 'internal link target not found' },
   { name: 'non-https link', file: LAST, append: snip("HVE.modules[1].summary.en += ' [x](http://example.test)';"), kind: 'error', expect: 'link must be https://' },
@@ -137,7 +142,7 @@ const cases = [
   { name: 'canvas legend does not match the scene markers', file: LAST, append: snip('canvasBlock().parts[0].n = 99;'), kind: 'error', expect: 'legend numbers' },
   { name: 'canvas panel on a scene without markers', file: LAST, append: snip("canvasBlock().scene = 'hero';"), kind: 'error', expect: 'draws no numbered markers' },
   { name: 'scene markers that disagree with the drawing', file: LAST, append: snip("HVE.scenes['canvas-plan'].markers = [1];"), kind: 'error', expect: 'drawn markers' },
-  { name: 'scene caption without Vietnamese', file: LAST, append: snip("var d = HVE.scenes.hero.draw; HVE.scenes.hero.draw = function (h) { h.t({ en: 'x' }); return d(h); };"), kind: 'error', expect: 'a localized caption needs both en and vi' },
+  { name: 'scene caption without Thai', file: LAST, append: snip("var d = HVE.scenes.hero.draw; HVE.scenes.hero.draw = function (h) { h.t({ en: 'x', vi: 'x', ko: 'x' }); return d(h); };"), kind: 'error', expect: 'missing localized caption (th)' },
   { name: 'canvas fact table without limits', file: LAST, append: snip('delete HVE.refs.canvases[Object.keys(HVE.refs.canvases)[0]].limits;'), kind: 'error', expect: 'expected a non-empty array' },
 
   /* Real screenshots */
@@ -159,7 +164,38 @@ const cases = [
   { name: 'lint: formal address', file: LAST, append: snip("HVE.modules[1].summary.vi += ' Quý vị chọn một route.';"), kind: 'warning', expect: 'address the reader as "bạn"' },
   { name: 'lint: tracking files without the gloss', file: LAST, append: snip("HVE.modules[1].summary.vi += ' Giữ tracking files ngoài Git.';"), kind: 'warning', expect: 'use "tệp theo dõi"' },
   { name: 'lint: a bracketed gloss is allowed', file: LAST, append: snip("HVE.modules[1].summary.vi += ' Giữ tracking files (tệp theo dõi) ngoài Git.';"), kind: 'clean' },
-  { name: 'untranslated string warns', file: LAST, append: snip("HVE.modules[1].summary.vi = HVE.modules[1].summary.en;"), kind: 'warning', expect: 'vi equals en' }
+  { name: 'untranslated string warns', file: LAST, append: snip("HVE.modules[1].summary.vi = HVE.modules[1].summary.en;"), kind: 'warning', expect: 'vi equals en' },
+  { name: 'untranslated Korean summary warns', file: LAST, append: snip("HVE.modules[1].summary.ko = HVE.modules[1].summary.en;"), kind: 'warning', expect: 'ko equals en' },
+  { name: 'untranslated Thai summary warns', file: LAST, append: snip("HVE.modules[1].summary.th = HVE.modules[1].summary.en;"), kind: 'warning', expect: 'th equals en' },
+  { name: 'literal UI summary remains exempt from translation parity', file: LAST, append: snip("HVE.ui.summary = { en: 'Workshop status summary', vi: 'Tóm tắt trạng thái workshop', ko: 'Workshop status summary', th: 'สรุปสถานะเวิร์กช็อป' };"), kind: 'clean' },
+  { name: 'malformed First Steps language list reports an error without throwing', file: LAST, append: snip("HVE.workshops.first.langs = 'invalid';"), kind: 'error', expect: 'workshops.first: expected distinct registered languages including English' },
+  {
+    name: 'missing localized prompt source is reported at its definition',
+    file: 'content/refs.js',
+    replace: ["ko: 'Contoso 강사들은", "// ko: 'Contoso 강사들은"],
+    kind: 'error',
+    expect: 'refs.spec.assistant.brief: missing or empty "ko"'
+  },
+  {
+    name: 'changed invocation option is reported',
+    file: 'content/m08-full.js',
+    replace: ["ko: '{{skill:rpi}} phase=full mode=manual ", "ko: '{{skill:rpi}} phase=full mode=autopilot "],
+    kind: 'error',
+    expect: 'skill invocation options must match English'
+  },
+  {
+    name: 'dropped invocation option is reported',
+    file: 'content/m09-skills.js',
+    replace: ["ko: '{{skill:git-workflow}} mode=commit action=message-only ", "ko: '{{skill:git-workflow}} mode=commit "],
+    kind: 'error',
+    expect: 'skill invocation options must match English'
+  },
+  {
+    name: 'equivalent invocation options may be reordered',
+    file: 'content/m08-full.js',
+    replace: ["ko: '{{skill:rpi}} phase=full mode=manual ", "ko: '{{skill:rpi}} mode=manual phase=full "],
+    kind: 'clean'
+  }
 ];
 
 const original = new Map();

@@ -2,237 +2,275 @@
 (function (root) {
   'use strict';
   var HVE = (root.HVE = root.HVE || {});
-  function T(en, vi) { return { en: en, vi: vi }; }
-  function part(n, en, vi, text, translation) {
-    return { n: n, label: T(en, vi), text: T(text, translation) };
+  var T = HVE.text;
+  function part(n, en, vi, ko, th, text, translation, korean, thai) {
+    return { n: n, label: T(en, vi, ko, th), text: T(text, translation, korean, thai) };
   }
-
-  HVE.canvasPreview = function (id, views, verify) {
-    var hosts = HVE.refs.canvasHosts;
-    var stages = views.map(function (v) { return v.stage; });
-    var command = '`{{skill:rpi}} phase=' + stages[0].toLowerCase() + '`';
-    var blocks = [
-      { type: 'callout', kind: 'warning', text: T(
-        'This is a fictional sample, not your ' + command + ' run. A single phase does not open the canvas automatically. Read your own files in the editor or in chat.',
-        'Đây là phiên giả lập, không phải lần chạy ' + command + ' của bạn. Một phase riêng lẻ không tự mở canvas. Đọc tệp của bạn trong editor hoặc chat.'
-      ) },
-      { type: 'byRoute', routes: {
-        app: [{ type: 'text', text: hosts.app }],
-        cli: [
-          { type: 'text', text: hosts.cli },
-          { type: 'command', label: T('Turn on experimental features in a running session', 'Bật tính năng thử nghiệm trong phiên đang chạy'), ref: 'cliExperimental' },
-          { type: 'text', text: T('The terminal layout is unverified. Skip this step if the canvas is unavailable.', 'Chưa kiểm chứng bố cục trong terminal. Bỏ qua bước này nếu không có canvas.') }
-        ],
-        vscode: [
-          { type: 'text', text: hosts.vscode },
-          { type: 'text', text: T('The sample is unverified in VS Code. Skip this step if it does not open.', 'Chưa kiểm chứng phiên mẫu trong VS Code. Bỏ qua bước này nếu không mở được.') }
-        ]
-      } },
-      { type: 'text', text: T(
-        'Ask Copilot to open the RPI Workflow canvas. Choose **Show the sample session**. It opens at **Implement**. For other stages, send the prompts below in order.',
-        'Nhờ Copilot mở canvas RPI Workflow. Chọn **Show the sample session**. Phiên mở ở **Implement**. Với các giai đoạn khác, lần lượt gửi các prompt bên dưới.'
-      ) }
-    ];
-    views.forEach(function (v) {
-      if (v.stage !== 'Implement') blocks.push({
-        type: 'prompt', label: T('Ask for the ' + v.stage + ' stage', 'Yêu cầu giai đoạn ' + v.stage),
-        text: T('Show the RPI Workflow sample session at its ' + v.stage + ' stage.', 'Hãy hiển thị phiên mẫu của canvas RPI Workflow ở giai đoạn ' + v.stage + '.')
-      });
-      blocks.push({
-        type: 'canvas', canvas: 'rpi-workflow', source: 'urlCanvas',
-        view: T(v.stage + ' view of the sample session', 'Màn hình ' + v.stage + ' của phiên mẫu'),
-        role: T('Try the controls here without changing your own work.', 'Thử các điều khiển ở đây mà không thay đổi công việc của bạn.'),
-        scene: v.scene, parts: HVE.legends[v.scene], doIt: v.doIt, fallback: v.fallback
-      });
-    });
-    blocks.push(
-      { type: 'check', id: id + '-opened', kind: 'requirement', label: T('I opened the sample session or chose to stay in chat.', 'Tôi đã mở phiên mẫu hoặc chọn tiếp tục trong chat.') },
-      { type: 'check', id: id + '-sample', kind: 'verify', label: verify }
-    );
-    return {
-      id: id, optional: true,
-      title: T('Optional: preview ' + stages.join(' and '), 'Tùy chọn: xem trước ' + stages.join(' và ')),
-      summary: T('Explore a sample in the `hve-core` plugin. Skip this step to stay in plain chat.', 'Khám phá phiên mẫu trong plugin `hve-core`. Bỏ qua bước này để dùng chat thông thường.'),
-      why: T('Compare the numbered drawing with the sample, then find the same information in your file.', 'Đối chiếu hình đánh số với phiên mẫu, rồi tìm thông tin tương ứng trong tệp của bạn.'),
-      verification: {
-        status: 'alpha', source: 'urlCanvas', verified: '2026-12-29',
-        note: T(
-          'The sample was inspected in the Copilot app, not CLI or VS Code. The guide does not say whether a manually opened canvas follows a single-phase run.',
-          'Đã xem phiên mẫu trong ứng dụng Copilot, chưa thử CLI hay VS Code. Hướng dẫn không nói liệu canvas mở thủ công có theo dõi lần chạy một phase hay không.'
-        )
-      },
-      blocks: blocks
-    };
-  };
 
   HVE.legends = {
     'canvas-anatomy': [
-      part(1, 'Header and phase rail', 'Header và thanh phase',
-        'The task and its session, a badge with its handle (such as `R4P2`), the phases **Plan**, **Implement**, **Review**, and **Follow-up**, and the **Review and send** button.',
-        'Tác vụ và phiên của nó, một badge kèm mã định danh (chẳng hạn `R4P2`), các phase **Plan**, **Implement**, **Review**, **Follow-up** và nút **Review and send**.'),
-      part(2, 'Navigator', 'Navigator',
+      part(1, 'Header and phase rail', 'Header và thanh phase', '머리글과 단계 표시줄', 'ส่วนหัวและแถบขั้นตอน',
+        'The task and its session, a badge with its handle (such as `R4P2`), the phases **Plan**, **Implement**, **Review**, and **Follow-up**, the optional **Research** phase after a divider, and the **Review and send** button.',
+        'Tác vụ và phiên của nó, một badge kèm mã định danh (chẳng hạn `R4P2`), các phase **Plan**, **Implement**, **Review**, **Follow-up**, phase tùy chọn **Research** sau vạch ngăn, và nút **Review and send**.',
+        '작업과 해당 세션, 작업 식별자(예: `R4P2`)가 적힌 배지, **Plan**, **Implement**, **Review**, **Follow-up** 단계, 구분선 뒤의 선택 단계인 **Research**, **Review and send** 버튼이 표시됩니다.',
+        'แสดงงานและเซสชันของงาน ป้ายรหัสงาน (เช่น `R4P2`) ขั้นตอน **Plan**, **Implement**, **Review** และ **Follow-up** ขั้นตอนเสริม **Research** หลังเส้นคั่น และปุ่ม **Review and send**'),
+      part(2, 'Navigator', 'Navigator', '탐색기', 'แผงนำทาง',
         'Outlines the phase you are reading. It starts minimized: select the top-left panel toggle, or press `b` or `/`, to open it.',
-        'Phác thảo phase bạn đang đọc. Nó bắt đầu ở dạng thu nhỏ: chọn nút bảng ở góc trên bên trái, hoặc nhấn `b` hay `/`, để mở nó.'),
-      part(3, 'Document', 'Document',
+        'Phác thảo phase bạn đang đọc. Nó bắt đầu ở dạng thu nhỏ: chọn nút bảng ở góc trên bên trái, hoặc nhấn `b` hay `/`, để mở nó.',
+        '현재 보고 있는 단계의 개요를 보여 줍니다. 처음에는 접혀 있으므로 왼쪽 위의 패널 전환 버튼을 선택하거나 `b` 또는 `/`를 눌러 여세요.',
+        'แสดงเค้าโครงของขั้นตอนที่กำลังอ่าน แผงจะย่อไว้ในตอนแรก เลือกปุ่มสลับแผงที่มุมซ้ายบน หรือกด `b` หรือ `/` เพื่อเปิด'),
+      part(3, 'Document', 'Document', '문서', 'เอกสาร',
         'The phase\'s file shown as rows. IDs such as `D1` or `F2` are links, and hovering a row offers **Comment** and **Suggest an edit**.',
-        'Tệp của phase được hiển thị thành các dòng. Các ID như `D1` hay `F2` là liên kết, và khi rê chuột vào một dòng sẽ có **Comment** và **Suggest an edit**.'),
-      part(4, 'Steering panel', 'Steering panel',
+        'Tệp của phase được hiển thị thành các dòng. Các ID như `D1` hay `F2` là liên kết, và khi rê chuột vào một dòng sẽ có **Comment** và **Suggest an edit**.',
+        '현재 단계의 파일을 행 단위로 표시합니다. `D1`, `F2` 같은 ID는 링크이며, 행에 마우스 포인터를 올리면 **Comment**와 **Suggest an edit**가 나타납니다.',
+        'แสดงไฟล์ของขั้นตอนนี้ทีละแถว รหัสอย่าง `D1` หรือ `F2` เป็นลิงก์ เมื่อวางตัวชี้บนแถวจะเห็น **Comment** และ **Suggest an edit**'),
+      part(4, 'Steering panel', 'Steering panel', '진행 제어 패널', 'แผงควบคุมการทำงาน',
         'Holds **Needs your input**, **Recorded decisions**, **Your feedback**, and **Add input**. Your answers wait here until you send them.',
-        'Chứa **Needs your input**, **Recorded decisions**, **Your feedback** và **Add input**. Các câu trả lời của bạn chờ ở đây cho đến khi bạn gửi.')
+        'Chứa **Needs your input**, **Recorded decisions**, **Your feedback** và **Add input**. Các câu trả lời của bạn chờ ở đây cho đến khi bạn gửi.',
+        '**Needs your input**, **Recorded decisions**, **Your feedback**, **Add input**이 있습니다. 답변은 전송할 때까지 여기에 보관됩니다.',
+        'มี **Needs your input**, **Recorded decisions**, **Your feedback** และ **Add input** คำตอบของคุณจะรออยู่ที่นี่จนกว่าคุณจะส่ง')
     ],
     'canvas-not-connected': [
-      part(1, 'Other sessions with RPI work', 'Other sessions with RPI work',
+      part(1, 'Other sessions with RPI work', 'Other sessions with RPI work', 'RPI 작업이 있는 다른 세션', 'เซสชันอื่นที่มีงาน RPI',
         'Each row shows the repository, branch and task. **Show here** binds this canvas to that session and keeps following it. **Open in new panel** opens it beside this one. Only local sessions are listed.',
-        'Mỗi dòng hiển thị repository, branch và tác vụ. **Show here** gắn canvas này với phiên đó và tiếp tục theo dõi nó. **Open in new panel** mở nó bên cạnh canvas này. Chỉ các phiên cục bộ được liệt kê.'),
-      part(2, 'Ask the agent', 'Ask the agent',
+        'Mỗi dòng hiển thị repository, branch và tác vụ. **Show here** gắn canvas này với phiên đó và tiếp tục theo dõi nó. **Open in new panel** mở nó bên cạnh canvas này. Chỉ các phiên cục bộ được liệt kê.',
+        '각 행에 리포지토리, 브랜치, 작업이 표시됩니다. **Show here**를 선택하면 이 캔버스가 해당 세션에 연결되어 계속 추적합니다. **Open in new panel**을 선택하면 이 패널 옆에 열립니다. 로컬 세션만 나열됩니다.',
+        'แต่ละแถวแสดงที่เก็บโค้ด สาขา และงาน เลือก **Show here** เพื่อเชื่อมแคนวาสนี้กับเซสชันนั้นและติดตามต่อเนื่อง หรือ **Open in new panel** เพื่อเปิดในแผงข้างกัน รายการนี้แสดงเฉพาะเซสชันในเครื่อง'),
+      part(2, 'Ask the agent', 'Ask the agent', 'Ask the agent', 'Ask the agent',
         'Sends a one-line request naming this canvas to the chat. The page changes as soon as the session connects it.',
-        'Gửi vào chat một yêu cầu một dòng nêu tên canvas này. Trang thay đổi ngay khi phiên kết nối nó.'),
-      part(3, 'Copy request', 'Copy request',
+        'Gửi vào chat một yêu cầu một dòng nêu tên canvas này. Trang thay đổi ngay khi phiên kết nối nó.',
+        '이 캔버스의 이름이 포함된 한 줄짜리 요청을 채팅으로 보냅니다. 세션이 캔버스에 연결되는 즉시 페이지가 바뀝니다.',
+        'ส่งคำขอหนึ่งบรรทัดที่ระบุชื่อแคนวาสนี้ไปยังแชต หน้าจะเปลี่ยนทันทีที่เซสชันเชื่อมต่อกับแคนวาส'),
+      part(3, 'Copy request', 'Copy request', 'Copy request', 'Copy request',
         'Copies the same request so you can paste it into any chat yourself.',
-        'Sao chép cùng yêu cầu đó để bạn tự dán vào bất kỳ cuộc chat nào.'),
-      part(4, 'Show the sample session', 'Show the sample session',
+        'Sao chép cùng yêu cầu đó để bạn tự dán vào bất kỳ cuộc chat nào.',
+        '같은 요청을 복사하여 원하는 채팅에 직접 붙여넣을 수 있습니다.',
+        'คัดลอกคำขอเดียวกันเพื่อให้คุณนำไปวางในแชตใดก็ได้'),
+      part(4, 'Show the sample session', 'Show the sample session', 'Show the sample session', 'Show the sample session',
         'Opens a made-up session with every phase filled in, a safe place to look around.',
-        'Mở một phiên giả lập với mọi phase đã có dữ liệu, một nơi an toàn để xem thử.')
+        'Mở một phiên giả lập với mọi phase đã có dữ liệu, một nơi an toàn để xem thử.',
+        '모든 단계에 내용이 채워진 가상 세션이 열리므로 안심하고 둘러볼 수 있습니다.',
+        'เปิดเซสชันจำลองที่มีข้อมูลครบทุกขั้นตอนให้คุณลองสำรวจได้อย่างปลอดภัย')
     ],
     'session-log': [
-      part(1, 'Sidebar tabs', 'Các tab của sidebar',
+      part(1, 'Sidebar tabs', 'Các tab của sidebar', '사이드바 탭', 'แท็บแถบด้านข้าง',
         '**Sessions**, **Outline** and **Details**. **Outline** lists the Agents (the main agent and its subagents) and each of your Prompts.',
-        '**Sessions**, **Outline** và **Details**. **Outline** liệt kê các Agents (agent chính và các subagent của nó) và từng Prompt của bạn.'),
-      part(2, 'Transcript', 'Transcript',
+        '**Sessions**, **Outline** và **Details**. **Outline** liệt kê các Agents (agent chính và các subagent của nó) và từng Prompt của bạn.',
+        '**Sessions**, **Outline**, **Details** 탭이 있습니다. **Outline**에는 Agents(기본 에이전트와 하위 에이전트)와 입력한 Prompts가 각각 표시됩니다.',
+        'มีแท็บ **Sessions**, **Outline** และ **Details** ใน **Outline** จะเห็น Agents (เอเจนต์หลักและเอเจนต์ย่อย) และพรอมต์แต่ละรายการของคุณใน Prompts'),
+      part(2, 'Transcript', 'Transcript', '대화 기록', 'บันทึกการสนทนา',
         'Prompts, answers and tool call cards with their **Arguments** and **Output**. A subagent call opens that subagent\'s own log.',
-        'Các prompt, câu trả lời và thẻ tool call kèm **Arguments** và **Output**. Một lệnh gọi subagent mở nhật ký riêng của subagent đó.'),
-      part(3, 'Inspector tabs', 'Các tab của inspector',
+        'Các prompt, câu trả lời và thẻ tool call kèm **Arguments** và **Output**. Một lệnh gọi subagent mở nhật ký riêng của subagent đó.',
+        '프롬프트와 답변, **Arguments**와 **Output**이 있는 도구 호출 카드가 표시됩니다. 하위 에이전트 호출을 선택하면 해당 에이전트의 로그가 열립니다.',
+        'แสดงพรอมต์ คำตอบ และการ์ดการเรียกเครื่องมือพร้อม **Arguments** และ **Output** เลือกรายการเรียกเอเจนต์ย่อยเพื่อเปิดบันทึกของเอเจนต์นั้น'),
+      part(3, 'Inspector tabs', 'Các tab của inspector', '검사기 탭', 'แท็บแผงตรวจสอบ',
         '**Activity** counts Turns, Tool calls, Subagents, Requests and Tokens. **Context** lists what the model is given: tools, skills, agents, canvases, instructions, MCP servers, hooks and plugins.',
-        '**Activity** đếm Turns, Tool calls, Subagents, Requests và Tokens. **Context** liệt kê những gì model được cung cấp: tool, skill, agent, canvas, instruction, MCP server, hook và plugin.'),
-      part(4, 'Live', 'Live',
+        '**Activity** đếm Turns, Tool calls, Subagents, Requests và Tokens. **Context** liệt kê những gì model được cung cấp: tool, skill, agent, canvas, instruction, MCP server, hook và plugin.',
+        '**Activity**에는 Turns, Tool calls, Subagents, Requests, Tokens의 개수가 표시됩니다. **Context**에는 모델에 제공되는 도구, 스킬, 에이전트, 캔버스, 지침, MCP 서버, 후크, 플러그인이 나열됩니다.',
+        '**Activity** แสดงจำนวน Turns, Tool calls, Subagents, Requests และ Tokens ส่วน **Context** แสดงสิ่งที่โมเดลได้รับ ได้แก่ เครื่องมือ สกิล เอเจนต์ แคนวาส คำสั่ง เซิร์ฟเวอร์ MCP ฮุก และปลั๊กอิน'),
+      part(4, 'Live', 'Live', 'Live', 'Live',
         'Select the **Live** chip to pause updates, and select it again to catch up. **Follow latest** keeps the feed on the newest entry.',
-        'Chọn chip **Live** để tạm dừng cập nhật, và chọn lần nữa để bắt kịp. **Follow latest** giữ khung nhìn ở mục mới nhất.')
+        'Chọn chip **Live** để tạm dừng cập nhật, và chọn lần nữa để bắt kịp. **Follow latest** giữ khung nhìn ở mục mới nhất.',
+        '**Live** 칩을 선택하면 업데이트가 일시 중지되고 다시 선택하면 최신 상태로 갱신됩니다. **Follow latest**를 켜면 피드에 항상 최신 항목이 보입니다.',
+        'เลือกชิป **Live** เพื่อหยุดอัปเดตชั่วคราว เลือกอีกครั้งเพื่อดูข้อมูลล่าสุด **Follow latest** จะให้ฟีดแสดงรายการใหม่สุดเสมอ')
     ],
     'canvas-prefs': [
-      part(1, 'Phase picker', 'Bộ chọn phase',
+      part(1, 'Phase picker', 'Bộ chọn phase', '단계 선택기', 'ตัวเลือกขั้นตอน',
         'The core phases **Plan**, **Implement**, **Review**, **Follow-up** and the optional phases **Challenge**, **Critique**, **Refine**, **Research**. The ringed one is the phase you are editing.',
-        'Các phase cốt lõi **Plan**, **Implement**, **Review**, **Follow-up** và các phase tùy chọn **Challenge**, **Critique**, **Refine**, **Research**. Phase có viền nổi bật là phase bạn đang chỉnh.'),
-      part(2, 'Settings for the phase', 'Cài đặt của phase',
+        'Các phase cốt lõi **Plan**, **Implement**, **Review**, **Follow-up** và các phase tùy chọn **Challenge**, **Critique**, **Refine**, **Research**. Phase có viền nổi bật là phase bạn đang chỉnh.',
+        '기본 단계는 **Plan**, **Implement**, **Review**, **Follow-up**이고 선택 단계는 **Challenge**, **Critique**, **Refine**, **Research**입니다. 테두리로 둘러싸인 단계가 현재 편집 중인 단계입니다.',
+        'ขั้นตอนหลักคือ **Plan**, **Implement**, **Review**, **Follow-up** และขั้นตอนเสริมคือ **Challenge**, **Critique**, **Refine**, **Research** ขั้นที่มีวงล้อมคือขั้นที่กำลังแก้ไข'),
+      part(2, 'Settings for the phase', 'Cài đặt của phase', '단계별 설정', 'การตั้งค่าของขั้นตอน',
         'For an optional phase, a button such as **Request Challenge**. It queues a `Pending: Request` change with **Undo**.',
-        'Với một phase tùy chọn, có một nút như **Request Challenge**. Nó xếp vào hàng chờ một thay đổi `Pending: Request` kèm **Undo**.'),
-      part(3, 'Execution and subagents', 'Nơi chạy và subagent',
+        'Với một phase tùy chọn, có một nút như **Request Challenge**. Nó xếp vào hàng chờ một thay đổi `Pending: Request` kèm **Undo**.',
+        '선택 단계에는 **Request Challenge** 같은 버튼이 있습니다. 누르면 `Pending: Request` 변경 사항이 대기열에 추가되며 **Undo**로 취소할 수 있습니다.',
+        'ขั้นตอนเสริมจะมีปุ่ม เช่น **Request Challenge** เมื่อกดแล้ว การเปลี่ยนแปลง `Pending: Request` จะเข้าคิวและยกเลิกได้ด้วย **Undo**'),
+      part(3, 'Execution and subagents', 'Nơi chạy và subagent', '실행 및 하위 에이전트', 'การทำงานและเอเจนต์ย่อย',
         '**Execution** is **This session**, **New session**, or **Coordinator**. **Subagents** is **Auto subagents**, **Always subagents**, or **No subagents**. **Model (optional)** and a button such as **Queue Plan preference** finish the setting.',
-        '**Execution** là **This session**, **New session** hoặc **Coordinator**. **Subagents** là **Auto subagents**, **Always subagents** hoặc **No subagents**. **Model (optional)** và một nút như **Queue Plan preference** hoàn tất cài đặt.'),
-      part(4, 'Make it permanent', 'Lưu lâu dài',
+        '**Execution** là **This session**, **New session** hoặc **Coordinator**. **Subagents** là **Auto subagents**, **Always subagents** hoặc **No subagents**. **Model (optional)** và một nút như **Queue Plan preference** hoàn tất cài đặt.',
+        '**Execution**에서는 **This session**, **New session**, **Coordinator** 중 하나를 선택합니다. **Subagents**에서는 **Auto subagents**, **Always subagents**, **No subagents** 중 하나를 선택합니다. **Model (optional)**과 **Queue Plan preference** 같은 버튼으로 설정을 마칩니다.',
+        'ใน **Execution** ให้เลือก **This session**, **New session** หรือ **Coordinator** ใน **Subagents** ให้เลือก **Auto subagents**, **Always subagents** หรือ **No subagents** จากนั้นตั้งค่า **Model (optional)** และกดปุ่ม เช่น **Queue Plan preference** เพื่อเสร็จสิ้นการตั้งค่า'),
+      part(4, 'Make it permanent', 'Lưu lâu dài', '설정 영구 저장', 'บันทึกการตั้งค่าถาวร',
         '**Save to AGENTS.md** and **Save to RPI skill** queue a request to write your preferences down. Without them, a change covers only this session.',
-        '**Save to AGENTS.md** và **Save to RPI skill** xếp vào hàng chờ một yêu cầu ghi lại các tùy chọn của bạn. Nếu không dùng, một thay đổi chỉ áp dụng cho phiên này.')
+        '**Save to AGENTS.md** và **Save to RPI skill** xếp vào hàng chờ một yêu cầu ghi lại các tùy chọn của bạn. Nếu không dùng, một thay đổi chỉ áp dụng cho phiên này.',
+        '**Save to AGENTS.md**와 **Save to RPI skill**은 기본 설정을 기록해 달라는 요청을 대기열에 추가합니다. 이 버튼을 사용하지 않으면 변경 사항은 현재 세션에만 적용됩니다.',
+        '**Save to AGENTS.md** และ **Save to RPI skill** จะนำคำขอบันทึกการตั้งค่าของคุณเข้าคิว หากไม่ใช้ปุ่มเหล่านี้ การเปลี่ยนแปลงจะมีผลเฉพาะเซสชันนี้')
     ],
     'canvas-research': [
-      part(1, 'Summary', 'Tóm tắt',
+      part(1, 'Summary', 'Tóm tắt', '요약', 'สรุป',
         'The headline result and its readiness, for example **Ready**. The view also lists what you may not know and the questions Research asked.',
-        'Kết quả chính và mức độ sẵn sàng của nó, ví dụ **Ready**. Màn hình cũng liệt kê những điều bạn có thể chưa biết và các câu hỏi mà Research đặt ra.'),
-      part(2, 'Findings and evidence', 'Phát hiện và bằng chứng',
+        'Kết quả chính và mức độ sẵn sàng của nó, ví dụ **Ready**. Màn hình cũng liệt kê những điều bạn có thể chưa biết và các câu hỏi mà Research đặt ra.',
+        '핵심 결과와 준비 상태(예: **Ready**)를 보여 줍니다. 아직 모를 수 있는 내용과 Research 단계에서 제기한 질문도 나열됩니다.',
+        'แสดงผลลัพธ์หลักและสถานะความพร้อม เช่น **Ready** รวมถึงสิ่งที่คุณอาจยังไม่ทราบและคำถามจากขั้น Research'),
+      part(2, 'Findings and evidence', 'Phát hiện và bằng chứng', '발견 사항과 근거', 'ข้อค้นพบและหลักฐาน',
         'Each finding has evidence chips such as `C5` (your code) or `W2` (the web), and a confidence level. Open a chip to read its claim and source.',
-        'Mỗi phát hiện có các chip bằng chứng như `C5` (code của bạn) hoặc `W2` (web), và một mức độ tin cậy. Mở một chip để đọc nội dung và nguồn của nó.'),
-      part(3, 'Research lanes', 'Research lanes',
+        'Mỗi phát hiện có các chip bằng chứng như `C5` (code của bạn) hoặc `W2` (web), và một mức độ tin cậy. Mở một chip để đọc nội dung và nguồn của nó.',
+        '각 발견 사항에는 `C5`(내 코드), `W2`(웹) 같은 근거 칩과 신뢰도가 표시됩니다. 칩을 열어 주장과 출처를 읽어 보세요.',
+        'ข้อค้นพบแต่ละรายการมีชิปหลักฐาน เช่น `C5` (โค้ดของคุณ) หรือ `W2` (เว็บ) พร้อมระดับความมั่นใจ เปิดชิปเพื่ออ่านข้อสรุปและที่มา'),
+      part(3, 'Research lanes', 'Research lanes', '조사 진행 현황', 'ช่องสถานะการค้นคว้า',
         'When research helpers run, each shows as queued, running, done or cancelled.',
-        'Khi các trợ lý research chạy, mỗi trợ lý hiện là queued, running, done hoặc cancelled.'),
-      part(4, 'Ask for more research', 'Ask for more research',
+        'Khi các trợ lý research chạy, mỗi trợ lý hiện là queued, running, done hoặc cancelled.',
+        '조사 도우미가 실행되면 각 도우미의 상태가 대기 중, 실행 중, 완료 또는 취소됨으로 표시됩니다.',
+        'เมื่อเรียกใช้ผู้ช่วยค้นคว้า ระบบจะแสดงสถานะของแต่ละรายว่าอยู่ในคิว กำลังทำงาน เสร็จแล้ว หรือยกเลิกแล้ว'),
+      part(4, 'Ask for more research', 'Ask for more research', 'Ask for more research', 'Ask for more research',
         '**Ask for more research** opens a comment where you say what else to look into.',
-        '**Ask for more research** mở một bình luận để bạn nói cần tìm hiểu thêm điều gì.')
+        '**Ask for more research** mở một bình luận để bạn nói cần tìm hiểu thêm điều gì.',
+        '**Ask for more research**를 선택하면 추가로 조사할 내용을 적을 수 있는 댓글 입력란이 열립니다.',
+        '**Ask for more research** จะเปิดช่องความคิดเห็นให้ระบุสิ่งที่ต้องการให้ค้นคว้าเพิ่ม')
     ],
     'canvas-plan': [
-      part(1, 'Summary', 'Summary',
+      part(1, 'Summary', 'Summary', '요약', 'สรุป',
         'The summary stays at the top, with its readiness.',
-        'Phần tóm tắt luôn ở đầu, kèm mức độ sẵn sàng.'),
-      part(2, 'Decision card', 'Thẻ quyết định',
+        'Phần tóm tắt luôn ở đầu, kèm mức độ sẵn sàng.',
+        '요약과 준비 상태는 상단에 계속 표시됩니다.',
+        'สรุปและสถานะความพร้อมจะแสดงที่ด้านบนเสมอ'),
+      part(2, 'Decision card', 'Thẻ quyết định', '결정 카드', 'การ์ดการตัดสินใจ',
         'A decision sits beside the task it shapes, so you can see what your answer affects.',
-        'Một quyết định nằm cạnh task mà nó ảnh hưởng, nên bạn thấy câu trả lời của mình tác động đến đâu.'),
-      part(3, 'Phases and tasks', 'Phases và tasks',
+        'Một quyết định nằm cạnh task mà nó ảnh hưởng, nên bạn thấy câu trả lời của mình tác động đến đâu.',
+        '결정 사항이 관련 작업 옆에 표시되므로 답변이 어떤 작업에 영향을 주는지 알 수 있습니다.',
+        'ประเด็นที่ต้องตัดสินใจจะอยู่ข้างงานที่เกี่ยวข้อง เพื่อให้เห็นว่าคำตอบของคุณมีผลต่องานใด'),
+      part(3, 'Phases and tasks', 'Phases và tasks', '단계와 작업', 'ขั้นตอนและงาน',
         'Each phase (`P01`) lists its tasks (`P01-T01`, `P01-T02`, and so on). Task IDs are links with hover previews.',
-        'Mỗi phase (`P01`) liệt kê các task của nó (`P01-T01`, `P01-T02`, v.v.). Các mã task là liên kết có xem trước khi rê chuột.'),
-      part(4, 'Change map', 'Change map',
+        'Mỗi phase (`P01`) liệt kê các task của nó (`P01-T01`, `P01-T02`, v.v.). Các mã task là liên kết có xem trước khi rê chuột.',
+        '각 단계(`P01`)에는 해당 작업(`P01-T01`, `P01-T02` 등)이 나열됩니다. 작업 ID는 링크이며 마우스 포인터를 올리면 미리 보기가 나타납니다.',
+        'แต่ละขั้นตอน (`P01`) จะแสดงรายการงาน (`P01-T01`, `P01-T02` เป็นต้น) รหัสงานเป็นลิงก์ วางตัวชี้บนลิงก์เพื่อดูตัวอย่าง'),
+      part(4, 'Change map', 'Change map', '변경 맵', 'แผนผังการเปลี่ยนแปลง',
         'Dashed borders mark new parts and thick borders mark changed ones. Tags such as `P01` name the phases that make the change. **Highlight** shades one phase, and selecting a changed part lists its tasks.',
-        'Viền nét đứt đánh dấu phần mới và viền đậm đánh dấu phần thay đổi. Các thẻ như `P01` nêu tên phase thực hiện thay đổi. **Highlight** tô một phase, và chọn một phần thay đổi sẽ liệt kê các task của nó.')
+        'Viền nét đứt đánh dấu phần mới và viền đậm đánh dấu phần thay đổi. Các thẻ như `P01` nêu tên phase thực hiện thay đổi. **Highlight** tô một phase, và chọn một phần thay đổi sẽ liệt kê các task của nó.',
+        '점선 테두리는 새 부분을, 굵은 테두리는 변경된 부분을 나타냅니다. `P01` 같은 태그는 변경이 이루어지는 단계를 나타냅니다. **Highlight**는 한 단계에 음영을 표시하며, 변경된 부분을 선택하면 해당 작업이 나열됩니다.',
+        'กรอบเส้นประแสดงส่วนใหม่ กรอบเส้นหนาแสดงส่วนที่เปลี่ยน แท็กอย่าง `P01` ระบุขั้นตอนที่ทำให้เกิดการเปลี่ยนแปลง ใช้ **Highlight** เพื่อเน้นขั้นตอนหนึ่งด้วยสี และเลือกส่วนที่เปลี่ยนเพื่อดูรายการงานที่เกี่ยวข้อง')
     ],
     'canvas-decision': [
-      part(1, 'Options', 'Các lựa chọn',
+      part(1, 'Options', 'Các lựa chọn', '선택지', 'ตัวเลือก',
         'The choices for the decision, one marked **Recommended**, plus **Your own answer**.',
-        'Các lựa chọn cho quyết định, một lựa chọn được đánh dấu **Recommended**, cùng **Your own answer**.'),
-      part(2, 'Your own words', 'Lời của bạn',
+        'Các lựa chọn cho quyết định, một lựa chọn được đánh dấu **Recommended**, cùng **Your own answer**.',
+        '결정에 필요한 선택지 중 하나에 **Recommended**가 표시되며 **Your own answer**도 선택할 수 있습니다.',
+        'มีตัวเลือกสำหรับการตัดสินใจ โดยหนึ่งตัวเลือกมีป้าย **Recommended** และยังมี **Your own answer** ให้เลือกด้วย'),
+      part(2, 'Your own words', 'Lời của bạn', '직접 작성하기', 'ตอบด้วยคำของคุณเอง',
         'Choose **Your own answer** to write a different reply. You can add an optional note to any option.',
-        'Chọn **Your own answer** để viết một câu trả lời khác. Bạn có thể thêm ghi chú tùy chọn cho bất kỳ lựa chọn nào.'),
-      part(3, 'Answer', 'Answer',
+        'Chọn **Your own answer** để viết một câu trả lời khác. Bạn có thể thêm ghi chú tùy chọn cho bất kỳ lựa chọn nào.',
+        '다른 답을 직접 작성하려면 **Your own answer**를 선택하세요. 어느 선택지에나 메모를 덧붙일 수 있습니다.',
+        'เลือก **Your own answer** เพื่อเขียนคำตอบอื่น คุณเพิ่มหมายเหตุให้ตัวเลือกใดก็ได้'),
+      part(3, 'Answer', 'Answer', 'Answer', 'Answer',
         'Select **Answer** to add your reply. It waits under **Your feedback** until you send it from **Review and send**.',
-        'Chọn **Answer** để thêm câu trả lời của bạn. Nó chờ trong **Your feedback** cho đến khi bạn gửi từ **Review and send**.'),
-      part(4, 'Override', 'Override',
+        'Chọn **Answer** để thêm câu trả lời của bạn. Nó chờ trong **Your feedback** cho đến khi bạn gửi từ **Review and send**.',
+        '**Answer**를 선택해 답변을 추가하세요. 답변은 **Your feedback**에 보관되며 **Review and send**에서 전송할 수 있습니다.',
+        'เลือก **Answer** เพื่อเพิ่มคำตอบ คำตอบจะรออยู่ใน **Your feedback** จนกว่าคุณจะส่งจาก **Review and send**'),
+      part(4, 'Override', 'Override', 'Override', 'Override',
         'A decision the agent made on its own shows **Agent decided** and **Override**. Select it to pick another option or say what to do instead.',
-        'Một quyết định do agent tự đưa ra hiển thị **Agent decided** và **Override**. Chọn nó để chọn phương án khác hoặc nói nên làm gì thay thế.')
+        'Một quyết định do agent tự đưa ra hiển thị **Agent decided** và **Override**. Chọn nó để chọn phương án khác hoặc nói nên làm gì thay thế.',
+        '에이전트가 스스로 내린 결정에는 **Agent decided**와 **Override**가 표시됩니다. Override를 선택해 다른 선택지를 고르거나 대신 무엇을 할지 알려 주세요.',
+        'การตัดสินใจที่เอเจนต์ทำเองจะแสดง **Agent decided** และ **Override** เลือก Override เพื่อเปลี่ยนตัวเลือกหรือระบุสิ่งที่ให้ทำแทน')
     ],
     'canvas-implement': [
-      part(1, 'Task board', 'Task board',
+      part(1, 'Task board', 'Task board', '작업 보드', 'กระดานงาน',
         'The next task ready to start, the task the agent is on with its latest activity, and the task finished last.',
-        'Task kế tiếp sẵn sàng bắt đầu, task agent đang làm kèm hoạt động mới nhất, và task vừa hoàn thành gần nhất.'),
-      part(2, 'Filters', 'Bộ lọc',
+        'Task kế tiếp sẵn sàng bắt đầu, task agent đang làm kèm hoạt động mới nhất, và task vừa hoàn thành gần nhất.',
+        '바로 시작할 수 있는 다음 작업, 에이전트가 진행 중인 작업과 최근 활동, 가장 최근에 완료한 작업이 표시됩니다.',
+        'แสดงงานถัดไปที่พร้อมเริ่ม งานที่เอเจนต์กำลังทำพร้อมกิจกรรมล่าสุด และงานที่เพิ่งทำเสร็จล่าสุด'),
+      part(2, 'Filters', 'Bộ lọc', '필터', 'ตัวกรอง',
         '**Phases and tasks** shows work in progress by default. Switch to **Backlog**, **Done** or **All**.',
-        '**Phases and tasks** mặc định hiển thị công việc đang làm. Chuyển sang **Backlog**, **Done** hoặc **All**.'),
-      part(3, 'Changes', 'Các thay đổi',
+        '**Phases and tasks** mặc định hiển thị công việc đang làm. Chuyển sang **Backlog**, **Done** hoặc **All**.',
+        '**Phases and tasks**에는 기본적으로 진행 중인 작업이 표시됩니다. **Backlog**, **Done**, **All**로 전환할 수 있습니다.',
+        '**Phases and tasks** จะแสดงงานที่กำลังทำอยู่เป็นค่าเริ่มต้น สลับไปที่ **Backlog**, **Done** หรือ **All** ได้'),
+      part(3, 'Changes', 'Các thay đổi', '변경 사항', 'การเปลี่ยนแปลง',
         'An expanded task shows its changes with files and validation, and its discoveries.',
-        'Một task được mở rộng hiển thị các thay đổi của nó kèm tệp và cách kiểm tra, cùng các phát hiện của nó.'),
-      part(4, 'Change map status', 'Trạng thái change map',
+        'Một task được mở rộng hiển thị các thay đổi của nó kèm tệp và cách kiểm tra, cùng các phát hiện của nó.',
+        '작업을 펼치면 변경 사항과 관련 파일, 검증 내용, 새로 알아낸 내용이 표시됩니다.',
+        'ขยายงานเพื่อดูการเปลี่ยนแปลงพร้อมไฟล์และผลการตรวจสอบ รวมทั้งสิ่งที่ค้นพบระหว่างทำงาน'),
+      part(4, 'Change map status', 'Trạng thái change map', '변경 맵 상태', 'สถานะในแผนผังการเปลี่ยนแปลง',
         'The change map marks each part as done, in progress, or still needed.',
-        'Change map đánh dấu mỗi phần là đã xong, đang làm hoặc còn cần làm.')
+        'Change map đánh dấu mỗi phần là đã xong, đang làm hoặc còn cần làm.',
+        '변경 맵에는 각 부분이 완료, 진행 중 또는 아직 작업 필요 상태로 표시됩니다.',
+        'แผนผังการเปลี่ยนแปลงระบุว่าแต่ละส่วนเสร็จแล้ว กำลังดำเนินการ หรือยังต้องทำ')
     ],
     'canvas-review': [
-      part(1, 'Assessment', 'Phần đánh giá',
+      part(1, 'Assessment', 'Phần đánh giá', '평가', 'การประเมิน',
         'A badge for how the review ran (`Fresh subagent`, `Fresh session` or `Inline`), its depth, and the counts of High, Medium and Low findings.',
-        'Một huy hiệu cho biết lần review chạy thế nào (`Fresh subagent`, `Fresh session` hoặc `Inline`), độ sâu của nó, và số phát hiện mức High, Medium và Low.'),
-      part(2, 'Finding', 'Phát hiện',
+        'Một huy hiệu cho biết lần review chạy thế nào (`Fresh subagent`, `Fresh session` hoặc `Inline`), độ sâu của nó, và số phát hiện mức High, Medium và Low.',
+        '검토 방식(`Fresh subagent`, `Fresh session`, `Inline`)을 나타내는 배지와 검토 깊이, High·Medium·Low 등급별 발견 사항 수가 표시됩니다.',
+        'แสดงป้ายวิธีตรวจทาน (`Fresh subagent`, `Fresh session` หรือ `Inline`) ระดับความละเอียด และจำนวนข้อค้นพบระดับ High, Medium และ Low'),
+      part(2, 'Finding', 'Phát hiện', '발견 사항', 'ข้อค้นพบ',
         'An `RV-xxx` finding shows **Expected** and **Observed** side by side.',
-        'Một phát hiện `RV-xxx` hiển thị **Expected** và **Observed** cạnh nhau.'),
-      part(3, 'The agent\'s decision', 'Quyết định của agent',
+        'Một phát hiện `RV-xxx` hiển thị **Expected** và **Observed** cạnh nhau.',
+        '`RV-xxx` 발견 사항에는 **Expected**와 **Observed**가 나란히 표시됩니다.',
+        'ข้อค้นพบ `RV-xxx` แสดง **Expected** และ **Observed** คู่กัน'),
+      part(3, 'The agent\'s decision', 'Quyết định của agent', '에이전트의 결정', 'การตัดสินใจของเอเจนต์',
         'The card beside a finding gives the decision (`RD-xxx`) and where the work goes next, such as fixing it in Implement.',
-        'Thẻ bên cạnh một phát hiện cho biết quyết định (`RD-xxx`) và công việc đi đâu tiếp theo, chẳng hạn sửa trong Implement.'),
-      part(4, 'Question this decision', 'Question this decision',
+        'Thẻ bên cạnh một phát hiện cho biết quyết định (`RD-xxx`) và công việc đi đâu tiếp theo, chẳng hạn sửa trong Implement.',
+        '발견 사항 옆 카드에는 결정(`RD-xxx`)과 다음에 작업할 단계(예: Implement에서 수정)가 표시됩니다.',
+        'การ์ดข้างข้อค้นพบแสดงคำตัดสิน (`RD-xxx`) และขั้นตอนถัดไปของงาน เช่น กลับไปแก้ไขในขั้น Implement'),
+      part(4, 'Question this decision', 'Question this decision', 'Question this decision', 'Question this decision',
         '**Question this decision** starts a comment about that finding.',
-        '**Question this decision** bắt đầu một bình luận về phát hiện đó.')
+        '**Question this decision** bắt đầu một bình luận về phát hiện đó.',
+        '**Question this decision**을 선택하면 해당 발견 사항에 대한 댓글을 작성할 수 있습니다.',
+        'เลือก **Question this decision** เพื่อเริ่มเขียนความคิดเห็นเกี่ยวกับข้อค้นพบนั้น')
     ],
     'canvas-followup': [
-      part(1, 'Ranked items', 'Các mục được xếp hạng',
+      part(1, 'Ranked items', 'Các mục được xếp hạng', '우선순위별 항목', 'รายการตามลำดับความสำคัญ',
         'The follow-ups are ranked, and a Required one comes first.',
-        'Các follow-up được xếp hạng, và mục Required đứng đầu.'),
-      part(2, 'An optional item', 'Một mục tùy chọn',
+        'Các follow-up được xếp hạng, và mục Required đứng đầu.',
+        '후속 작업은 우선순위에 따라 정렬되며 Required 항목이 맨 앞에 옵니다.',
+        'งานติดตามผลเรียงตามลำดับความสำคัญ โดยรายการ Required อยู่แรกสุด'),
+      part(2, 'An optional item', 'Một mục tùy chọn', '선택 항목', 'รายการที่ไม่บังคับ',
         'An Optional item never blocks closing the session.',
-        'Một mục Optional không bao giờ chặn việc đóng phiên.'),
-      part(3, 'Select or skip', 'Chọn hoặc bỏ qua',
+        'Một mục Optional không bao giờ chặn việc đóng phiên.',
+        'Optional 항목은 세션 종료를 막지 않습니다.',
+        'รายการ Optional ไม่เป็นอุปสรรคต่อการปิดเซสชัน'),
+      part(3, 'Select or skip', 'Chọn hoặc bỏ qua', '선택 또는 건너뛰기', 'เลือกหรือข้าม',
         '**Select as next loop** and **Skip** each add a request for the agent, which waits in **Review and send** with your other input.',
-        '**Select as next loop** và **Skip** mỗi nút thêm một yêu cầu cho agent, yêu cầu này chờ trong **Review and send** cùng các ý kiến khác của bạn.'),
-      part(4, 'Loops in this session', 'Loops in this session',
+        '**Select as next loop** và **Skip** mỗi nút thêm một yêu cầu cho agent, yêu cầu này chờ trong **Review and send** cùng các ý kiến khác của bạn.',
+        '**Select as next loop**와 **Skip**은 각각 에이전트에 보낼 요청을 추가합니다. 요청은 다른 입력 내용과 함께 **Review and send**에서 전송을 기다립니다.',
+        'ทั้ง **Select as next loop** และ **Skip** จะเพิ่มคำขอถึงเอเจนต์ คำขอจะรอส่งพร้อมข้อมูลอื่นของคุณใน **Review and send**'),
+      part(4, 'Loops in this session', 'Loops in this session', '이 세션의 반복 작업', 'รอบการทำงานในเซสชันนี้',
         'Each loop the conversation worked on, parent first.',
-        'Mỗi vòng lặp mà cuộc hội thoại đã làm, vòng cha đứng đầu.')
+        'Mỗi vòng lặp mà cuộc hội thoại đã làm, vòng cha đứng đầu.',
+        '대화에서 진행한 각 반복 작업이 상위 작업부터 표시됩니다.',
+        'แสดงแต่ละรอบที่ดำเนินการในการสนทนา โดยแสดงรอบหลักก่อน')
     ],
     'codereview-stages': [
-      part(1, 'Stage rail', 'Thanh giai đoạn',
+      part(1, 'Stage rail', 'Thanh giai đoạn', '단계 표시줄', 'แถบขั้นตอน',
         '**Capture**, **Review** and **Outcome**, each marked Done, In progress, Not started or Needs attention. Keys `1` to `3` switch between them.',
-        '**Capture**, **Review** và **Outcome**, mỗi giai đoạn được đánh dấu Done, In progress, Not started hoặc Needs attention. Phím `1` đến `3` để chuyển qua lại.'),
-      part(2, 'Coverage board', 'Coverage board',
+        '**Capture**, **Review** và **Outcome**, mỗi giai đoạn được đánh dấu Done, In progress, Not started hoặc Needs attention. Phím `1` đến `3` để chuyển qua lại.',
+        '**Capture**, **Review**, **Outcome**에 각각 Done, In progress, Not started 또는 Needs attention 상태가 표시됩니다. `1`~`3` 키로 단계를 전환합니다.',
+        '**Capture**, **Review** และ **Outcome** ต่างมีสถานะ Done, In progress, Not started หรือ Needs attention กด `1` ถึง `3` เพื่อสลับขั้นตอน'),
+      part(2, 'Coverage board', 'Coverage board', '검토 범위 보드', 'กระดานขอบเขตการตรวจทาน',
         'Lanes for **Needs review**, **In progress** and **Reviewed**, so you can see which areas are done.',
-        'Các làn **Needs review**, **In progress** và **Reviewed**, để bạn thấy khu vực nào đã xong.'),
-      part(3, 'A card in Reviewed', 'Một thẻ trong Reviewed',
+        'Các làn **Needs review**, **In progress** và **Reviewed**, để bạn thấy khu vực nào đã xong.',
+        '**Needs review**, **In progress**, **Reviewed** 열에서 어떤 영역의 검토가 끝났는지 확인할 수 있습니다.',
+        'คอลัมน์ **Needs review**, **In progress** และ **Reviewed** ช่วยให้เห็นว่าส่วนใดตรวจเสร็จแล้ว'),
+      part(3, 'A card in Reviewed', 'Một thẻ trong Reviewed', 'Reviewed 열의 카드', 'การ์ดในคอลัมน์ Reviewed',
         '**Reviewed** means every required perspective finished its files. It is not human approval.',
-        '**Reviewed** nghĩa là mọi góc nhìn bắt buộc đã xong các tệp của nó. Đó không phải sự duyệt của con người.'),
-      part(4, 'Needs you', 'Needs you',
+        '**Reviewed** nghĩa là mọi góc nhìn bắt buộc đã xong các tệp của nó. Đó không phải sự duyệt của con người.',
+        '**Reviewed**는 필수 관점별로 해당 파일 검토를 모두 마쳤다는 뜻입니다. 사람이 승인했다는 뜻은 아닙니다.',
+        '**Reviewed** หมายถึงตรวจไฟล์ที่เกี่ยวข้องครบทุกมุมมองที่กำหนดแล้ว ไม่ได้หมายความว่ามีผู้อนุมัติแล้ว'),
+      part(4, 'Needs you', 'Needs you', '확인 필요', 'รอคุณตรวจ',
         'Counts the High and Critical findings you have not marked as seen yet.',
-        'Đếm các phát hiện High và Critical mà bạn chưa đánh dấu là đã xem.')
+        'Đếm các phát hiện High và Critical mà bạn chưa đánh dấu là đã xem.',
+        '아직 확인했다고 표시하지 않은 High 및 Critical 등급의 발견 사항 수를 보여 줍니다.',
+        'แสดงจำนวนข้อค้นพบระดับ High และ Critical ที่คุณยังไม่ได้ทำเครื่องหมายว่าเห็นแล้ว')
     ],
     'codereview-findings': [
-      part(1, 'Counts', 'Số lượng',
+      part(1, 'Counts', 'Số lượng', '항목 수', 'จำนวน',
         'Findings are counted by severity and by vector. Functional is the default. Security, accessibility and others appear only if requested.',
-        'Các phát hiện được đếm theo mức độ nghiêm trọng và theo vector. Functional là mặc định. Security, accessibility và các vector khác chỉ xuất hiện nếu được yêu cầu.'),
-      part(2, 'A finding', 'Một phát hiện',
+        'Các phát hiện được đếm theo mức độ nghiêm trọng và theo vector. Functional là mặc định. Security, accessibility và các vector khác chỉ xuất hiện nếu được yêu cầu.',
+        '발견 사항을 심각도와 검토 관점별로 집계합니다. 기본은 Functional입니다. Security, Accessibility 등은 요청한 경우에만 표시됩니다.',
+        'นับข้อค้นพบตามระดับความรุนแรงและด้านที่ตรวจ ค่าเริ่มต้นคือ Functional ส่วน Security, Accessibility และด้านอื่น ๆ จะแสดงเมื่อร้องขอเท่านั้น'),
+      part(2, 'A finding', 'Một phát hiện', '개별 발견 사항', 'ข้อค้นพบหนึ่งรายการ',
         'A card with severity, a vector pill such as `security`, its consequence and a suggested fix. Critical and High start expanded. Rejected ones sit under **Set aside**.',
-        'Một thẻ có mức độ nghiêm trọng, nhãn vector như `security`, hậu quả và đề xuất sửa. Critical và High mở sẵn. Các phát hiện bị bác nằm dưới **Set aside**.'),
-      part(3, 'Evidence chips', 'Chip bằng chứng',
+        'Một thẻ có mức độ nghiêm trọng, nhãn vector như `security`, hậu quả và đề xuất sửa. Critical và High mở sẵn. Các phát hiện bị bác nằm dưới **Set aside**.',
+        '카드에는 심각도, `security` 같은 검토 관점 태그, 영향, 권장 수정 방법이 표시됩니다. Critical과 High는 처음부터 펼쳐져 있습니다. 기각된 항목은 **Set aside**에 있습니다.',
+        'การ์ดแสดงความรุนแรง ป้ายด้านที่ตรวจ เช่น `security` ผลกระทบ และวิธีแก้ไขที่แนะนำ รายการ Critical และ High จะขยายไว้ตั้งแต่แรก ส่วนรายการที่ปฏิเสธอยู่ใน **Set aside**'),
+      part(3, 'Evidence chips', 'Chip bằng chứng', '근거 칩', 'ชิปหลักฐาน',
         'Chips jump to the diff line or the pull request detail the finding rests on. Look there yourself first.',
-        'Các chip nhảy tới dòng diff hoặc chi tiết pull request mà phát hiện dựa vào. Hãy tự nhìn ở đó trước.'),
-      part(4, 'Explain, Investigate, Dispute', 'Explain, Investigate, Dispute',
+        'Các chip nhảy tới dòng diff hoặc chi tiết pull request mà phát hiện dựa vào. Hãy tự nhìn ở đó trước.',
+        '칩을 선택하면 발견 사항의 근거가 되는 diff 행이나 끌어오기 요청의 세부 정보로 이동합니다. 먼저 직접 확인해 보세요.',
+        'เลือกชิปเพื่อไปยังบรรทัดใน diff หรือรายละเอียดในคำขอดึงโค้ดที่เป็นหลักฐานของข้อค้นพบ ลองตรวจดูด้วยตัวเองก่อน'),
+      part(4, 'Explain, Investigate, Dispute', 'Explain, Investigate, Dispute', 'Explain, Investigate, Dispute', 'Explain, Investigate, Dispute',
         'Actions on a finding. They are documented in the guide but were not seen on screen. Your input waits in **Review and send**, and the skill reads it back.',
-        'Các hành động trên một phát hiện. Chúng có trong hướng dẫn nhưng chưa được thấy trên màn hình. Đầu vào của bạn chờ trong **Review and send**, và skill đọc lại cho bạn.')
+        'Các hành động trên một phát hiện. Chúng có trong hướng dẫn nhưng chưa được thấy trên màn hình. Đầu vào của bạn chờ trong **Review and send**, và skill đọc lại cho bạn.',
+        '개별 발견 사항에 사용할 수 있는 작업입니다. 가이드에 설명되어 있지만 화면에서는 확인하지 못했습니다. 입력한 내용은 **Review and send**에서 대기하며 스킬이 이를 다시 읽습니다.',
+        'คำสั่งสำหรับข้อค้นพบแต่ละรายการมีระบุไว้ในคู่มือ แต่ไม่พบในหน้าจอที่ตรวจดู ข้อมูลที่คุณป้อนจะรออยู่ใน **Review and send** ให้สกิลกลับมาอ่าน')
     ]
   };
 })(typeof window !== 'undefined' ? window : this);

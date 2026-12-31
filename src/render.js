@@ -10,7 +10,7 @@
 
   /* Basics ---------------------------------------------------------------- */
 
-  function lang() { return HVE.store.state().lang; }
+  function lang() { return HVE.store.lang(); }
   function route() { return HVE.store.route(); }
 
   function t(obj) {
@@ -212,7 +212,7 @@
       it.panel.setAttribute('role', 'tabpanel');
       it.panel.setAttribute('aria-labelledby', tabId);
       var b = el('button', {
-        type: 'button', class: 'tab', role: 'tab', id: tabId, 'aria-controls': panelId
+        type: 'button', class: 'tab', role: 'tab', id: tabId, 'aria-controls': panelId, lang: it.lang
       }, it.label);
       b.addEventListener('click', function () { select(it.key, false); });
       b.addEventListener('keydown', function (e) {
@@ -277,23 +277,19 @@
     var card = el('div', { class: 'card prompt' });
     var head = el('div', { class: 'card-head' });
     if (b.label) head.appendChild(el('span', { class: 'card-title' }, inline(t(b.label))));
-    var pre = {
-      en: el('pre', { class: 'code prompt-text', tabindex: '0', lang: 'en' }, resolveTokens(b.text.en)),
-      vi: el('pre', { class: 'code prompt-text', tabindex: '0', lang: 'vi' }, resolveTokens(b.text.vi))
-    };
-    var promptTabs = { en: ui('promptTabEn'), vi: ui('promptTabVi') };
+    var pre = {};
+    var items = HVE.workshop.langs.map(function (code) {
+      pre[code] = el('pre', { class: 'code prompt-text', tabindex: '0', lang: code }, resolveTokens(b.text[code]));
+      return { key: code, lang: code, label: HVE.languages[code], panel: pre[code] };
+    });
     var copyBtn;
-    var tb = tabs(ui('promptLanguage'), [
-      { key: 'en', label: promptTabs.en, panel: pre.en },
-      { key: 'vi', label: promptTabs.vi, panel: pre.vi }
-    ], lang(), function () { if (copyBtn) copyBtn.refreshName(); });
+    var tb = tabs(ui('promptLanguage'), items, lang(), function () { if (copyBtn) copyBtn.refreshName(); });
     head.appendChild(tb.list);
     copyBtn = copyButton(function () { return pre[tb.get()].textContent; }, function () { return pre[tb.get()]; },
-      function () { return copyName(ui('helpKindPrompt').toLowerCase(), b.label, promptTabs[tb.get()]); });
+      function () { return copyName(ui('helpKindPrompt').toLowerCase(), b.label, HVE.languages[tb.get()]); });
     head.appendChild(copyBtn);
     card.appendChild(head);
-    card.appendChild(pre.en);
-    card.appendChild(pre.vi);
+    items.forEach(function (item) { card.appendChild(item.panel); });
     return card;
   }
 
@@ -382,7 +378,7 @@
     }
     if (b.shot) fig.appendChild(el('div', { class: 'scene' }, el('img', { class: 'shot', src: 'assets/shots/' + b.shot + '.jpg', alt: t(b.alt), loading: 'lazy' })));
     fig.appendChild(el('figcaption', null, [
-      el('strong', { class: 'expect-label' }, ui(b.shot ? 'shot' : 'expected') + ': '),
+      el('strong', { class: 'expect-label' }, ui('expected') + ': '),
       inline(t(b.text))
     ]));
     return fig;
@@ -425,11 +421,12 @@
     return r && r.value ? r.value : '';
   }
 
+  /* Only Alpha gets a pill: it warns the learner. Documented steps just show their evidence note. */
   function verifyPill(v) {
-    var alpha = v.status === 'alpha';
-    return el('span', { class: 'pill-verify', 'data-status': alpha ? 'alpha' : 'documented' }, [
-      el('span', { class: 'pill-verify-icon', 'aria-hidden': 'true' }, alpha ? '\u03B1' : '\u2713'),
-      ui(alpha ? 'verifyAlpha' : 'verifyDocumented')
+    if (v.status !== 'alpha') return null;
+    return el('span', { class: 'pill-verify', 'data-status': 'alpha' }, [
+      el('span', { class: 'pill-verify-icon', 'aria-hidden': 'true' }, '\u03B1'),
+      ui('verifyAlpha')
     ]);
   }
 
@@ -437,11 +434,10 @@
     var alpha = v.status === 'alpha';
     var href = refUrl(v.source);
     return el('p', { class: 'verify-note', 'data-status': alpha ? 'alpha' : 'documented' }, [
-      el('strong', null, ui(alpha ? 'verifyAlpha' : 'verifyDocumented') + '. '),
+      el('strong', null, ui(alpha ? 'verifyAlpha' : 'verifyEvidence') + '. '),
       inline(t(v.note)),
       ' ',
-      href ? el('a', { href: href, target: '_blank', rel: 'noopener noreferrer' }, ui('canvasSource')) : null,
-      ' \u00B7 ' + ui('verifiedOn', { date: v.verified })
+      href ? el('a', { href: href, target: '_blank', rel: 'noopener noreferrer' }, ui('canvasSource')) : null
     ]);
   }
 
@@ -476,8 +472,9 @@
       ]);
     }));
 
-    return el('section', { class: 'canvas-panel', 'data-canvas': b.canvas, 'aria-labelledby': titleId }, [
+    return el('section', { class: 'canvas-panel', 'data-canvas': b.canvas, 'data-sample': b.sample ? 'true' : null, 'aria-labelledby': titleId }, [
       head,
+      b.sample ? el('p', { class: 'canvas-sample' }, [el('strong', null, ui('canvasSampleLabel') + '. '), ui('canvasSampleText')]) : null,
       el('p', { class: 'canvas-role' }, [el('strong', null, ui('canvasRole') + ' '), inline(t(b.role))]),
       figure,
       legend,
@@ -486,10 +483,9 @@
         el('ol', { class: 'list list-steps' }, (b.doIt || []).map(function (i) { return el('li', null, inline(t(i))); }))
       ]),
       el('p', { class: 'canvas-fallback' }, [el('strong', null, ui('canvasFallback') + ' '), inline(t(b.fallback))]),
-      el('p', { class: 'canvas-foot' }, [
-        ui('canvasIllustrative') + ' ',
-        href ? el('a', { href: href, target: '_blank', rel: 'noopener noreferrer' }, ui(info.screenshots ? 'canvasLinkShots' : 'canvasLinkDocs')) : null
-      ])
+      href ? el('p', { class: 'canvas-foot' }, [
+        el('a', { href: href, target: '_blank', rel: 'noopener noreferrer' }, ui(info.screenshots ? 'canvasLinkShots' : 'canvasLinkDocs'))
+      ]) : null
     ]);
   }
 

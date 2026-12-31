@@ -1,7 +1,7 @@
 /*
- * SVG scene registry. Each scene is { alt: { en, vi }, markers?: [n...], draw: function (h) }.
+ * SVG scene registry. Each scene is { alt: localized text, markers?: [n...], draw: function (h) }.
  * draw(h) runs at render time (never at load) and returns an SVG element built with the
- * helper h = { svg(w, h, kids), el(tag, attrs, kids), text(x, y, str, cls), t({ en, vi }) } supplied by render.js.
+ * helper h = { svg(w, h, kids), el(tag, attrs, kids), text(x, y, str, cls), t(localizedText) } supplied by render.js.
  * Scenes are generic (labels, not pixel-exact client UI) and take every color from CSS classes
  * (sc-* in styles.css), so they follow the light and dark themes. The older scenes draw product terms, RPI
  * phase names, commands, and file names in English, as the clients and the RPI files show them (decision D26);
@@ -86,7 +86,7 @@
 
   /* Helpers for the canvas scenes. Control names are literal (the client shows them in English);
      captions go through k.tx so they follow the page language. */
-  function L(en, vi) { return { en: en, vi: vi }; }
+  var L = HVE.text;
   function cw(str, mono) { return Math.round(str.length * (mono ? 7.4 : 6.3) + 14); }
   function region(k, x, y, w, ht) { return k.rect(x, y, w, ht, 'sc-panel-2', 8); }
   function chip(k, x, y, str, mono, cls) {
@@ -115,7 +115,9 @@
     hero: {
       alt: {
         en: 'Illustration: Copilot plans the workshop assistant beside the RPI checklist.',
-        vi: 'Hình minh họa: Copilot lập kế hoạch cho trợ lý workshop cạnh danh sách RPI.'
+        vi: 'Hình minh họa: Copilot lập kế hoạch cho trợ lý workshop cạnh danh sách RPI.',
+        ko: '그림: Copilot이 RPI 체크리스트 옆에서 워크숍 도우미의 개발 계획을 세우는 모습입니다.',
+        th: 'ภาพประกอบ: Copilot วางแผนสร้างผู้ช่วยเวิร์กช็อปข้างรายการตรวจสอบ RPI'
       },
       draw: scene(480, 320, function (k) {
         var rows = ['Plan', 'Implement', 'Review', 'Follow-up'];
@@ -124,7 +126,7 @@
           k.line(306, 33, 306, 319),
           k.rect(56, 46, 242, 46, 'sc-chip-accent', 10),
           k.text(68, 64, HVE.render && HVE.render.skillToken ? HVE.render.skillToken('rpi') : '/rpi', 'sc-mono-on-accent'),
-          k.tx(68, 82, L('build a workshop assistant', 'xây trợ lý workshop'), 'sc-on-accent'),
+          k.tx(68, 82, L('build a workshop assistant', 'xây trợ lý workshop', '워크숍 도우미 만들기', 'สร้างผู้ช่วยเวิร์กช็อป'), 'sc-on-accent'),
           k.circle(28, 108, 10, 'sc-fill-accent2'),
           k.text(48, 114, 'Where is Lab 1?', 'sc-label'),
           k.text(48, 136, 'Room A · agenda.md', 'sc-mono-muted'),
@@ -136,7 +138,7 @@
           k.rect(38, 277, 2, 16, 'sc-fill-accent', 1),
           k.circle(274, 285, 13, 'sc-fill-accent'),
           k.path('M274 291V279M268 285l6-6 6 6', 'sc-tick'),
-          k.tx(322, 62, L('Progress', 'Tiến độ'), 'sc-title'),
+          k.tx(322, 62, L('Progress', 'Tiến độ', '진행 상황', 'ความคืบหน้า'), 'sc-title'),
           k.line(332, 98, 332, 218)
         ];
         rows.forEach(function (label, i) {
@@ -176,7 +178,9 @@
     'marketplace-app': {
       alt: {
         en: 'The Copilot App Customize screen: open marketplace settings, add microsoft/hve-core, search for hve-core, then choose Install.',
-        vi: 'Màn hình Customize của Copilot App: mở cài đặt marketplace, thêm microsoft/hve-core, tìm hve-core, rồi chọn Install.'
+        vi: 'Màn hình Customize của Copilot App: mở cài đặt marketplace, thêm microsoft/hve-core, tìm hve-core, rồi chọn Install.',
+        ko: 'Copilot App의 Customize 화면에서 마켓플레이스 설정을 열고 microsoft/hve-core를 추가한 다음 hve-core를 검색해 Install을 선택하는 과정입니다.',
+        th: 'หน้าจอ Customize ใน Copilot App แสดงวิธีเปิดการตั้งค่ามาร์เก็ตเพลซ เพิ่ม microsoft/hve-core ค้นหา hve-core แล้วเลือก Install'
       },
       draw: scene(480, 236, function (k) {
         var items = ['Skills', 'Plugins', 'Agents', 'MCP'];
@@ -211,7 +215,9 @@
     'marketplace-cli': {
       alt: {
         en: 'A terminal running copilot plugin marketplace add, copilot plugin install hve-core@hve-core, and copilot plugin list.',
-        vi: 'Terminal chạy copilot plugin marketplace add, copilot plugin install hve-core@hve-core và copilot plugin list.'
+        vi: 'Terminal chạy copilot plugin marketplace add, copilot plugin install hve-core@hve-core và copilot plugin list.',
+        ko: 'copilot plugin marketplace add, copilot plugin install hve-core@hve-core, copilot plugin list를 실행하는 터미널입니다.',
+        th: 'เทอร์มินัลที่เรียกใช้ copilot plugin marketplace add, copilot plugin install hve-core@hve-core และ copilot plugin list'
       },
       draw: scene(480, 256, function (k) {
         var cmds = [
@@ -235,7 +241,9 @@
     'marketplace-vscode': {
       alt: {
         en: 'The VS Code Chat customizations view with Browse, Configure Marketplaces, and an Install button for hve-core.',
-        vi: 'Giao diện tùy chỉnh Chat trong VS Code với Browse, Configure Marketplaces và nút Install cho hve-core.'
+        vi: 'Giao diện tùy chỉnh Chat trong VS Code với Browse, Configure Marketplaces và nút Install cho hve-core.',
+        ko: 'Browse, Configure Marketplaces, hve-core의 Install 버튼이 있는 VS Code Chat 사용자 지정 보기입니다.',
+        th: 'มุมมองปรับแต่ง VS Code Chat ที่มี Browse, Configure Marketplaces และปุ่ม Install สำหรับ hve-core'
       },
       draw: scene(480, 238, function (k) {
         return [
@@ -264,7 +272,9 @@
     'harness-picker': {
       alt: {
         en: 'A chat session target picker with Copilot selected instead of Local.',
-        vi: 'Bộ chọn đích của phiên chat với Copilot được chọn thay vì Local.'
+        vi: 'Bộ chọn đích của phiên chat với Copilot được chọn thay vì Local.',
+        ko: 'Local 대신 Copilot이 선택된 채팅 세션 대상 선택기입니다.',
+        th: 'ตัวเลือกเป้าหมายของเซสชันแชตที่เลือก Copilot แทน Local'
       },
       draw: scene(480, 252, function (k) {
         return [
@@ -288,7 +298,9 @@
     'skill-list': {
       alt: {
         en: 'Typing a slash in chat opens a list of skills that includes rpi.',
-        vi: 'Gõ dấu gạch chéo trong chat sẽ mở danh sách skill, trong đó có rpi.'
+        vi: 'Gõ dấu gạch chéo trong chat sẽ mở danh sách skill, trong đó có rpi.',
+        ko: '채팅에 슬래시를 입력하면 rpi가 포함된 스킬 목록이 열립니다.',
+        th: 'พิมพ์เครื่องหมายทับในแชตเพื่อเปิดรายการสกิลที่มี rpi อยู่ด้วย'
       },
       draw: scene(480, 258, function (k) {
         var tok = HVE.render && HVE.render.skillToken ? HVE.render.skillToken : function (n) { return '/' + n; };
@@ -315,7 +327,9 @@
     'rpi-rail': {
       alt: {
         en: 'The RPI lifecycle: Plan, Implement, Review, and Follow-up in a row, with optional Challenge, Research, Critique, Refine, and Walkthrough branching off.',
-        vi: 'Vòng đời RPI: Plan, Implement, Review và Follow-up thành một hàng, cùng các pha tùy chọn Challenge, Research, Critique, Refine và Walkthrough rẽ nhánh.'
+        vi: 'Vòng đời RPI: Plan, Implement, Review và Follow-up thành một hàng, cùng các pha tùy chọn Challenge, Research, Critique, Refine và Walkthrough rẽ nhánh.',
+        ko: 'RPI 수명 주기: Plan, Implement, Review, Follow-up이 한 줄로 이어지고 선택 단계인 Challenge, Research, Critique, Refine, Walkthrough가 가지처럼 뻗어 있습니다.',
+        th: 'วงจร RPI แสดง Plan, Implement, Review และ Follow-up เรียงกันเป็นแถว โดยมีขั้นตอนเสริม Challenge, Research, Critique, Refine และ Walkthrough แยกออกเป็นแขนง'
       },
       draw: scene(480, 202, function (k) {
         var main = ['Plan', 'Implement', 'Review', 'Follow-up'];
@@ -341,7 +355,9 @@
     'tracking-tree': {
       alt: {
         en: 'A .copilot-tracking folder tree with plans, changes, reviews, and rpi-sessions folders.',
-        vi: 'Cây thư mục .copilot-tracking gồm các thư mục plans, changes, reviews và rpi-sessions.'
+        vi: 'Cây thư mục .copilot-tracking gồm các thư mục plans, changes, reviews và rpi-sessions.',
+        ko: 'plans, changes, reviews, rpi-sessions 폴더가 있는 .copilot-tracking 폴더 트리입니다.',
+        th: 'โครงสร้างโฟลเดอร์ .copilot-tracking ที่มีโฟลเดอร์ plans, changes, reviews และ rpi-sessions'
       },
       draw: scene(480, 236, function (k) {
         var rows = [
@@ -369,26 +385,38 @@
     },
     'plan-excerpt': {
       alt: {
-        en: 'An excerpt of a plan with an executive summary, a phase checklist, and planning decisions D1 and D2.',
-        vi: 'Đoạn trích một kế hoạch gồm phần tóm tắt, danh sách phase và các quyết định D1, D2.'
+        en: 'An excerpt of a plan: an Executive Summary with Bottom line, Why this matters, Planning result and Confidence, a What You May Not Know section, a Phase Checklist with a change map of three new files and phase P01 with tasks P01-T01 to P01-T03, and planning decisions D4 Deferred, D5 Proposed and D6 Confirmed.',
+        vi: 'Đoạn trích một kế hoạch: Executive Summary với Bottom line, Why this matters, Planning result và Confidence, mục What You May Not Know, Phase Checklist với change map gồm ba tệp mới và phase P01 cùng các task P01-T01 đến P01-T03, và các quyết định D4 Deferred, D5 Proposed, D6 Confirmed.',
+        ko: '계획 일부입니다. Executive Summary에는 Bottom line, Why this matters, Planning result, Confidence가 있습니다. 이어서 What You May Not Know 섹션, 새 파일 세 개의 변경 맵과 P01 단계의 작업 P01-T01~P01-T03이 있는 Phase Checklist, 계획 결정 사항 D4 Deferred, D5 Proposed, D6 Confirmed가 표시됩니다.',
+        th: 'ส่วนหนึ่งของแผนแสดง Executive Summary ที่มี Bottom line, Why this matters, Planning result และ Confidence ตามด้วยส่วน What You May Not Know และ Phase Checklist ที่มีแผนผังการเปลี่ยนแปลงไฟล์ใหม่สามไฟล์และขั้น P01 พร้อมงาน P01-T01 ถึง P01-T03 รวมถึงการตัดสินใจในแผน D4 Deferred, D5 Proposed และ D6 Confirmed'
       },
-      draw: scene(480, 232, function (k) {
+      draw: scene(480, 296, function (k) {
         var out = [
-          k.chrome(480, 232, 'task-plan.md'),
-          k.text(20, 60, 'Plan', 'sc-title'),
-          k.skel(20, 74, 280), k.skel(20, 90, 230),
-          k.tx(20, 124, L('Phase checklist', 'Danh sách phase'), 'sc-label'),
-          k.tx(300, 124, L('Decisions', 'Quyết định'), 'sc-label')
+          k.chrome(480, 296, 'prototype-plan.md'),
+          k.text(20, 56, 'Executive Summary', 'sc-label'),
+          k.text(270, 56, 'Phase Checklist', 'sc-label'),
+          k.text(20, 168, 'What You May Not Know', 'sc-label'),
+          k.skel(20, 178, 220), k.skel(20, 194, 180),
+          k.line(256, 44, 256, 216),
+          k.line(20, 226, 460, 226),
+          k.text(20, 248, 'Planning Decisions', 'sc-label')
         ];
-        ['P01', 'P02', 'P03'].forEach(function (id, i) {
-          var y = 138 + i * 28;
-          out.push(k.rect(20, y, 18, 18, i === 0 ? 'sc-chip-accent' : 'sc-chip', 5));
-          if (i === 0) out.push(k.tick(29, y + 9));
-          out.push(k.text(48, y + 14, id, 'sc-mono'), k.skel(88, y + 5, 150));
+        [['Bottom line', 120], ['Why this matters', 90], ['Planning result', 100], ['Confidence', 130]].forEach(function (r, i) {
+          var y = 76 + i * 22;
+          out.push(k.text(20, y, r[0], 'sc-small'), k.skel(122, y - 8, r[1]));
         });
-        ['D1', 'D2'].forEach(function (id, i) {
-          var y = 138 + i * 36;
-          out.push(k.rect(300, y, 166, 28, 'sc-chip', 8), k.text(312, y + 19, id, 'sc-mono'), k.skel(344, y + 10, 108));
+        [['index.html', 270, 76], ['styles.css', 370, 64], ['app.js', 370, 94]].forEach(function (f) {
+          out.push(k.rect(f[1], f[2], 86, 24, 'sc-chip-dashed', 6), k.text(f[1] + 8, f[2] + 16, f[0], 'sc-mono-muted'));
+        });
+        out.push(k.line(356, 84, 370, 76, 'sc-line-strong'), k.line(356, 92, 370, 106, 'sc-line-strong'));
+        out.push(k.rect(270, 130, 14, 14, 'sc-chip', 3), k.text(292, 142, 'P01', 'sc-mono'), k.skel(326, 134, 120));
+        ['P01-T01', 'P01-T02', 'P01-T03'].forEach(function (id, i) {
+          var y = 156 + i * 20;
+          out.push(k.rect(286, y, 12, 12, 'sc-chip', 3), k.text(306, y + 10, id, 'sc-mono-muted'), k.skel(370, y + 2, 76));
+        });
+        [['D4', 'Deferred', 'sc-chip'], ['D5', 'Proposed', 'sc-ring-accent'], ['D6', 'Confirmed', 'sc-fill-ok']].forEach(function (d, i) {
+          var x = 20 + i * 150;
+          out.push(k.text(x, 278, d[0], 'sc-mono'), pill(k, x + 28, 263, d[1], d[2]));
         });
         return out;
       })
@@ -397,7 +425,9 @@
       markers: [1, 2, 3, 4],
       alt: {
         en: 'The RPI Workflow canvas with four numbered regions. The simplified header shows the four core phases; optional Research and optional-phase controls are not pictured.',
-        vi: 'Canvas RPI Workflow với bốn vùng được đánh số. Header giản lược hiển thị bốn phase cốt lõi; không minh họa Research và các điều khiển phase tùy chọn.'
+        vi: 'Canvas RPI Workflow với bốn vùng được đánh số. Header giản lược hiển thị bốn phase cốt lõi; không minh họa Research và các điều khiển phase tùy chọn.',
+        ko: '네 영역에 번호를 매긴 RPI Workflow 캔버스입니다. 간략화한 머리글에 기본 단계 네 개가 표시되며 선택 단계인 Research와 선택 단계용 컨트롤은 그림에 없습니다.',
+        th: 'แคนวาส RPI Workflow ที่แบ่งเป็นสี่ส่วนพร้อมหมายเลข ส่วนหัวแบบย่อแสดงสี่ขั้นตอนหลัก ภาพนี้ไม่แสดงขั้นตอนเสริม Research และตัวควบคุมขั้นตอนเสริม'
       },
       draw: scene(480, 280, function (k) {
         var rail = [['Plan', 156, 'sc-fill-ok'], ['Implement', 222, 'sc-fill-ok'], ['Review', 314, 'sc-ring-accent'], ['Follow-up', 390, 'sc-chip']];
@@ -405,8 +435,8 @@
           rpiHead(k, 280),
           region(k, 10, 40, 460, 38), region(k, 10, 86, 86, 184), region(k, 104, 86, 230, 184), region(k, 342, 86, 128, 184),
           k.skel(26, 55, 50), chip(k, 90, 49, 'R4P2', true),
-          k.tx(20, 112, L('Outline', 'Mục lục'), 'sc-muted'),
-          k.tx(124, 112, L('Document', 'Tài liệu'), 'sc-muted'),
+          k.tx(20, 112, L('Outline', 'Mục lục', '개요', 'เค้าโครง'), 'sc-muted'),
+          k.tx(124, 112, L('Document', 'Tài liệu', '문서', 'เอกสาร'), 'sc-muted'),
           k.text(356, 112, 'Steer', 'sc-muted')
         ];
         rail.forEach(function (r, i) {
@@ -433,14 +463,16 @@
       markers: [1, 2, 3, 4],
       alt: {
         en: 'The RPI Workflow canvas on its Not connected page: a list of other sessions with RPI work, then the buttons Ask the agent, Copy request, and Show the sample session.',
-        vi: 'Canvas RPI Workflow ở trang Not connected: danh sách các phiên khác có công việc RPI, rồi các nút Ask the agent, Copy request và Show the sample session.'
+        vi: 'Canvas RPI Workflow ở trang Not connected: danh sách các phiên khác có công việc RPI, rồi các nút Ask the agent, Copy request và Show the sample session.',
+        ko: 'RPI Workflow 캔버스의 Not connected 페이지입니다. RPI 작업이 있는 다른 세션 목록 아래에 Ask the agent, Copy request, Show the sample session 버튼이 있습니다.',
+        th: 'หน้า Not connected ของแคนวาส RPI Workflow แสดงเซสชันอื่นที่มีงาน RPI ตามด้วยปุ่ม Ask the agent, Copy request และ Show the sample session'
       },
       draw: scene(480, 236, function (k) {
         return [
           rpiHead(k, 236),
           k.rect(14, 44, 116, 22, 'sc-chip-dashed', 11), k.text(26, 59, 'Not connected', 'sc-small'),
           region(k, 14, 80, 452, 76),
-          k.tx(32, 102, L('Other sessions with RPI work', 'Các phiên khác có công việc RPI'), 'sc-muted'),
+          k.tx(32, 102, L('Other sessions with RPI work', 'Các phiên khác có công việc RPI', 'RPI 작업이 있는 다른 세션', 'เซสชันอื่นที่มีงาน RPI'), 'sc-muted'),
           skels(k, 32, 116, [160, 110], 14),
           sbtn(k, 372, 112, 'Show here', 84),
           k.button(14, 182, 112, 28, 'Ask the agent'),
@@ -454,22 +486,24 @@
       markers: [1, 2, 3, 4],
       alt: {
         en: 'The Plan view of the RPI Workflow canvas: a summary with its readiness, a decision waiting for you, the phases and tasks, and the change map.',
-        vi: 'Màn hình Plan của canvas RPI Workflow: phần tóm tắt cùng mức sẵn sàng, một quyết định đang chờ bạn, các phase và tác vụ, và sơ đồ thay đổi (change map).'
+        vi: 'Màn hình Plan của canvas RPI Workflow: phần tóm tắt cùng mức sẵn sàng, một quyết định đang chờ bạn, các phase và tác vụ, và sơ đồ thay đổi (change map).',
+        ko: 'RPI Workflow 캔버스의 Plan 보기입니다. 요약과 준비 상태, 결정을 기다리는 항목, 단계와 작업, 변경 맵이 표시됩니다.',
+        th: 'มุมมอง Plan ของแคนวาส RPI Workflow แสดงสรุปพร้อมสถานะความพร้อม ประเด็นที่รอคุณตัดสินใจ ขั้นตอนและงาน และแผนผังการเปลี่ยนแปลง'
       },
       draw: scene(480, 280, function (k) {
         var out = [
           rpiHead(k, 280),
           region(k, 10, 40, 234, 58), region(k, 10, 106, 234, 166), region(k, 252, 40, 218, 112), region(k, 252, 160, 218, 112),
-          k.tx(34, 62, L('Summary', 'Tóm tắt'), 'sc-muted'),
+          k.tx(34, 62, L('Summary', 'Tóm tắt', '요약', 'สรุป'), 'sc-muted'),
           pill(k, 28, 70, 'Ready', 'sc-fill-ok'), k.skel(110, 77, 120),
-          k.tx(34, 130, L('Phases and tasks', 'Phase và tác vụ'), 'sc-muted'),
-          chip(k, 266, 56, 'D1', true), k.tx(306, 70, L('Needs your input', 'Cần ý kiến của bạn'), 'sc-small'),
+          k.tx(34, 130, L('Phases and tasks', 'Phase và tác vụ', '단계와 작업', 'ขั้นตอนและงาน'), 'sc-muted'),
+          chip(k, 266, 56, 'D1', true), k.tx(306, 70, L('Needs your input', 'Cần ý kiến của bạn', '입력 필요', 'รอข้อมูลจากคุณ'), 'sc-small'),
           radio(k, 276, 92, true), k.skel(290, 88, 150), radio(k, 276, 112, false), k.skel(290, 108, 120),
           k.button(266, 120, 78, 26, 'Answer'),
-          k.tx(272, 184, L('Change map', 'Sơ đồ thay đổi'), 'sc-muted'),
-          k.rect(268, 198, 84, 32, 'sc-chip-dashed', 6), k.tx(310, 218, L('New', 'Mới'), 'sc-small sc-middle'),
+          k.tx(272, 184, L('Change map', 'Sơ đồ thay đổi', '변경 맵', 'แผนผังการเปลี่ยนแปลง'), 'sc-muted'),
+          k.rect(268, 198, 84, 32, 'sc-chip-dashed', 6), k.tx(310, 218, L('New', 'Mới', '신규', 'ใหม่'), 'sc-small sc-middle'),
           k.arrow(356, 214, 384),
-          k.rect(388, 198, 70, 32, 'sc-ring-accent', 6), k.tx(423, 218, L('Changed', 'Đã đổi'), 'sc-small sc-middle'),
+          k.rect(388, 198, 70, 32, 'sc-ring-accent', 6), k.tx(423, 218, L('Changed', 'Đã đổi', '변경됨', 'เปลี่ยนแล้ว'), 'sc-small sc-middle'),
           chip(k, 268, 244, 'P01', true), chip(k, 388, 244, 'P01', true)
         ];
         [148, 180, 212, 244].forEach(function (y, i) {
@@ -483,23 +517,25 @@
       markers: [1, 2, 3, 4],
       alt: {
         en: 'A decision card with three options (the first marked Recommended), a box for your own answer, and an Answer button, beside a decision the agent made with an Override button.',
-        vi: 'Một thẻ quyết định với ba lựa chọn (lựa chọn đầu được đánh dấu Recommended), một ô để bạn tự viết câu trả lời và nút Answer, bên cạnh một quyết định do agent đưa ra có nút Override.'
+        vi: 'Một thẻ quyết định với ba lựa chọn (lựa chọn đầu được đánh dấu Recommended), một ô để bạn tự viết câu trả lời và nút Answer, bên cạnh một quyết định do agent đưa ra có nút Override.',
+        ko: '선택지 세 개(첫 번째에 Recommended 표시), 직접 답변을 입력하는 칸, Answer 버튼이 있는 결정 카드와 그 옆에 Override 버튼이 있는 에이전트의 결정이 표시됩니다.',
+        th: 'การ์ดการตัดสินใจมีสามตัวเลือก (ตัวเลือกแรกมีป้าย Recommended) ช่องให้เขียนคำตอบเอง และปุ่ม Answer ข้างกันเป็นการตัดสินใจของเอเจนต์พร้อมปุ่ม Override'
       },
       draw: scene(480, 262, function (k) {
         var opts = ['Show the fallback', 'Guess an answer', 'Your own answer'];
         var out = [
           rpiHead(k, 262),
           region(k, 10, 40, 296, 214), region(k, 314, 40, 156, 124),
-          chip(k, 24, 54, 'D1', true), k.tx(64, 68, L('A question the documents miss', 'Câu hỏi tài liệu không có'), 'sc-small')
+          chip(k, 24, 54, 'D1', true), k.tx(64, 68, L('A question the documents miss', 'Câu hỏi tài liệu không có', '문서에 답이 없는 질문', 'คำถามที่เอกสารไม่ตอบ'), 'sc-small')
         ];
         opts.forEach(function (label, i) {
           out.push(radio(k, 52, 106 + i * 24, i === 0), k.text(68, 110 + i * 24, label, 'sc-small'));
         });
         out.push(
           pill(k, 190, 96, 'Recommended', null, 'sc-panel-2'),
-          k.rect(24, 178, 268, 26, 'sc-chip', 6), k.tx(36, 195, L('Write your answer here', 'Viết câu trả lời của bạn ở đây'), 'sc-muted'),
+          k.rect(24, 178, 268, 26, 'sc-chip', 6), k.tx(36, 195, L('Write your answer here', 'Viết câu trả lời của bạn ở đây', '여기에 답변을 쓰세요', 'เขียนคำตอบที่นี่'), 'sc-muted'),
           k.button(24, 216, 90, 30, 'Answer'),
-          chip(k, 326, 54, 'D2', true), k.tx(366, 68, L('Agent decided', 'Agent đã chọn'), 'sc-small'),
+          chip(k, 326, 54, 'D2', true), k.tx(366, 68, L('Agent decided', 'Agent đã chọn', '에이전트가 결정함', 'เอเจนต์ตัดสินใจแล้ว'), 'sc-small'),
           skels(k, 326, 88, [120, 90], 14),
           sbtn(k, 326, 124, 'Override', 90),
           k.marker(24, 130, 1), k.marker(22, 178, 2), k.marker(128, 231, 3), k.marker(432, 137, 4)
@@ -511,22 +547,24 @@
       markers: [1, 2, 3, 4],
       alt: {
         en: 'The optional Research view: a summary with its readiness, findings with evidence chips and confidence, the research lanes, and the Ask for more research button.',
-        vi: 'Màn hình Research (tùy chọn): phần tóm tắt cùng mức sẵn sàng, các phát hiện kèm chip bằng chứng và độ tin cậy, các nhánh nghiên cứu và nút Ask for more research.'
+        vi: 'Màn hình Research (tùy chọn): phần tóm tắt cùng mức sẵn sàng, các phát hiện kèm chip bằng chứng và độ tin cậy, các nhánh nghiên cứu và nút Ask for more research.',
+        ko: '선택 단계인 Research 보기입니다. 요약과 준비 상태, 근거 칩과 신뢰도가 있는 발견 사항, 조사 진행 현황, Ask for more research 버튼이 표시됩니다.',
+        th: 'มุมมอง Research ซึ่งเป็นขั้นตอนเสริม แสดงสรุปพร้อมสถานะความพร้อม ข้อค้นพบพร้อมชิปหลักฐานและระดับความมั่นใจ ช่องสถานะการค้นคว้า และปุ่ม Ask for more research'
       },
       draw: scene(480, 262, function (k) {
         var out = [
           rpiHead(k, 262),
           region(k, 10, 40, 460, 48), region(k, 10, 96, 300, 160), region(k, 318, 96, 152, 100),
-          k.tx(32, 60, L('Research summary', 'Tóm tắt nghiên cứu'), 'sc-muted'), k.skel(32, 70, 190),
+          k.tx(32, 60, L('Research summary', 'Tóm tắt nghiên cứu', '조사 요약', 'สรุปการค้นคว้า'), 'sc-muted'), k.skel(32, 70, 190),
           pill(k, 392, 52, 'Ready', 'sc-fill-ok'),
-          k.tx(32, 118, L('Findings', 'Phát hiện'), 'sc-muted'),
-          k.tx(334, 118, L('Research lanes', 'Nhánh nghiên cứu'), 'sc-muted')
+          k.tx(32, 118, L('Findings', 'Phát hiện', '발견 사항', 'ข้อค้นพบ'), 'sc-muted'),
+          k.tx(334, 118, L('Research lanes', 'Nhánh nghiên cứu', '조사 진행 현황', 'ช่องสถานะการค้นคว้า'), 'sc-muted')
         ];
-        [['F1', 'C5', 'W2', L('High', 'Cao')], ['F2', 'C3', 'W1', L('Medium', 'Vừa')], ['F3', 'C8', 'W4', L('Low', 'Thấp')]].forEach(function (r, i) {
+        [['F1', 'C5', 'W2', L('High', 'Cao', '높음', 'สูง')], ['F2', 'C3', 'W1', L('Medium', 'Vừa', '중간', 'กลาง')], ['F3', 'C8', 'W4', L('Low', 'Thấp', '낮음', 'ต่ำ')]].forEach(function (r, i) {
           var y = 128 + i * 40;
           out.push(chip(k, 24, y, r[0], true), k.skel(64, y + 6, 70), chip(k, 146, y, r[1], true), chip(k, 186, y, r[2], true), k.tx(232, y + 14, r[3], 'sc-small'));
         });
-        [['sc-chip', L('Queued', 'Đang chờ')], ['sc-ring-accent', L('Running', 'Đang chạy')], ['sc-fill-ok', L('Done', 'Xong')]].forEach(function (r, i) {
+        [['sc-chip', L('Queued', 'Đang chờ', '대기 중', 'รอคิว')], ['sc-ring-accent', L('Running', 'Đang chạy', '실행 중', 'กำลังทำงาน')], ['sc-fill-ok', L('Done', 'Xong', '완료', 'เสร็จแล้ว')]].forEach(function (r, i) {
           var y = 140 + i * 18;
           out.push(k.circle(336, y, 5, r[0]), k.tx(348, y + 4, r[1], 'sc-small'));
         });
@@ -541,7 +579,9 @@
       markers: [1, 2, 3, 4],
       alt: {
         en: 'The Implement view: a task board with the lanes Backlog, In progress, and Done, then the In progress, Backlog, Done, and All filters, the changes of a task, and the change map status.',
-        vi: 'Màn hình Implement: bảng tác vụ (task board) với các làn Backlog, In progress và Done, rồi các bộ lọc In progress, Backlog, Done, All, các thay đổi của một tác vụ, và trạng thái trên sơ đồ thay đổi.'
+        vi: 'Màn hình Implement: bảng tác vụ (task board) với các làn Backlog, In progress và Done, rồi các bộ lọc In progress, Backlog, Done, All, các thay đổi của một tác vụ, và trạng thái trên sơ đồ thay đổi.',
+        ko: 'Implement 보기입니다. Backlog, In progress, Done 열이 있는 작업 보드 아래에 In progress, Backlog, Done, All 필터, 작업의 변경 사항, 변경 맵 상태가 표시됩니다.',
+        th: 'มุมมอง Implement แสดงกระดานงานที่มีคอลัมน์ Backlog, In progress และ Done ตามด้วยตัวกรอง In progress, Backlog, Done และ All การเปลี่ยนแปลงของงาน และสถานะในแผนผังการเปลี่ยนแปลง'
       },
       draw: scene(480, 266, function (k) {
         var cards = [['Backlog', 'P03-T02', 'sc-chip'], ['In progress', 'P02-T02', 'sc-ring-accent'], ['Done', 'P02-T01', 'sc-fill-ok']];
@@ -551,14 +591,14 @@
           out.push(region(k, x, 40, 148, 76), k.text(x + 14, 60, c[0], 'sc-muted'), chip(k, x + 14, 70, c[1], true), k.circle(x + 126, 80, 6, c[2]), k.skel(x + 14, 98, 90));
         });
         out.push(
-          k.tx(16, 140, L('Phases and tasks', 'Phase và tác vụ'), 'sc-small'),
+          k.tx(16, 140, L('Phases and tasks', 'Phase và tác vụ', '단계와 작업', 'ขั้นตอนและงาน'), 'sc-small'),
           sbtn(k, 226, 126, 'In progress', 82), sbtn(k, 314, 126, 'Backlog', 62), sbtn(k, 382, 126, 'Done', 44), sbtn(k, 432, 126, 'All', 34),
           region(k, 10, 160, 300, 98), region(k, 318, 160, 152, 98),
-          chip(k, 26, 174, 'P01-T02', true), k.tx(100, 188, L('Changes', 'Thay đổi'), 'sc-small'),
+          chip(k, 26, 174, 'P01-T02', true), k.tx(100, 188, L('Changes', 'Thay đổi', '변경 사항', 'การเปลี่ยนแปลง'), 'sc-small'),
           skels(k, 26, 212, [190, 150], 16),
-          k.tx(334, 182, L('Change map', 'Sơ đồ thay đổi'), 'sc-muted')
+          k.tx(334, 182, L('Change map', 'Sơ đồ thay đổi', '변경 맵', 'แผนผังการเปลี่ยนแปลง'), 'sc-muted')
         );
-        [['sc-fill-ok', L('Done', 'Xong')], ['sc-ring-accent', L('In progress', 'Đang làm')], ['sc-chip', L('Still needed', 'Còn thiếu')]].forEach(function (r, i) {
+        [['sc-fill-ok', L('Done', 'Xong', '완료', 'เสร็จแล้ว')], ['sc-ring-accent', L('In progress', 'Đang làm', '진행 중', 'กำลังทำ')], ['sc-chip', L('Still needed', 'Còn thiếu', '작업 필요', 'ยังต้องทำ')]].forEach(function (r, i) {
           out.push(k.circle(342, 202 + i * 20, 5, r[0]), k.tx(354, 206 + i * 20, r[1], 'sc-small'));
         });
         out.push(k.marker(18, 44, 1), k.marker(218, 139, 2), k.marker(18, 164, 3), k.marker(326, 164, 4));
@@ -569,21 +609,23 @@
       markers: [1, 2, 3, 4],
       alt: {
         en: 'The Review view: the assessment summary with severity counts, a finding with Expected and Observed side by side, and the agent\'s decision card, where the work goes next, and the Question this decision button.',
-        vi: 'Màn hình Review: phần tóm tắt đánh giá cùng số lượng theo mức độ nghiêm trọng, một phát hiện với Expected và Observed đặt cạnh nhau, và thẻ quyết định của agent, nơi công việc đi tiếp, cùng nút Question this decision.'
+        vi: 'Màn hình Review: phần tóm tắt đánh giá cùng số lượng theo mức độ nghiêm trọng, một phát hiện với Expected và Observed đặt cạnh nhau, và thẻ quyết định của agent, nơi công việc đi tiếp, cùng nút Question this decision.',
+        ko: 'Review 보기입니다. 심각도별 개수가 있는 평가 요약, Expected와 Observed가 나란히 표시된 발견 사항, 에이전트의 결정 카드, 다음 작업 단계, Question this decision 버튼이 표시됩니다.',
+        th: 'มุมมอง Review แสดงสรุปการประเมินพร้อมจำนวนตามระดับความรุนแรง ข้อค้นพบที่แสดง Expected และ Observed คู่กัน การ์ดการตัดสินใจของเอเจนต์ ขั้นตอนถัดไปของงาน และปุ่ม Question this decision'
       },
       draw: scene(480, 266, function (k) {
         return [
           rpiHead(k, 266),
           region(k, 10, 40, 460, 40), region(k, 10, 88, 282, 170), region(k, 300, 88, 170, 170),
           chip(k, 28, 50, 'Fresh subagent'),
-          k.circle(262, 60, 5, 'sc-fill-danger'), k.tx(272, 64, L('High 1', 'Cao 1'), 'sc-small'),
-          k.circle(332, 60, 5, 'sc-fill-warn'), k.tx(342, 64, L('Medium 2', 'Vừa 2'), 'sc-small'),
-          k.circle(414, 60, 5, 'sc-fill-info'), k.tx(424, 64, L('Low 1', 'Thấp 1'), 'sc-small'),
+          k.circle(262, 60, 5, 'sc-fill-danger'), k.tx(272, 64, L('High 1', 'Cao 1', '높음 1', 'สูง 1'), 'sc-small'),
+          k.circle(332, 60, 5, 'sc-fill-warn'), k.tx(342, 64, L('Medium 2', 'Vừa 2', '중간 2', 'กลาง 2'), 'sc-small'),
+          k.circle(414, 60, 5, 'sc-fill-info'), k.tx(424, 64, L('Low 1', 'Thấp 1', '낮음 1', 'ต่ำ 1'), 'sc-small'),
           chip(k, 26, 100, 'RV-001', true), pill(k, 94, 100, 'High', 'sc-fill-danger'),
           k.rect(26, 130, 126, 112, 'sc-chip', 8), k.rect(160, 130, 120, 112, 'sc-chip', 8),
-          k.tx(36, 150, L('Expected', 'Kỳ vọng'), 'sc-small'), k.tx(170, 150, L('Observed', 'Thực tế'), 'sc-small'),
+          k.tx(36, 150, L('Expected', 'Kỳ vọng', '예상 결과', 'ที่คาดไว้'), 'sc-small'), k.tx(170, 150, L('Observed', 'Thực tế', '실제 결과', 'ที่พบจริง'), 'sc-small'),
           skels(k, 36, 164, [90, 100, 70], 16), skels(k, 170, 164, [84, 96, 60], 16),
-          chip(k, 312, 100, 'RD-001', true), k.tx(312, 134, L('Agent decided', 'Agent đã quyết định'), 'sc-muted'),
+          chip(k, 312, 100, 'RD-001', true), k.tx(312, 134, L('Agent decided', 'Agent đã quyết định', '에이전트가 결정함', 'เอเจนต์ตัดสินใจแล้ว'), 'sc-muted'),
           skels(k, 312, 144, [130, 100], 14),
           k.text(312, 200, 'Fix it in Implement', 'sc-small'),
           sbtn(k, 312, 214, 'Question this decision', 148),
@@ -595,7 +637,9 @@
       markers: [1, 2, 3, 4],
       alt: {
         en: 'The Follow-up view: ranked items, two required and one optional, each with Select as next loop and Skip, and the loops in this session below.',
-        vi: 'Màn hình Follow-up: các mục được xếp hạng, hai mục bắt buộc và một mục tùy chọn, mỗi mục có Select as next loop và Skip, và bên dưới là các vòng lặp trong phiên này.'
+        vi: 'Màn hình Follow-up: các mục được xếp hạng, hai mục bắt buộc và một mục tùy chọn, mỗi mục có Select as next loop và Skip, và bên dưới là các vòng lặp trong phiên này.',
+        ko: 'Follow-up 보기입니다. 필수 항목 두 개와 선택 항목 한 개가 우선순위순으로 정렬되고 각 항목에 Select as next loop와 Skip이 있습니다. 아래에는 이 세션의 반복 작업이 표시됩니다.',
+        th: 'มุมมอง Follow-up แสดงรายการที่จัดลำดับความสำคัญแล้ว เป็นรายการบังคับสองรายการและรายการเสริมหนึ่งรายการ แต่ละรายการมี Select as next loop และ Skip ด้านล่างแสดงรอบการทำงานในเซสชันนี้'
       },
       draw: scene(480, 246, function (k) {
         var out = [rpiHead(k, 246)];
@@ -608,7 +652,7 @@
           );
         });
         out.push(
-          region(k, 10, 176, 460, 62), k.tx(34, 196, L('Loops in this session', 'Các vòng lặp trong phiên'), 'sc-muted'),
+          region(k, 10, 176, 460, 62), k.tx(34, 196, L('Loops in this session', 'Các vòng lặp trong phiên', '이 세션의 반복 작업', 'รอบการทำงานในเซสชันนี้'), 'sc-muted'),
           chip(k, 34, 206, 'L1', true), k.arrow(70, 216, 104), chip(k, 108, 206, 'L2', true, 'sc-ring-accent'),
           k.marker(16, 44, 1), k.marker(16, 132, 2), k.marker(386, 44, 3), k.marker(16, 180, 4)
         );
@@ -619,7 +663,9 @@
       markers: [1, 2, 3, 4],
       alt: {
         en: 'Review and send: the items waiting to be sent, a message box with the exact text, the Send now, Queue, and Discard all buttons, and the five stages an item moves through.',
-        vi: 'Review and send: các mục đang chờ gửi, ô lời nhắn cùng nội dung chính xác sẽ gửi, các nút Send now, Queue và Discard all, và năm giai đoạn mà một mục đi qua.'
+        vi: 'Review and send: các mục đang chờ gửi, ô lời nhắn cùng nội dung chính xác sẽ gửi, các nút Send now, Queue và Discard all, và năm giai đoạn mà một mục đi qua.',
+        ko: 'Review and send에는 전송 대기 중인 항목, 전송할 문구가 그대로 담긴 메시지 상자, Send now, Queue, Discard all 버튼, 항목이 거치는 다섯 단계가 표시됩니다.',
+        th: 'Review and send แสดงรายการที่รอส่ง กล่องข้อความที่แสดงข้อความจริงที่จะส่ง ปุ่ม Send now, Queue และ Discard all และห้าขั้นตอนที่แต่ละรายการต้องผ่าน'
       },
       draw: scene(480, 282, function (k) {
         var stages = ['Not sent', 'Queued', 'Sent', 'The agent has it', 'Read back'];
@@ -632,10 +678,10 @@
           out.push(k.rect(24, r[1], 268, 26, 'sc-chip', 6), k.text(34, r[1] + 17, r[0], 'sc-small'), pill(k, 210, r[1] + 3, 'Not sent', null, 'sc-panel-2'));
         });
         out.push(
-          k.rect(24, 146, 268, 32, 'sc-chip', 6), k.tx(36, 166, L('Message to the agent (optional)', 'Lời nhắn cho agent (tùy chọn)'), 'sc-muted'),
+          k.rect(24, 146, 268, 32, 'sc-chip', 6), k.tx(36, 166, L('Message to the agent (optional)', 'Lời nhắn cho agent (tùy chọn)', '에이전트에게 보낼 메시지(선택)', 'ข้อความถึงเอเจนต์ (ไม่บังคับ)'), 'sc-muted'),
           k.text(34, 200, 'Exact message Send now delivers', 'sc-muted'),
           k.button(24, 220, 100, 30, 'Send now'), sbtn(k, 132, 220, 'Queue', 76), sbtn(k, 216, 222, 'Discard all', 76),
-          k.tx(330, 64, L('Item stages', 'Giai đoạn của mục'), 'sc-muted'),
+          k.tx(330, 64, L('Item stages', 'Giai đoạn của mục', '항목 단계', 'ขั้นของรายการ'), 'sc-muted'),
           k.line(334, 94, 334, 222, 'sc-line-strong')
         );
         stages.forEach(function (s, i) {
@@ -651,15 +697,17 @@
       markers: [1, 2, 3, 4],
       alt: {
         en: 'Workflow preferences: the core phases Plan, Implement, Review, and Follow-up and the optional phases Challenge, Critique, Refine, and Research, the settings of the chosen phase with a Request button, the execution and subagent choices with Queue Plan preference, and the Save to AGENTS.md and Save to RPI skill buttons.',
-        vi: 'Workflow preferences: các phase cốt lõi Plan, Implement, Review, Follow-up và các phase tùy chọn Challenge, Critique, Refine, Research, phần cài đặt của phase đang chọn với nút Request, các lựa chọn nơi chạy và subagent cùng nút Queue Plan preference, và các nút Save to AGENTS.md, Save to RPI skill.'
+        vi: 'Workflow preferences: các phase cốt lõi Plan, Implement, Review, Follow-up và các phase tùy chọn Challenge, Critique, Refine, Research, phần cài đặt của phase đang chọn với nút Request, các lựa chọn nơi chạy và subagent cùng nút Queue Plan preference, và các nút Save to AGENTS.md, Save to RPI skill.',
+        ko: 'Workflow preferences에는 기본 단계 Plan, Implement, Review, Follow-up과 선택 단계 Challenge, Critique, Refine, Research가 표시됩니다. 선택한 단계의 설정과 Request 버튼, 실행 및 하위 에이전트 옵션과 Queue Plan preference 버튼, Save to AGENTS.md와 Save to RPI skill 버튼도 있습니다.',
+        th: 'Workflow preferences แสดงขั้นตอนหลัก Plan, Implement, Review และ Follow-up และขั้นตอนเสริม Challenge, Critique, Refine และ Research พร้อมการตั้งค่าของขั้นที่เลือกและปุ่ม Request ตัวเลือกการทำงานและเอเจนต์ย่อยพร้อม Queue Plan preference และปุ่ม Save to AGENTS.md กับ Save to RPI skill'
       },
       draw: scene(480, 262, function (k) {
         var out = [
           rpiHead(k, 262),
           region(k, 10, 40, 296, 214), region(k, 314, 40, 156, 214),
           k.text(26, 60, 'Workflow preferences', 'sc-small'),
-          k.tx(26, 80, L('Core phases', 'Phase cốt lõi'), 'sc-muted'),
-          k.tx(26, 128, L('Optional phases', 'Phase tùy chọn'), 'sc-muted'),
+          k.tx(26, 80, L('Core phases', 'Phase cốt lõi', '기본 단계', 'ขั้นตอนหลัก'), 'sc-muted'),
+          k.tx(26, 128, L('Optional phases', 'Phase tùy chọn', '선택 단계', 'ขั้นตอนเสริม'), 'sc-muted'),
           k.text(26, 180, 'Settings for Challenge', 'sc-small'),
           sbtn(k, 26, 190, 'Request Challenge', 138),
           sbtn(k, 26, 222, 'Save to AGENTS.md', 130), sbtn(k, 162, 222, 'Save to RPI skill', 126)
@@ -678,7 +726,7 @@
           k.text(328, 60, 'Execution', 'sc-small'),
           k.rect(326, 68, 132, 24, 'sc-chip', 6), k.text(336, 84, 'This session', 'sc-small'), k.path('M438 77h10l-5 6z', 'sc-arrow'),
           k.rect(326, 98, 132, 24, 'sc-chip', 6), k.text(336, 114, 'Auto subagents', 'sc-small'), k.path('M438 107h10l-5 6z', 'sc-arrow'),
-          k.rect(326, 128, 132, 24, 'sc-chip', 6), k.tx(336, 144, L('Model (optional)', 'Model (tùy chọn)'), 'sc-muted'),
+          k.rect(326, 128, 132, 24, 'sc-chip', 6), k.tx(336, 144, L('Model (optional)', 'Model (tùy chọn)', '모델(선택)', 'โมเดล (ไม่บังคับ)'), 'sc-muted'),
           sbtn(k, 326, 160, 'Queue Plan preference', 132),
           k.text(328, 204, 'Active & pending', 'sc-small'),
           skels(k, 328, 214, [110, 80], 14),
@@ -691,10 +739,12 @@
       markers: [1, 2, 3, 4],
       alt: {
         en: 'The Code Review canvas: the Capture, Review, and Outcome stage rail, the Needs you counter, and the coverage board with the lanes Needs review, In progress, and Reviewed.',
-        vi: 'Canvas Code Review: thanh giai đoạn Capture, Review, Outcome, bộ đếm Needs you, và bảng độ bao phủ (coverage board) với các làn Needs review, In progress và Reviewed.'
+        vi: 'Canvas Code Review: thanh giai đoạn Capture, Review, Outcome, bộ đếm Needs you, và bảng độ bao phủ (coverage board) với các làn Needs review, In progress và Reviewed.',
+        ko: 'Code Review 캔버스에는 Capture, Review, Outcome 단계 표시줄과 Needs you 카운터, Needs review, In progress, Reviewed 열이 있는 검토 범위 보드가 표시됩니다.',
+        th: 'แคนวาส Code Review แสดงแถบขั้นตอน Capture, Review และ Outcome ตัวนับ Needs you และกระดานขอบเขตการตรวจทานที่มีคอลัมน์ Needs review, In progress และ Reviewed'
       },
       draw: scene(480, 266, function (k) {
-        var stages = [['Capture', 44, 'sc-fill-ok', L('Done', 'Xong')], ['Review', 198, 'sc-ring-accent', L('In progress', 'Đang làm')], ['Outcome', 352, 'sc-chip', L('Not started', 'Chưa bắt đầu')]];
+        var stages = [['Capture', 44, 'sc-fill-ok', L('Done', 'Xong', '완료', 'เสร็จแล้ว')], ['Review', 198, 'sc-ring-accent', L('In progress', 'Đang làm', '진행 중', 'กำลังทำ')], ['Outcome', 352, 'sc-chip', L('Not started', 'Chưa bắt đầu', '시작 전', 'ยังไม่เริ่ม')]];
         var lanes = ['Needs review', 'In progress', 'Reviewed'];
         var out = [
           k.chrome(480, 266, 'Code Review'),
@@ -720,14 +770,16 @@
       markers: [1, 2, 3, 4],
       alt: {
         en: 'Code Review findings: counts by severity and vector, a finding row with its vector pill, an expanded finding with evidence chips, and the Explain, Investigate, and Dispute actions.',
-        vi: 'Các phát hiện trong Code Review: số lượng theo mức độ nghiêm trọng và vector, một dòng phát hiện với pill vector, một phát hiện đã mở rộng cùng các chip bằng chứng, và các hành động Explain, Investigate, Dispute.'
+        vi: 'Các phát hiện trong Code Review: số lượng theo mức độ nghiêm trọng và vector, một dòng phát hiện với pill vector, một phát hiện đã mở rộng cùng các chip bằng chứng, và các hành động Explain, Investigate, Dispute.',
+        ko: 'Code Review의 발견 사항입니다. 심각도와 검토 관점별 개수, 관점 태그가 있는 발견 사항 행, 근거 칩이 표시된 펼친 발견 사항, Explain, Investigate, Dispute 작업이 보입니다.',
+        th: 'ข้อค้นพบใน Code Review แสดงจำนวนตามความรุนแรงและด้านที่ตรวจ แถวข้อค้นพบพร้อมป้ายด้านที่ตรวจ ข้อค้นพบที่ขยายให้เห็นชิปหลักฐาน และคำสั่ง Explain, Investigate และ Dispute'
       },
       draw: scene(480, 272, function (k) {
         return [
           k.chrome(480, 272, 'Code Review'),
           region(k, 10, 40, 460, 40),
-          k.circle(34, 60, 5, 'sc-fill-danger'), k.tx(44, 64, L('High 2', 'Cao 2'), 'sc-small'),
-          k.circle(112, 60, 5, 'sc-fill-warn'), k.tx(122, 64, L('Medium 1', 'Vừa 1'), 'sc-small'),
+          k.circle(34, 60, 5, 'sc-fill-danger'), k.tx(44, 64, L('High 2', 'Cao 2', '높음 2', 'สูง 2'), 'sc-small'),
+          k.circle(112, 60, 5, 'sc-fill-warn'), k.tx(122, 64, L('Medium 1', 'Vừa 1', '중간 1', 'กลาง 1'), 'sc-small'),
           chip(k, 250, 50, 'functional'), chip(k, 336, 50, 'security'),
           region(k, 10, 88, 460, 34), chip(k, 28, 95, 'RV-001', true), chip(k, 96, 95, 'security'),
           k.circle(180, 105, 5, 'sc-fill-danger'), k.skel(200, 101, 220),
@@ -744,7 +796,9 @@
       markers: [1, 2, 3, 4],
       alt: {
         en: 'The Session Log canvas: a sidebar with Sessions, Outline, and Details, the log with a prompt, a tool call, and a subagent, an inspector with Activity and Context, and the Live status chip.',
-        vi: 'Canvas Session Log: thanh bên với Sessions, Outline và Details, nhật ký có một prompt, một lệnh gọi tool và một subagent, bảng inspector với Activity và Context, và chip trạng thái Live.'
+        vi: 'Canvas Session Log: thanh bên với Sessions, Outline và Details, nhật ký có một prompt, một lệnh gọi tool và một subagent, bảng inspector với Activity và Context, và chip trạng thái Live.',
+        ko: 'Session Log 캔버스에는 Sessions, Outline, Details가 있는 사이드바, 프롬프트와 도구 호출, 하위 에이전트가 담긴 로그, Activity와 Context가 있는 검사기, Live 상태 칩이 표시됩니다.',
+        th: 'แคนวาส Session Log แสดงแถบด้านข้างที่มี Sessions, Outline และ Details บันทึกที่มีพรอมต์ การเรียกเครื่องมือ และเอเจนต์ย่อย แผงตรวจสอบที่มี Activity และ Context และชิปสถานะ Live'
       },
       draw: scene(480, 280, function (k) {
         return [
@@ -769,7 +823,9 @@
     'role-stage-map': {
       alt: {
         en: 'A grid of the HVE roles (TPM, BPM, Engineer, UX Designer, Tech Lead, Security Architect, Data Scientist, SRE / Operations, New Contributor) against the nine lifecycle stages: 1 Setup, 2 Discovery, 3 Product Definition, 4 Decomposition, 5 Sprint Planning, 6 Implementation, 7 Review, 8 Delivery, 9 Operations. A filled dot marks a primary stage for the role.',
-        vi: 'Lưới các vai trò HVE (TPM, BPM, Engineer, UX Designer, Tech Lead, Security Architect, Data Scientist, SRE / Operations, New Contributor) theo chín giai đoạn vòng đời: 1 Thiết lập, 2 Khám phá, 3 Định nghĩa sản phẩm, 4 Phân rã công việc, 5 Lập kế hoạch sprint, 6 Thực hiện, 7 Review, 8 Chuyển giao, 9 Vận hành. Chấm đặc đánh dấu giai đoạn chính của vai trò đó.'
+        vi: 'Lưới các vai trò HVE (TPM, BPM, Engineer, UX Designer, Tech Lead, Security Architect, Data Scientist, SRE / Operations, New Contributor) theo chín giai đoạn vòng đời: 1 Thiết lập, 2 Khám phá, 3 Định nghĩa sản phẩm, 4 Phân rã công việc, 5 Lập kế hoạch sprint, 6 Thực hiện, 7 Review, 8 Chuyển giao, 9 Vận hành. Chấm đặc đánh dấu giai đoạn chính của vai trò đó.',
+        ko: 'HVE 역할(TPM, BPM, 엔지니어, UX 디자이너, 기술 리드, 보안 아키텍트, 데이터 과학자, SRE / 운영, 신규 기여자)과 수명 주기의 아홉 단계(1 설정, 2 탐색, 3 제품 정의, 4 작업 분해, 5 스프린트 계획, 6 구현, 7 검토, 8 제공, 9 운영)를 연결한 표입니다. 채워진 점은 해당 역할의 주요 단계를 나타냅니다.',
+        th: 'ตารางแสดงบทบาท HVE (TPM, BPM, วิศวกร, นักออกแบบ UX, หัวหน้าทีมเทคนิค, สถาปนิกความปลอดภัย, นักวิทยาศาสตร์ข้อมูล, SRE / ฝ่ายปฏิบัติการ, ผู้ร่วมพัฒนาใหม่) เทียบกับวงจรเก้าขั้น ได้แก่ 1 ตั้งค่า 2 สำรวจ 3 กำหนดผลิตภัณฑ์ 4 แยกงาน 5 วางแผนสปรินต์ 6 พัฒนา 7 ตรวจทาน 8 ส่งมอบ 9 ดำเนินงาน จุดทึบระบุขั้นตอนหลักของแต่ละบทบาท'
       },
       // Drawn from refs.roles at draw time, so the grid cannot drift from the role cards.
       draw: function (h) {
@@ -805,7 +861,9 @@
     'review-findings': {
       alt: {
         en: 'A review log listing findings RV-001 to RV-003 with severities and an overall outcome.',
-        vi: 'Nhật ký review liệt kê các phát hiện RV-001 đến RV-003 kèm mức độ nghiêm trọng và kết quả chung.'
+        vi: 'Nhật ký review liệt kê các phát hiện RV-001 đến RV-003 kèm mức độ nghiêm trọng và kết quả chung.',
+        ko: '발견 사항 RV-001~RV-003과 각 심각도, 종합 결과가 표시된 검토 로그입니다.',
+        th: 'บันทึกการตรวจทานที่แสดงข้อค้นพบ RV-001 ถึง RV-003 พร้อมระดับความรุนแรงและผลโดยรวม'
       },
       draw: scene(480, 244, function (k) {
         var rows = [['RV-001', 'High', 'sc-fill-danger', 230], ['RV-002', 'Medium', 'sc-fill-warn', 190], ['RV-003', 'Low', 'sc-fill-info', 150]];

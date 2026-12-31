@@ -40,6 +40,31 @@
     return hits.slice(0, RESULT_LIMIT).map(function (h) { return h.e; });
   }
 
+  function roleSearchText(step, route) {
+    var roles = (HVE.refs && HVE.refs.roles && HVE.refs.roles.list) || [];
+    var langs = (HVE.workshop && HVE.workshop.langs) || [];
+    var names = [];
+    function collect(blocks) {
+      (blocks || []).forEach(function (block) {
+        if (block.type === 'byRoute') {
+          collect(block.routes && block.routes[route]);
+        } else if (block.type === 'roleGuide') {
+          for (var i = 0; i < roles.length; i++) {
+            if (roles[i].id === block.role) {
+              langs.forEach(function (code) {
+                var name = roles[i].name && roles[i].name[code];
+                if (typeof name === 'string') names.push(name);
+              });
+              break;
+            }
+          }
+        }
+      });
+    }
+    collect(step && step.blocks);
+    return names.join(' ');
+  }
+
   function editable(node) {
     if (!node || !node.tagName) return false;
     var tag = node.tagName;
@@ -220,9 +245,8 @@
 
     /* Jump palette -------------------------------------------------------- */
 
-    /* The search text holds both languages, so a Vietnamese learner can type an English term such as "role" or "plan". */
-    function both(x) {
-      return x ? env.plain(x.en || '') + ' ' + env.plain(x.vi || '') : '';
+    function searchText(x) {
+      return x ? HVE.workshop.langs.map(function (code) { return env.plain(x[code]); }).join(' ') : '';
     }
 
     function buildIndex() {
@@ -235,13 +259,14 @@
         var summary = env.plain(R.t(mod.summary));
         out.push({
           id: mod.id, kind: 'module', num: 'M' + mi, title: title, sub: summary, optional: !!mod.optional,
-          titleFold: fold(title), hay: fold(both(mod.title) + ' ' + both(mod.summary) + ' ' + both(mod.goal))
+          titleFold: fold(title), hay: fold(searchText(mod.title) + ' ' + searchText(mod.summary) + ' ' + searchText(mod.goal))
         });
         steps.forEach(function (st, si) {
           var stTitle = env.plain(R.t(st.title));
           out.push({
             id: st.id, kind: 'step', num: 'M' + mi + ' \u00B7 ' + (si + 1), title: stTitle, sub: ui('jumpIn', { title: title }),
-            optional: !!(mod.optional || st.optional), titleFold: fold(stTitle), hay: fold(both(st.title) + ' ' + both(st.summary) + ' ' + both(mod.title))
+            optional: !!(mod.optional || st.optional), titleFold: fold(stTitle),
+            hay: fold(searchText(st.title) + ' ' + searchText(st.summary) + ' ' + searchText(mod.title) + ' ' + roleSearchText(st, r))
           });
         });
       });
@@ -466,5 +491,5 @@
     };
   }
 
-  HVE.aids = { create: create, fold: fold, search: search };
+  HVE.aids = { create: create, fold: fold, search: search, roleSearchText: roleSearchText };
 })(typeof window !== 'undefined' ? window : this);

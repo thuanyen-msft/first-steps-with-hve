@@ -25,6 +25,8 @@
   var contentIncomplete = false;
   var aids = null;
 
+  var SHOW_PARTNER_LINK = false; // Re-enable after the partner workshop pilot.
+
   var ROUTE_KEYS = {
     app: { name: 'routeApp', short: 'routeAppShort', tag: 'routeAppTag' },
     cli: { name: 'routeCli', short: 'routeCliShort', tag: 'routeCliTag' },
@@ -85,10 +87,11 @@
     return link;
   }
 
-  function workshopMenu() {
-    return R.el('div', { class: 'workshops no-print', role: 'group', 'aria-label': R.ui('workshopMenu') }, [
+  function appendWorkshopMenu(parent) {
+    if (!SHOW_PARTNER_LINK && !isPartner()) return;
+    parent.appendChild(R.el('div', { class: 'workshops no-print', role: 'group', 'aria-label': R.ui('workshopMenu') }, [
       workshopLink('first', '01'), workshopLink('partner', '02')
-    ]);
+    ]));
   }
 
   function buildIndex() {
@@ -199,12 +202,19 @@
     items.forEach(function (it) {
       var b = R.el('button', {
         type: 'button', class: 'segment-btn', id: idPrefix + it.key,
+        title: it.title, 'aria-label': it.title, lang: it.lang,
         'aria-pressed': it.key === current ? 'true' : 'false'
       }, it.label);
       b.addEventListener('click', function () { onPick(it.key); });
       group.appendChild(b);
     });
     return group;
+  }
+
+  function languagePicker(prefix) {
+    return segment(R.ui('language'), HVE.workshop.langs.map(function (code) {
+      return { key: code, lang: code, label: code.toUpperCase(), title: HVE.languages[code] };
+    }), HVE.store.lang(), HVE.store.setLang, prefix);
   }
 
   function buildHeader() {
@@ -230,9 +240,7 @@
         HVE.workshop.route ? null : segment(R.ui('route'), HVE.store.routes.map(function (r) {
           return { key: r, label: R.ui(ROUTE_KEYS[r].short) };
         }), s.route, function (r) { HVE.store.setRoute(r); }, 'btn-route-'),
-        segment(R.ui('language'), HVE.store.langs.map(function (l) {
-          return { key: l, label: l.toUpperCase() };
-        }), s.lang, function (l) { HVE.store.setLang(l); }, 'btn-lang-')
+        languagePicker('btn-lang-')
       ]),
       R.el('div', { class: 'header-tools' }, aids.headerTools().concat([buildAppearance(), pill]))
     ]);
@@ -353,9 +361,7 @@
       HVE.workshop.route ? null : segment(R.ui('route'), HVE.store.routes.map(function (r) {
         return { key: r, label: R.ui(ROUTE_KEYS[r].short) };
       }), s.route, function (r) { HVE.store.setRoute(r); }, 'nav-route-'),
-      segment(R.ui('language'), HVE.store.langs.map(function (l) {
-        return { key: l, label: l.toUpperCase() };
-      }), s.lang, function (l) { HVE.store.setLang(l); }, 'nav-lang-')
+      languagePicker('nav-lang-')
     ]);
   }
 
@@ -378,7 +384,7 @@
     var closeBtn = R.el('button', { type: 'button', class: 'icon-btn nav-close', 'aria-label': R.ui('closeMenu') }, [R.el('span', { 'aria-hidden': 'true' }, '×')]);
     closeBtn.addEventListener('click', function () { closeDrawer(true); });
     nav.appendChild(closeBtn);
-    nav.appendChild(workshopMenu());
+    appendWorkshopMenu(nav);
     nav.appendChild(buildNavPrefs());
     nav.appendChild(aids.navTools());
 
@@ -444,7 +450,7 @@
       R.el('div', { class: 'complete-skipped', 'data-complete-skipped': '' }),
       R.el('h3', null, R.ui('completeNext')),
       R.el('ul', { class: 'links' }, [
-        R.el('li', null, workshopLink(isPartner() ? 'first' : 'partner')),
+        isPartner() || SHOW_PARTNER_LINK ? R.el('li', null, workshopLink(isPartner() ? 'first' : 'partner')) : null,
         R.el('li', null, sourceLink(false)),
         R.el('li', null, sourceLink(true))
       ])
@@ -453,14 +459,14 @@
 
   function buildMain() {
     var main = R.el('main', { id: 'main', tabindex: '-1' });
-    main.appendChild(workshopMenu());
+    appendWorkshopMenu(main);
     var facilitator = HVE.store.isFacilitator();
     if (facilitator) {
       main.appendChild(R.el('p', { class: 'facilitator-banner', role: 'note' }, [
         R.ui('facilitatorBanner') + '. ', R.el('a', { href: '#agenda' }, R.ui('agendaOpen'))
       ]));
     }
-    main.appendChild(R.el('p', { class: 'print-head' }, [R.ui(isPartner() ? 'partner' : 'first'), R.ui(ROUTE_KEYS[route()].name), state().lang.toUpperCase()].join(' · ')));
+    main.appendChild(R.el('p', { class: 'print-head' }, [R.ui(isPartner() ? 'partner' : 'first'), R.ui(ROUTE_KEYS[route()].name), HVE.store.lang().toUpperCase()].join(' · ')));
     main.appendChild(buildHero());
     if (!HVE.workshop.route) main.appendChild(buildRoutes());
     main.appendChild(aids.buildRoadmap());
@@ -871,8 +877,7 @@
   /* Build and update ------------------------------------------------------ */
 
   function updateDocument() {
-    var s = state();
-    doc.documentElement.setAttribute('lang', s.lang);
+    doc.documentElement.setAttribute('lang', HVE.store.lang());
     doc.title = R.ui('pageTitle');
     var meta = $('meta[name="description"]');
     if (meta) meta.setAttribute('content', R.ui('pageDescription'));
@@ -894,13 +899,13 @@
     drawerOpen = false;
 
     app.appendChild(buildHeader());
-    var layout = R.el('div', { class: 'layout' }, [buildNav(), R.el('div', { class: 'backdrop', id: 'backdrop', hidden: true }), buildMain()]);
+    var layout = R.el('div', { class: 'layout' }, [
+      buildNav(), R.el('div', { class: 'backdrop', id: 'backdrop', hidden: true }), buildMain(), buildFooter()
+    ]);
     app.appendChild(layout);
-    app.appendChild(buildFooter());
     $('#backdrop').addEventListener('click', function () { closeDrawer(true); });
 
-    var s = state();
-    last.lang = s.lang;
+    last.lang = HVE.store.lang();
     last.route = route();
     last.prog = progressKey();
     applyTheme();
@@ -941,8 +946,7 @@
   }
 
   function onStoreChange() {
-    var s = state();
-    if (s.lang !== last.lang) {
+    if (HVE.store.lang() !== last.lang) {
       buildAll();
       R.announce(R.ui('pageTitle'));
       return;

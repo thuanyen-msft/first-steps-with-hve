@@ -5,13 +5,13 @@ import vm from 'node:vm';
 
 const root = new URL('../', import.meta.url);
 const read = (file) => fs.readFileSync(new URL(file, root), 'utf8');
-const scripts = [...read('index.html').matchAll(/<script src="(content\/[^"]+|src\/store.js)"/g)]
+const scripts = [...read('index.html').matchAll(/<script src="(content\/[^"]+|src\/(store|art|render|aids)\.js)"/g)]
   .map(([, filename]) => new vm.Script(read(filename), { filename }));
 
 // Start a new page with the shipped lessons and a private, in-memory browser store.
-function visit(saved, workshop = 'first', search = '', incomplete = false) {
+function visit(saved, workshop = 'first', search = '', incomplete = false, languages = []) {
   const page = vm.createContext({
-    URLSearchParams, location: { search },
+    URLSearchParams, location: { search }, navigator: { languages },
     localStorage: {
       getItem(key) {
         if (!saved) throw new Error('Storage blocked');
@@ -34,6 +34,32 @@ function visit(saved, workshop = 'first', search = '', incomplete = false) {
 
 const next = (h) => h.progress.firstOpenStep(h.workshop.modules, h.store.route())?.step;
 const counts = (h) => h.progress.overall(h.workshop.modules, h.store.route()).all;
+
+test('language follows browser priority, then saved choice, then an explicit workshop URL', () => {
+  const saved = {};
+  assert.equal(visit(saved, 'first', '', false, ['fr', 'ko-KR', 'vi']).store.lang(), 'ko');
+  assert.equal(visit(saved, 'first', '', false, ['th-TH']).store.lang(), 'ko');
+  assert.equal(visit(saved, 'first', '?lang=th').store.lang(), 'th');
+  assert.equal(visit({}, 'first', '', false, ['th-TH']).store.lang(), 'th');
+  assert.equal(visit({}, 'first', '', false, ['en-US', 'vi-VN']).store.lang(), 'en');
+});
+
+test('partner fallback preserves First Steps language and progress across switches and reloads', () => {
+  const saved = {};
+  const h = visit(saved, 'first', '?lang=ko');
+  h.store.setStepChecked(next(h), true);
+  h.workshop = h.workshops.partner;
+  assert.equal(h.store.lang(), 'en');
+  h.store.setLang('th');
+  h.store.setStepChecked(next(h), true);
+  h.workshop = h.workshops.first;
+  assert.equal(h.store.lang(), 'ko');
+  assert.equal(visit(saved, 'partner', '?lang=th').store.lang(), 'en');
+  const resumed = visit(saved);
+  assert.equal(resumed.store.lang(), 'ko');
+  resumed.store.setLang('th');
+  assert.equal(counts(resumed).done, 1);
+});
 
 test('direct partner entry uses VS Code without changing the saved First Steps client', () => {
   const saved = {};
@@ -133,4 +159,30 @@ test('same-page switches retain independent in-memory progress when storage is b
   assert.equal(counts(h).skipped, 0);
   h.workshop = h.workshops.partner;
   assert.equal(counts(h).skipped, 1);
+});
+
+test('Jump indexes role-guide names from the canonical registry and only the active workshop languages', () => {
+  const first = visit({});
+  const rolesStep = first.workshop.modules.find((m) => m.id === 'roles')
+    .steps.find((s) => s.id === 'roles-tech-lead');
+  const hay = first.aids.roleSearchText(rolesStep, first.store.route());
+  const entry = {
+    id: rolesStep.id,
+    kind: 'step',
+    titleFold: first.aids.fold(first.render.plain(first.render.t(rolesStep.title))),
+    hay: first.aids.fold(hay + ' ' + first.render.plain(first.render.t(rolesStep.title)))
+  };
+  for (const name of ['Tech Lead', '기술 리드', 'หัวหน้าทีมเทคนิค']) {
+    assert.ok(first.aids.search([entry], name).some((hit) => hit.id === 'roles-tech-lead'), name);
+  }
+
+  const routeStep = {
+    blocks: [{ type: 'byRoute', routes: { app: [{ type: 'roleGuide', role: 'tech-lead' }] } }]
+  };
+  assert.match(first.aids.roleSearchText(routeStep, 'app'), /기술 리드/);
+  assert.equal(first.aids.roleSearchText(routeStep, 'vscode'), '');
+
+  const partner = visit({}, 'partner');
+  const partnerNames = partner.aids.roleSearchText(rolesStep, partner.store.route());
+  assert.doesNotMatch(partnerNames, /기술 리드|หัวหน้าทีมเทคนิค/);
 });

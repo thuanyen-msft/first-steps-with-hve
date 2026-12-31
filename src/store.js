@@ -9,7 +9,7 @@
 
   var KEY = 'hve-lab:v1';
   var ROUTES = ['app', 'cli', 'vscode'];
-  var LANGS = ['en', 'vi'];
+  var LANGS = Object.keys(HVE.languages);
   var THEMES = ['light', 'dark'];
   var CONTRASTS = ['standard', 'high'];
   var ACCENTS = ['indigo', 'teal', 'violet', 'coral', 'graphite'];
@@ -114,7 +114,9 @@
     var nav = root.navigator;
     var list = (nav && (nav.languages && nav.languages.length ? nav.languages : [nav.language])) || [];
     for (var i = 0; i < list.length; i++) {
-      if (typeof list[i] === 'string' && list[i].toLowerCase().indexOf('vi') === 0) return 'vi';
+      if (typeof list[i] !== 'string') continue;
+      var code = list[i].toLowerCase().split('-')[0];
+      if (LANGS.indexOf(code) !== -1) return code;
     }
     return 'en';
   }
@@ -130,6 +132,11 @@
 
   function currentRoute() {
     return HVE.workshop.route || state.route;
+  }
+
+  // A workshop with fewer translations must not overwrite the saved preference.
+  function currentLang() {
+    return HVE.workshop.langs.indexOf(state.lang) !== -1 ? state.lang : 'en';
   }
 
   function clearSkip(stepId) {
@@ -255,7 +262,7 @@
     }
     var qLang = params.get('lang');
     var qRoute = params.get('route');
-    if (LANGS.indexOf(qLang) !== -1) state.lang = qLang;
+    if (HVE.workshop.langs.indexOf(qLang) !== -1) state.lang = qLang;
     if (!HVE.workshop.route && ROUTES.indexOf(qRoute) !== -1) state.route = qRoute;
     facilitator = params.get('facilitator') === '1';
     save();
@@ -273,7 +280,7 @@
     isFacilitator: function () { return facilitator; },
     storageAvailable: function () { return storageOk; },
     routes: ROUTES,
-    langs: LANGS,
+    lang: currentLang,
     effectiveTheme: function () {
       if (state.theme) return state.theme;
       try {
@@ -283,7 +290,7 @@
       }
     },
     setLang: function (lang) {
-      if (LANGS.indexOf(lang) === -1) return;
+      if (HVE.workshop.langs.indexOf(lang) === -1) return;
       state.lang = lang;
       commit();
     },
