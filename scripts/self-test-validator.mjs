@@ -164,7 +164,38 @@ const cases = [
   { name: 'lint: formal address', file: LAST, append: snip("HVE.modules[1].summary.vi += ' Quý vị chọn một route.';"), kind: 'warning', expect: 'address the reader as "bạn"' },
   { name: 'lint: tracking files without the gloss', file: LAST, append: snip("HVE.modules[1].summary.vi += ' Giữ tracking files ngoài Git.';"), kind: 'warning', expect: 'use "tệp theo dõi"' },
   { name: 'lint: a bracketed gloss is allowed', file: LAST, append: snip("HVE.modules[1].summary.vi += ' Giữ tracking files (tệp theo dõi) ngoài Git.';"), kind: 'clean' },
-  { name: 'untranslated string warns', file: LAST, append: snip("HVE.modules[1].summary.vi = HVE.modules[1].summary.en;"), kind: 'warning', expect: 'vi equals en' }
+  { name: 'untranslated string warns', file: LAST, append: snip("HVE.modules[1].summary.vi = HVE.modules[1].summary.en;"), kind: 'warning', expect: 'vi equals en' },
+  { name: 'untranslated Korean summary warns', file: LAST, append: snip("HVE.modules[1].summary.ko = HVE.modules[1].summary.en;"), kind: 'warning', expect: 'ko equals en' },
+  { name: 'untranslated Thai summary warns', file: LAST, append: snip("HVE.modules[1].summary.th = HVE.modules[1].summary.en;"), kind: 'warning', expect: 'th equals en' },
+  { name: 'literal UI summary remains exempt from translation parity', file: LAST, append: snip("HVE.ui.summary = { en: 'Workshop status summary', vi: 'Tóm tắt trạng thái workshop', ko: 'Workshop status summary', th: 'สรุปสถานะเวิร์กช็อป' };"), kind: 'clean' },
+  { name: 'malformed First Steps language list reports an error without throwing', file: LAST, append: snip("HVE.workshops.first.langs = 'invalid';"), kind: 'error', expect: 'workshops.first: expected distinct registered languages including English' },
+  {
+    name: 'missing localized prompt source is reported at its definition',
+    file: 'content/refs.js',
+    replace: ["ko: 'Contoso 강사들은", "// ko: 'Contoso 강사들은"],
+    kind: 'error',
+    expect: 'refs.spec.assistant.brief: missing or empty "ko"'
+  },
+  {
+    name: 'changed invocation option is reported',
+    file: 'content/m08-full.js',
+    replace: ["ko: '{{skill:rpi}} phase=full mode=manual ", "ko: '{{skill:rpi}} phase=full mode=autopilot "],
+    kind: 'error',
+    expect: 'skill invocation options must match English'
+  },
+  {
+    name: 'dropped invocation option is reported',
+    file: 'content/m09-skills.js',
+    replace: ["ko: '{{skill:git-workflow}} mode=commit action=message-only ", "ko: '{{skill:git-workflow}} mode=commit "],
+    kind: 'error',
+    expect: 'skill invocation options must match English'
+  },
+  {
+    name: 'equivalent invocation options may be reordered',
+    file: 'content/m08-full.js',
+    replace: ["ko: '{{skill:rpi}} phase=full mode=manual ", "ko: '{{skill:rpi}} mode=manual phase=full "],
+    kind: 'clean'
+  }
 ];
 
 const original = new Map();

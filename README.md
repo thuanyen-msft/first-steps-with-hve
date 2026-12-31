@@ -99,6 +99,8 @@ An `expect` block can show a real screenshot instead of a drawing: set `shot` to
 
 To add a language, register it, extend `HVE.text` and the content builders that pass positional translations, then translate the shared UI, lesson data, prompts, help, scene captions and alt text. Preserve substitutions, command tokens and link targets. The validator checks these against English.
 
+Translate ordinary First Steps summaries into every registered language; copying an English summary into Korean or Thai raises a warning. In prompts that begin with a skill token, keep the literal command options immediately after that token identical to English (their order may differ). When a lesson composes prompt text from `HVE.spec.assistant`, provide non-empty translations for every source field and list item in the First Steps language set.
+
 Use the `:root` tokens in `styles.css` for typography, gutters, panel and well padding, control sizes and block spacing. Adjust responsive tokens there rather than adding per-workshop CSS or editing generated Cue tokens.
 
 Tables, roadmaps and module overviews reflow based on their available width, not the browser window. Keep table headings short and localized: they become labels in stacked rows. Check `#skills-more-skills` with the sidebar visible and hidden, especially the longer VS Code commands. Look for split words as well as horizontal scrolling.
@@ -272,6 +274,8 @@ Block `expect` có thể hiện ảnh chụp thật thay cho hình vẽ: đặt 
 `HVE.languages` trong `content/ui.js` ghép mã ngôn ngữ với tên bản ngữ. Những bước đầu dùng cả danh sách; workshop đối tác khai báo `langs` riêng. Nếu không hỗ trợ lựa chọn đã lưu, workshop đối tác hiển thị tiếng Anh mà không ghi đè lựa chọn đó. Nút ngôn ngữ, tab prompt, tìm kiếm và validator dùng danh sách của từng workshop.
 
 Khi thêm ngôn ngữ, đăng ký mã, cập nhật `HVE.text` và các hàm tạo nội dung nhận bản dịch theo thứ tự, rồi dịch giao diện chung, bài học, prompt, trợ giúp, chú thích hình và văn bản thay thế. Giữ nguyên biến, token lệnh và đích liên kết. Validator đối chiếu các mục này với tiếng Anh.
+
+Hãy dịch phần tóm tắt thông thường của First Steps sang mọi ngôn ngữ đã đăng ký; nếu bản tiếng Hàn hoặc tiếng Thái giống nguyên văn tiếng Anh, validator sẽ cảnh báo. Với prompt bắt đầu bằng skill token, giữ nguyên các tùy chọn lệnh ngay sau token như trong tiếng Anh (có thể đổi thứ tự). Với prompt được ghép từ `HVE.spec.assistant`, hãy dịch đầy đủ từng trường nguồn và từng mục trong danh sách sang mọi ngôn ngữ của First Steps.
 
 Dùng token trong `:root` của `styles.css` để chỉnh kiểu chữ, lề, khoảng đệm, kích thước nút và khoảng cách giữa các block. Điều chỉnh token theo kích thước màn hình thay vì viết CSS riêng cho từng workshop hoặc sửa tệp Cue được tạo tự động.
 

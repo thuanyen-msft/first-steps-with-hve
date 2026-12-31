@@ -293,6 +293,69 @@ function references(text) {
   return (text.match(/\{\{[^}]+\}\}|\{\w+\}|\]\([^)]+\)/g) || []).sort().join(' ');
 }
 
+function invocationOptions(text) {
+  const command = /^\s*\{\{skill:[A-Za-z0-9_-]+\}\}(?:\s+|$)/.exec(text);
+  if (!command) return null;
+  const options = [];
+  let rest = text.slice(command[0].length);
+  let match;
+  while ((match = /^([A-Za-z][A-Za-z0-9_-]*=[^\s]+)(?:\s+|$)/.exec(rest))) {
+    options.push(match[1]);
+    rest = rest.slice(match[0].length);
+  }
+  return options.sort();
+}
+
+function validateInvocationOptions(where, value) {
+  if (typeof value?.en !== 'string') return;
+  const english = invocationOptions(value.en);
+  if (english === null) return;
+  (activeWorkshop?.langs || languages).filter((lang) => lang !== 'en').forEach((lang) => {
+    if (typeof value[lang] !== 'string') return;
+    const translated = invocationOptions(value[lang]);
+    if (translated === null || translated.join('\n') !== english.join('\n')) {
+      err(`${where}.${lang}`, 'skill invocation options must match English');
+    }
+  });
+}
+
+function validatePromptSource(where, value, langs) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) {
+    err(where, 'expected a localized prompt source');
+    return;
+  }
+  langs.forEach((lang) => {
+    if (typeof value[lang] !== 'string' || !value[lang].trim()) {
+      err(where, `missing or empty "${lang}"`);
+    }
+  });
+}
+
+function validatePromptSourceList(where, value, langs) {
+  if (!Array.isArray(value) || !value.length) {
+    err(where, 'expected a non-empty list of localized prompt sources');
+    return;
+  }
+  value.forEach((item, i) => validatePromptSource(`${where}[${i}]`, item, langs));
+}
+
+const firstWorkshopLanguages = workshops.find((workshop) => workshop.name === 'first')?.langs;
+const firstLanguages = firstWorkshopLanguages?.length ? firstWorkshopLanguages : languages;
+const assistant = HVE.spec?.assistant;
+if (!assistant) err('refs.spec.assistant', 'missing localized prompt sources');
+else {
+  validatePromptSource('refs.spec.assistant.brief', assistant.brief, firstLanguages);
+  validatePromptSourceList('refs.spec.assistant.requirements', assistant.requirements, firstLanguages);
+  validatePromptSource('refs.spec.assistant.acceptance', assistant.acceptance, firstLanguages);
+  const roomChange = assistant.roomChange;
+  if (!roomChange) err('refs.spec.assistant.roomChange', 'missing localized prompt sources');
+  else {
+    validatePromptSource('refs.spec.assistant.roomChange.summary', roomChange.summary, firstLanguages);
+    validatePromptSourceList('refs.spec.assistant.roomChange.requirements', roomChange.requirements, firstLanguages);
+    validatePromptSource('refs.spec.assistant.roomChange.acceptance', roomChange.acceptance, firstLanguages);
+  }
+}
+
 function loc(where, v, opts = {}) {
   const { literalOk = false, markup = true, langs = activeWorkshop?.langs || languages } = opts;
   if (!v || typeof v !== 'object' || Array.isArray(v)) { err(where, `expected { ${langs.join(', ')} }`); return; }
@@ -316,6 +379,16 @@ function loc(where, v, opts = {}) {
     const words = vi.split(/\s+/).filter(Boolean).length;
     if (!literalOk && words >= 6 && !VI_CHARS.test(vi)) warn(where, 'vi has no Vietnamese diacritics (probably English)');
     if (!literalOk && VI_CHARS.test(en)) warn(where, 'en contains Vietnamese characters (swapped?)');
+  }
+  if (!literalOk && where.endsWith('.summary') && typeof v.en === 'string') {
+    const en = stripTokensForParity(v.en);
+    langs.filter((lang) => lang !== 'en' && lang !== 'vi').forEach((lang) => {
+      if (typeof v[lang] !== 'string') return;
+      const translated = stripTokensForParity(v[lang]);
+      if (en && en.length > 12 && /\s/.test(en) && en.toLowerCase() === translated.toLowerCase()) {
+        warn(`${where}.${lang}`, `${lang} equals en (probably untranslated)`);
+      }
+    });
   }
 }
 
@@ -578,6 +651,7 @@ function validateBlock(where, b, ctx) {
     case 'prompt':
       if (b.label) loc(`${where}.label`, b.label);
       loc(`${where}.text`, b.text);
+      validateInvocationOptions(`${where}.text`, b.text);
       break;
     case 'command': {
       if (b.label) loc(`${where}.label`, b.label);
