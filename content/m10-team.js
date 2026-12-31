@@ -8,29 +8,29 @@
   HVE.modules.push({
     id: 'team',
     group: 'hero',
-    title: { en: 'Team adoption and next steps', vi: 'Áp dụng cho nhóm và bước tiếp theo', ko: '팀 도입과 다음 단계', th: 'การนำไปใช้ในทีมและขั้นตอนถัดไป' },
+    title: { en: 'Team adoption and next steps', vi: 'Đưa HVE Core vào nhóm và chọn bước tiếp theo', ko: '팀 도입과 다음 단계', th: 'การนำไปใช้ในทีมและขั้นตอนถัดไป' },
     summary: {
       en: 'Share HVE Core with your team the careful way, keep it updated, fix common problems, learn the vocabulary, and pick where to go next.',
-      vi: 'Chia sẻ HVE Core với nhóm một cách cẩn thận, giữ cho nó luôn được cập nhật, xử lý các sự cố thường gặp, nắm vững thuật ngữ và chọn hướng đi tiếp theo.',
-      ko: 'HVE Core를 팀에 신중하게 공유하고 최신 상태로 유지하는 방법과 일반적인 문제 해결법을 익히고, 용어를 배운 뒤 다음 단계를 선택하세요.',
-      th: 'เรียนรู้วิธีแชร์ HVE Core ให้ทีมอย่างรอบคอบ อัปเดตให้ทันสมัย แก้ปัญหาที่พบบ่อย ทำความรู้จักคำศัพท์ และเลือกว่าจะทำอะไรต่อ'
+      vi: 'Tìm hiểu cách chia sẻ HVE Core với nhóm sao cho phù hợp, cập nhật phiên bản và xử lý các sự cố thường gặp. Sau đó, làm quen với các thuật ngữ và chọn bước tiếp theo.',
+      ko: 'HVE Core를 팀에 도입하기 전에 무엇을 검토해야 하는지 알아보고, 업데이트 방법과 자주 겪는 문제의 해결 방법을 익힙니다. 주요 용어를 살펴본 뒤 다음에 할 일을 정하세요.',
+      th: 'เรียนรู้สิ่งที่ควรตรวจสอบก่อนแชร์ HVE Core ให้ทีม วิธีอัปเดตและแก้ปัญหาที่พบบ่อย จากนั้นทำความรู้จักคำศัพท์และเลือกว่าจะทำอะไรต่อ'
     },
     goal: T(
       'Know how to offer HVE Core to a team, keep it updated, fix common problems, and choose the first real task for RPI.',
-      'Biết cách đề xuất HVE Core cho nhóm, giữ nó luôn được cập nhật, xử lý sự cố thường gặp và chọn công việc thực tế đầu tiên cho RPI.',
+      'Biết cách đề xuất HVE Core với nhóm, cập nhật phiên bản, xử lý sự cố thường gặp và chọn công việc thực tế đầu tiên để áp dụng RPI.',
       '팀에 HVE Core를 제안하고 최신 상태로 유지하며 일반적인 문제를 해결하는 방법을 익히고 RPI를 처음 적용할 실제 작업을 고릅니다.',
       'เรียนรู้วิธีเสนอ HVE Core ให้ทีม อัปเดตให้ทันสมัย แก้ปัญหาที่พบบ่อย และเลือกงานจริงงานแรกที่จะใช้ RPI'
     ),
     produces: [
       T('A local .github/copilot/settings.json in your practice folder', 'Một tệp .github/copilot/settings.json cục bộ trong thư mục thực hành', '실습 폴더의 로컬 .github/copilot/settings.json 파일', 'ไฟล์ .github/copilot/settings.json ในโฟลเดอร์ฝึกบนเครื่อง'),
-      T('A written choice: follow main or pin a tag, and one real task for RPI', 'Một lựa chọn bằng chữ: theo main hay ghim tag, và một công việc thực tế cho RPI', 'main을 따라갈지 태그로 고정할지 정한 기록과 RPI를 적용할 실제 작업 한 가지', 'บันทึกว่าจะติดตาม main หรือตรึงแท็ก พร้อมงานจริงหนึ่งงานที่จะใช้ RPI')
+      T('A written choice: follow main or pin a tag, and one real task for RPI', 'Ghi lại lựa chọn theo main hay ghim tag và một việc thực tế để áp dụng RPI', 'main을 따라갈지 태그로 버전을 고정할지에 대한 결정 기록과 RPI를 적용할 실제 작업 한 가지', 'บันทึกว่าจะติดตาม main หรือตรึงแท็ก พร้อมงานจริงหนึ่งงานที่จะใช้ RPI')
     ],
     needs: [
-      T('HVE Core installed on your route (Module 2)', 'HVE Core đã được cài trên route của bạn (Module 2)', '선택한 방식으로 HVE Core 설치 완료(모듈 2)', 'ติดตั้ง HVE Core ตามวิธีที่เลือกแล้ว (โมดูล 2)'),
+      T('HVE Core installed on your route (Module 2)', 'HVE Core đã được cài trên route của bạn (Module 2)', '선택한 실습 환경에 HVE Core 설치 완료(모듈 2)', 'ติดตั้ง HVE Core ในช่องทางที่เลือกแล้ว (โมดูล 2)'),
       T('A practice folder; you do not need to commit anything', 'Một thư mục thực hành; bạn không cần commit gì cả', '실습 폴더(커밋할 필요 없음)', 'โฟลเดอร์ฝึก ไม่ต้องคอมมิตอะไร')
     ],
     done: [
-      T('You can say what the settings file offers and who should review it', 'Bạn nói được tệp cài đặt đề xuất gì và ai nên xem xét nó', '설정 파일이 무엇을 제공하고 누가 검토해야 하는지 설명할 수 있음', 'อธิบายได้ว่าไฟล์การตั้งค่าเสนออะไรและใครควรตรวจ'),
+      T('You can say what the settings file offers and who should review it', 'Bạn giải thích được tệp cấu hình đề xuất những gì và ai nên review nội dung đó', '설정 파일이 무엇을 제공하고 누가 검토해야 하는지 설명할 수 있음', 'อธิบายได้ว่าไฟล์การตั้งค่าเสนออะไรและใครควรตรวจ'),
       T('You can explain Plan, Implement, Review and Follow-up in one sentence each', 'Bạn giải thích được Plan, Implement, Review và Follow-up, mỗi phần một câu', 'Plan, Implement, Review, Follow-up을 각각 한 문장으로 설명할 수 있음', 'อธิบาย Plan, Implement, Review และ Follow-up ได้ขั้นตอนละหนึ่งประโยค')
     ],
     facilitator: {
@@ -38,25 +38,25 @@
       talkingPoints: [
         {
           en: 'A committed `.github/copilot/settings.json` offers the HVE Core marketplace and plugin to everyone who opens the repository, so the team reviews the content first and commits second.',
-          vi: 'Tệp `.github/copilot/settings.json` đã được commit sẽ đề xuất marketplace và plugin HVE Core cho tất cả mọi người mở repository, vì vậy nhóm cần xem xét nội dung trước rồi mới commit.',
-          ko: '`.github/copilot/settings.json`을 커밋하면 저장소를 여는 모든 사람에게 HVE Core 마켓플레이스와 플러그인이 제안되므로 팀에서 먼저 내용을 검토한 뒤 커밋합니다.',
-          th: 'เมื่อคอมมิต `.github/copilot/settings.json` ทุกคนที่เปิดที่เก็บจะได้รับข้อเสนอให้ใช้มาร์เก็ตเพลสและปลั๊กอิน HVE Core ทีมจึงต้องตรวจเนื้อหาก่อนคอมมิต'
+          vi: 'Khi nhóm commit `.github/copilot/settings.json`, bất kỳ ai mở repository cũng sẽ được đề xuất dùng marketplace và plugin HVE Core. Vì thế, cả nhóm cần review nội dung trước khi commit.',
+          ko: '`.github/copilot/settings.json`을 커밋하면 저장소를 여는 모든 사람에게 HVE Core 마켓플레이스와 플러그인을 사용하라는 제안이 표시됩니다. 따라서 커밋하기 전에 팀에서 먼저 내용을 검토해야 합니다.',
+          th: 'เมื่อคอมมิต `.github/copilot/settings.json` แล้ว ระบบจะแนะนำให้ทุกคนที่เปิดที่เก็บใช้มาร์เก็ตเพลสและปลั๊กอิน HVE Core ทีมจึงควรตรวจเนื้อหาให้เรียบร้อยก่อนคอมมิต'
         },
         {
           en: 'Everyone can turn the plugin off on the Plugins page, enterprise-managed settings take precedence, and the All plugin must never be combined with focused plugins.',
-          vi: 'Ai cũng có thể tắt plugin trên trang Plugins, cài đặt do doanh nghiệp quản lý được ưu tiên hơn, và plugin All không bao giờ được dùng chung với các plugin chuyên biệt.',
+          vi: 'Mỗi người có thể tắt plugin trên trang Plugins. Cấu hình do doanh nghiệp quản lý luôn được ưu tiên. Không bao giờ dùng chung plugin All với các plugin chuyên biệt.',
           ko: '각자 Plugins 페이지에서 플러그인을 끌 수 있습니다. 기업에서 관리하는 설정이 우선하며 All 플러그인과 분야별 플러그인을 함께 사용하면 안 됩니다.',
-          th: 'ทุกคนปิดปลั๊กอินได้ในหน้า Plugins การตั้งค่าที่องค์กรจัดการมีผลเหนือกว่า และห้ามใช้ปลั๊กอิน All ร่วมกับปลั๊กอินเฉพาะด้าน'
+          th: 'แต่ละคนปิดปลั๊กอินได้ที่หน้า Plugins การตั้งค่าที่องค์กรจัดการมีผลเหนือกว่าการตั้งค่าในที่เก็บ และห้ามใช้ปลั๊กอิน All ร่วมกับปลั๊กอินเฉพาะทาง'
         },
         {
           en: 'HVE Core changes quickly: pin a tag when the team needs one stable version, update on purpose, and expect older tags, the Stable and Prerelease catalogs, and the VS Code extension to differ from this lab.',
-          vi: 'HVE Core thay đổi rất nhanh: hãy ghim (pin) một tag khi nhóm cần một phiên bản ổn định, cập nhật có chủ đích, và lưu ý rằng các tag cũ, catalog Stable và Prerelease, cùng extension VS Code có thể khác với bài lab này.',
+          vi: 'HVE Core thay đổi nhanh. Khi nhóm cần một phiên bản ổn định, hãy ghim tag và chủ động chọn thời điểm cập nhật. Lưu ý rằng các tag cũ, catalog Stable và Prerelease cũng như extension VS Code có thể khác với phiên bản dùng trong bài thực hành này.',
           ko: 'HVE Core는 빠르게 바뀝니다. 팀에 안정적인 단일 버전이 필요하면 태그로 고정하고 계획적으로 업데이트하세요. 이전 태그, Stable 및 Prerelease 카탈로그, VS Code 확장은 이 실습과 다를 수 있습니다.',
           th: 'HVE Core เปลี่ยนเร็ว หากทีมต้องใช้เวอร์ชันเดียวที่คงที่ ให้ตรึงแท็กและวางแผนอัปเดต แท็กเก่า แค็ตตาล็อก Stable และ Prerelease รวมถึงส่วนขยาย VS Code อาจต่างจากแล็บนี้'
         },
         {
           en: 'Most problems come from the wrong harness, a session that has not reloaded, or a duplicate install. The troubleshooting table covers them.',
-          vi: 'Hầu hết sự cố đến từ harness sai, phiên chưa được nạp lại hoặc cài trùng. Bảng xử lý sự cố đã bao quát các trường hợp này.',
+          vi: 'Phần lớn sự cố xảy ra do chọn sai harness, chưa tải lại phiên hoặc cài trùng plugin. Bảng xử lý sự cố có hướng dẫn cho cả ba trường hợp.',
           ko: '대부분의 문제는 잘못된 하네스, 다시 로드하지 않은 세션, 중복 설치 때문에 생깁니다. 문제 해결 표에서 확인하세요.',
           th: 'ปัญหาส่วนใหญ่เกิดจากใช้ฮาร์เนสผิด ยังไม่ได้โหลดเซสชันใหม่ หรือติดตั้งซ้ำ ดูวิธีแก้ในตารางแก้ไขปัญหา'
         }
@@ -64,9 +64,9 @@
       checkpoints: [
         {
           en: 'Checkpoint: ask the room which one real team task you will try RPI on first, and who owns it.',
-          vi: 'Điểm kiểm tra: hỏi cả lớp xem nhóm sẽ thử RPI trước tiên trên công việc thực tế nào, và ai phụ trách nó.',
+          vi: 'Điểm kiểm tra: hỏi cả lớp xem nhóm sẽ thử áp dụng RPI cho công việc thực tế nào trước tiên và ai sẽ phụ trách công việc đó.',
           ko: '확인 질문: 팀의 실제 작업 중 무엇에 RPI를 먼저 적용할지, 담당자는 누구인지 참가자들에게 물어보세요.',
-          th: 'จุดตรวจ: ถามผู้เข้าร่วมว่าจะลองใช้ RPI กับงานจริงของทีมงานใดก่อน และใครรับผิดชอบ'
+          th: 'จุดตรวจ: ถามผู้เข้าร่วมว่าทีมจะทดลองใช้ RPI กับงานจริงชิ้นไหนก่อน และใครจะรับผิดชอบงานนั้น'
         },
         {
           en: 'Checkpoint: ask the room what the team policy is for committing `.github/copilot/settings.json`: who reviews it, All or focused plugins, and `main` or a pinned tag.',
@@ -89,14 +89,14 @@
         title: { en: 'Offer HVE Core to your team', vi: 'Giới thiệu HVE Core cho nhóm của bạn', ko: '팀에 HVE Core 제안하기', th: 'เสนอ HVE Core ให้ทีม' },
         summary: {
           en: 'Share a settings file so teammates are offered the HVE Core marketplace and plugin when they open the repository.',
-          vi: 'Chia sẻ một tệp cài đặt để đồng đội được đề xuất marketplace và plugin HVE Core khi mở repository.',
+          vi: 'Chia sẻ tệp cấu hình để khi đồng đội mở repository, họ sẽ thấy đề xuất dùng marketplace và plugin HVE Core.',
           ko: '팀원이 저장소를 열 때 HVE Core 마켓플레이스와 플러그인을 제안받도록 설정 파일을 공유하세요.',
           th: 'แชร์ไฟล์การตั้งค่าเพื่อให้เพื่อนร่วมทีมได้รับข้อเสนอให้ใช้มาร์เก็ตเพลสและปลั๊กอิน HVE Core เมื่อเปิดที่เก็บ'
         },
         why: {
           en: 'One small file in the repository can set up HVE Core for everyone, but only if the team agrees on what it offers.',
-          vi: 'Một tệp nhỏ trong repository có thể thiết lập HVE Core cho mọi người, miễn là cả nhóm đồng ý với những gì tệp đó đề xuất.',
-          ko: '저장소의 작은 파일 하나로 모두의 HVE Core를 설정할 수 있지만, 무엇을 제공할지 먼저 팀의 합의가 필요합니다.',
+          vi: 'Chỉ cần một tệp nhỏ trong repository là có thể thiết lập HVE Core cho cả nhóm. Trước hết, mọi người cần thống nhất những gì tệp này sẽ đề xuất.',
+          ko: '저장소에 작은 파일 하나만 추가하면 팀 전체가 HVE Core를 설정할 수 있습니다. 먼저 어떤 항목을 추천할지 팀에서 합의하세요.',
           th: 'ไฟล์เล็กๆ ไฟล์เดียวในที่เก็บตั้งค่า HVE Core ให้ทุกคนได้ แต่ทีมต้องตกลงกันก่อนว่าจะเสนออะไรบ้าง'
         },
         blocks: [
@@ -115,7 +115,7 @@
             items: [
               {
                 en: '`extraKnownMarketplaces` tells the client about an extra marketplace. Here it is the GitHub repository `microsoft/hve-core`, registered under the name `hve-core`.',
-                vi: '`extraKnownMarketplaces` cho client biết thêm một marketplace. Ở đây đó là repository GitHub `microsoft/hve-core`, được đăng ký với tên `hve-core`.',
+                vi: '`extraKnownMarketplaces` khai báo thêm một marketplace cho client. Trong ví dụ này, đó là repository GitHub `microsoft/hve-core`, đăng ký dưới tên `hve-core`.',
                 ko: '`extraKnownMarketplaces`는 클라이언트에 추가 마켓플레이스를 알려 줍니다. 여기서는 GitHub 저장소 `microsoft/hve-core`를 `hve-core`라는 이름으로 등록합니다.',
                 th: '`extraKnownMarketplaces` แจ้งไคลเอนต์ว่ามีมาร์เก็ตเพลสเพิ่มเติม ในที่นี้คือที่เก็บ GitHub `microsoft/hve-core` ที่ลงทะเบียนชื่อ `hve-core`'
               },
@@ -149,7 +149,7 @@
             type: 'text',
             text: {
               en: '**Practice in your own folder.** You will create the file locally in `contoso-assistant` and not commit it.',
-              vi: '**Thực hành trong thư mục của bạn.** Bạn sẽ tạo tệp trên máy trong `contoso-assistant` và không commit nó.',
+              vi: '**Thực hành trong thư mục của bạn.** Hãy tạo tệp này trên máy trong thư mục `contoso-assistant` và đừng commit tệp.',
               ko: '**자신의 폴더에서 실습하세요.** `contoso-assistant`에 로컬로 파일을 만들고 커밋하지 않습니다.',
               th: '**ฝึกในโฟลเดอร์ของคุณเอง** คุณจะสร้างไฟล์ใน `contoso-assistant` บนเครื่องโดยไม่คอมมิต'
             }
@@ -340,7 +340,7 @@
         title: { en: 'Pin a release tag', vi: 'Ghim một release tag', ko: '릴리스 태그로 고정하기', th: 'ตรึงแท็กรีลีส' },
         why: {
           en: 'A tag keeps everyone on the same version until the team chooses to move.',
-          vi: 'Tag giữ cả nhóm trên cùng một phiên bản cho đến khi nhóm chọn nâng cấp.',
+          vi: 'Ghim tag giúp cả nhóm dùng cùng một phiên bản cho đến khi quyết định nâng cấp.',
           ko: '태그로 고정하면 팀이 변경하기로 결정할 때까지 모두 같은 버전을 씁니다.',
           th: 'การตรึงแท็กทำให้ทุกคนใช้เวอร์ชันเดียวกันจนกว่าทีมจะตัดสินใจเปลี่ยน'
         },
@@ -349,9 +349,9 @@
             type: 'text',
             text: {
               en: 'A marketplace added from `microsoft/hve-core` follows the `main` branch, so an update picks up new changes. Add a tag after the `#` and the marketplace stays at that version.',
-              vi: 'Marketplace được thêm từ `microsoft/hve-core` theo nhánh `main`, nên mỗi lần update sẽ nhận các thay đổi mới. Thêm tag sau dấu `#` thì marketplace giữ nguyên ở phiên bản đó.',
+              vi: 'Khi bạn thêm marketplace từ `microsoft/hve-core`, marketplace sẽ theo branch `main` và nhận các thay đổi mới mỗi lần cập nhật. Để giữ nguyên một phiên bản, hãy thêm tag sau dấu `#`.',
               ko: '`microsoft/hve-core`에서 추가한 마켓플레이스는 `main` 브랜치를 따라가므로 업데이트할 때 새 변경 사항이 반영됩니다. `#` 뒤에 태그를 추가하면 해당 버전으로 고정됩니다.',
-              th: 'มาร์เก็ตเพลสที่เพิ่มจาก `microsoft/hve-core` ติดตามสาขา `main` จึงรับการเปลี่ยนแปลงใหม่เมื่ออัปเดต หากเพิ่มแท็กหลัง `#` มาร์เก็ตเพลสจะคงอยู่ที่เวอร์ชันนั้น'
+              th: 'มาร์เก็ตเพลสที่เพิ่มจาก `microsoft/hve-core` ติดตาม branch `main` จึงรับการเปลี่ยนแปลงใหม่เมื่ออัปเดต หากเพิ่มแท็กหลัง `#` มาร์เก็ตเพลสจะคงอยู่ที่เวอร์ชันนั้น'
             }
           },
           { type: 'command', label: { en: 'Pin to the v4.0.0 tag (Copilot CLI)', vi: 'Ghim vào tag v4.0.0 (Copilot CLI)', ko: 'v4.0.0 태그로 고정하기(Copilot CLI)', th: 'ตรึงที่แท็ก v4.0.0 (Copilot CLI)' }, ref: 'cliTagPin' },
@@ -370,7 +370,7 @@
             title: { en: 'You do not need to run it in this lab', vi: 'Bạn không cần chạy lệnh này trong lab', ko: '이 실습에서는 실행하지 않아도 됩니다', th: 'ไม่ต้องรันในแล็บนี้' },
             text: {
               en: 'The lab follows `main`. Every source ref registers under the same marketplace alias, `hve-core`, so switching an existing installation to a tag means removing the current registration first, and removing it uninstalls every plugin installed from it. Do not do this in the middle of the workshop. When your team decides to pin, note your active plugins first and follow the "Replace an Earlier Registration" section of the CLI plugins guide.',
-              vi: 'Bài lab này theo `main`. Mọi source ref đều đăng ký dưới cùng một bí danh marketplace là `hve-core`, nên chuyển một bản cài đặt hiện có sang một tag nghĩa là phải gỡ đăng ký hiện tại trước, và việc gỡ này sẽ gỡ cài đặt mọi plugin đã cài từ đó. Đừng làm việc này giữa buổi workshop. Khi nhóm đã quyết định ghim, hãy ghi lại các plugin đang dùng trước và làm theo mục "Replace an Earlier Registration" trong hướng dẫn CLI plugins.',
+              vi: 'Bài thực hành này dùng `main`. Dù chọn nguồn nào, marketplace cũng được đăng ký dưới cùng một tên là `hve-core`. Muốn chuyển bản cài đặt hiện tại sang một tag, bạn phải hủy đăng ký cũ trước. Thao tác đó cũng gỡ toàn bộ plugin đã cài từ marketplace này. Đừng làm vậy giữa buổi workshop. Khi nhóm quyết định ghim tag, hãy ghi lại các plugin đang dùng rồi làm theo mục "Replace an Earlier Registration" trong hướng dẫn CLI plugins.',
               ko: '이 실습은 `main`을 따라갑니다. 모든 소스 참조는 같은 마켓플레이스 별칭 `hve-core`로 등록되므로 기존 설치를 태그로 전환하려면 먼저 현재 등록을 삭제해야 합니다. 이때 해당 마켓플레이스에서 설치한 모든 플러그인도 제거됩니다. 워크숍 도중에는 하지 마세요. 팀에서 고정하기로 결정하면 먼저 활성 플러그인을 기록하고 CLI 플러그인 가이드의 "Replace an Earlier Registration" 섹션을 따르세요.',
               th: 'แล็บนี้ติดตาม `main` แหล่งอ้างอิงทุกแบบลงทะเบียนด้วยชื่อมาร์เก็ตเพลสเดียวกันคือ `hve-core` หากจะเปลี่ยนการติดตั้งเดิมไปใช้แท็ก ต้องลบการลงทะเบียนปัจจุบันก่อน ซึ่งจะถอนปลั๊กอินทุกตัวที่ติดตั้งจากที่นั่นด้วย อย่าทำระหว่างเวิร์กช็อป เมื่อทีมตัดสินใจตรึงแท็ก ให้จดปลั๊กอินที่เปิดใช้อยู่ก่อนแล้วทำตามหัวข้อ “Replace an Earlier Registration” ในคู่มือปลั๊กอิน CLI'
             }
@@ -415,7 +415,7 @@
         title: { en: 'Keep HVE Core updated', vi: 'Giữ HVE Core luôn được cập nhật', ko: 'HVE Core 최신 상태로 유지하기', th: 'อัปเดต HVE Core ให้ทันสมัยอยู่เสมอ' },
         why: {
           en: 'HVE Core changes quickly, so updating is part of using it.',
-          vi: 'HVE Core thay đổi rất nhanh, nên việc cập nhật là một phần của việc sử dụng nó.',
+          vi: 'HVE Core thay đổi nhanh nên bạn cần thường xuyên kiểm tra bản cập nhật.',
           ko: 'HVE Core는 빠르게 바뀌므로 업데이트도 사용 과정의 일부입니다.',
           th: 'HVE Core เปลี่ยนเร็ว การอัปเดตจึงเป็นส่วนหนึ่งของการใช้งาน'
         },
@@ -423,7 +423,7 @@
           status: 'alpha',
           note: T(
             'The VS Code and CLI update steps match the install guide. The App update is not documented: the guide only says to open **Installed** to manage the plugin, and no App screen was run.',
-            'Các bước cập nhật ở VS Code và CLI khớp với hướng dẫn cài đặt. Việc cập nhật ở App không có trong tài liệu: hướng dẫn chỉ nói mở **Installed** để quản lý plugin, và chưa chạy màn hình App nào.',
+            'Các bước cập nhật trong VS Code và CLI khớp với hướng dẫn cài đặt. Với App, tài liệu chỉ hướng dẫn mở **Installed** để quản lý plugin, không nêu cách cập nhật. Chưa thử trực tiếp trên giao diện App.',
             'VS Code와 CLI의 업데이트 단계는 설치 가이드와 일치합니다. App 업데이트는 문서에 없습니다. 가이드에는 **Installed**를 열어 플러그인을 관리하라는 설명만 있으며 App 화면에서 직접 실행해 보지 않았습니다.',
             'ขั้นตอนอัปเดต VS Code และ CLI ตรงกับคู่มือติดตั้ง แต่คู่มือไม่ได้ระบุวิธีอัปเดตใน App บอกเพียงให้เปิด **Installed** เพื่อจัดการปลั๊กอิน และยังไม่ได้ทดลองบนหน้าจอ App'
           ),
@@ -435,9 +435,9 @@
             type: 'text',
             text: {
               en: 'Follow the entry for your route. A marketplace that follows `main` picks up new changes on update; a marketplace pinned to a tag stays at that tag.',
-              vi: 'Hãy làm theo phần dành cho route của bạn. Marketplace theo `main` sẽ nhận thay đổi mới khi update; marketplace đã ghim vào một tag thì giữ nguyên ở tag đó.',
-              ko: '선택한 방식에 해당하는 항목을 따르세요. `main`을 따라가는 마켓플레이스는 업데이트 시 새 변경 사항을 반영하고, 태그로 고정한 마켓플레이스는 해당 태그를 유지합니다.',
-              th: 'ทำตามหัวข้อที่ตรงกับวิธีของคุณ เมื่ออัปเดต มาร์เก็ตเพลสที่ติดตาม `main` จะรับการเปลี่ยนแปลงใหม่ ส่วนมาร์เก็ตเพลสที่ตรึงแท็กจะคงอยู่ที่แท็กนั้น'
+              vi: 'Làm theo hướng dẫn cho route bạn đã chọn. Khi cập nhật, marketplace theo `main` sẽ nhận thay đổi mới, còn marketplace đã ghim tag sẽ giữ nguyên phiên bản.',
+              ko: '선택한 실습 환경에 맞는 안내를 따르세요. 업데이트하면 `main`을 따르는 마켓플레이스에는 새 변경 사항이 반영되지만, 태그로 버전을 고정한 마켓플레이스는 해당 버전을 유지합니다.',
+              th: 'ทำตามคำแนะนำสำหรับช่องทางที่คุณเลือก เมื่ออัปเดต มาร์เก็ตเพลสที่ติดตาม `main` จะรับการเปลี่ยนแปลงใหม่ ส่วนมาร์เก็ตเพลสที่ตรึงแท็กไว้จะยังใช้เวอร์ชันเดิม'
             }
           },
           {
@@ -483,9 +483,9 @@
                 {
                   type: 'steps',
                   items: [
-                    { en: 'Open **Customize** and go to **Installed**, where the install guide says you manage the plugin.', vi: 'Mở **Customize** rồi vào **Installed**, nơi hướng dẫn cài đặt nói bạn quản lý plugin.', ko: '**Customize**를 열고 설치 가이드에서 플러그인 관리 위치로 안내하는 **Installed**로 이동하세요.', th: 'เปิด **Customize** แล้วไปที่ **Installed** ซึ่งเป็นหน้าจัดการปลั๊กอินตามคู่มือติดตั้ง' },
+                    { en: 'Open **Customize** and go to **Installed**, where the install guide says you manage the plugin.', vi: 'Mở **Customize** rồi chọn **Installed**. Theo hướng dẫn cài đặt, đây là nơi bạn quản lý plugin.', ko: '**Customize**를 열고 설치 가이드에서 플러그인 관리 위치로 안내하는 **Installed**로 이동하세요.', th: 'เปิด **Customize** แล้วไปที่ **Installed** ซึ่งเป็นหน้าจัดการปลั๊กอินตามคู่มือติดตั้ง' },
                     { en: 'Find `hve-core` in the list and look for an update option there. The HVE docs describe updating only for VS Code and the CLI, so your App version may not offer one.', vi: 'Tìm `hve-core` trong danh sách và xem có tùy chọn cập nhật ở đó không. Tài liệu HVE chỉ mô tả việc cập nhật cho VS Code và CLI, nên phiên bản App của bạn có thể chưa có tùy chọn này.', ko: '목록에서 `hve-core`를 찾고 업데이트 옵션이 있는지 살펴보세요. HVE 문서는 VS Code와 CLI의 업데이트만 설명하므로 사용 중인 App 버전에는 이 옵션이 없을 수 있습니다.', th: 'หา `hve-core` ในรายการแล้วดูว่ามีตัวเลือกอัปเดตไหม เอกสาร HVE อธิบายการอัปเดตเฉพาะ VS Code และ CLI จึงอาจไม่มีตัวเลือกนี้ใน App เวอร์ชันของคุณ' },
-                    { en: 'Start a new session in your project so it uses the plugin you have installed.', vi: 'Bắt đầu một phiên mới trong dự án của bạn để phiên đó dùng plugin bạn đã cài.', ko: '설치한 플러그인을 사용하도록 프로젝트에서 새 세션을 시작하세요.', th: 'เริ่มเซสชันใหม่ในโปรเจกต์เพื่อใช้ปลั๊กอินที่ติดตั้งไว้' }
+                    { en: 'Start a new session in your project so it uses the plugin you have installed.', vi: 'Mở phiên mới trong dự án để dùng plugin vừa cài.', ko: '설치한 플러그인을 사용하도록 프로젝트에서 새 세션을 시작하세요.', th: 'เริ่มเซสชันใหม่ในโปรเจกต์เพื่อใช้ปลั๊กอินที่ติดตั้งไว้' }
                   ]
                 },
                 {
@@ -648,7 +648,7 @@
             type: 'expect',
             text: {
               en: 'Copilot may first ask for your consent or which install route you use: say you only want to validate. It then answers with a report about your setup and waits for you. If the wording or the checks differ, that is fine: HVE Core changes quickly.',
-              vi: 'Copilot có thể hỏi trước xin sự đồng ý của bạn hoặc bạn dùng cách cài nào: hãy nói bạn chỉ muốn kiểm tra. Sau đó nó trả lời bằng một báo cáo về thiết lập của bạn rồi chờ bạn. Nếu cách diễn đạt hoặc các mục kiểm tra khác đi cũng không sao: HVE Core thay đổi rất nhanh.',
+              vi: 'Copilot có thể hỏi bạn có đồng ý không hoặc đã cài đặt theo cách nào. Hãy nói rõ bạn chỉ muốn kiểm tra. Copilot sẽ báo cáo về cấu hình hiện tại rồi chờ bạn phản hồi. Nội dung và các mục kiểm tra có thể khác vì HVE Core thay đổi nhanh.',
               ko: 'Copilot이 먼저 동의를 구하거나 어떤 방식으로 설치했는지 물을 수 있습니다. 검증만 원한다고 답하세요. 그러면 설정 보고서를 보여 주고 기다립니다. HVE Core는 빠르게 바뀌므로 문구나 점검 항목이 달라도 괜찮습니다.',
               th: 'Copilot อาจขอความยินยอมหรือถามวิธีติดตั้งก่อน ให้ตอบว่าต้องการตรวจสอบเท่านั้น จากนั้นระบบจะแสดงรายงานการตั้งค่าแล้วรอคุณ หากถ้อยคำหรือรายการตรวจต่างออกไปก็ไม่เป็นไร เพราะ HVE Core เปลี่ยนเร็ว'
             }
@@ -677,7 +677,7 @@
             kind: 'verify',
             label: {
               en: 'Copilot gave me a report about my HVE Core setup.',
-              vi: 'Copilot đã đưa cho tôi một báo cáo về thiết lập HVE Core của tôi.',
+              vi: 'Tôi đã nhận được báo cáo của Copilot về cấu hình HVE Core đang dùng.',
               ko: 'Copilot이 내 HVE Core 설정 보고서를 제공했습니다.',
               th: 'Copilot ให้รายงานการตั้งค่า HVE Core ของฉันแล้ว'
             }
@@ -691,7 +691,7 @@
         title: { en: 'Fix common problems', vi: 'Xử lý các sự cố thường gặp', ko: '일반적인 문제 해결하기', th: 'แก้ไขปัญหาที่พบบ่อย' },
         why: {
           en: 'Most problems come from the wrong harness, a session that has not reloaded, or a double install.',
-          vi: 'Hầu hết sự cố đến từ harness sai, phiên chưa được nạp lại hoặc cài trùng.',
+          vi: 'Phần lớn sự cố xảy ra do chọn sai harness, chưa tải lại phiên hoặc cài trùng plugin.',
           ko: '대부분의 문제는 잘못된 하네스, 다시 로드하지 않은 세션, 중복 설치 때문에 생깁니다.',
           th: 'ปัญหาส่วนใหญ่เกิดจากใช้ฮาร์เนสผิด ยังไม่ได้โหลดเซสชันใหม่ หรือติดตั้งซ้ำ'
         },
@@ -699,9 +699,9 @@
           status: 'documented',
           note: T(
             'The canvas rows follow the troubleshooting tables of the three HVE canvas guides. They were not reproduced one by one on screen: the App route was only checked with the sample session, and the CLI and VS Code routes were not run.',
-            'Các dòng về canvas dựa theo các bảng xử lý sự cố trong ba hướng dẫn canvas của HVE. Chúng chưa được tái hiện từng dòng trên màn hình: lộ trình App chỉ được kiểm tra bằng phiên mẫu, còn lộ trình CLI và VS Code chưa được chạy.',
-            '캔버스 관련 행은 HVE 캔버스 가이드 3개의 문제 해결 표를 따릅니다. 화면에서 하나씩 재현하지는 않았습니다. App은 예시 세션에서만 확인했고 CLI와 VS Code에서는 실행하지 않았습니다.',
-            'แถวเกี่ยวกับแคนวาสอิงตารางแก้ไขปัญหาจากคู่มือแคนวาส HVE ทั้ง 3 ฉบับ ไม่ได้จำลองทุกอาการบนหน้าจอ ตรวจใน App ด้วยเซสชันตัวอย่างเท่านั้น และไม่ได้รันใน CLI หรือ VS Code'
+            'Các mục về canvas dựa trên bảng xử lý sự cố trong ba hướng dẫn canvas của HVE. Chưa tái hiện từng sự cố trên màn hình. Với route App, mới chỉ kiểm tra bằng phiên mẫu; chưa chạy thử trên route CLI và VS Code.',
+            '캔버스 관련 항목은 HVE 캔버스 가이드 3개의 문제 해결 표를 참고했습니다. 모든 증상을 화면에서 하나씩 재현한 것은 아닙니다. App 실습 환경에서는 예시 세션으로만 확인했고 CLI와 VS Code에서는 실행하지 않았습니다.',
+            'ข้อมูลเกี่ยวกับแคนวาสอ้างอิงจากตารางแก้ไขปัญหาในคู่มือแคนวาส HVE ทั้ง 3 ฉบับ ยังไม่ได้ลองจำลองอาการทีละข้อบนหน้าจอ สำหรับช่องทาง App ตรวจเฉพาะเซสชันตัวอย่าง ส่วน CLI และ VS Code ยังไม่ได้ทดลอง'
           ),
           source: 'urlCanvas',
           verified: '2026-12-29'
@@ -711,7 +711,7 @@
             type: 'text',
             text: {
               en: 'Find your symptom, then check the right-hand column. The table follows the HVE troubleshooting guide.',
-              vi: 'Hãy tìm triệu chứng của bạn rồi xem cột bên phải. Bảng này dựa theo hướng dẫn xử lý sự cố của HVE.',
+              vi: 'Tìm sự cố bạn gặp trong bảng rồi xem cách kiểm tra ở cột bên phải. Bảng này dựa trên hướng dẫn xử lý sự cố của HVE.',
               ko: '해당 증상을 찾은 뒤 오른쪽 열을 확인하세요. 이 표는 HVE 문제 해결 가이드를 따릅니다.',
               th: 'หาอาการที่พบแล้วดูคอลัมน์ขวา ตารางนี้อิงตามคู่มือแก้ไขปัญหา HVE'
             }
@@ -764,9 +764,9 @@
                 T('A canvas is not listed (not in the canvas menu)', 'Không thấy canvas trong danh sách (menu canvas)', '캔버스가 목록에 없음(캔버스 메뉴에 표시되지 않음)', 'ไม่พบแคนวาสในรายการ (ไม่อยู่ในเมนูแคนวาส)'),
                 T(
                   'The host must offer canvases. VS Code: turn on `chat.canvases.enabled`, start a new session with the Copilot harness, and send a first message. CLI: `--experimental` or `/experimental on`. App: use the right side panel. On every route, install the `hve-core` or `hve-base` plugin, because the VS Code extension does not carry canvases. See [Turn on the canvas](#full-canvas-enable). The App route was checked on screen. The CLI and VS Code routes follow the guides and were not run.',
-                  'Môi trường phải hỗ trợ canvas. VS Code: bật `chat.canvases.enabled`, bắt đầu một phiên mới với harness Copilot và gửi tin nhắn đầu tiên. CLI: `--experimental` hoặc `/experimental on`. App: dùng bảng bên phải. Ở mọi lộ trình, hãy cài plugin `hve-core` hoặc `hve-base`, vì extension VS Code không mang theo canvas. Xem [Bật canvas](#full-canvas-enable). Lộ trình App đã được kiểm tra trên màn hình. Các lộ trình CLI và VS Code theo hướng dẫn và chưa được chạy.',
-                  '호스트가 캔버스를 지원해야 합니다. VS Code에서는 `chat.canvases.enabled`를 켜고 Copilot 하네스로 새 세션을 시작한 뒤 첫 메시지를 보내세요. CLI는 `--experimental` 또는 `/experimental on`, App은 오른쪽 패널을 사용하세요. VS Code 확장에는 캔버스가 없으므로 어떤 방식이든 `hve-core` 또는 `hve-base` 플러그인을 설치하세요. [캔버스 켜기](#full-canvas-enable)를 참조하세요. App은 화면에서 확인했습니다. CLI와 VS Code는 가이드에 따랐으며 실행하지 않았습니다.',
-                  'โฮสต์ต้องรองรับแคนวาส ใน VS Code เปิด `chat.canvases.enabled` เริ่มเซสชันใหม่ด้วยฮาร์เนส Copilot แล้วส่งข้อความแรก ใน CLI ใช้ `--experimental` หรือ `/experimental on` ใน App ใช้แผงด้านขวา ทุกวิธีต้องติดตั้งปลั๊กอิน `hve-core` หรือ `hve-base` เพราะส่วนขยาย VS Code ไม่มีแคนวาส ดู[เปิดใช้แคนวาส](#full-canvas-enable) ตรวจบนหน้าจอ App แล้ว ส่วน CLI และ VS Code อิงตามคู่มือและยังไม่ได้รัน'
+                  'Môi trường bạn dùng phải hỗ trợ canvas. Trong VS Code, bật `chat.canvases.enabled`, bắt đầu phiên mới với harness Copilot rồi gửi tin nhắn đầu tiên. Trong CLI, dùng `--experimental` hoặc `/experimental on`. Trong App, mở bảng bên phải. Dù chọn route nào, bạn cũng cần cài plugin `hve-core` hoặc `hve-base` vì extension VS Code không có canvas. Xem [Bật canvas](#full-canvas-enable). Route App đã được kiểm tra trực tiếp trên màn hình. Hướng dẫn cho route CLI và VS Code dựa trên tài liệu, chưa được chạy thử.',
+                  '호스트가 캔버스를 지원해야 합니다. VS Code에서는 `chat.canvases.enabled`를 켜고 Copilot 하네스로 새 세션을 시작한 뒤 첫 메시지를 보내세요. CLI에서는 `--experimental` 또는 `/experimental on`을, App에서는 오른쪽 패널을 사용하세요. VS Code 확장에는 캔버스가 없으므로 어느 실습 환경에서든 `hve-core` 또는 `hve-base` 플러그인을 설치해야 합니다. [캔버스 켜기](#full-canvas-enable)를 참고하세요. App은 화면에서 확인했지만 CLI와 VS Code는 가이드를 참고했을 뿐 직접 실행하지는 않았습니다.',
+                  'โฮสต์ต้องรองรับแคนวาส ใน VS Code ให้เปิด `chat.canvases.enabled` เริ่มเซสชันใหม่ด้วยฮาร์เนส Copilot แล้วส่งข้อความแรก ใน CLI ให้ใช้ `--experimental` หรือ `/experimental on` ส่วนใน App ให้ใช้แผงด้านขวา ไม่ว่าจะเลือกช่องทางใด คุณต้องติดตั้งปลั๊กอิน `hve-core` หรือ `hve-base` เพราะส่วนขยาย VS Code ไม่มีแคนวาส ดู[เปิดใช้แคนวาส](#full-canvas-enable) สำหรับ App ได้ตรวจบนหน้าจอแล้ว ส่วน CLI และ VS Code อ้างอิงจากคู่มือและยังไม่ได้ทดลอง'
                 )
               ],
               [
@@ -809,17 +809,17 @@
                 T('The canvas stopped following the agent', 'Canvas ngừng theo dõi agent', '캔버스가 에이전트 진행 상황을 따라가지 않음', 'แคนวาสหยุดติดตามเอเจนต์'),
                 T(
                   'RPI Workflow: following stops when you choose another phase or start typing. Press **Follow agent** or `f`. Session Log: the **Live** chip pauses updates when you select it, and selecting it again catches up. **Follow latest** keeps the feed on the newest entry, and scrolling up turns it off.',
-                  'RPI Workflow: việc theo dõi dừng khi bạn chọn phase khác hoặc bắt đầu gõ. Nhấn **Follow agent** hoặc `f`. Session Log: chip **Live** tạm dừng cập nhật khi bạn chọn nó, và chọn lần nữa để bắt kịp. **Follow latest** giữ khung nhìn ở mục mới nhất, và cuộn lên sẽ tắt nó.',
+                  'Trong RPI Workflow, canvas ngừng theo dõi agent khi bạn chọn giai đoạn khác hoặc bắt đầu nhập. Nhấn **Follow agent** hoặc `f` để tiếp tục theo dõi. Trong Session Log, chọn chip **Live** để tạm dừng cập nhật, chọn lại để xem các mục mới nhất. **Follow latest** giữ cho mục mới nhất luôn hiển thị và tự tắt khi bạn cuộn lên.',
                   'RPI Workflow에서는 다른 단계를 선택하거나 입력을 시작하면 추적이 멈춥니다. **Follow agent** 또는 `f`를 누르세요. Session Log에서는 **Live** 칩을 선택하면 업데이트가 일시 중지되고 다시 선택하면 최신 상태로 돌아갑니다. **Follow latest**는 피드에 최신 항목을 계속 표시하며 위로 스크롤하면 꺼집니다.',
-                  'ใน RPI Workflow การติดตามจะหยุดเมื่อเลือกขั้นตอนอื่นหรือเริ่มพิมพ์ กด **Follow agent** หรือ `f` ใน Session Log เลือกชิป **Live** เพื่อพักการอัปเดต เลือกอีกครั้งเพื่อดูข้อมูลล่าสุด **Follow latest** ทำให้ฟีดแสดงรายการใหม่สุดเสมอ และจะปิดเมื่อเลื่อนขึ้น'
+                  'ใน RPI Workflow เมื่อเลือกขั้นตอนอื่นหรือเริ่มพิมพ์ แคนวาสจะหยุดติดตามเอเจนต์ ให้กด **Follow agent** หรือ `f` เพื่อกลับมาติดตาม ใน Session Log ให้เลือก **Live** เพื่อหยุดอัปเดตชั่วคราว เลือกอีกครั้งเพื่อดูข้อมูลล่าสุด ส่วน **Follow latest** จะแสดงรายการล่าสุดเสมอจนกว่าคุณจะเลื่อนขึ้น'
                 )
               ],
               [
                 T('**Review and send** cannot send, or an item stays at **Sent**', '**Review and send** không gửi được, hoặc một mục kẹt ở **Sent**', '**Review and send**로 보낼 수 없거나 항목이 **Sent**에 머무름', 'ส่งผ่าน **Review and send** ไม่ได้ หรือรายการค้างที่ **Sent**'),
                 T(
                   'In either canvas, use **Queue**: the session collects your items at its next checkpoint. In the RPI Workflow canvas, some hosts do not report pickups, so an item can stay at **Sent** and the read-back still arrives.',
-                  'Ở cả hai canvas, hãy dùng **Queue**: phiên sẽ nhận các mục của bạn ở điểm dừng tiếp theo. Trong canvas RPI Workflow, một số môi trường không báo việc đã nhận, nên một mục có thể dừng ở **Sent** và phần read-back vẫn đến.',
-                  '두 캔버스 모두 **Queue**를 사용하세요. 세션이 다음 체크포인트에서 항목을 가져갑니다. RPI Workflow 캔버스에서는 일부 호스트가 수신 여부를 알리지 않아 항목이 **Sent**에 머물러도 에이전트가 이해한 내용이 도착할 수 있습니다.',
+                  'Trong cả hai canvas, hãy chọn **Queue** để phiên nhận các mục của bạn ở điểm dừng tiếp theo. Với canvas RPI Workflow, một số môi trường không báo khi agent nhận nội dung. Vì vậy, dù trạng thái vẫn là **Sent**, bạn vẫn có thể nhận được phản hồi cho biết agent đã hiểu yêu cầu ra sao.',
+                  '두 캔버스 모두 **Queue**를 선택하면 다음 체크포인트에서 세션이 항목을 가져갑니다. RPI Workflow 캔버스에서는 일부 호스트가 수신 여부를 알려 주지 않습니다. 이 경우 상태가 **Sent**로 남아 있어도 에이전트가 요청을 어떻게 이해했는지 알려 주는 답변이 올 수 있습니다.',
                   'ทั้งสองแคนวาสใช้ **Queue** ได้ เซสชันจะรับรายการเมื่อถึงจุดตรวจถัดไป ในแคนวาส RPI Workflow บางโฮสต์ไม่แจ้งการรับ รายการจึงอาจค้างที่ **Sent** แม้จะได้รับข้อความทวนความเข้าใจแล้ว'
                 )
               ],
@@ -851,10 +851,10 @@
                 }
               ],
               [
-                { en: 'Specialist subagents are not in the picker', vi: 'Không thấy các specialist subagent trong bộ chọn', ko: '전문 하위 에이전트가 선택기에 없음', th: 'ไม่มีเอเจนต์ย่อยเฉพาะทางในตัวเลือก' },
+                { en: 'Specialist subagents are not in the picker', vi: 'Không thấy subagent chuyên biệt trong bộ chọn', ko: '전문 하위 에이전트가 선택기에 없음', th: 'ไม่มีเอเจนต์ย่อยเฉพาะทางในตัวเลือก' },
                 {
                   en: 'They are not meant to be picked. Invoke the skills instead, for example `{{skill:code-review}}`.',
-                  vi: 'Chúng không được thiết kế để chọn trong bộ chọn. Hãy gọi các skill, ví dụ `{{skill:code-review}}`.',
+                  vi: 'Bạn không cần chọn trực tiếp các subagent này. Hãy gọi skill tương ứng, chẳng hạn `{{skill:code-review}}`.',
                   ko: '직접 선택하는 항목이 아닙니다. 대신 `{{skill:code-review}}`처럼 스킬을 호출하세요.',
                   th: 'เอเจนต์เหล่านี้ไม่ได้มีไว้ให้เลือกโดยตรง ให้เรียกใช้สกิลแทน เช่น `{{skill:code-review}}`'
                 }
@@ -984,7 +984,7 @@
                 { en: 'skill', vi: 'skill', ko: '스킬', th: 'สกิล' },
                 {
                   en: 'A reusable workflow you start with a slash command, such as `{{skill:rpi}}`. In VS Code the plugin name is part of the command.',
-                  vi: 'Một quy trình có thể tái sử dụng, được bắt đầu bằng lệnh slash, chẳng hạn `{{skill:rpi}}`. Trong VS Code, tên plugin là một phần của lệnh.',
+                  vi: 'Một workflow có thể dùng lại. Bạn gọi skill bằng lệnh slash, chẳng hạn `{{skill:rpi}}`. Trong VS Code, tên plugin là một phần của lệnh.',
                   ko: '`{{skill:rpi}}` 같은 슬래시 명령으로 시작하는 재사용 가능한 워크플로입니다. VS Code에서는 플러그인 이름이 명령에 포함됩니다.',
                   th: 'เวิร์กโฟลว์ที่ใช้ซ้ำได้ เริ่มด้วยคำสั่งสแลช เช่น `{{skill:rpi}}` ใน VS Code ชื่อปลั๊กอินเป็นส่วนหนึ่งของคำสั่ง'
                 }
@@ -1020,7 +1020,7 @@
                 { en: 'phase', vi: 'phase (giai đoạn)', ko: '단계', th: 'ขั้นตอน' },
                 {
                   en: 'One stage of RPI, chosen with `phase=...`: `plan`, `implement`, and `review`, plus the optional `challenge`, `research`, `critique`, `refine`, and `walkthrough`. `phase=full` runs the whole flow and can be resumed.',
-                  vi: 'Một giai đoạn của RPI, chọn bằng `phase=...`: `plan`, `implement` và `review`, cùng các giai đoạn tùy chọn `challenge`, `research`, `critique`, `refine` và `walkthrough`. `phase=full` chạy toàn bộ quy trình và có thể tiếp tục lại.',
+                  vi: 'Một giai đoạn của RPI mà bạn chọn bằng `phase=...`. Các giai đoạn chính là `plan`, `implement` và `review`; các giai đoạn tùy chọn là `challenge`, `research`, `critique`, `refine` và `walkthrough`. Với `phase=full`, bạn có thể chạy toàn bộ workflow và tiếp tục từ chỗ đã dừng.',
                   ko: '`phase=...`로 선택하는 RPI의 한 단계입니다. `plan`, `implement`, `review` 외에 선택 단계인 `challenge`, `research`, `critique`, `refine`, `walkthrough`가 있습니다. `phase=full`은 전체 흐름을 실행하며 중간부터 재개할 수 있습니다.',
                   th: 'ขั้นตอนหนึ่งของ RPI ที่เลือกด้วย `phase=...` ได้แก่ `plan`, `implement`, `review` และขั้นตอนเสริม `challenge`, `research`, `critique`, `refine`, `walkthrough` ส่วน `phase=full` รันทั้งกระบวนการและกลับมาทำต่อได้'
                 }
@@ -1029,7 +1029,7 @@
                 { en: 'fresh-context review', vi: 'fresh-context review (review với ngữ cảnh mới)', ko: '새 맥락에서의 검토', th: 'การตรวจด้วยบริบทใหม่' },
                 {
                   en: 'A Review that starts without the chat history of the work it checks (the default for `phase=review`), so it judges the saved plan and the actual changes rather than the earlier conversation.',
-                  vi: 'Một lần Review bắt đầu mà không mang theo lịch sử chat của phần việc cần kiểm tra (mặc định của `phase=review`), nên nó đánh giá kế hoạch đã lưu và các thay đổi thực tế thay vì cuộc trò chuyện trước đó.',
+                  vi: 'Lần review bắt đầu với ngữ cảnh mới, không dùng lịch sử chat của công việc cần kiểm tra. Đây là cách `phase=review` hoạt động theo mặc định: review dựa trên kế hoạch đã lưu và các thay đổi thực tế, không dựa vào cuộc trò chuyện trước đó.',
                   ko: '검토 대상 작업의 채팅 기록 없이 시작하는 검토입니다(`phase=review`의 기본값). 이전 대화가 아닌 저장된 계획과 실제 변경 사항을 기준으로 판단합니다.',
                   th: 'การตรวจที่เริ่มโดยไม่มีประวัติแชตของงานที่ตรวจ (ค่าเริ่มต้นของ `phase=review`) จึงพิจารณาแผนที่บันทึกไว้และการเปลี่ยนแปลงจริงแทนบทสนทนาก่อนหน้า'
                 }
@@ -1053,12 +1053,12 @@
                 }
               ],
               [
-                T('phase rail', 'phase rail (thanh phase)', '단계 표시줄', 'แถบขั้นตอน'),
-                T('The strip at the top of the RPI Workflow canvas that shows the RPI phases and which one the agent is in.', 'Dải ở đầu canvas RPI Workflow cho thấy các phase của RPI và phase nào agent đang làm.', 'RPI Workflow 캔버스 상단에서 RPI 단계와 에이전트가 현재 진행 중인 단계를 보여 주는 표시줄입니다.', 'แถบด้านบนของแคนวาส RPI Workflow ที่แสดงขั้นตอนของ RPI และขั้นตอนที่เอเจนต์กำลังทำอยู่')
+                T('phase rail', 'phase rail (thanh giai đoạn)', '단계 표시줄', 'แถบขั้นตอน'),
+                T('The strip at the top of the RPI Workflow canvas that shows the RPI phases and which one the agent is in.', 'Thanh ở đầu canvas RPI Workflow liệt kê các giai đoạn RPI và cho biết agent đang ở giai đoạn nào.', 'RPI Workflow 캔버스 상단에서 RPI 단계와 에이전트가 현재 진행 중인 단계를 보여 주는 표시줄입니다.', 'แถบด้านบนของแคนวาส RPI Workflow ที่แสดงขั้นตอนของ RPI และขั้นตอนที่เอเจนต์กำลังทำอยู่')
               ],
               [
                 T('Outline, Document, Steer panel', 'Outline, Document, Steer panel', 'Outline, Document, Steer 패널', 'แผง Outline, Document และ Steer'),
-                T('The three parts of the RPI Workflow canvas. The Outline lists the sections to jump to. The Document shows the plan, research or review as readable rows. The Steer panel holds your pending input: **Workflow preferences**, **Needs your input**, **Your feedback** and **Add input**.', 'Ba phần của canvas RPI Workflow. Outline liệt kê các mục để nhảy tới. Document hiển thị kế hoạch, research hoặc review thành các dòng dễ đọc. Steer panel chứa đầu vào đang chờ của bạn: **Workflow preferences**, **Needs your input**, **Your feedback** và **Add input**.', 'RPI Workflow 캔버스의 세 부분입니다. Outline에는 바로 이동할 섹션이 나옵니다. Document는 계획, 조사, 검토 내용을 읽기 쉬운 행으로 보여 줍니다. Steer 패널에는 입력 대기 항목인 **Workflow preferences**, **Needs your input**, **Your feedback**, **Add input**이 있습니다.', 'สามส่วนของแคนวาส RPI Workflow โดย Outline แสดงหัวข้อให้ข้ามไปได้ Document แสดงแผน ผลการค้นคว้า หรือผลตรวจเป็นแถวที่อ่านง่าย แผง Steer รวบรวมข้อมูลที่รอคุณป้อน ได้แก่ **Workflow preferences**, **Needs your input**, **Your feedback** และ **Add input**')
+                T('The three parts of the RPI Workflow canvas. The Outline lists the sections to jump to. The Document shows the plan, research or review as readable rows. The Steer panel holds your pending input: **Workflow preferences**, **Needs your input**, **Your feedback** and **Add input**.', 'Ba phần của canvas RPI Workflow. Outline liệt kê các mục để bạn truy cập nhanh. Document trình bày kế hoạch, kết quả nghiên cứu hoặc báo cáo review theo từng dòng. Steer panel tập hợp các nội dung cần bạn xử lý: **Workflow preferences**, **Needs your input**, **Your feedback** và **Add input**.', 'RPI Workflow 캔버스의 세 부분입니다. Outline에는 바로 이동할 섹션이 나옵니다. Document는 계획, 조사, 검토 내용을 읽기 쉬운 행으로 보여 줍니다. Steer 패널에는 입력 대기 항목인 **Workflow preferences**, **Needs your input**, **Your feedback**, **Add input**이 있습니다.', 'สามส่วนของแคนวาส RPI Workflow โดย Outline แสดงหัวข้อให้ข้ามไปได้ Document แสดงแผน ผลการค้นคว้า หรือผลตรวจเป็นแถวที่อ่านง่าย แผง Steer รวบรวมข้อมูลที่รอคุณป้อน ได้แก่ **Workflow preferences**, **Needs your input**, **Your feedback** และ **Add input**')
               ],
               [
                 T('decision card', 'decision card (thẻ quyết định)', '결정 카드', 'การ์ดตัดสินใจ'),
@@ -1066,7 +1066,7 @@
               ],
               [
                 T('Workflow preferences', 'Workflow preferences', 'Workflow preferences', 'Workflow preferences'),
-                T('A collapsible drawer in the Steer panel to request or skip optional phases and to set execution, subagents, model and the Queue preference. Changes wait in **Review and send** until you send them.', 'Một ngăn thu gọn được trong Steer panel để yêu cầu hoặc bỏ qua các phase tùy chọn và đặt cách thực thi, subagent, model và tùy chọn Queue. Các thay đổi chờ trong **Review and send** cho đến khi bạn gửi.', 'Steer 패널에서 접고 펼칠 수 있는 영역입니다. 선택 단계를 요청하거나 건너뛰고 실행 방식, 하위 에이전트, 모델, Queue 기본 설정을 지정합니다. 변경 사항은 전송할 때까지 **Review and send**에서 대기합니다.', 'ส่วนที่พับได้ในแผง Steer ใช้ขอหรือข้ามขั้นตอนเสริม และตั้งค่าการรัน เอเจนต์ย่อย โมเดล และ Queue การเปลี่ยนแปลงจะรออยู่ใน **Review and send** จนกว่าคุณจะส่ง')
+                T('A collapsible drawer in the Steer panel to request or skip optional phases and to set execution, subagents, model and the Queue preference. Changes wait in **Review and send** until you send them.', 'Mục có thể thu gọn trong Steer panel. Tại đây, bạn có thể yêu cầu hoặc bỏ qua các giai đoạn tùy chọn, chọn cách thực thi, subagent, model và thiết lập Queue. Mọi thay đổi nằm trong **Review and send** cho đến khi bạn gửi.', 'Steer 패널에서 접고 펼칠 수 있는 영역입니다. 선택 단계를 요청하거나 건너뛰고 실행 방식, 하위 에이전트, 모델, Queue 기본 설정을 지정합니다. 변경 사항은 전송할 때까지 **Review and send**에서 대기합니다.', 'ส่วนที่พับได้ในแผง Steer ใช้ขอหรือข้ามขั้นตอนเสริม และตั้งค่าการรัน เอเจนต์ย่อย โมเดล และ Queue การเปลี่ยนแปลงจะรออยู่ใน **Review and send** จนกว่าคุณจะส่ง')
               ],
               [
                 T('Review and send', 'Review and send', 'Review and send', 'Review and send'),
@@ -1074,23 +1074,23 @@
               ],
               [
                 T('Send now, Queue', 'Send now, Queue', 'Send now, Queue', 'Send now, Queue'),
-                T('**Send now** delivers your items at the agent\'s next step as one chat message. **Queue** waits for the next checkpoint, such as a phase change, a finished task, a question to you or the end of a turn. A queued item can be taken back.', '**Send now** chuyển các mục của bạn ở bước kế tiếp của agent dưới dạng một tin nhắn chat. **Queue** chờ đến điểm dừng tiếp theo, chẳng hạn khi đổi phase, xong một tác vụ, một câu hỏi dành cho bạn hoặc hết một lượt. Một mục đang chờ có thể được lấy lại.', '**Send now**는 에이전트의 다음 작업 시 항목들을 채팅 메시지 하나로 전달합니다. **Queue**는 단계 전환, 작업 완료, 사용자에게 질문, 턴 종료 같은 다음 체크포인트까지 기다립니다. 대기열의 항목은 철회할 수 있습니다.', '**Send now** ส่งรายการทั้งหมดเป็นข้อความแชตเดียวเมื่อเอเจนต์ทำขั้นถัดไป **Queue** รอจุดตรวจถัดไป เช่น เมื่อเปลี่ยนขั้นตอน ทำงานเสร็จ ถามคำถามคุณ หรือจบรอบการสนทนา คุณถอนรายการที่เข้าคิวไว้ได้')
+                T('**Send now** delivers your items at the agent\'s next step as one chat message. **Queue** waits for the next checkpoint, such as a phase change, a finished task, a question to you or the end of a turn. A queued item can be taken back.', '**Send now** gộp các mục thành một tin nhắn chat và chuyển cho agent ở bước kế tiếp. **Queue** chờ đến điểm dừng tiếp theo, chẳng hạn khi agent đổi giai đoạn, hoàn thành một tác vụ, đặt câu hỏi cho bạn hoặc kết thúc lượt. Bạn có thể rút lại mục còn trong hàng đợi.', '**Send now**를 선택하면 다음 단계에서 모든 항목이 채팅 메시지 하나로 에이전트에게 전달됩니다. **Queue**를 선택하면 단계가 바뀌거나, 작업을 마치거나, 에이전트가 질문하거나, 대화 한 턴이 끝나는 등 다음 체크포인트에 도달할 때까지 기다립니다. 대기 중인 항목은 취소할 수 있습니다.', '**Send now** จะรวมทุกรายการเป็นข้อความแชตเดียวแล้วส่งเมื่อเอเจนต์เริ่มขั้นตอนถัดไป ส่วน **Queue** จะรอจุดตรวจถัดไป เช่น เมื่อเปลี่ยนขั้นตอน ทำงานเสร็จ มีคำถามถึงคุณ หรือจบรอบการสนทนา คุณถอนรายการที่ยังอยู่ในคิวได้')
               ],
               [
                 T('feedback read-back', 'feedback read-back (phần đọc lại phản hồi)', '피드백 이해 내용 확인', 'การทวนความเข้าใจข้อเสนอแนะ'),
-                T('After the agent has your item, it says how it understood it. In the RPI Workflow canvas this shows under **Feedback history** with **Correct this**. The Code Review skill also reads each item back.', 'Sau khi agent nhận mục của bạn, nó nói lại cách nó hiểu. Trong canvas RPI Workflow, phần này hiện ở **Feedback history** cùng **Correct this**. Skill Code Review cũng đọc lại từng mục.', '에이전트가 항목을 받으면 어떻게 이해했는지 알려 줍니다. RPI Workflow 캔버스에서는 **Feedback history** 아래에 **Correct this**와 함께 표시됩니다. Code Review 스킬도 항목마다 이해한 내용을 알려 줍니다.', 'เมื่อเอเจนต์รับรายการแล้วจะบอกว่าเข้าใจอย่างไร ในแคนวาส RPI Workflow ข้อความนี้อยู่ใต้ **Feedback history** พร้อม **Correct this** สกิล Code Review ก็ทวนความเข้าใจทีละรายการเช่นกัน')
+                T('After the agent has your item, it says how it understood it. In the RPI Workflow canvas this shows under **Feedback history** with **Correct this**. The Code Review skill also reads each item back.', 'Khi nhận được phản hồi, agent sẽ nhắc lại để bạn kiểm tra xem agent đã hiểu đúng chưa. Trong canvas RPI Workflow, nội dung này hiện ở **Feedback history** kèm tùy chọn **Correct this**. Skill Code Review cũng nhắc lại từng mục.', '에이전트가 항목을 받으면 어떻게 이해했는지 알려 줍니다. RPI Workflow 캔버스에서는 **Feedback history** 아래에 **Correct this**와 함께 표시됩니다. Code Review 스킬도 항목마다 이해한 내용을 알려 줍니다.', 'เมื่อเอเจนต์รับรายการแล้วจะบอกว่าเข้าใจอย่างไร ในแคนวาส RPI Workflow ข้อความนี้อยู่ใต้ **Feedback history** พร้อม **Correct this** สกิล Code Review ก็ทวนความเข้าใจทีละรายการเช่นกัน')
               ],
               [
                 T('Live, Follow agent', 'Live, Follow agent', 'Live, Follow agent', 'Live, Follow agent'),
-                T('In the RPI Workflow canvas, **Live** means it is following the agent. If you pick another phase or start typing, it stops: press **Follow agent** or `f`. In the Session Log, the **Live** chip pauses updates when you select it.', 'Trong canvas RPI Workflow, **Live** nghĩa là nó đang theo dõi agent. Nếu bạn chọn phase khác hoặc bắt đầu gõ, nó dừng: nhấn **Follow agent** hoặc `f`. Trong Session Log, chip **Live** tạm dừng cập nhật khi bạn chọn nó.', 'RPI Workflow 캔버스에서 **Live**는 에이전트를 따라가는 중이라는 뜻입니다. 다른 단계를 선택하거나 입력을 시작하면 멈추므로 **Follow agent** 또는 `f`를 누르세요. Session Log에서는 **Live** 칩을 선택하면 업데이트가 일시 중지됩니다.', 'ในแคนวาส RPI Workflow **Live** หมายถึงกำลังติดตามเอเจนต์ หากเลือกขั้นตอนอื่นหรือเริ่มพิมพ์ การติดตามจะหยุด ให้กด **Follow agent** หรือ `f` ใน Session Log การเลือกชิป **Live** จะพักการอัปเดต')
+                T('In the RPI Workflow canvas, **Live** means it is following the agent. If you pick another phase or start typing, it stops: press **Follow agent** or `f`. In the Session Log, the **Live** chip pauses updates when you select it.', 'Trong canvas RPI Workflow, **Live** nghĩa là nó đang theo dõi agent. Nếu bạn chọn giai đoạn khác hoặc bắt đầu gõ, nó dừng: nhấn **Follow agent** hoặc `f`. Trong Session Log, chip **Live** tạm dừng cập nhật khi bạn chọn nó.', 'RPI Workflow 캔버스에서 **Live**는 에이전트를 따라가는 중이라는 뜻입니다. 다른 단계를 선택하거나 입력을 시작하면 멈추므로 **Follow agent** 또는 `f`를 누르세요. Session Log에서는 **Live** 칩을 선택하면 업데이트가 일시 중지됩니다.', 'ในแคนวาส RPI Workflow **Live** หมายถึงกำลังติดตามเอเจนต์ หากเลือกขั้นตอนอื่นหรือเริ่มพิมพ์ การติดตามจะหยุด ให้กด **Follow agent** หรือ `f` ใน Session Log การเลือกชิป **Live** จะพักการอัปเดต')
               ],
               [
                 T('Follow latest', 'Follow latest', 'Follow latest', 'Follow latest'),
-                T('A Session Log header button that keeps the feed on the newest entry. Scrolling up turns it off.', 'Một nút trên header của Session Log giữ khung nhìn ở mục mới nhất. Cuộn lên sẽ tắt nó.', '피드에 최신 항목을 계속 표시하는 Session Log 헤더 버튼입니다. 위로 스크롤하면 꺼집니다.', 'ปุ่มบนส่วนหัวของ Session Log ที่ทำให้ฟีดแสดงรายการล่าสุดเสมอ เลื่อนขึ้นเพื่อปิด')
+                T('A Session Log header button that keeps the feed on the newest entry. Scrolling up turns it off.', 'Nút ở đầu Session Log giúp bạn luôn xem được mục mới nhất. Khi bạn cuộn lên, tính năng này sẽ tắt.', '피드에 최신 항목을 계속 표시하는 Session Log 헤더 버튼입니다. 위로 스크롤하면 꺼집니다.', 'ปุ่มบนส่วนหัวของ Session Log ที่ทำให้ฟีดแสดงรายการล่าสุดเสมอ เลื่อนขึ้นเพื่อปิด')
               ],
               [
                 T('coverage board', 'coverage board (bảng độ bao phủ)', '검토 범위 보드', 'บอร์ดขอบเขตการตรวจ'),
-                T('In the Code Review canvas, lanes for **Needs review**, **In progress** and **Reviewed**. **Reviewed** means every required perspective finished its files. It is not human approval.', 'Trong canvas Code Review, các làn **Needs review**, **In progress** và **Reviewed**. **Reviewed** nghĩa là mọi góc nhìn bắt buộc đã xong các tệp của nó. Đó không phải sự duyệt của con người.', 'Code Review 캔버스의 **Needs review**, **In progress**, **Reviewed** 레인입니다. **Reviewed**는 모든 필수 관점에서 담당 파일 검토를 마쳤다는 뜻이지 사람이 승인했다는 뜻은 아닙니다.', 'เลน **Needs review**, **In progress** และ **Reviewed** ในแคนวาส Code Review สถานะ **Reviewed** หมายถึงตรวจไฟล์ที่เกี่ยวข้องครบทุกมุมมองที่จำเป็นแล้ว ไม่ใช่การอนุมัติโดยคน')
+                T('In the Code Review canvas, lanes for **Needs review**, **In progress** and **Reviewed**. **Reviewed** means every required perspective finished its files. It is not human approval.', 'Bảng trong canvas Code Review có ba làn: **Needs review**, **In progress** và **Reviewed**. **Reviewed** cho biết các tệp đã được kiểm tra xong theo mọi góc nhìn bắt buộc, không có nghĩa là đã được người review phê duyệt.', 'Code Review 캔버스의 **Needs review**, **In progress**, **Reviewed** 레인입니다. **Reviewed**는 모든 필수 관점에서 담당 파일 검토를 마쳤다는 뜻이지 사람이 승인했다는 뜻은 아닙니다.', 'เลน **Needs review**, **In progress** และ **Reviewed** ในแคนวาส Code Review สถานะ **Reviewed** หมายถึงตรวจไฟล์ที่เกี่ยวข้องครบทุกมุมมองที่จำเป็นแล้ว ไม่ใช่การอนุมัติโดยคน')
               ],
               [
                 T('Needs you', 'Needs you', 'Needs you', 'Needs you'),
@@ -1115,10 +1115,10 @@
       /* 8. Where to go next ------------------------------------------------------------------- */
       {
         id: 'team-next-steps',
-        title: { en: 'Where to go next', vi: 'Đi tiếp từ đây', ko: '다음 단계', th: 'ไปต่อที่ไหนดี' },
+        title: { en: 'Where to go next', vi: 'Bước tiếp theo sau bài thực hành', ko: '다음 단계', th: 'ไปต่อที่ไหนดี' },
         why: {
           en: 'The lab ends, but the habit only sticks when you use RPI on real work.',
-          vi: 'Bài lab kết thúc, nhưng thói quen chỉ bền khi bạn dùng RPI cho công việc thực tế.',
+          vi: 'Để duy trì thói quen sau khi kết thúc bài thực hành, hãy áp dụng RPI vào công việc thực tế.',
           ko: '실습은 끝나지만 실제 업무에 RPI를 적용해야 습관이 자리 잡습니다.',
           th: 'แล็บจบแล้ว แต่การใช้ RPI จะติดเป็นนิสัยได้ก็ต่อเมื่อนำไปใช้กับงานจริง'
         },
@@ -1248,14 +1248,14 @@
         title: { en: 'You finished the lab', vi: 'Bạn đã hoàn thành bài lab', ko: '실습을 마쳤습니다', th: 'คุณทำแล็บเสร็จแล้ว' },
         why: {
           en: 'Saying the loop in your own words is the quickest way to know it stuck.',
-          vi: 'Tự diễn đạt vòng lặp bằng lời của mình là cách nhanh nhất để biết bạn đã nắm được nó.',
+          vi: 'Cách nhanh nhất để biết bạn đã hiểu quy trình hay chưa là thử tự giải thích từng bước.',
           ko: '이 과정을 자기 말로 설명해 보면 제대로 익혔는지 가장 빨리 알 수 있습니다.',
           th: 'วิธีที่เร็วที่สุดที่จะรู้ว่าจำได้แล้วหรือยังคืออธิบายวงจรนี้ด้วยคำพูดของคุณเอง'
         },
         blocks: [
           {
             type: 'text',
-            text: { en: 'Here is what you covered:', vi: 'Đây là những gì bạn đã đi qua:', ko: '지금까지 다룬 내용입니다.', th: 'เนื้อหาที่คุณเรียนมา' }
+            text: { en: 'Here is what you covered:', vi: 'Cùng nhìn lại những gì bạn đã làm:', ko: '지금까지 다룬 내용입니다.', th: 'เนื้อหาที่คุณเรียนมา' }
           },
           {
             type: 'list',
@@ -1263,8 +1263,8 @@
               {
                 en: 'Set up: tools and HVE Core on your route ([Prerequisites](#prereqs), [Install](#install)).',
                 vi: 'Thiết lập: công cụ và HVE Core trên route của bạn ([Prerequisites](#prereqs), [Install](#install)).',
-                ko: '준비: 선택한 방식에 맞는 도구와 HVE Core 설정([사전 준비](#prereqs), [설치](#install)).',
-                th: 'เตรียมพร้อม: ตั้งค่าเครื่องมือและ HVE Core ตามวิธีที่เลือก ([เตรียมความพร้อม](#prereqs), [ติดตั้ง](#install))'
+                ko: '준비: 선택한 실습 환경에 맞게 도구와 HVE Core 설정([사전 준비](#prereqs), [설치](#install)).',
+                th: 'เตรียมพร้อม: ตั้งค่าเครื่องมือและ HVE Core สำหรับช่องทางที่เลือก ([เตรียมความพร้อม](#prereqs), [ติดตั้ง](#install))'
               },
               {
                 en: 'Work: Plan, Implement, Review, and Follow-up on a small app ([First RPI](#first-rpi), [Plan](#plan), [Implement](#implement), [Review](#review)).',
@@ -1274,7 +1274,7 @@
               },
               {
                 en: 'Go further: the resumable full workflow and the specialist skills ([Full workflow](#full), [Skills](#skills)).',
-                vi: 'Đi xa hơn: quy trình đầy đủ có thể tiếp tục lại và các skill chuyên biệt ([Full workflow](#full), [Skills](#skills)).',
+                vi: 'Nâng cao: chạy workflow đầy đủ có thể tiếp tục từ chỗ đã dừng và dùng các skill chuyên biệt ([Full workflow](#full), [Skills](#skills)).',
                 ko: '심화: 중단한 곳부터 재개할 수 있는 전체 워크플로와 전문 스킬([전체 워크플로](#full), [스킬](#skills)).',
                 th: 'ต่อยอด: เวิร์กโฟลว์เต็มรูปแบบที่กลับมาทำต่อได้และสกิลเฉพาะทาง ([เวิร์กโฟลว์เต็มรูปแบบ](#full), [สกิล](#skills))'
               },
@@ -1290,7 +1290,7 @@
             type: 'text',
             text: {
               en: 'Now say the loop out loud, one sentence for each part. A model answer: Plan writes a saved plan before any code is written. Implement follows that plan and logs the changes. Review checks the result with a fresh context and records findings. Follow-up decides what to fix, investigate, or defer, or closes out cleanly.',
-              vi: 'Bây giờ hãy nói thành lời vòng lặp này, mỗi phần một câu. Một câu trả lời mẫu: Plan ghi lại một kế hoạch trước khi viết bất kỳ dòng code nào. Implement làm theo kế hoạch đó và ghi nhật ký các thay đổi. Review kiểm tra kết quả bằng ngữ cảnh mới và ghi lại các phát hiện. Follow-up quyết định điều gì cần sửa, cần điều tra hoặc hoãn lại, hoặc đóng lại gọn gàng.',
+              vi: 'Hãy thử nói thành lời, mỗi giai đoạn một câu. Ví dụ: Ở Plan, bạn lập và lưu kế hoạch trước khi viết code. Ở Implement, bạn làm theo kế hoạch và ghi lại các thay đổi. Ở Review, bạn kiểm tra kết quả với ngữ cảnh mới và ghi lại các phát hiện. Ở Follow-up, bạn quyết định mục nào cần sửa, điều tra thêm hoặc hoãn lại, hay khép lại công việc nếu không còn gì cần xử lý.',
               ko: '이제 각 단계를 한 문장씩 소리 내어 설명해 보세요. 예시 답변: Plan에서는 코드를 작성하기 전에 계획을 세워 저장합니다. Implement에서는 계획에 따라 작업하고 변경 사항을 기록합니다. Review에서는 새 맥락에서 결과를 확인하고 지적 사항을 기록합니다. Follow-up에서는 무엇을 수정, 조사, 보류할지 결정하거나 남은 일 없이 마무리합니다.',
               th: 'ลองพูดอธิบายวงจรนี้ออกมาขั้นตอนละหนึ่งประโยค ตัวอย่างคำตอบ: Plan เขียนและบันทึกแผนก่อนเริ่มเขียนโค้ด Implement ทำตามแผนและบันทึกการเปลี่ยนแปลง Review ตรวจผลด้วยบริบทใหม่และบันทึกข้อค้นพบ Follow-up ตัดสินใจว่าจะแก้ไข ตรวจสอบเพิ่มเติม หรือเลื่อนเรื่องใดไว้ก่อน หรือปิดงานโดยไม่มีอะไรค้าง'
             }
@@ -1301,7 +1301,7 @@
             kind: 'requirement',
             label: {
               en: 'I can explain, in one sentence each, what Plan, Implement, Review, and Follow-up do.',
-              vi: 'Tôi có thể giải thích, mỗi phần một câu, Plan, Implement, Review và Follow-up làm gì.',
+              vi: 'Tôi có thể giải thích Plan, Implement, Review và Follow-up, mỗi giai đoạn một câu.',
               ko: 'Plan, Implement, Review, Follow-up이 각각 하는 일을 한 문장씩 설명할 수 있습니다.',
               th: 'ฉันอธิบายได้ว่า Plan, Implement, Review และ Follow-up ทำอะไรบ้าง ขั้นตอนละหนึ่งประโยค'
             }

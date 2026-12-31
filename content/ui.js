@@ -26,25 +26,25 @@
       ko: 'GitHub Copilot으로 Hypervelocity Engineering을 배워 보세요. 출처를 밝히는 워크숍 도우미를 만들고 검토합니다.',
       th: 'เรียนรู้ Hypervelocity Engineering ด้วย GitHub Copilot สร้างและตรวจสอบผู้ช่วยเวิร์กช็อปที่อ้างอิงแหล่งข้อมูล'
     },
-    skipToContent: { en: 'Skip to content', vi: 'Bỏ qua đến nội dung', ko: '본문으로 건너뛰기', th: 'ข้ามไปยังเนื้อหา' },
+    skipToContent: { en: 'Skip to content', vi: 'Đi thẳng đến nội dung chính', ko: '본문 바로 가기', th: 'ข้ามไปยังเนื้อหา' },
     heroEyebrow: { en: 'Learn HVE · Individual practice', vi: 'Học HVE · Thực hành cá nhân', ko: 'HVE 학습 · 개인 실습', th: 'เรียนรู้ HVE · ฝึกด้วยตนเอง' },
     heroLead: {
       en: 'Build Contoso Workshop Assistant with GitHub Copilot. Learn to plan, implement and review a prototype that answers learners’ questions and shows where each answer came from.',
-      vi: 'Xây dựng Contoso Workshop Assistant với GitHub Copilot. Học cách lập kế hoạch, triển khai và review một bản mẫu trả lời học viên kèm nguồn cho từng câu trả lời.',
+      vi: 'Cùng GitHub Copilot xây dựng Contoso Workshop Assistant. Bạn sẽ học cách lập kế hoạch, triển khai và review một prototype có thể trả lời câu hỏi của học viên và dẫn nguồn cho từng câu trả lời.',
       ko: 'GitHub Copilot으로 Contoso Workshop Assistant를 만들어 보세요. 학습자의 질문에 답하고 각 답변의 출처를 보여 주는 프로토타입을 계획하고 구현하고 검토하는 방법을 배웁니다.',
       th: 'สร้าง Contoso Workshop Assistant ด้วย GitHub Copilot เรียนรู้วิธีวางแผน พัฒนา และตรวจสอบต้นแบบที่ตอบคำถามของผู้เรียนพร้อมแสดงที่มาของแต่ละคำตอบ'
     },
     startLab: { en: 'Start the lab', vi: 'Bắt đầu bài lab', ko: '실습 시작', th: 'เริ่มฝึก' },
-    continueLab: { en: 'Continue where I left off', vi: 'Tiếp tục từ chỗ đang dừng', ko: '이어서 진행', th: 'ทำต่อจากครั้งก่อน' },
-    chooseRoute: { en: 'Choose how you will work', vi: 'Chọn cách bạn sẽ làm việc', ko: '작업 환경 선택', th: 'เลือกวิธีทำงาน' },
+    continueLab: { en: 'Continue where I left off', vi: 'Tiếp tục từ chỗ đã dừng', ko: '이어서 진행', th: 'ทำต่อจากครั้งก่อน' },
+    chooseRoute: { en: 'Choose how you will work', vi: 'Chọn môi trường thực hành', ko: '실습 환경 선택', th: 'เลือกช่องทางทำแล็บ' },
     chooseRouteHelp: {
       en: 'Pick one route. Progress is tracked separately for each route.',
-      vi: 'Chọn một lộ trình. Tiến độ được theo dõi riêng cho từng lộ trình.',
-      ko: '한 가지 경로를 선택하세요. 진행 상황은 경로별로 저장됩니다.',
-      th: 'เลือกหนึ่งเส้นทาง ระบบจะบันทึกความคืบหน้าแยกตามเส้นทาง'
+      vi: 'Chọn một route để thực hành. Tiến độ được theo dõi riêng cho từng route.',
+      ko: '실습 환경을 하나 선택하세요. 진행 상황은 환경별로 저장됩니다.',
+      th: 'เลือกช่องทางทำแล็บหนึ่งช่องทาง ระบบจะบันทึกความคืบหน้าแยกตามช่องทาง'
     },
     language: { en: 'Language', vi: 'Ngôn ngữ', ko: '언어', th: 'ภาษา' },
-    route: { en: 'Route', vi: 'Route', ko: '경로', th: 'เส้นทาง' },
+    route: { en: 'Route', vi: 'Route', ko: '실습 환경', th: 'ช่องทาง' },
     theme: { en: 'Theme', vi: 'Chủ đề màu', ko: '테마', th: 'ธีม' },
     themeSystem: { en: 'System', vi: 'Theo hệ thống', ko: '시스템', th: 'ตามระบบ' },
     themeLight: { en: 'Light', vi: 'Sáng', ko: '밝게', th: 'สว่าง' },
@@ -70,7 +70,7 @@
     navLabel: { en: 'Lab navigation', vi: 'Điều hướng bài lab', ko: '실습 탐색', th: 'การนำทางในบทฝึก' },
     navToggle: { en: 'Steps in {title}', vi: 'Các bước của {title}', ko: '{title}의 단계', th: 'ขั้นตอนใน {title}' },
     navSkippedHint: { en: '{n} skipped', vi: 'bỏ qua {n}', ko: '{n}개 건너뜀', th: 'ข้าม {n}' },
-    navSettings: { en: 'Language and route', vi: 'Ngôn ngữ và route', ko: '언어 및 경로', th: 'ภาษาและเส้นทาง' },
+    navSettings: { en: 'Language and route', vi: 'Ngôn ngữ và route', ko: '언어 및 실습 환경', th: 'ภาษาและช่องทางทำแล็บ' },
     goFirstStep: { en: 'Go to the first step', vi: 'Về bước đầu tiên', ko: '첫 단계로 이동', th: 'ไปที่ขั้นตอนแรก' },
     navStart: { en: 'Start', vi: 'Bắt đầu', ko: '시작', th: 'เริ่มต้น' },
     navCore: { en: 'Core path', vi: 'Lộ trình cốt lõi', ko: '기본 과정', th: 'เส้นทางพื้นฐาน' },
@@ -94,12 +94,12 @@
     instructions: { en: 'Do this', vi: 'Thực hiện', ko: '실행할 작업', th: 'สิ่งที่ต้องทำ' },
     expected: { en: 'What you should see', vi: 'Bạn sẽ thấy', ko: '예상 결과', th: 'สิ่งที่ควรเห็น' },
     verify: { en: 'Check it worked', vi: 'Kiểm tra kết quả', ko: '결과 확인', th: 'ตรวจสอบผลลัพธ์' },
-    markStepDone: { en: 'Mark step complete', vi: 'Đánh dấu hoàn thành bước', ko: '단계 완료 표시', th: 'ทำเครื่องหมายว่าเสร็จแล้ว' },
+    markStepDone: { en: 'Mark step complete', vi: 'Đánh dấu bước này là đã xong', ko: '단계 완료 표시', th: 'ทำเครื่องหมายว่าเสร็จแล้ว' },
     markStepUndone: { en: 'Mark step incomplete', vi: 'Bỏ đánh dấu hoàn thành', ko: '단계 완료 취소', th: 'ทำเครื่องหมายว่ายังไม่เสร็จ' },
     skipStep: { en: 'Skip this step', vi: 'Bỏ qua bước này', ko: '이 단계 건너뛰기', th: 'ข้ามขั้นตอนนี้' },
-    unskipStep: { en: 'Undo skip', vi: 'Hủy bỏ qua', ko: '건너뛰기 취소', th: 'ยกเลิกการข้าม' },
+    unskipStep: { en: 'Undo skip', vi: 'Hoàn tác bỏ qua', ko: '건너뛰기 취소', th: 'ยกเลิกการข้าม' },
     previousStep: { en: 'Previous step', vi: 'Bước trước', ko: '이전 단계', th: 'ขั้นตอนก่อนหน้า' },
-    nextStep: { en: 'Next step', vi: 'Bước tiếp', ko: '다음 단계', th: 'ขั้นตอนถัดไป' },
+    nextStep: { en: 'Next step', vi: 'Bước tiếp theo', ko: '다음 단계', th: 'ขั้นตอนถัดไป' },
     copy: { en: 'Copy', vi: 'Sao chép', ko: '복사', th: 'คัดลอก' },
     copied: { en: 'Copied', vi: 'Đã sao chép', ko: '복사됨', th: 'คัดลอกแล้ว' },
     copyFailed: { en: 'Copy failed. The text is selected: press Ctrl+C or Cmd+C.', vi: 'Không sao chép được. Văn bản đã được chọn: nhấn Ctrl+C hoặc Cmd+C.', ko: '복사하지 못했습니다. 텍스트가 선택되어 있으니 Ctrl+C 또는 Cmd+C를 누르세요.', th: 'คัดลอกไม่สำเร็จ เลือกข้อความไว้แล้ว กด Ctrl+C หรือ Cmd+C' },
@@ -117,7 +117,7 @@
     canvasTitle: { en: '{name} canvas', vi: 'Canvas {name}', ko: '{name} 캔버스', th: 'แคนวาส {name}' },
     canvasView: { en: 'View', vi: 'Màn hình', ko: '보기', th: 'มุมมอง' },
     canvasRole: { en: 'Its role in this step:', vi: 'Vai trò ở bước này:', ko: '이 단계에서의 역할:', th: 'บทบาทในขั้นตอนนี้:' },
-    canvasLegend: { en: 'What each number marks', vi: 'Mỗi con số chỉ vào đâu', ko: '각 번호의 의미', th: 'ความหมายของแต่ละหมายเลข' },
+    canvasLegend: { en: 'What each number marks', vi: 'Chú thích theo số trên hình', ko: '각 번호의 의미', th: 'ความหมายของแต่ละหมายเลข' },
     canvasDoIt: { en: 'What you do', vi: 'Bạn làm gì', ko: '수행할 작업', th: 'สิ่งที่คุณต้องทำ' },
     canvasFallback: { en: 'No canvas?', vi: 'Không có canvas?', ko: '캔버스가 없나요?', th: 'ไม่มีแคนวาสใช่ไหม' },
     canvasLinkShots: { en: 'Official screenshots and details', vi: 'Ảnh chụp chính thức và chi tiết', ko: '공식 스크린샷 및 세부 정보', th: 'ภาพหน้าจอและรายละเอียดอย่างเป็นทางการ' },
@@ -126,7 +126,7 @@
     canvasSampleLabel: { en: 'Sample session, not your project', vi: 'Phiên mẫu, không phải dự án của bạn', ko: '내 프로젝트가 아닌 샘플 세션입니다', th: 'เซสชันตัวอย่าง ไม่ใช่โปรเจกต์ของคุณ' },
     canvasSampleText: {
       en: 'This panel shows the made-up sample session that ships with the hve-core plugin. Its research, plan, and findings are not from your repository. Your own results are in your files and your chat.',
-      vi: 'Panel này cho thấy phiên mẫu giả lập đi kèm plugin hve-core. Phần research, kế hoạch và phát hiện trong đó không phải của repo bạn. Kết quả của bạn nằm trong tệp và cuộc chat của bạn.',
+      vi: 'Đây là phiên minh họa đi kèm plugin hve-core. Nội dung nghiên cứu, kế hoạch và các phát hiện trong phiên mẫu không lấy từ repository của bạn. Hãy xem kết quả thực tế trong các tệp và cuộc trò chuyện của bạn.',
       ko: '이 패널에는 hve-core 플러그인에 포함된 가상 세션이 표시됩니다. 조사 내용과 계획, 검토 결과는 내 저장소에서 나온 것이 아닙니다. 실제 결과는 내 파일과 채팅에서 확인하세요.',
       th: 'แผงนี้แสดงเซสชันสมมติที่มากับปลั๊กอิน hve-core ข้อมูลวิจัย แผน และข้อค้นพบไม่ได้มาจากที่เก็บโค้ดของคุณ ดูผลลัพธ์ของคุณในไฟล์และแชตของคุณเอง'
     },
@@ -135,35 +135,35 @@
     checkRequirement: { en: 'Requirement', vi: 'Yêu cầu', ko: '요구 사항', th: 'ข้อกำหนด' },
     checkVerify: { en: 'Verify', vi: 'Kiểm tra', ko: '확인', th: 'ตรวจสอบ' },
     facilitatorHeading: { en: 'Facilitator notes', vi: 'Ghi chú cho người hướng dẫn', ko: '진행자 메모', th: 'บันทึกสำหรับผู้ดำเนินกิจกรรม' },
-    facilitatorMinutes: { en: 'Target time: {minutes} min', vi: 'Thời lượng mục tiêu: {minutes} phút', ko: '목표 시간: {minutes}분', th: 'เวลาเป้าหมาย: {minutes} นาที' },
+    facilitatorMinutes: { en: 'Target time: {minutes} min', vi: 'Thời lượng dự kiến: {minutes} phút', ko: '예상 소요 시간: {minutes}분', th: 'เวลาที่วางไว้: {minutes} นาที' },
     facilitatorTalking: { en: 'Talking points', vi: 'Ý chính để trình bày', ko: '주요 설명 내용', th: 'ประเด็นพูดคุย' },
     facilitatorCheckpoints: { en: 'Checkpoint: ask the room', vi: 'Điểm kiểm tra: hỏi cả lớp', ko: '확인: 참가자에게 질문하기', th: 'จุดตรวจสอบ: ถามผู้เข้าร่วม' },
     facilitatorBanner: { en: 'Facilitator mode is on', vi: 'Chế độ người hướng dẫn đang bật', ko: '진행자 모드 사용 중', th: 'เปิดโหมดผู้ดำเนินกิจกรรมอยู่' },
-    printModule: { en: 'Print this module', vi: 'In module này', ko: '이 모듈 인쇄', th: 'พิมพ์โมดูลนี้' },
+    printModule: { en: 'Print this module', vi: 'In nội dung module này', ko: '이 모듈 인쇄', th: 'พิมพ์โมดูลนี้' },
     printAll: { en: 'Print the whole lab', vi: 'In toàn bộ bài lab', ko: '전체 실습 인쇄', th: 'พิมพ์บทฝึกทั้งหมด' },
-    printAgenda: { en: 'Print the agenda', vi: 'In chương trình', ko: '일정 인쇄', th: 'พิมพ์กำหนดการ' },
-    agendaTitle: { en: 'Workshop agenda', vi: 'Chương trình workshop', ko: '워크숍 일정', th: 'กำหนดการเวิร์กช็อป' },
-    agendaOpen: { en: 'Open the agenda', vi: 'Mở chương trình', ko: '일정 열기', th: 'เปิดกำหนดการ' },
+    printAgenda: { en: 'Print the agenda', vi: 'In lịch trình', ko: '일정 인쇄', th: 'พิมพ์กำหนดการ' },
+    agendaTitle: { en: 'Workshop agenda', vi: 'Lịch trình workshop', ko: '워크숍 일정', th: 'กำหนดการเวิร์กช็อป' },
+    agendaOpen: { en: 'Open the agenda', vi: 'Xem lịch trình', ko: '일정 열기', th: 'เปิดกำหนดการ' },
     agendaIntro: {
       en: 'Times are the target times in each module\'s facilitator notes, so they are guides, not limits.',
-      vi: 'Thời lượng là thời lượng mục tiêu trong ghi chú người hướng dẫn của từng module, nên chỉ là gợi ý, không phải giới hạn.',
-      ko: '각 모듈의 진행자 메모에 적힌 목표 시간입니다. 제한 시간이 아니라 참고용입니다.',
-      th: 'เวลาที่ระบุเป็นเป้าหมายจากบันทึกผู้ดำเนินกิจกรรมของแต่ละโมดูล ใช้เป็นแนวทาง ไม่ใช่เวลาจำกัด'
+      vi: 'Thời lượng dự kiến của từng module lấy từ ghi chú dành cho người hướng dẫn. Đây là mốc tham khảo, không phải giới hạn thời gian.',
+      ko: '각 모듈의 진행자 메모에 적힌 예상 소요 시간입니다. 제한 시간이 아니므로 참고용으로만 사용하세요.',
+      th: 'เวลาที่แสดงมาจากบันทึกของผู้ดำเนินกิจกรรมแต่ละโมดูล ใช้เป็นแนวทางในการจัดเวลา ไม่ใช่เวลาที่กำหนดตายตัว'
     },
     agendaPreflight: { en: 'Pre-flight, ideally the day before', vi: 'Chuẩn bị trước, tốt nhất từ hôm trước', ko: '사전 준비 (가급적 전날)', th: 'เตรียมความพร้อมล่วงหน้า หากทำได้ให้เตรียมก่อนหนึ่งวัน' },
-    agendaSchedule: { en: 'Schedule', vi: 'Lịch trình', ko: '시간표', th: 'ตารางเวลา' },
+    agendaSchedule: { en: 'Schedule', vi: 'Thời gian biểu', ko: '시간표', th: 'ตารางเวลา' },
     agendaMin: { en: '{n} min', vi: '{n} phút', ko: '{n}분', th: '{n} นาที' },
     agendaTotal: { en: '{name}, M{from} to M{to}: {minutes} min', vi: '{name}, M{from} đến M{to}: {minutes} phút', ko: '{name}, M{from}~M{to}: {minutes}분', th: '{name} ตั้งแต่ M{from} ถึง M{to}: {minutes} นาที' },
     agendaBlocked: { en: 'If a learner is blocked', vi: 'Khi học viên bị kẹt', ko: '학습자가 막혔을 때', th: 'เมื่อผู้เรียนไปต่อไม่ได้' },
     agendaBlocked1: {
       en: 'Switch the route in the header or mobile menu. Each route keeps its own checklist.',
-      vi: 'Đổi route ở đầu trang hoặc trong menu trên điện thoại. Mỗi route có danh sách riêng.',
-      ko: '헤더나 모바일 메뉴에서 경로를 바꾸세요. 체크리스트는 경로별로 유지됩니다.',
-      th: 'เปลี่ยนเส้นทางที่ส่วนหัวหรือเมนูบนมือถือ แต่ละเส้นทางมีรายการตรวจสอบแยกกัน'
+      vi: 'Đổi route ở đầu trang hoặc trong menu trên điện thoại. Mỗi route có danh sách theo dõi tiến độ riêng.',
+      ko: '페이지 상단이나 모바일 메뉴에서 실습 환경을 바꾸세요. 체크리스트는 환경별로 저장됩니다.',
+      th: 'เปลี่ยนช่องทางทำแล็บที่ด้านบนของหน้าหรือในเมนูบนมือถือ แต่ละช่องทางมีเช็กลิสต์แยกกัน'
     },
     agendaBlocked2: {
       en: 'Use "Skip this step" where it makes sense, and open Help, Stuck?, for the common problems.',
-      vi: 'Dùng "Bỏ qua bước này" khi hợp lý, và mở Trợ giúp, Bị kẹt?, cho các sự cố thường gặp.',
+      vi: 'Nếu phù hợp, hãy chọn “Bỏ qua bước này”. Để xem cách xử lý các sự cố thường gặp, mở Trợ giúp rồi chọn “Gặp khó khăn?”.',
       ko: '필요하면 ‘이 단계 건너뛰기’를 사용하세요. 자주 발생하는 문제는 도움말의 ‘막혔나요?’에서 확인하세요.',
       th: 'ใช้ “ข้ามขั้นตอนนี้” ตามความเหมาะสม หากพบปัญหาที่พบบ่อย ให้เปิดความช่วยเหลือแล้วเลือก “ติดปัญหา?”'
     },
@@ -181,17 +181,17 @@
       th: 'เปรียบเทียบคำตอบของผู้ช่วยกับเอกสารเวิร์กช็อป จากนั้นนำวิธีที่ยึดหลักฐานเป็นอันดับแรกไปใช้กับทีมในโปรเจกต์ลูกค้าของ Contoso'
     },
     completeSkipped: { en: 'Steps you skipped', vi: 'Các bước bạn đã bỏ qua', ko: '건너뛴 단계', th: 'ขั้นตอนที่ข้าม' },
-    completeNext: { en: 'Where to go next', vi: 'Nên đi tiếp ở đâu', ko: '다음으로 할 일', th: 'ทำอะไรต่อ' },
+    completeNext: { en: 'Where to go next', vi: 'Gợi ý bước tiếp theo', ko: '다음으로 할 일', th: 'ทำอะไรต่อ' },
     completeGuides: { en: 'HVE guides', vi: 'Hướng dẫn HVE', ko: 'HVE 가이드', th: 'คู่มือ HVE' },
-    resetRoute: { en: 'Reset this route', vi: 'Đặt lại route này', ko: '이 경로 초기화', th: 'รีเซ็ตเส้นทางนี้' },
+    resetRoute: { en: 'Reset this route', vi: 'Đặt lại tiến độ của route này', ko: '이 환경의 진행 상황 초기화', th: 'รีเซ็ตความคืบหน้าของช่องทางนี้' },
     cancel: { en: 'Cancel', vi: 'Hủy', ko: '취소', th: 'ยกเลิก' },
     resetConfirm: {
       en: 'Clear the checks and skips for this route in First Steps only? This cannot be undone.',
-      vi: 'Chỉ xóa dấu tích và bước bỏ qua của route này trong Những bước đầu? Không thể hoàn tác.',
-      ko: '첫걸음의 이 경로에서만 체크 표시와 건너뛰기 기록을 지울까요? 되돌릴 수 없습니다.',
-      th: 'ล้างเครื่องหมายและขั้นตอนที่ข้ามเฉพาะเส้นทางนี้ในบทเรียนก้าวแรกใช่ไหม การดำเนินการนี้ย้อนกลับไม่ได้'
+      vi: 'Xóa các dấu tích và thông tin về những bước đã bỏ qua chỉ trong route này của Những bước đầu với HVE? Bạn không thể hoàn tác thao tác này.',
+      ko: 'HVE 첫걸음에서 현재 실습 환경의 체크 표시와 건너뛰기 기록만 지울까요? 이 작업은 되돌릴 수 없습니다.',
+      th: 'ล้างเครื่องหมายถูกและประวัติการข้ามขั้นตอนเฉพาะช่องทางนี้ในบทเรียนก้าวแรกกับ HVE ใช่ไหม การดำเนินการนี้ย้อนกลับไม่ได้'
     },
-    resetDone: { en: 'Progress for this route was reset.', vi: 'Đã đặt lại tiến độ của route này.', ko: '이 경로의 진행 상황을 초기화했습니다.', th: 'รีเซ็ตความคืบหน้าของเส้นทางนี้แล้ว' },
+    resetDone: { en: 'Progress for this route was reset.', vi: 'Đã đặt lại tiến độ của route này.', ko: '현재 실습 환경의 진행 상황을 초기화했습니다.', th: 'รีเซ็ตความคืบหน้าของช่องทางนี้แล้ว' },
     storageBlocked: {
       en: 'Storage is blocked. Progress will be lost when you reload or leave this page.',
       vi: 'Trình duyệt chặn lưu trữ. Tiến độ sẽ mất khi bạn tải lại hoặc rời trang này.',
@@ -205,7 +205,7 @@
     routeCliShort: { en: 'CLI', vi: 'CLI', ko: 'CLI', th: 'CLI' },
     routeVscodeShort: { en: 'VS Code', vi: 'VS Code', ko: 'VS Code', th: 'VS Code' },
     routeAppTag: { en: 'A desktop app for agentic sessions', vi: 'Ứng dụng desktop cho các phiên agent', ko: '에이전트 세션용 데스크톱 앱', th: 'แอปเดสก์ท็อปสำหรับเซสชันเอเจนต์' },
-    routeCliTag: { en: 'Work from any terminal', vi: 'Làm việc từ bất kỳ terminal nào', ko: '터미널에서 작업', th: 'ทำงานจากเทอร์มินัลใดก็ได้' },
+    routeCliTag: { en: 'Work from any terminal', vi: 'Làm việc từ bất kỳ terminal nào', ko: '어떤 터미널에서든 작업', th: 'ทำงานจากเทอร์มินัลใดก็ได้' },
     routeVscodeTag: { en: 'Work inside your editor', vi: 'Làm việc ngay trong trình soạn thảo', ko: '편집기에서 작업', th: 'ทำงานในโปรแกรมแก้ไขโค้ด' },
     routeCount: { en: '{done}/{total} done', vi: 'Xong {done}/{total}', ko: '{done}/{total} 완료', th: 'เสร็จ {done}/{total}' },
     footerAttribution: {
@@ -223,21 +223,21 @@
       ko: '실습 단계를 표시하고 진행 상황을 저장하려면 JavaScript가 필요합니다.',
       th: 'บทฝึกนี้ต้องใช้ JavaScript เพื่อแสดงขั้นตอนและบันทึกความคืบหน้า'
     },
-    routeOnly: { en: 'Only for: {routes}', vi: 'Chỉ dành cho: {routes}', ko: '적용 경로: {routes}', th: 'เฉพาะ: {routes}' },
+    routeOnly: { en: 'Only for: {routes}', vi: 'Chỉ dành cho: {routes}', ko: '{routes}에서만 사용', th: 'เฉพาะช่องทาง: {routes}' },
     loadError: { en: 'The lab content failed to load. Reload the page.', vi: 'Không tải được nội dung bài lab. Hãy tải lại trang.', ko: '실습 내용을 불러오지 못했습니다. 페이지를 새로 고치세요.', th: 'โหลดเนื้อหาบทฝึกไม่สำเร็จ โปรดโหลดหน้าใหม่' },
 
     /* Module overview card */
     overviewLabel: { en: 'About this module', vi: 'Về module này', ko: '이 모듈 정보', th: 'เกี่ยวกับโมดูลนี้' },
     overviewGoal: { en: 'Goal', vi: 'Mục tiêu', ko: '목표', th: 'เป้าหมาย' },
     overviewProduces: { en: 'You will produce', vi: 'Bạn sẽ tạo ra', ko: '만들 결과물', th: 'สิ่งที่จะได้' },
-    overviewNeeds: { en: 'You need first', vi: 'Bạn cần có trước', ko: '준비 사항', th: 'สิ่งที่ต้องเตรียม' },
-    overviewDone: { en: 'You are done when', vi: 'Bạn xong khi', ko: '완료 기준', th: 'เกณฑ์การทำสำเร็จ' },
+    overviewNeeds: { en: 'You need first', vi: 'Cần chuẩn bị', ko: '준비 사항', th: 'สิ่งที่ต้องเตรียม' },
+    overviewDone: { en: 'You are done when', vi: 'Tiêu chí hoàn thành', ko: '완료 기준', th: 'เกณฑ์การจบโมดูล' },
 
     /* Roadmap on the home page */
-    roadmapTitle: { en: 'Your path from zero to hero', vi: 'Lộ trình từ zero đến hero', ko: '기초부터 심화까지', th: 'เส้นทางจากพื้นฐานสู่ขั้นสูง' },
+    roadmapTitle: { en: 'Your path from zero to hero', vi: 'Lộ trình từ cơ bản đến nâng cao', ko: '기초부터 심화까지', th: 'เส้นทางจากพื้นฐานสู่ขั้นสูง' },
     roadmapHelp: {
       en: 'Build the prototype through M7. Continue through M10 for the full checklist. M11 and M12 are optional guides.',
-      vi: 'Xây bản mẫu đến hết M7. Làm tiếp đến hết M10 để hoàn thành danh sách. M11 và M12 là hướng dẫn tùy chọn.',
+      vi: 'Đến cuối M7, bạn sẽ có một prototype. Hãy làm tiếp đến hết M10 để hoàn thành tất cả các bước bắt buộc. M11 và M12 là hai phần hướng dẫn tùy chọn.',
       ko: 'M7까지 프로토타입을 만들고 M10까지 전체 체크리스트를 완료하세요. M11과 M12는 선택 가이드입니다.',
       th: 'สร้างต้นแบบจนถึง M7 แล้วทำต่อถึง M10 เพื่อให้ครบทุกรายการ M11 และ M12 เป็นคู่มือเสริม'
     },
@@ -248,31 +248,31 @@
 
     /* Help dialog */
     helpButton: { en: 'Help', vi: 'Trợ giúp', ko: '도움말', th: 'ความช่วยเหลือ' },
-    helpButtonLabel: { en: 'Help: prompts, stuck, shortcuts (?)', vi: 'Trợ giúp: prompt, bị kẹt, phím tắt (?)', ko: '도움말: 프롬프트, 문제 해결, 단축키 (?)', th: 'ความช่วยเหลือ: พรอมต์ ปัญหา แป้นลัด (?)' },
+    helpButtonLabel: { en: 'Help: prompts, stuck, shortcuts (?)', vi: 'Trợ giúp: prompt, xử lý sự cố, phím tắt (?)', ko: '도움말: 프롬프트, 문제 해결, 단축키 (?)', th: 'ความช่วยเหลือ: พรอมต์ การแก้ปัญหา แป้นลัด (?)' },
     helpTitle: { en: 'Help', vi: 'Trợ giúp', ko: '도움말', th: 'ความช่วยเหลือ' },
     helpTabsLabel: { en: 'Help sections', vi: 'Các phần trợ giúp', ko: '도움말 항목', th: 'หัวข้อความช่วยเหลือ' },
-    helpTabPrompts: { en: 'Prompt cheat sheet', vi: 'Bảng prompt', ko: '프롬프트 모음', th: 'รวมพรอมต์' },
-    helpTabStuck: { en: 'Stuck?', vi: 'Bị kẹt?', ko: '막혔나요?', th: 'ติดปัญหา?' },
+    helpTabPrompts: { en: 'Prompt cheat sheet', vi: 'Tổng hợp prompt', ko: '프롬프트 모음', th: 'รวมพรอมต์' },
+    helpTabStuck: { en: 'Stuck?', vi: 'Gặp khó khăn?', ko: '막혔나요?', th: 'ติดปัญหา?' },
     helpTabKeys: { en: 'Shortcuts', vi: 'Phím tắt', ko: '단축키', th: 'แป้นลัด' },
     helpPromptsIntro: {
       en: 'Every prompt and command in the steps for {route}, grouped by module. Copy one, or open its step.',
-      vi: 'Mọi prompt và lệnh trong các bước của route {route}, nhóm theo module. Hãy sao chép, hoặc mở bước chứa nó.',
-      ko: '{route} 단계에 나오는 모든 프롬프트와 명령을 모듈별로 모았습니다. 복사하거나 해당 단계를 여세요.',
-      th: 'พรอมต์และคำสั่งทั้งหมดในเส้นทาง {route} จัดตามโมดูล เลือกคัดลอกหรือเปิดขั้นตอนนั้น'
+      vi: 'Các prompt và lệnh dành cho {route} được nhóm theo module. Bạn có thể sao chép từng mục hoặc mở bước tương ứng.',
+      ko: '{route} 실습에 나오는 모든 프롬프트와 명령을 모듈별로 모았습니다. 원하는 항목을 복사하거나 해당 단계를 여세요.',
+      th: 'รวมพรอมต์และคำสั่งทั้งหมดสำหรับ {route} แยกตามโมดูล เลือกคัดลอกรายการที่ต้องการหรือเปิดขั้นตอนที่เกี่ยวข้อง'
     },
-    helpPromptsEmpty: { en: 'No prompts or commands on this route.', vi: 'Route này không có prompt hay lệnh nào.', ko: '이 경로에는 프롬프트나 명령이 없습니다.', th: 'เส้นทางนี้ไม่มีพรอมต์หรือคำสั่ง' },
+    helpPromptsEmpty: { en: 'No prompts or commands on this route.', vi: 'Route này không có prompt hay lệnh nào.', ko: '이 실습 환경에는 프롬프트나 명령이 없습니다.', th: 'ไม่มีพรอมต์หรือคำสั่งสำหรับช่องทางนี้' },
     helpOpenStep: { en: 'Open step', vi: 'Mở bước', ko: '단계 열기', th: 'เปิดขั้นตอน' },
     helpKindPrompt: { en: 'Prompt', vi: 'Prompt', ko: '프롬프트', th: 'พรอมต์' },
     helpKindCommand: { en: 'Command', vi: 'Lệnh', ko: '명령', th: 'คำสั่ง' },
     helpStuckIntro: {
       en: 'Find your problem, read the short answer, then open the step that covers it.',
-      vi: 'Tìm vấn đề của bạn, đọc câu trả lời ngắn, rồi mở bước nói về vấn đề đó.',
+      vi: 'Tìm sự cố bạn gặp phải, đọc hướng dẫn ngắn rồi mở bước tương ứng.',
       ko: '해당 문제를 찾아 짧은 답변을 읽고 관련 단계를 여세요.',
       th: 'ค้นหาปัญหา อ่านคำตอบสั้น ๆ แล้วเปิดขั้นตอนที่เกี่ยวข้อง'
     },
     helpKeysIntro: {
       en: 'Shortcuts work on every page. They do not fire while you type in a field.',
-      vi: 'Phím tắt dùng được ở mọi trang. Chúng không kích hoạt khi bạn đang gõ trong một ô nhập.',
+      vi: 'Bạn có thể dùng phím tắt trên mọi trang, trừ khi đang nhập văn bản vào một ô.',
       ko: '모든 페이지에서 단축키를 사용할 수 있습니다. 입력란에 글을 쓰는 동안에는 작동하지 않습니다.',
       th: 'ใช้แป้นลัดได้ทุกหน้า ยกเว้นขณะพิมพ์ในช่องกรอกข้อมูล'
     },
@@ -297,11 +297,11 @@
 
     /* Role cards */
     roleSectionRole: { en: 'Role', vi: 'Vai trò', ko: '역할', th: 'บทบาท' },
-    roleSectionView: { en: 'View of the role', vi: 'Góc nhìn của vai trò', ko: '역할 개요', th: 'ภาพรวมของบทบาท' },
+    roleSectionView: { en: 'View of the role', vi: 'Tổng quan về vai trò', ko: '역할 개요', th: 'ภาพรวมของบทบาท' },
     roleSectionResp: { en: 'Responsibilities', vi: 'Trách nhiệm', ko: '담당 업무', th: 'ความรับผิดชอบ' },
     roleRespCaption: {
       en: 'Worded by this lab from the HVE role guide. The guide has no responsibilities list.',
-      vi: 'Do bài lab này diễn đạt lại từ hướng dẫn vai trò của HVE. Hướng dẫn gốc không có danh sách trách nhiệm.',
+      vi: 'Danh sách trách nhiệm này được biên soạn riêng cho bài lab dựa trên hướng dẫn về vai trò của HVE. Tài liệu gốc không liệt kê riêng các trách nhiệm.',
       ko: 'HVE 역할 가이드를 바탕으로 실습용으로 정리했습니다. 원문에는 담당 업무 목록이 없습니다.',
       th: 'บทฝึกนี้เรียบเรียงจากคู่มือบทบาทของ HVE ซึ่งไม่มีรายการความรับผิดชอบแยกไว้'
     },
@@ -311,13 +311,13 @@
       ko: 'HVE 스킬은 작업을 돕습니다. 결과를 읽고 판단하고 승인하는 사람은 여러분입니다.',
       th: 'สกิล HVE เป็นตัวช่วย คุณเป็นผู้อ่านผลลัพธ์ ตัดสินใจ และอนุมัติ'
     },
-    roleStages: { en: 'Where this role works', vi: 'Nơi vai trò này làm việc', ko: '이 역할이 참여하는 단계', th: 'ช่วงที่บทบาทนี้มีส่วนร่วม' },
+    roleStages: { en: 'Where this role works', vi: 'Các giai đoạn tham gia', ko: '이 역할이 참여하는 단계', th: 'ช่วงที่บทบาทนี้มีส่วนร่วม' },
     roleStageLine: { en: 'Stage {n}: {name}', vi: 'Giai đoạn {n}: {name}', ko: '{n}단계: {name}', th: 'ช่วงที่ {n}: {name}' },
     roleSkills: { en: 'Skills', vi: 'Skill', ko: '스킬', th: 'สกิล' },
     rolePlugins: { en: 'Plugins named in the guide', vi: 'Plugin được nêu trong hướng dẫn', ko: '가이드에 나온 플러그인', th: 'ปลั๊กอินที่ระบุในคู่มือ' },
     roleCanvases: { en: 'Canvases the guide names', vi: 'Canvas mà hướng dẫn nêu', ko: '가이드에 나온 캔버스', th: 'แคนวาสที่ระบุในคู่มือ' },
     roleHandoffs: { en: 'Hand-offs', vi: 'Bàn giao', ko: '인수인계', th: 'การส่งต่องาน' },
-    roleHandoffWith: { en: 'With {role}', vi: 'Với {role}', ko: '{role}와의 협업', th: 'ร่วมกับ {role}' },
+    roleHandoffWith: { en: 'With {role}', vi: 'Với {role}', ko: '협업 대상({role})', th: 'ร่วมกับ {role}' },
     rolePractice: { en: 'Practice in this lab', vi: 'Thực hành trong bài lab này', ko: '이 실습에서 연습하기', th: 'ฝึกปฏิบัติในบทเรียนนี้' },
     roleNoPractice: { en: 'This lab has no hands-on step for this card yet.', vi: 'Bài lab này chưa có bước thực hành riêng cho thẻ này.', ko: '이 카드에 해당하는 실습 단계는 아직 없습니다.', th: 'ยังไม่มีขั้นตอนฝึกปฏิบัติสำหรับการ์ดนี้' },
     roleSource: { en: 'Role guide in the HVE docs', vi: 'Hướng dẫn vai trò trong tài liệu HVE', ko: 'HVE 문서의 역할 가이드', th: 'คู่มือบทบาทในเอกสาร HVE' },
@@ -326,9 +326,9 @@
     /* Footer label counts */
     footerLabels: {
       en: 'On this route: {documented} steps documented, {alpha} steps alpha (not yet confirmed in the docs or on a real client). The client screens were not run end to end.',
-      vi: 'Ở route này: {documented} bước có trong tài liệu, {alpha} bước alpha (chưa được xác nhận trong tài liệu hay trên client thật). Các màn hình của client chưa được chạy thử từ đầu đến cuối.',
-      ko: '이 경로: 문서 확인 {documented}단계, 알파 {alpha}단계(문서나 실제 클라이언트에서 아직 확인되지 않음). 클라이언트 화면을 처음부터 끝까지 실행해 보지는 않았습니다.',
-      th: 'เส้นทางนี้มี {documented} ขั้นตอนที่มีเอกสารรองรับ และ {alpha} ขั้นตอนระดับอัลฟา (ยังไม่ได้ยืนยันจากเอกสารหรือไคลเอนต์จริง) ยังไม่ได้ทดสอบทุกหน้าจอในไคลเอนต์ตั้งแต่ต้นจนจบ'
+      vi: 'Route này có {documented} bước đã được đối chiếu với tài liệu và {alpha} bước Alpha (chưa được xác nhận qua tài liệu hay trên ứng dụng thực tế). Chưa thử toàn bộ quy trình trên giao diện ứng dụng từ đầu đến cuối.',
+      ko: '이 실습 환경에서는 {documented}개 단계를 문서로 확인했습니다. 알파 단계 {alpha}개는 문서나 실제 클라이언트에서 아직 확인하지 못했습니다. 클라이언트의 전체 화면 흐름은 처음부터 끝까지 테스트하지 않았습니다.',
+      th: 'ช่องทางนี้มี {documented} ขั้นตอนที่มีเอกสารรองรับ และ {alpha} ขั้นตอนระดับอัลฟา (ยังไม่ได้ยืนยันจากเอกสารหรือไคลเอนต์จริง) ยังไม่ได้ทดสอบทุกหน้าจอในไคลเอนต์ตั้งแต่ต้นจนจบ'
     }
   };
 })(typeof window !== 'undefined' ? window : this);

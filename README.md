@@ -187,9 +187,9 @@ Học Hypervelocity Engineering (HVE) với GitHub Copilot qua hai bài thực h
 
 Trong **Những bước đầu**, M0–M7 hướng dẫn cài đặt, dùng RPI, lập kế hoạch, triển khai và review. Đối chiếu câu trả lời của Copilot với bộ tài liệu rồi xây ứng dụng ngoại tuyến trong `contoso-assistant` theo quy tắc cố định, không gọi model. M8–M10 xử lý thông báo đổi phòng lúc 09:45 mà không sửa lịch gốc, dùng skill chuyên biệt và chuẩn bị áp dụng cho nhóm. Ba module này tính vào tiến độ chung. M11–M12 là hướng dẫn tùy chọn về canvas và vai trò.
 
-Để chạy thử **workshop đối tác** trên máy, thêm `?workshop=partner` vào URL xem trước cục bộ. Để tránh trùng skill, dùng môi trường VS Code không có plugin của phần đầu. Chọn **RPI Agent** trong bộ chọn agent của Chat. Qua sáu module, nhóm dùng hồ sơ giả lập của Northwind Traders để thiết kế bản tin trước cuộc họp cho quản lý khách hàng tại ngân hàng, review bằng chứng và quyền truy cập, rồi lập kế hoạch cho gói Microsoft Marketplace và agent Microsoft 365 Copilot đi kèm. Bài dừng ở bước con người review, không triển khai tài nguyên, đăng bán hay yêu cầu dữ liệu khách hàng thật.
+Để chạy thử **workshop đối tác** trên máy, thêm `?workshop=partner` vào URL xem trước cục bộ. Để tránh trùng skill, hãy dùng môi trường VS Code không cài plugin của workshop Những bước đầu với HVE. Chọn **RPI Agent** trong bộ chọn agent của Chat. Qua sáu module, nhóm dùng hồ sơ giả lập của Northwind Traders để soạn bản tóm tắt giúp chuyên viên quan hệ khách hàng của ngân hàng chuẩn bị cho cuộc họp. Nhóm review bằng chứng và các quy tắc truy cập, rồi lập kế hoạch cho gói sản phẩm trên Microsoft Marketplace và agent Microsoft 365 Copilot đi kèm. Bài thực hành dừng ở bước người phụ trách review, không bao gồm việc triển khai tài nguyên hay đăng bán sản phẩm và không yêu cầu dữ liệu khách hàng thật.
 
-**Trợ giúp** (`?`) tổng hợp prompt, cách xử lý sự cố và phím tắt. **Đi tới** (`Ctrl+K` hoặc `Cmd+K`) tìm module và bước trong workshop đang chọn. Ghi chú **Dẫn chứng** cho biết mỗi bước đã được đối chiếu với gì, kèm liên kết nguồn. Nhãn **Alpha** đánh dấu tính năng preview hoặc bằng chứng còn thiếu. Phần lớn hình là minh họa. Các ảnh chụp màn hình ở M6, M8, M9 và M11 lấy từ một lượt thực hành Những bước đầu trong Copilot App trên Windows ngày 2026-12-29 và 2026-12-30. Client CLI và VS Code, và workshop đối tác chưa được chạy từ đầu đến cuối.
+**Trợ giúp** (`?`) tổng hợp prompt, cách xử lý sự cố và phím tắt. **Đi tới** (`Ctrl+K` hoặc `Cmd+K`) tìm module và bước trong workshop đang chọn. Ghi chú **Dẫn chứng** cho biết căn cứ để kiểm tra từng bước và cung cấp liên kết đến nguồn. Nhãn **Alpha** đánh dấu tính năng preview hoặc bằng chứng còn thiếu. Phần lớn hình là minh họa. Các ảnh chụp màn hình ở M6, M8, M9 và M11 lấy từ một lượt thực hành Những bước đầu trong Copilot App trên Windows ngày 2026-12-29 và 2026-12-30. Chưa thử toàn bộ quy trình từ đầu đến cuối trên CLI và VS Code hoặc với workshop đối tác.
 
 > Đây là tài liệu workshop do cộng đồng biên soạn. Nó không phải sản phẩm chính thức của Microsoft hay GitHub.
 
@@ -215,9 +215,9 @@ Tùy chọn trên URL:
 | `?workshop=partner` | Mở thẳng workshop đối tác. Bỏ `workshop` để vào Những bước đầu. |
 | `?lang=en`, `?lang=vi`, `?lang=ko`, `?lang=th` | Chọn ngôn ngữ được hỗ trợ (nếu không có thì dùng lựa chọn đã lưu, rồi đến ngôn ngữ của trình duyệt) |
 | `?route=app`, `?route=cli`, `?route=vscode` | Chọn client cho Những bước đầu. Không áp dụng cho workshop đối tác. |
-| `?facilitator=1` | Hiện thời lượng mục tiêu, ý chính để trình bày và các điểm kiểm tra "hỏi cả lớp" cho từng module, danh sách chuẩn bị ở M0, và liên kết đến trang chương trình workshop (`#agenda`) |
+| `?facilitator=1` | Hiển thị thời lượng dự kiến, các ý chính và câu hỏi dành cho cả lớp ở từng module, danh sách chuẩn bị ở M0 và liên kết đến lịch trình workshop (`#agenda`) |
 
-Mở `?facilitator=1#agenda` cho Những bước đầu (270 phút kể cả hai hướng dẫn) hoặc `?workshop=partner&facilitator=1#agenda` cho workshop đối tác (270 phút). Nếu có nhiều nhóm, thay bài M2 90 phút bằng bài 120 phút, tổng thời gian là 300 phút. Bạn có thể in một module, chương trình hoặc cả workshop đang chọn. Chế độ người hướng dẫn chỉ thay đổi hiển thị, không kiểm soát truy cập.
+Mở `?facilitator=1#agenda` cho Những bước đầu (270 phút kể cả hai phần hướng dẫn) hoặc `?workshop=partner&facilitator=1#agenda` cho workshop đối tác (270 phút). Nếu có nhiều nhóm, thay bài M2 90 phút bằng bài 120 phút, tổng thời gian là 300 phút. Bạn có thể in nội dung một module, lịch trình hoặc toàn bộ workshop đang chọn. Chế độ người hướng dẫn chỉ thay đổi cách hiển thị, không kiểm soát quyền truy cập.
 
 ### Cấu trúc dự án
 
@@ -229,9 +229,9 @@ assets/favicon.svg         biểu tượng của trang
 assets/shots/*.jpg         ảnh chụp thật từ lượt thực hành (xem mục Ảnh chụp màn hình bên dưới)
 src/store.js               trạng thái đã lưu: ngôn ngữ, route, giao diện, mục đã tích, mục đã bỏ qua
 src/render.js              biến dữ liệu nội dung thành DOM (không dùng innerHTML)
-src/app.js                 đầu trang, phần mở đầu, điều hướng, tiến độ, màn hoàn thành, chế độ facilitator, in ấn
-src/aids.js                lộ trình trang chủ, hộp thoại Help và bảng nhảy nhanh
-src/art.js                 các scene SVG theo giao diện cho phần "bạn sẽ thấy gì" và các panel canvas
+src/app.js                 đầu trang, phần mở đầu, điều hướng, tiến độ, màn hình hoàn thành, chế độ người hướng dẫn và chức năng in
+src/aids.js                lộ trình trên trang chủ, hộp thoại Trợ giúp và bảng tìm kiếm Đi tới
+src/art.js                 hình minh họa SVG theo giao diện cho mục "Bạn sẽ thấy" và các bảng canvas
 content/ui.js              tên ngôn ngữ, danh sách workshop và chuỗi giao diện chung
 content/help.js            xử lý sự cố cho Những bước đầu và phím tắt chung
 content/refs.js            lệnh, URL, canvas và vai trò kèm nguồn; tài liệu và tiêu chí nghiệm thu Workshop Assistant
