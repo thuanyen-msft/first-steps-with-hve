@@ -13,51 +13,51 @@
     title: T('Start here', 'Bắt đầu tại đây', '여기서 시작하세요', 'เริ่มที่นี่'),
     summary: T(
       'Learn how the lab works, what HVE and RPI are, and what you will build before you install anything.',
-      'Tìm hiểu cách dùng bài lab, HVE và RPI là gì, và bạn sẽ xây dựng gì, trước khi cài đặt bất cứ thứ gì.',
+      'Trước khi cài đặt, hãy tìm hiểu cách làm bài lab, HVE và RPI là gì và bạn sẽ xây dựng ứng dụng nào.',
       '설치에 앞서 실습 진행 방식과 HVE 및 RPI의 개념, 무엇을 만들지 알아보세요.',
       'ก่อนติดตั้งอะไร มาดูวิธีทำแล็บนี้ ทำความรู้จัก HVE และ RPI และดูว่าคุณจะสร้างอะไร'
     ),
     goal: T(
       'Explain what HVE and RPI are, pick your language and route, and know the path you will follow.',
-      'Giải thích HVE và RPI là gì, chọn ngôn ngữ và route, và nắm lộ trình bạn sẽ đi.',
+      'Giải thích được HVE và RPI là gì, chọn ngôn ngữ và route, đồng thời nắm rõ lộ trình học.',
       'HVE와 RPI가 무엇인지 설명하고, 언어와 실습 환경을 선택한 뒤 학습 경로를 파악합니다.',
       'อธิบายได้ว่า HVE และ RPI คืออะไร เลือกภาษาและช่องทางทำแล็บ แล้วทำความเข้าใจเส้นทางการเรียน'
     ),
     produces: [
-      T('Your language and route, saved in this browser', 'Ngôn ngữ và route của bạn, lưu trong trình duyệt này', '이 브라우저에 저장된 언어 및 실습 환경 설정', 'ภาษาและช่องทางที่เลือกไว้ในเบราว์เซอร์นี้'),
-      T('A map of the Core and Hero paths', 'Bản đồ lộ trình Core và Hero', 'Core 및 Hero 과정 안내도', 'แผนที่เส้นทาง Core และ Hero')
+      T('Your language and route, saved in this browser', 'Ngôn ngữ và route bạn chọn được lưu trong trình duyệt này', '이 브라우저에 저장된 언어 및 실습 환경 설정', 'ภาษาและช่องทางที่เลือกไว้ในเบราว์เซอร์นี้'),
+      T('A map of the Core and Hero paths', 'Sơ đồ hai lộ trình: cốt lõi (Core) và nâng cao (Hero)', '기본(Core) 및 심화(Hero) 과정 안내도', 'แผนผังเส้นทางพื้นฐาน (Core) และขั้นสูง (Hero)')
     ],
     needs: [T('Only a web browser', 'Chỉ cần một trình duyệt web', '웹 브라우저만 있으면 됩니다.', 'ใช้แค่เว็บเบราว์เซอร์')],
     done: [
       T('You chose a language and a route', 'Bạn đã chọn ngôn ngữ và route', '언어와 실습 환경을 선택했습니다.', 'เลือกภาษาและช่องทางแล้ว'),
-      T('You can name the four core phases', 'Bạn nêu được tên bốn phase cốt lõi', '핵심 단계 네 가지를 말할 수 있습니다.', 'บอกชื่อขั้นตอนหลักทั้งสี่ได้')
+      T('You can name the four core phases', 'Bạn nêu được tên bốn giai đoạn cốt lõi', '핵심 단계 네 가지를 말할 수 있습니다.', 'บอกชื่อขั้นตอนหลักทั้งสี่ได้')
     ],
     facilitator: {
       minutes: 10,
       preflight: [
         T('A GitHub account with Copilot access.', 'Tài khoản GitHub có quyền dùng Copilot.', 'Copilot을 사용할 수 있는 GitHub 계정', 'บัญชี GitHub ที่มีสิทธิ์ใช้ Copilot'),
-        T('Network access to GitHub and the plugin marketplace.', 'Truy cập mạng tới GitHub và plugin marketplace.', 'GitHub와 플러그인 마켓플레이스에 접속할 수 있는 네트워크', 'เครือข่ายที่เข้าถึง GitHub และมาร์เก็ตเพลสปลั๊กอินได้'),
+        T('Network access to GitHub and the plugin marketplace.', 'Kết nối mạng cho phép truy cập GitHub và marketplace của plugin.', 'GitHub와 플러그인 마켓플레이스에 접속할 수 있는 네트워크', 'เครือข่ายที่เข้าถึง GitHub และมาร์เก็ตเพลสปลั๊กอินได้'),
         T('One client installed: Copilot App, Copilot CLI, or VS Code.', 'Đã cài một client: Copilot App, Copilot CLI hoặc VS Code.', 'Copilot App, Copilot CLI, VS Code 중 하나가 설치되어 있어야 합니다.', 'ติดตั้งไคลเอนต์หนึ่งตัวจาก Copilot App, Copilot CLI หรือ VS Code'),
         T('The organization\'s Copilot policy and usage limits are checked.', 'Đã kiểm tra chính sách Copilot và giới hạn sử dụng của tổ chức.', '조직의 Copilot 정책과 사용 한도를 확인했습니다.', 'ตรวจสอบนโยบายและขีดจำกัดการใช้ Copilot ขององค์กรแล้ว')
       ],
       talkingPoints: [
         T(
           'Show how to change language, route and appearance. On phones, open **Menu** for language and route. Each route has its own checklist in this browser.',
-          'Chỉ cách đổi ngôn ngữ, route và giao diện. Trên điện thoại, mở **Menu** để đổi ngôn ngữ và route. Mỗi route có danh sách riêng trong trình duyệt này.',
+          'Hướng dẫn cả lớp đổi ngôn ngữ, route và giao diện. Trên điện thoại, mở **Menu** để đổi ngôn ngữ và route. Trình duyệt này lưu riêng danh sách kiểm tra cho từng route.',
           '언어, 실습 환경, 화면 모양을 바꾸는 방법을 보여 주세요. 휴대폰에서는 **' + ui.menu.ko + '**를 열어 언어와 실습 환경을 선택합니다. 체크리스트는 이 브라우저에 환경별로 저장됩니다.',
           'สาธิตวิธีเปลี่ยนภาษา ช่องทาง และรูปแบบการแสดงผล บนมือถือให้เปิด **' + ui.menu.th + '** เพื่อเลือกภาษาและช่องทาง เบราว์เซอร์นี้จะเก็บเช็กลิสต์แยกตามช่องทาง'
         ),
         T(
           'Agree on the target: Core path (M1 to M7) for everyone, Hero path (M8 to M10) for those who finish early.',
-          'Thống nhất mục tiêu: lộ trình Core (M1 đến M7) cho tất cả mọi người, lộ trình Hero (M8 đến M10) cho ai xong sớm.',
-          '다 함께 목표를 정하세요. 모두 Core 과정(M1~M7)을 마치고, 일찍 끝낸 분은 Hero 과정(M8~M10)까지 진행합니다.',
-          'ตกลงเป้าหมายร่วมกัน ทุกคนทำเส้นทาง Core (M1 ถึง M7) ส่วนคนที่เสร็จเร็วให้ทำเส้นทาง Hero (M8 ถึง M10) ต่อ'
+          'Thống nhất mục tiêu với cả lớp: mọi người hoàn thành lộ trình cốt lõi (M1 đến M7). Ai xong sớm thì học tiếp lộ trình nâng cao (M8 đến M10).',
+          '다 함께 목표를 정하세요. 모두 기본 과정(M1~M7)을 마치고, 일찍 끝낸 분은 심화 과정(M8~M10)까지 진행합니다.',
+          'ตกลงเป้าหมายร่วมกัน ทุกคนทำเส้นทางพื้นฐาน (M1 ถึง M7) ส่วนคนที่เสร็จเร็วให้ทำเส้นทางขั้นสูง (M8 ถึง M10) ต่อ'
         ),
         T(
           'Say once, in one sentence, that canvases are optional preview side panels and nobody needs one to finish. They are introduced where they first help.',
-          'Chỉ nói một lần, trong một câu, rằng canvas là các bảng bên cạnh dạng preview và không bắt buộc, không ai cần dùng canvas để hoàn thành bài lab. Canvas được giới thiệu ở chỗ nó bắt đầu có ích.',
-          '캔버스는 미리 보기로 제공되는 선택형 사이드 패널이며 없어도 실습을 마칠 수 있다고 한 문장으로 한 번만 안내하세요. 캔버스는 처음으로 유용하게 쓰이는 시점에 소개합니다.',
-          'บอกสั้น ๆ แค่ครั้งเดียวในประโยคเดียวว่าแคนวาสเป็นแผงด้านข้างรุ่นทดลอง จะใช้หรือไม่ก็ทำแล็บจบได้ เราจะแนะนำแคนวาสเมื่อถึงจุดแรกที่ใช้งานได้จริง'
+          'Chỉ cần nói một lần: “Canvas là khung thử nghiệm bên cạnh cửa sổ chat, không bắt buộc để hoàn thành bài lab.” Bài lab sẽ giới thiệu từng canvas khi người học có thể dùng nó lần đầu.',
+          '“캔버스는 미리 보기로 제공되는 사이드 패널로, 사용하지 않아도 실습을 마칠 수 있습니다.”라고 한 번만 안내하세요. 각 캔버스는 실제로 도움이 되는 첫 단계에서 소개합니다.',
+          'บอกเพียงครั้งเดียวว่า “แคนวาสเป็นแผงด้านข้างรุ่นทดลองที่ไม่จำเป็นต้องใช้ก็ทำแล็บจบได้” แล้วค่อยแนะนำแคนวาสแต่ละแบบเมื่อถึงขั้นตอนแรกที่ได้ใช้ประโยชน์'
         )
       ],
       checkpoints: [
@@ -69,7 +69,7 @@
         ),
         T(
           'Checkpoint: ask the room to name the four core phases out loud.',
-          'Điểm kiểm tra: mời cả lớp nói to bốn phase cốt lõi.',
+          'Điểm kiểm tra: mời cả lớp đọc to tên bốn giai đoạn cốt lõi.',
           '중간 점검: 참가자들에게 핵심 단계 네 가지를 소리 내어 말해 보라고 하세요.',
           'จุดตรวจสอบ: ให้ทุกคนพูดชื่อขั้นตอนหลักทั้งสี่ออกมาดัง ๆ'
         )
@@ -78,7 +78,7 @@
     steps: [
       {
         id: 'start-how-it-works',
-        title: T('How this lab works', 'Cách dùng bài lab này', '실습 진행 방법', 'วิธีทำแล็บนี้'),
+        title: T('How this lab works', 'Cách thực hiện bài lab', '실습 진행 방법', 'วิธีทำแล็บนี้'),
         summary: T(
           'Contoso is a fictional technology partner that runs training and builds enterprise AI solutions. Today you are helping its trainers.',
           'Contoso là đối tác công nghệ giả định, chuyên đào tạo và xây dựng giải pháp AI cho doanh nghiệp. Hôm nay bạn hỗ trợ đội đào tạo.',
@@ -87,15 +87,15 @@
         ),
         why: T(
           'Every step ends with check marks, so knowing how they work keeps you from getting lost.',
-          'Mỗi bước kết thúc bằng các dấu tích, nên hiểu cách chúng hoạt động giúp bạn không bị lạc.',
+          'Cuối mỗi bước đều có các mục để bạn đánh dấu tích. Biết cách dùng các mục này sẽ giúp bạn theo dõi mình đã làm đến đâu.',
           '각 단계는 확인 항목으로 끝납니다. 사용법을 알아 두면 어디까지 진행했는지 놓치지 않습니다.',
-          'ท้ายทุกขั้นตอนมีรายการให้ติ๊ก ถ้ารู้วิธีใช้ก็จะไม่หลงว่าทำถึงไหนแล้ว'
+          'ท้ายแต่ละขั้นตอนมีรายการให้ติ๊ก เมื่อรู้วิธีใช้ คุณก็จะรู้ว่าทำถึงไหนแล้ว'
         ),
         verification: {
           status: 'documented',
           note: T(
             'The App side panel for canvases is stated in the canvas guide, and Node.js 22 for npm installs on the Copilot CLI install page. The lab controls are this site\'s own. No client was run.',
-            'Khung bên cạnh của App dành cho canvas được nêu trong hướng dẫn canvas, còn Node.js 22 cho cài bằng npm nằm trong trang cài Copilot CLI. Các nút điều khiển của bài lab là của site này. Chưa chạy client nào.',
+            'Hướng dẫn canvas mô tả khung hiển thị canvas trong App. Trang cài đặt Copilot CLI nêu yêu cầu Node.js 22 khi cài bằng npm. Các nút điều khiển bài lab do trang web này cung cấp. Chưa chạy thử client nào.',
             'App의 캔버스 사이드 패널은 캔버스 가이드에, npm 설치에 필요한 Node.js 22는 Copilot CLI 설치 페이지에 명시되어 있습니다. 실습 조작 기능은 이 사이트에서 자체 제공하며, 클라이언트는 실행하지 않았습니다.',
             'คู่มือแคนวาสระบุว่า App มีแผงด้านข้างสำหรับแคนวาส ส่วนหน้าติดตั้ง Copilot CLI ระบุว่าการติดตั้งผ่าน npm ต้องใช้ Node.js 22 ตัวควบคุมแล็บเป็นของเว็บไซต์นี้เอง ไม่ได้เปิดใช้ไคลเอนต์ใด'
           ),
@@ -109,9 +109,9 @@
             title: T('Contoso Workshop Assistant', 'Trợ lý workshop của Contoso', 'Contoso Workshop Assistant', 'Contoso Workshop Assistant'),
             text: T(
               '“Where is Lab 1?” Learners keep asking, and trainers keep looking up the same agenda. Test how Copilot answers from five short documents. Build an offline prototype that cites a source or says it does not know. Then the room changes.',
-              '“Lab 1 ở đâu?” Học viên hỏi liên tục, giảng viên phải tra lịch nhiều lần. Thử cho Copilot trả lời từ năm tài liệu ngắn. Xây bản mẫu ngoại tuyến biết dẫn nguồn hoặc nói khi không biết. Sau đó phòng học thay đổi.',
-              '“Lab 1은 어디에 있나요?” 수강생은 계속 묻고 강사는 매번 같은 일정을 찾아봅니다. 짧은 문서 다섯 개를 바탕으로 Copilot이 어떻게 답하는지 테스트하세요. 출처를 밝히거나 모르면 모른다고 답하는 오프라인 프로토타입을 만드세요. 그러고 나면 강의실이 바뀝니다.',
-              '“Lab 1 อยู่ที่ไหน” ผู้เรียนถามซ้ำ ๆ และวิทยากรก็ต้องเปิดดูกำหนดการเดิมทุกครั้ง ลองดูว่า Copilot ตอบอย่างไรเมื่อใช้เอกสารสั้น ๆ ห้าฉบับ สร้างต้นแบบออฟไลน์ที่อ้างอิงแหล่งข้อมูลหรือบอกว่าไม่รู้ แล้วห้องเรียนก็เปลี่ยนไป'
+              '“Lab 1 ở đâu?” Học viên cứ hỏi, còn giảng viên lần nào cũng phải tra lại cùng một lịch học. Hãy thử xem Copilot trả lời thế nào dựa trên năm tài liệu ngắn. Sau đó, xây dựng một prototype chạy ngoại tuyến, biết dẫn nguồn hoặc trả lời “Tôi không biết” nếu thiếu thông tin. Rồi đến lúc lớp phải đổi phòng.',
+              '“Lab 1은 어디에 있나요?” 수강생은 계속 묻고 강사는 매번 같은 일정을 찾아봅니다. 짧은 문서 다섯 개를 바탕으로 Copilot이 어떻게 답하는지 테스트하세요. 출처를 밝히거나 모르면 모른다고 답하는 오프라인 프로토타입을 만드세요. 그런데 그 후 실습 장소가 다른 강의실로 바뀝니다.',
+              '“Lab 1 อยู่ที่ไหน” ผู้เรียนถามซ้ำ ๆ และวิทยากรก็ต้องเปิดดูกำหนดการเดิมทุกครั้ง ลองดูว่า Copilot ตอบอย่างไรเมื่อใช้เอกสารสั้น ๆ ห้าฉบับ สร้างต้นแบบออฟไลน์ที่อ้างอิงแหล่งข้อมูลหรือบอกว่าไม่รู้ จากนั้นก็มีการย้ายห้องเรียน'
             )
           },
           {
@@ -131,7 +131,7 @@
               ),
               T(
                 'Tick each check mark when it is true. A step is done when all of its checks are ticked. **Mark step complete** ticks them all for you.',
-                'Tích từng dấu tích khi điều đó đúng. Một bước hoàn thành khi mọi dấu tích của nó đã được tích. Nút **Đánh dấu hoàn thành bước** sẽ tích hết giúp bạn.',
+                'Đánh dấu tích vào từng mục khi bạn đã đáp ứng điều kiện tương ứng. Bước đó sẽ hoàn tất khi bạn đã đánh dấu đủ các mục. Để đánh dấu tất cả cùng lúc, hãy nhấn **' + ui.markStepDone.vi + '**.',
                 '조건을 충족한 항목에 체크하세요. 모든 항목에 체크하면 해당 단계가 완료됩니다. **' + ui.markStepDone.ko + '** 버튼을 누르면 한 번에 모두 체크됩니다.',
                 'ติ๊กแต่ละข้อเมื่อทำได้ตามนั้น เมื่อติ๊กครบก็ถือว่าจบขั้นตอน กด **' + ui.markStepDone.th + '** เพื่อติ๊กทุกข้อพร้อมกัน'
               ),
@@ -145,11 +145,11 @@
                 'Blocked by your plan or organization? Use **Skip this step**. Skipped steps count as resolved and stay listed at the end so you can come back.',
                 'Bị chặn bởi gói dịch vụ hoặc chính sách của tổ chức? Dùng **Bỏ qua bước này**. Bước đã bỏ qua được tính là đã xử lý và vẫn được liệt kê ở cuối để bạn quay lại sau.',
                 '요금제나 조직 정책 때문에 진행할 수 없나요? **' + ui.skipStep.ko + '** 버튼을 누르세요. 건너뛴 단계는 처리된 것으로 간주되며 나중에 다시 볼 수 있도록 마지막 목록에 남습니다.',
-                'ติดข้อจำกัดของแผนหรือองค์กรใช่ไหม ใช้ **' + ui.skipStep.th + '** ขั้นตอนที่ข้ามจะถือว่าจัดการแล้วและยังแสดงในรายการท้ายสุดให้กลับมาทำได้'
+                'ติดข้อจำกัดของแพ็กเกจหรือนโยบายองค์กรใช่ไหม ใช้ **' + ui.skipStep.th + '** ขั้นตอนที่ข้ามจะถือว่าจัดการแล้วและยังแสดงในรายการท้ายสุดให้กลับมาทำได้'
               ),
               T(
                 'Come back later and press **Continue where I left off** at the top of the page.',
-                'Khi quay lại, nhấn **Tiếp tục từ chỗ đang dừng** ở đầu trang.',
+                'Khi quay lại, nhấn **' + ui.continueLab.vi + '** ở đầu trang.',
                 '나중에 돌아오면 페이지 상단의 **' + ui.continueLab.ko + '** 버튼을 누르세요.',
                 'เมื่อกลับมา ให้กด **' + ui.continueLab.th + '** ที่ด้านบนของหน้า'
               )
@@ -181,7 +181,7 @@
             kind: 'note',
             text: T(
               'Your progress is stored only in this browser (local storage). Nothing is sent anywhere. Clearing site data, or using a different browser, starts you from zero.',
-              'Tiến độ của bạn chỉ được lưu trong trình duyệt này (local storage). Không có gì được gửi đi đâu cả. Xóa dữ liệu trang web, hoặc dùng trình duyệt khác, sẽ khiến bạn bắt đầu lại từ đầu.',
+              'Tiến độ của bạn chỉ được lưu trong trình duyệt này (localStorage), không gửi đi đâu khác. Nếu xóa dữ liệu trang web hoặc đổi trình duyệt, bạn sẽ phải bắt đầu lại từ đầu.',
               '진행 상황은 이 브라우저의 로컬 저장소에만 저장되며 외부로 전송되지 않습니다. 사이트 데이터를 지우거나 다른 브라우저를 사용하면 처음부터 다시 시작합니다.',
               'ความคืบหน้าจะเก็บไว้ในเบราว์เซอร์นี้เท่านั้น (local storage) ไม่มีการส่งข้อมูลไปที่อื่น หากล้างข้อมูลเว็บไซต์หรือเปลี่ยนเบราว์เซอร์ คุณจะต้องเริ่มใหม่ตั้งแต่ต้น'
             )
@@ -202,16 +202,16 @@
       },
       {
         id: 'start-what-is-hve',
-        title: T('HVE and RPI at a glance', 'HVE và RPI trong một cái nhìn', 'HVE와 RPI 한눈에 보기', 'รู้จัก HVE และ RPI แบบย่อ'),
+        title: T('HVE and RPI at a glance', 'Tổng quan về HVE và RPI', 'HVE와 RPI 한눈에 보기', 'รู้จัก HVE และ RPI แบบย่อ'),
         summary: T(
           'HVE Core adds a structured workflow to GitHub Copilot. RPI is its main loop.',
-          'HVE Core bổ sung một quy trình có cấu trúc cho GitHub Copilot. RPI là vòng lặp chính của nó.',
+          'HVE Core bổ sung một workflow có cấu trúc cho GitHub Copilot. RPI là vòng lặp chính của workflow này.',
           'HVE Core는 GitHub Copilot에 체계적인 워크플로를 추가합니다. 그 중심에 있는 반복 과정이 RPI입니다.',
           'HVE Core เพิ่มเวิร์กโฟลว์ที่เป็นระบบให้ GitHub Copilot โดยมี RPI เป็นวงจรหลัก'
         ),
         why: T(
           'You will type the same few commands all day, so it pays to know what each phase is for.',
-          'Bạn sẽ gõ đi gõ lại vài lệnh này cả ngày, nên hiểu mỗi phase để làm gì là rất đáng.',
+          'Bạn sẽ dùng đi dùng lại một vài lệnh trong suốt buổi học, nên hãy tìm hiểu trước mục đích của từng giai đoạn.',
           '오늘은 몇 가지 명령을 계속 반복해 입력하므로 각 단계의 목적을 알아 두면 좋습니다.',
           'วันนี้คุณจะใช้คำสั่งเดิมไม่กี่คำสั่งซ้ำไปตลอด จึงควรรู้ว่าแต่ละขั้นตอนมีไว้ทำอะไร'
         ),
@@ -219,8 +219,8 @@
           status: 'documented',
           note: T(
             'Checked against the RPI guide and the install guide: what HVE Core packages, the four core phases, the saved files and fresh-context review. No client screen was run.',
-            'Đối chiếu với hướng dẫn RPI và hướng dẫn cài đặt: HVE Core đóng gói gì, bốn phase cốt lõi, các tệp được lưu và review với ngữ cảnh mới. Chưa chạy màn hình client nào.',
-            'RPI 가이드와 설치 가이드를 기준으로 HVE Core 구성 요소, 핵심 단계 네 가지, 저장 파일, 새 컨텍스트에서의 검토를 확인했습니다. 클라이언트 화면은 직접 실행해 보지 않았습니다.',
+            'Đã dùng hướng dẫn RPI và hướng dẫn cài đặt để kiểm tra các thành phần của HVE Core, bốn giai đoạn cốt lõi, các tệp được lưu và cách review với ngữ cảnh mới. Chưa kiểm tra trực tiếp trên giao diện client.',
+            'RPI 가이드와 설치 가이드를 기준으로 HVE Core 구성 요소, 핵심 단계 네 가지, 저장 파일, 새 컨텍스트에서의 검토를 확인했습니다. 클라이언트를 실행해 화면을 직접 확인하지는 않았습니다.',
             'ตรวจสอบส่วนประกอบของ HVE Core ขั้นตอนหลักทั้งสี่ ไฟล์ที่บันทึก และการรีวิวด้วยบริบทใหม่เทียบกับคู่มือ RPI และคู่มือติดตั้งแล้ว ไม่ได้เปิดหน้าจอไคลเอนต์เพื่อลองใช้งาน'
           ),
           source: 'urlRpi',
@@ -231,7 +231,7 @@
             type: 'text',
             text: T(
               '**HVE Core** (Hypervelocity Engineering) packages skills, instructions, specialist subagents, and canvases for GitHub Copilot. You install it as a **plugin**, and each capability is a **skill** you call with a slash command. The skill you will use most is `rpi`.',
-              '**HVE Core** (Hypervelocity Engineering) đóng gói skill, instruction, subagent chuyên biệt và canvas cho GitHub Copilot. Bạn cài nó dưới dạng **plugin**, và mỗi khả năng là một **skill** gọi bằng lệnh slash. Skill bạn dùng nhiều nhất là `rpi`.',
+              '**HVE Core** (Hypervelocity Engineering) tập hợp các skill, hướng dẫn, subagent chuyên biệt và canvas dành cho GitHub Copilot. Bạn cài HVE Core dưới dạng **plugin**. Mỗi chức năng là một **skill** mà bạn gọi bằng lệnh slash. Skill bạn dùng nhiều nhất là `rpi`.',
               '**HVE Core**(Hypervelocity Engineering)는 GitHub Copilot용 스킬, 지침, 전문 하위 에이전트, 캔버스를 한데 묶은 패키지입니다. **플러그인**으로 설치하며, 각 기능은 슬래시 명령으로 호출하는 **스킬**입니다. 가장 자주 사용할 스킬은 `rpi`입니다.',
               '**HVE Core** (Hypervelocity Engineering) รวมสกิล คำแนะนำ เอเจนต์ย่อยเฉพาะทาง และแคนวาสสำหรับ GitHub Copilot ไว้ด้วยกัน คุณติดตั้งเป็น**ปลั๊กอิน** โดยแต่ละความสามารถคือ**สกิล**ที่เรียกด้วยคำสั่งสแลช สกิลที่คุณจะใช้บ่อยที่สุดคือ `rpi`'
             )
@@ -240,14 +240,14 @@
             type: 'text',
             text: T(
               'RPI runs one task through four core phases. Plan, Implement, and Review each save a file, so the next phase (or a fresh session) can pick up from disk instead of from chat memory.',
-              'RPI đưa một tác vụ đi qua bốn phase cốt lõi. Plan, Implement và Review đều lưu lại một tệp, nên phase kế tiếp (hoặc một phiên mới) có thể làm tiếp từ ổ đĩa thay vì từ trí nhớ của chat.',
-              'RPI는 한 작업을 핵심 단계 네 가지로 진행합니다. Plan, Implement, Review 단계마다 파일을 저장하므로 다음 단계나 새 세션에서 채팅 기억에 의존하지 않고 디스크의 파일을 읽어 이어갈 수 있습니다.',
-              'RPI พางานหนึ่งชิ้นผ่านสี่ขั้นตอนหลัก โดย Plan, Implement และ Review จะบันทึกไฟล์ไว้ในแต่ละขั้น เพื่อให้ขั้นถัดไปหรือเซสชันใหม่ทำต่อจากไฟล์บนดิสก์ได้โดยไม่ต้องอาศัยความจำจากแชต'
+              'Với RPI, mỗi công việc trải qua bốn giai đoạn cốt lõi. Mỗi giai đoạn Plan, Implement và Review đều lưu một tệp. Nhờ đó, ở giai đoạn tiếp theo hoặc trong phiên mới, bạn có thể dựa vào tệp đã lưu để làm tiếp mà không cần dựa vào lịch sử chat.',
+              'RPI에서는 한 작업을 네 가지 핵심 단계로 나누어 진행합니다. Plan, Implement, Review 단계에서 각각 파일을 저장하므로 다음 단계나 새 세션에서 채팅 기록에 의존하지 않고 저장된 파일을 읽어 작업을 이어 갈 수 있습니다.',
+              'งานแต่ละชิ้นใน RPI มีสี่ขั้นตอนหลัก โดย Plan, Implement และ Review จะบันทึกไฟล์ไว้ขั้นตอนละหนึ่งไฟล์ เมื่อเข้าสู่ขั้นตอนถัดไปหรือเปิดเซสชันใหม่ จึงทำงานต่อจากไฟล์ที่บันทึกไว้ได้โดยไม่ต้องอาศัยประวัติแชต'
             )
           },
           {
             type: 'table',
-            head: [T('Phase', 'Phase', '단계', 'ขั้นตอน'), T('What it does', 'Làm gì', '하는 일', 'ทำอะไร'), T('Saved to', 'Lưu vào', '저장 위치', 'ตำแหน่งที่บันทึก')],
+            head: [T('Phase', 'Giai đoạn', '단계', 'ขั้นตอน'), T('What it does', 'Làm gì', '하는 일', 'ทำอะไร'), T('Saved to', 'Lưu vào', '저장 위치', 'ตำแหน่งที่บันทึก')],
             rows: [
               [
                 T('Plan (`phase=plan`)', 'Plan (`phase=plan`)', 'Plan: 계획 (`phase=plan`)', 'Plan: วางแผน (`phase=plan`)'),
@@ -261,13 +261,13 @@
               ],
               [
                 T('Review (`phase=review`)', 'Review (`phase=review`)', 'Review: 검토 (`phase=review`)', 'Review: รีวิว (`phase=review`)'),
-                T('By default, a reviewer with fresh context checks the work against the plan.', 'Mặc định, một reviewer có ngữ cảnh mới kiểm tra công việc so với kế hoạch.', '기본적으로 검토자가 새 컨텍스트에서 작업 결과를 계획과 대조합니다.', 'ตามค่าเริ่มต้น ผู้รีวิวจะใช้บริบทใหม่เพื่อตรวจผลงานเทียบกับแผน'),
+                T('By default, a reviewer with fresh context checks the work against the plan.', 'Theo mặc định, người review dùng ngữ cảnh mới để đối chiếu kết quả với kế hoạch.', '기본적으로 검토자가 새 컨텍스트에서 작업 결과를 계획과 대조합니다.', 'ตามค่าเริ่มต้น ผู้รีวิวจะใช้บริบทใหม่เพื่อตรวจผลงานเทียบกับแผน'),
                 T('`.copilot-tracking/reviews/logs/`', '`.copilot-tracking/reviews/logs/`', '`.copilot-tracking/reviews/logs/`', '`.copilot-tracking/reviews/logs/`')
               ],
               [
                 T('Follow-up', 'Follow-up', 'Follow-up: 후속 조치', 'Follow-up: ติดตามผล'),
                 T('You decide what to fix now, what to investigate, and what to defer.', 'Bạn quyết định việc nào sửa ngay, việc nào điều tra thêm, việc nào để sau.', '지금 수정할 내용, 더 조사할 내용, 나중으로 미룰 내용을 직접 결정합니다.', 'คุณตัดสินใจว่าจะแก้อะไรตอนนี้ ตรวจสอบอะไรเพิ่มเติม และเลื่อนอะไรไปก่อน'),
-                T('Back into the saved plan as new phases, or nothing saved if you close out', 'Quay lại kế hoạch đã lưu dưới dạng các phase mới, hoặc không lưu gì nếu bạn đóng việc', '저장된 계획에 새 단계로 추가하며, 작업을 종료하면 저장하지 않음', 'เพิ่มเป็นขั้นตอนใหม่ในแผนที่บันทึกไว้ หรือไม่บันทึกอะไรหากปิดงาน')
+                T('Back into the saved plan as new phases, or nothing saved if you close out', 'Thêm các giai đoạn mới vào kế hoạch đã lưu. Nếu kết thúc công việc thì không lưu thêm gì.', '저장된 계획에 새 단계로 추가하며, 작업을 종료하면 저장하지 않음', 'เพิ่มเป็นขั้นตอนใหม่ในแผนที่บันทึกไว้ หรือไม่บันทึกอะไรหากปิดงาน')
               ]
             ]
           },
@@ -276,7 +276,7 @@
             scene: 'rpi-rail',
             text: T(
               'Plan, Implement, Review, and Follow-up form the main row. Challenge, Research, Critique, Refine, and Walkthrough are optional phases you add when they help.',
-              'Plan, Implement, Review và Follow-up tạo thành hàng chính. Challenge, Research, Critique, Refine và Walkthrough là các phase tùy chọn, bạn thêm vào khi cần.',
+              'Hàng chính gồm Plan, Implement, Review và Follow-up. Khi cần, bạn có thể thêm các giai đoạn tùy chọn: Challenge, Research, Critique, Refine và Walkthrough.',
               '기본 흐름은 Plan, Implement, Review, Follow-up입니다. Challenge, Research, Critique, Refine, Walkthrough는 필요할 때 추가하는 선택 단계입니다.',
               'ขั้นตอนหลักเรียงตามลำดับคือ Plan, Implement, Review และ Follow-up ส่วน Challenge, Research, Critique, Refine และ Walkthrough เป็นขั้นตอนเสริมที่เพิ่มได้เมื่อต้องการ'
             )
@@ -289,14 +289,14 @@
               'Because plans and reviews live on disk, a reviewer can check the work without inheriting the author\'s reasoning. That is the point of fresh-context review.',
               'Vì kế hoạch và kết quả review nằm trên ổ đĩa, reviewer có thể kiểm tra công việc mà không bị ảnh hưởng bởi lập luận của người viết. Đó chính là ý nghĩa của review với ngữ cảnh mới.',
               '계획과 검토 결과가 디스크에 있으므로 검토자는 작성자의 사고 과정을 그대로 이어받지 않고 결과물을 확인할 수 있습니다. 이것이 새 컨텍스트에서 검토하는 이유입니다.',
-              'เมื่อเก็บแผนและผลรีวิวไว้บนดิสก์ ผู้รีวิวก็ตรวจงานได้โดยไม่ต้องรับกระบวนการคิดของผู้เขียนมาด้วย นี่คือจุดประสงค์ของการรีวิวด้วยบริบทใหม่'
+              'เมื่อเก็บแผนและผลรีวิวไว้บนดิสก์ ผู้รีวิวก็ตรวจงานได้อย่างอิสระโดยไม่ต้องยึดตามแนวคิดของผู้เขียน นี่คือจุดประสงค์ของการรีวิวด้วยบริบทใหม่'
             )
           },
           {
             type: 'links',
             items: [
-              { label: T('Understanding the RPI workflow', 'Tìm hiểu quy trình RPI', 'RPI 워크플로 이해하기', 'ทำความเข้าใจเวิร์กโฟลว์ RPI'), url: U('urlRpi') },
-              { label: T('Why the RPI workflow works', 'Vì sao quy trình RPI hiệu quả', 'RPI 워크플로가 효과적인 이유', 'ทำไมเวิร์กโฟลว์ RPI จึงได้ผล'), url: U('urlWhyRpi') }
+              { label: T('Understanding the RPI workflow', 'Tìm hiểu workflow RPI', 'RPI 워크플로 이해하기', 'ทำความเข้าใจเวิร์กโฟลว์ RPI'), url: U('urlRpi') },
+              { label: T('Why the RPI workflow works', 'Vì sao workflow RPI hiệu quả', 'RPI 워크플로가 효과적인 이유', 'ทำไมเวิร์กโฟลว์ RPI จึงได้ผล'), url: U('urlWhyRpi') }
             ]
           },
           {
@@ -305,7 +305,7 @@
             kind: 'verify',
             label: T(
               'I can name the four core phases: Plan, Implement, Review, and Follow-up.',
-              'Tôi có thể nêu tên bốn phase cốt lõi: Plan, Implement, Review và Follow-up.',
+              'Tôi có thể nêu tên bốn giai đoạn cốt lõi: Plan, Implement, Review và Follow-up.',
               '핵심 단계 네 가지인 Plan, Implement, Review, Follow-up을 말할 수 있습니다.',
               'ฉันบอกชื่อขั้นตอนหลักทั้งสี่ได้ ได้แก่ Plan, Implement, Review และ Follow-up'
             )
@@ -314,7 +314,7 @@
       },
       {
         id: 'start-canvases',
-        title: T('Canvases: optional side panels', 'Canvas: các bảng bên cạnh, không bắt buộc', '캔버스: 선택 사항인 사이드 패널', 'แคนวาส: แผงด้านข้างที่เลือกใช้ได้'),
+        title: T('Canvases: optional side panels', 'Canvas: khung tùy chọn bên cạnh cửa sổ chat', '캔버스: 선택 사항인 사이드 패널', 'แคนวาส: แผงด้านข้างที่เลือกใช้ได้'),
         summary: T(
           'HVE ships three canvases that show your work beside the chat. You never need one to finish this lab.',
           'HVE có ba canvas hiển thị công việc của bạn bên cạnh chat. Bạn không cần canvas nào để hoàn thành bài lab này.',
@@ -323,7 +323,7 @@
         ),
         why: T(
           'The word canvas appears in many steps. Knowing now what it is, and that it is optional, keeps it from becoming a blocker.',
-          'Từ canvas xuất hiện ở nhiều bước. Biết ngay từ bây giờ canvas là gì, và nó không bắt buộc, giúp nó không trở thành chướng ngại.',
+          'Bạn sẽ gặp từ “canvas” ở nhiều bước. Hãy tìm hiểu trước canvas là gì để biết rằng bạn vẫn có thể làm tiếp dù không dùng canvas.',
           '여러 단계에서 캔버스라는 말이 나옵니다. 지금 그 의미와 필수가 아니라는 점을 알아 두면 나중에 막히지 않습니다.',
           'คุณจะเห็นคำว่าแคนวาสในหลายขั้นตอน รู้ไว้ตอนนี้ว่าคืออะไรและไม่จำเป็นต้องใช้ จะได้ไม่ติดขัดในภายหลัง'
         ),
@@ -331,7 +331,7 @@
           status: 'documented',
           note: T(
             'Checked against the HVE canvas guides. The three canvases were opened in the Copilot app and their screens were read. The CLI and VS Code clients were not run.',
-            'Đối chiếu với các hướng dẫn canvas của HVE. Cả ba canvas đã được mở trong ứng dụng Copilot và các màn hình của chúng đã được đọc. Client CLI và VS Code chưa được chạy.',
+            'Đã đối chiếu với hướng dẫn canvas của HVE và mở cả ba canvas trong ứng dụng Copilot để kiểm tra nội dung hiển thị. Chưa chạy thử CLI và VS Code.',
             'HVE 캔버스 가이드와 대조하고 Copilot 앱에서 캔버스 세 가지를 열어 화면을 확인했습니다. CLI와 VS Code 클라이언트는 실행하지 않았습니다.',
             'ตรวจสอบเทียบกับคู่มือแคนวาสของ HVE และเปิดดูหน้าจอแคนวาสทั้งสามในแอป Copilot แล้ว ไม่ได้เปิดใช้ไคลเอนต์ CLI หรือ VS Code'
           ),
@@ -343,7 +343,7 @@
             type: 'text',
             text: T(
               'A **canvas** is a panel that opens beside the chat. It shows files that HVE saved, such as a plan or a review, as a page that is easy to read. Some canvases also let you answer questions or leave feedback, and they pass that back to the chat.',
-              'Một **canvas** là một bảng mở bên cạnh chat. Nó hiển thị các tệp HVE đã lưu, như kế hoạch hay kết quả review, dưới dạng một trang dễ đọc. Một số canvas còn cho bạn trả lời câu hỏi hoặc để lại phản hồi, rồi chuyển lại cho chat.',
+              '**Canvas** là khung mở bên cạnh cửa sổ chat, trình bày các tệp HVE đã lưu như kế hoạch hay kết quả review dưới dạng một trang dễ đọc. Một số canvas còn cho phép bạn trả lời câu hỏi hoặc gửi phản hồi ngay trong khung rồi chuyển nội dung đó về chat.',
               '**캔버스**는 채팅 옆에 열리는 패널입니다. HVE가 저장한 계획이나 검토 결과 등의 파일을 읽기 편한 페이지로 보여 줍니다. 일부 캔버스에서는 질문에 답하거나 피드백을 남길 수도 있으며, 이 내용은 채팅으로 전달됩니다.',
               '**แคนวาส** คือแผงที่เปิดข้างแชต แสดงไฟล์ที่ HVE บันทึกไว้ เช่น แผนหรือผลรีวิว ในรูปแบบหน้าที่อ่านง่าย แคนวาสบางแบบยังให้คุณตอบคำถามหรือแสดงความคิดเห็น แล้วส่งข้อมูลนั้นกลับไปยังแชตด้วย'
             )
@@ -354,7 +354,7 @@
             rows: [
               [
                 T('RPI Workflow', 'RPI Workflow', 'RPI Workflow', 'RPI Workflow'),
-                T('The session that `{{skill:rpi}} phase=full` is working on, one phase at a time.', 'Phiên mà `{{skill:rpi}} phase=full` đang làm, từng phase một.', '`{{skill:rpi}} phase=full`이 진행 중인 세션을 한 단계씩 보여 줍니다.', 'แสดงเซสชันที่ `{{skill:rpi}} phase=full` กำลังทำงานอยู่ทีละขั้นตอน'),
+                T('The session that `{{skill:rpi}} phase=full` is working on, one phase at a time.', 'Tiến độ từng giai đoạn trong phiên đang chạy `{{skill:rpi}} phase=full`.', '`{{skill:rpi}} phase=full`이 진행 중인 세션을 한 단계씩 보여 줍니다.', 'แสดงเซสชันที่ `{{skill:rpi}} phase=full` กำลังทำงานอยู่ทีละขั้นตอน'),
                 T('`{{skill:rpi}} phase=full` opens it when your client offers canvases. You can also ask Copilot to open it.', '`{{skill:rpi}} phase=full` mở nó khi client hỗ trợ canvas. Bạn cũng có thể nhờ Copilot mở.', '클라이언트가 캔버스를 지원하면 `{{skill:rpi}} phase=full`이 엽니다. Copilot에게 열어 달라고 요청해도 됩니다.', 'หากไคลเอนต์รองรับแคนวาส `{{skill:rpi}} phase=full` จะเปิดให้ หรือจะขอให้ Copilot เปิดก็ได้')
               ],
               [
@@ -364,7 +364,7 @@
               ],
               [
                 T('Session Log', 'Session Log', 'Session Log', 'Session Log'),
-                T('How Copilot used a session: prompts, tool calls, subagents, and context use.', 'Cách Copilot đã dùng một phiên: prompt, lệnh gọi tool, subagent và mức dùng context.', 'Copilot이 세션에서 사용한 프롬프트, 도구 호출, 하위 에이전트, 컨텍스트 사용량을 보여 줍니다.', 'แสดงว่า Copilot ใช้เซสชันอย่างไร ทั้งพรอมต์ การเรียกเครื่องมือ เอเจนต์ย่อย และการใช้บริบท'),
+                T('How Copilot used a session: prompts, tool calls, subagents, and context use.', 'Hoạt động của Copilot trong phiên: prompt, các lần gọi công cụ, subagent và lượng ngữ cảnh đã dùng.', 'Copilot이 세션에서 사용한 프롬프트, 도구 호출, 하위 에이전트, 컨텍스트 사용량을 보여 줍니다.', 'แสดงว่า Copilot ใช้เซสชันอย่างไร ทั้งพรอมต์ การเรียกเครื่องมือ เอเจนต์ย่อย และการใช้บริบท'),
                 T('Ask Copilot to open it, or choose it from your client\'s canvas list.', 'Nhờ Copilot mở nó, hoặc chọn từ danh sách canvas của client.', 'Copilot에게 열어 달라고 요청하거나 클라이언트의 캔버스 목록에서 선택하세요.', 'ขอให้ Copilot เปิด หรือเลือกจากรายการแคนวาสของไคลเอนต์')
               ]
             ]
@@ -373,10 +373,10 @@
             type: 'canvas',
             canvas: 'rpi-workflow',
             source: 'urlCanvas',
-            view: T('RPI Workflow, any phase', 'RPI Workflow, mọi phase', 'RPI Workflow, 모든 단계', 'RPI Workflow ในขั้นตอนใดก็ได้'),
+            view: T('RPI Workflow, any phase', 'RPI Workflow, bất kỳ giai đoạn nào', 'RPI Workflow, 모든 단계', 'RPI Workflow ในขั้นตอนใดก็ได้'),
             role: T(
               'It shows what a canvas looks like, using the RPI Workflow canvas as the example. The other two canvases come in later modules.',
-              'Nó cho thấy một canvas trông như thế nào, lấy canvas RPI Workflow làm ví dụ. Hai canvas còn lại xuất hiện ở các module sau.',
+              'Hình minh họa giao diện canvas qua ví dụ RPI Workflow. Bạn sẽ làm quen với hai canvas còn lại ở các module sau.',
               'RPI Workflow 캔버스를 예로 들어 캔버스가 어떻게 생겼는지 보여 줍니다. 나머지 두 캔버스는 뒤쪽 모듈에서 다룹니다.',
               'ภาพนี้ใช้แคนวาส RPI Workflow เป็นตัวอย่างให้เห็นหน้าตาของแคนวาส ส่วนอีกสองแบบจะได้เรียนในโมดูลถัด ๆ ไป'
             ),
@@ -408,7 +408,7 @@
             type: 'text',
             text: T(
               'You will try the RPI Workflow canvas safely in an optional step of the [install module](#install-canvas-check), and use it for real in [module 8](#full-canvas-enable).',
-              'Bạn sẽ thử canvas RPI Workflow một cách an toàn ở một bước tùy chọn của [module cài đặt](#install-canvas-check), và dùng nó thật ở [module 8](#full-canvas-enable).',
+              'Bạn có thể thử canvas RPI Workflow một cách an toàn ở bước tùy chọn trong [module cài đặt](#install-canvas-check), rồi áp dụng vào bài thực hành ở [module 8](#full-canvas-enable).',
               '[설치 모듈](#install-canvas-check)의 선택 단계에서 RPI Workflow 캔버스를 안전하게 체험하고 [모듈 8](#full-canvas-enable)에서 실제 작업에 사용합니다.',
               'คุณจะได้ลองใช้แคนวาส RPI Workflow อย่างปลอดภัยในขั้นตอนเสริมของ[โมดูลการติดตั้ง](#install-canvas-check) แล้วใช้กับงานจริงใน[โมดูล 8](#full-canvas-enable)'
             )
@@ -431,7 +431,7 @@
         title: T('Six words you will see a lot', 'Sáu từ bạn sẽ gặp thường xuyên', '자주 보게 될 용어 여섯 가지', 'หกคำที่คุณจะเจอบ่อย'),
         why: T(
           'These words appear in every client, so a quick map now saves you from guessing later.',
-          'Những từ này xuất hiện ở mọi client, nên có sẵn một bản đồ nhanh sẽ giúp bạn không phải đoán về sau.',
+          'Bạn sẽ gặp các thuật ngữ này trong mọi client. Tìm hiểu sơ qua ngay bây giờ để sau này không phải đoán nghĩa.',
           '모든 클라이언트에 나오는 용어입니다. 지금 간단히 익혀 두면 나중에 의미를 추측할 필요가 없습니다.',
           'คำเหล่านี้พบได้ในทุกไคลเอนต์ ทำความรู้จักไว้สักนิดจะได้ไม่ต้องเดาความหมายทีหลัง'
         ),
@@ -451,8 +451,8 @@
             type: 'table',
             head: [T('Word', 'Từ', '용어', 'คำศัพท์'), T('Meaning', 'Ý nghĩa', '뜻', 'ความหมาย')],
             rows: [
-              [T('Plugin', 'Plugin', '플러그인', 'ปลั๊กอิน'), T('A bundle you install. `hve-core` is the all-in-one plugin.', 'Một gói bạn cài đặt. `hve-core` là plugin trọn bộ.', '한 번에 설치하는 기능 모음입니다. `hve-core`는 모든 기능을 담은 통합 플러그인입니다.', 'ชุดความสามารถที่ติดตั้งได้ในครั้งเดียว `hve-core` คือปลั๊กอินที่รวมทุกอย่างไว้ด้วยกัน')],
-              [T('Skill', 'Skill', '스킬', 'สกิล'), T('One capability inside a plugin, called with a slash command such as `{{skill:rpi}}`.', 'Một khả năng nằm trong plugin, được gọi bằng lệnh slash như `{{skill:rpi}}`.', '플러그인에 포함된 개별 기능으로, `{{skill:rpi}}` 같은 슬래시 명령으로 호출합니다.', 'ความสามารถหนึ่งในปลั๊กอินที่เรียกใช้ด้วยคำสั่งสแลช เช่น `{{skill:rpi}}`')],
+              [T('Plugin', 'Plugin', '플러그인', 'ปลั๊กอิน'), T('A bundle you install. `hve-core` is the all-in-one plugin.', 'Một bundle gồm các tính năng bạn có thể cài đặt cùng lúc. `hve-core` là plugin trọn bộ.', '한 번에 설치하는 기능 모음입니다. `hve-core`는 모든 기능을 담은 통합 플러그인입니다.', 'ชุดความสามารถที่ติดตั้งได้ในครั้งเดียว `hve-core` คือปลั๊กอินที่รวมทุกอย่างไว้ด้วยกัน')],
+              [T('Skill', 'Skill', '스킬', 'สกิล'), T('One capability inside a plugin, called with a slash command such as `{{skill:rpi}}`.', 'Một chức năng trong plugin, được gọi bằng lệnh slash như `{{skill:rpi}}`.', '플러그인에 포함된 개별 기능으로, `{{skill:rpi}}` 같은 슬래시 명령으로 호출합니다.', 'ความสามารถหนึ่งในปลั๊กอินที่เรียกใช้ด้วยคำสั่งสแลช เช่น `{{skill:rpi}}`')],
               [T('Marketplace', 'Marketplace', '마켓플레이스', 'มาร์เก็ตเพลส'), T('A catalog of plugins. You add the HVE Core one from the `microsoft/hve-core` repository, and it is named `hve-core`.', 'Một danh mục các plugin. Bạn thêm marketplace của HVE Core từ repository `microsoft/hve-core`, và nó có tên `hve-core`.', '플러그인 카탈로그입니다. `microsoft/hve-core` 리포지토리에서 추가하는 HVE Core 마켓플레이스의 이름은 `hve-core`입니다.', 'แค็ตตาล็อกปลั๊กอิน คุณเพิ่มมาร์เก็ตเพลสของ HVE Core จากที่เก็บ `microsoft/hve-core` โดยมาร์เก็ตเพลสนี้มีชื่อว่า `hve-core`')],
               [T('Harness', 'Harness', '하네스', 'ฮาร์เนส'), T('The agent runtime behind a chat session. HVE Core needs the **Copilot** harness.', 'Môi trường chạy agent phía sau một phiên chat. HVE Core cần harness **Copilot**.', '채팅 세션의 기반이 되는 에이전트 실행 환경입니다. HVE Core에는 **Copilot** 하네스가 필요합니다.', 'สภาพแวดล้อมที่รันเอเจนต์เบื้องหลังเซสชันแชต HVE Core ต้องใช้ฮาร์เนส **Copilot**')],
               [T('Canvas', 'Canvas', '캔버스', 'แคนวาส'), T('A panel beside the chat that shows a plan or review. A preview feature in some clients.', 'Một khung bên cạnh chat để hiển thị kế hoạch hoặc kết quả review. Là tính năng preview ở một số client.', '채팅 옆에서 계획이나 검토 결과를 보여 주는 패널입니다. 일부 클라이언트에서 미리 보기 기능으로 제공합니다.', 'แผงข้างแชตที่แสดงแผนหรือผลรีวิว มีให้ทดลองใช้ในไคลเอนต์บางตัว')],
@@ -464,7 +464,7 @@
             scene: 'tracking-tree',
             text: T(
               'This folder grows as you work through the modules: `plans/` comes first, then `changes/` and `reviews/` in later modules. You will keep it out of Git.',
-              'Thư mục này lớn dần khi bạn đi qua các module: `plans/` xuất hiện trước, sau đó là `changes/` và `reviews/` ở các module sau. Bạn sẽ giữ nó ngoài Git.',
+              'Khi bạn làm bài, thư mục này sẽ có thêm các thư mục con: đầu tiên là `plans/`, sau đó là `changes/` và `reviews/` ở các module sau. Bạn sẽ thiết lập để Git không theo dõi thư mục này.',
               '모듈을 진행하면서 이 폴더에 `plans/`가 먼저 생기고, 뒤쪽 모듈에서 `changes/`와 `reviews/`가 추가됩니다. 이 폴더는 Git 추적 대상에서 제외합니다.',
               'โฟลเดอร์นี้จะมีข้อมูลเพิ่มขึ้นตามโมดูลที่ทำ เริ่มจาก `plans/` แล้วจึงมี `changes/` และ `reviews/` ในโมดูลต่อ ๆ ไป คุณจะตั้งค่าไม่ให้ Git ติดตามโฟลเดอร์นี้'
             )
@@ -484,16 +484,16 @@
       },
       {
         id: 'start-roadmap',
-        title: T('Your roadmap from zero to hero', 'Lộ trình của bạn từ con số 0 đến hero', '처음부터 Hero까지 학습 로드맵', 'แผนการเรียนจากศูนย์สู่ Hero'),
+        title: T('Your roadmap from zero to hero', 'Lộ trình từ cơ bản đến nâng cao', '기초부터 심화까지의 학습 과정', 'เส้นทางการเรียนรู้จากพื้นฐานสู่ขั้นสูง'),
         summary: T(
           'Use Contoso Workshop Assistant to practice each phase. The partner workshop has its own checklist and needs no previous steps.',
-          'Dùng Contoso Workshop Assistant để luyện từng phase. Workshop cho đối tác có danh sách riêng và không yêu cầu hoàn thành phần này.',
+          'Thực hành từng giai đoạn với Contoso Workshop Assistant. Workshop đối tác có danh sách kiểm tra riêng và bạn có thể bắt đầu ngay mà không cần làm các bước trước đó.',
           'Contoso Workshop Assistant로 각 단계를 연습하세요. 파트너 워크숍은 체크리스트가 별도이며 앞 단계를 마치지 않아도 시작할 수 있습니다.',
           'ฝึกแต่ละขั้นตอนด้วย Contoso Workshop Assistant ส่วนเวิร์กช็อปสำหรับพันธมิตรมีเช็กลิสต์แยกและเริ่มได้เลยโดยไม่ต้องทำขั้นตอนก่อนหน้า'
         ),
         why: T(
           'Seeing the whole path first makes it easier to pace yourself.',
-          'Nhìn thấy toàn bộ lộ trình trước giúp bạn dễ phân bổ sức hơn.',
+          'Xem trước toàn bộ lộ trình giúp bạn chủ động phân bổ thời gian.',
           '전체 과정을 먼저 살펴보면 학습 속도를 조절하기 쉽습니다.',
           'การเห็นเส้นทางทั้งหมดก่อนช่วยให้คุณจัดจังหวะการเรียนได้ง่ายขึ้น'
         ),
@@ -514,19 +514,19 @@
             head: [T('Path', 'Lộ trình', '과정', 'เส้นทาง'), T('Modules', 'Module', '모듈', 'โมดูล'), T('You will', 'Bạn sẽ', '학습 내용', 'สิ่งที่คุณจะทำ')],
             rows: [
               [
-                T('Core path', 'Lộ trình Core', 'Core 과정', 'เส้นทาง Core'),
+                T('Core path', 'Lộ trình cốt lõi', '기본 과정', 'เส้นทางพื้นฐาน'),
                 T('[M1 Prerequisites](#prereqs), [M2 Install](#install), [M3 First {{skill:rpi}}](#first-rpi)', '[M1 Chuẩn bị](#prereqs), [M2 Cài đặt](#install), [M3 {{skill:rpi}} đầu tiên](#first-rpi)', '[M1 사전 준비](#prereqs), [M2 설치](#install), [M3 첫 {{skill:rpi}} 실행](#first-rpi)', '[M1 เตรียมความพร้อม](#prereqs), [M2 ติดตั้ง](#install), [M3 ใช้ {{skill:rpi}} ครั้งแรก](#first-rpi)'),
-                T('Set up your client, install HVE Core, and prove `{{skill:rpi}}` answers.', 'Chuẩn bị client, cài HVE Core và chứng minh `{{skill:rpi}}` trả lời được.', '클라이언트를 설정하고 HVE Core를 설치한 뒤 `{{skill:rpi}}`가 응답하는지 확인합니다.', 'ตั้งค่าไคลเอนต์ ติดตั้ง HVE Core แล้วตรวจสอบว่า `{{skill:rpi}}` ตอบกลับ')
+                T('Set up your client, install HVE Core, and prove `{{skill:rpi}}` answers.', 'Chuẩn bị client, cài HVE Core và kiểm tra xem `{{skill:rpi}}` có phản hồi không.', '클라이언트를 설정하고 HVE Core를 설치한 뒤 `{{skill:rpi}}`가 응답하는지 확인합니다.', 'ตั้งค่าไคลเอนต์ ติดตั้ง HVE Core แล้วตรวจสอบว่า `{{skill:rpi}}` ตอบกลับ')
               ],
               [
-                T('Core path', 'Lộ trình Core', 'Core 과정', 'เส้นทาง Core'),
+                T('Core path', 'Lộ trình cốt lõi', '기본 과정', 'เส้นทางพื้นฐาน'),
                 T('[M4 Frame](#frame), [M5 Plan](#plan), [M6 Implement](#implement), [M7 Review](#review)', '[M4 Làm rõ](#frame), [M5 Lập kế hoạch](#plan), [M6 Triển khai](#implement), [M7 Review](#review)', '[M4 범위 설정](#frame), [M5 계획](#plan), [M6 구현](#implement), [M7 검토](#review)', '[M4 กำหนดกรอบ](#frame), [M5 วางแผน](#plan), [M6 ลงมือทำ](#implement), [M7 รีวิว](#review)'),
                 T('Run one full pass of Plan, Implement, Review, and Follow-up on Contoso Workshop Assistant.', 'Chạy trọn một vòng Plan, Implement, Review và Follow-up trên Contoso Workshop Assistant.', 'Contoso Workshop Assistant로 Plan, Implement, Review, Follow-up을 한 차례 모두 진행합니다.', 'ทำ Plan, Implement, Review และ Follow-up ให้ครบหนึ่งรอบกับ Contoso Workshop Assistant')
               ],
               [
-                T('Hero path', 'Lộ trình Hero', 'Hero 과정', 'เส้นทาง Hero'),
-                T('[M8 Full workflow](#full), [M9 Skills tour](#skills), [M10 Team](#team)', '[M8 Quy trình đầy đủ](#full), [M9 Tham quan skill](#skills), [M10 Nhóm](#team)', '[M8 전체 워크플로](#full), [M9 스킬 둘러보기](#skills), [M10 팀](#team)', '[M8 เวิร์กโฟลว์เต็มรูปแบบ](#full), [M9 สำรวจสกิล](#skills), [M10 ทีม](#team)'),
-                T('Use the resumable full workflow, the specialist skills, and share a setup with your team.', 'Dùng quy trình đầy đủ có thể tiếp tục, các skill chuyên biệt, và chia sẻ cấu hình với nhóm.', '중단했다 이어갈 수 있는 전체 워크플로와 전문 스킬을 사용하고 팀과 설정을 공유합니다.', 'ใช้เวิร์กโฟลว์เต็มรูปแบบที่กลับมาทำต่อได้ ใช้สกิลเฉพาะทาง และแชร์การตั้งค่ากับทีม')
+                T('Hero path', 'Lộ trình nâng cao', '심화 과정', 'เส้นทางขั้นสูง'),
+                T('[M8 Full workflow](#full), [M9 Skills tour](#skills), [M10 Team](#team)', '[M8 Workflow đầy đủ](#full), [M9 Khám phá các skill](#skills), [M10 Nhóm](#team)', '[M8 전체 워크플로](#full), [M9 스킬 둘러보기](#skills), [M10 팀](#team)', '[M8 เวิร์กโฟลว์เต็มรูปแบบ](#full), [M9 สำรวจสกิล](#skills), [M10 ทีม](#team)'),
+                T('Use the resumable full workflow, the specialist skills, and share a setup with your team.', 'Dùng workflow đầy đủ có thể tạm dừng rồi làm tiếp, thử các skill chuyên biệt và chia sẻ cấu hình với nhóm.', '중단했다 이어갈 수 있는 전체 워크플로와 전문 스킬을 사용하고 팀과 설정을 공유합니다.', 'ใช้เวิร์กโฟลว์เต็มรูปแบบที่กลับมาทำต่อได้ ใช้สกิลเฉพาะทาง และแชร์การตั้งค่ากับทีม')
               ],
               [
                 T('Optional guides', 'Hướng dẫn tùy chọn', '선택 가이드', 'คู่มือเสริม'),
@@ -540,7 +540,7 @@
             kind: 'tip',
             text: T(
               'Short on time? Stop after M7 with a reviewed prototype. For the full checklist, finish the required steps through M10. Select the percentage in the header to see [progress](#progress) by path.',
-              'Ít thời gian? Dừng sau M7 với bản mẫu đã review. Để hoàn thành danh sách, làm các bước bắt buộc đến hết M10. Chọn phần trăm ở đầu trang để xem [tiến độ](#progress) theo lộ trình.',
+              'Nếu không có nhiều thời gian, bạn có thể dừng sau M7 với một prototype đã được review. Để hoàn tất danh sách kiểm tra, hãy làm đủ các bước bắt buộc đến hết M10. Nhấn vào tỷ lệ phần trăm ở đầu trang để xem [tiến độ](#progress) theo từng lộ trình.',
               '시간이 부족한가요? M7에서 프로토타입 검토까지 마치고 멈추세요. 전체 체크리스트를 완료하려면 M10까지 필수 단계를 마치세요. 상단의 백분율을 선택하면 과정별 [진행 상황](#progress)을 볼 수 있습니다.',
               'เวลาน้อยใช่ไหม จบที่ M7 ก็จะได้ต้นแบบที่ผ่านการรีวิวแล้ว หากต้องการทำเช็กลิสต์ให้ครบ ให้ทำขั้นตอนบังคับจนถึง M10 เลือกเปอร์เซ็นต์ที่ส่วนหัวเพื่อดู[ความคืบหน้า](#progress)แยกตามเส้นทาง'
             )
@@ -552,8 +552,8 @@
             label: T(
               'I can find the Core path (M1–M7), the Hero exercises (M8–M10) and the optional guides (M11–M12).',
               'Tôi tìm được lộ trình cốt lõi (M1–M7), bài nâng cao (M8–M10) và hướng dẫn tùy chọn (M11–M12).',
-              'Core 과정(M1–M7), Hero 실습(M8–M10), 선택 가이드(M11–M12)를 찾을 수 있습니다.',
-              'ฉันหาเส้นทาง Core (M1–M7) แบบฝึกหัด Hero (M8–M10) และคู่มือเสริม (M11–M12) ได้'
+              '기본 과정(M1–M7), 심화 실습(M8–M10), 선택 가이드(M11–M12)를 찾을 수 있습니다.',
+              'ฉันหาเส้นทางพื้นฐาน (M1–M7) แบบฝึกหัดขั้นสูง (M8–M10) และคู่มือเสริม (M11–M12) ได้'
             )
           }
         ]
@@ -564,13 +564,13 @@
         title: T('Optional: find your role in an HVE project', 'Tùy chọn: tìm vai trò của bạn trong một dự án HVE', '선택 사항: HVE 프로젝트에서 내 역할 찾기', 'ทางเลือก: ค้นหาบทบาทของคุณในโปรเจกต์ HVE'),
         summary: T(
           'HVE describes nine roles. Each has a card with what the role is, how it sees the project, and what it owns.',
-          'HVE mô tả chín vai trò. Mỗi vai trò có một thẻ nêu vai trò đó là gì, nhìn dự án ra sao và chịu trách nhiệm gì.',
+          'HVE mô tả chín vai trò. Trên mỗi thẻ, bạn sẽ thấy phần giới thiệu vai trò, góc nhìn của người đảm nhận vai trò đó về dự án và phạm vi trách nhiệm của họ.',
           'HVE에서는 아홉 가지 역할을 소개합니다. 각 역할의 카드에는 역할 설명, 프로젝트를 바라보는 관점, 책임 범위가 담겨 있습니다.',
           'HVE อธิบายบทบาทไว้เก้าบทบาท แต่ละบทบาทมีการ์ดที่บอกว่าคืออะไร มองโปรเจกต์อย่างไร และรับผิดชอบอะไร'
         ),
         why: T(
           'Partners join a project in different roles. Reading your own card first shows which skills and stages matter to you.',
-          'Các partner tham gia dự án với những vai trò khác nhau. Đọc thẻ của riêng bạn trước sẽ cho thấy skill và giai đoạn nào quan trọng với bạn.',
+          'Đối tác có thể tham gia dự án với nhiều vai trò khác nhau. Đọc thẻ tương ứng với vai trò của bạn trước để biết nên tập trung vào những skill và giai đoạn nào.',
           '파트너는 다양한 역할로 프로젝트에 참여합니다. 내 역할 카드를 먼저 읽으면 어떤 스킬과 단계가 중요한지 알 수 있습니다.',
           'พันธมิตรเข้าร่วมโปรเจกต์ในบทบาทที่ต่างกัน ลองอ่านการ์ดของคุณก่อนเพื่อดูว่าสกิลและขั้นตอนไหนสำคัญกับคุณ'
         ),
@@ -590,7 +590,7 @@
             type: 'text',
             text: T(
               'Open [Role guides](#roles-overview) and find yourself in the table. Then read your card: **Role**, **View of the role**, and **Responsibilities**. The module is optional and read-only.',
-              'Mở [Hướng dẫn theo vai trò](#roles-overview) và tìm bản thân trong bảng. Sau đó đọc thẻ của bạn: **Role**, **View of the role** và **Responsibilities**. Module này là tùy chọn và chỉ để đọc.',
+              'Mở [Hướng dẫn theo vai trò](#roles-overview) và tìm vai trò của bạn trong bảng. Sau đó, đọc ba mục trên thẻ tương ứng: **' + ui.roleSectionRole.vi + '**, **' + ui.roleSectionView.vi + '** và **' + ui.roleSectionResp.vi + '**. Module này không bắt buộc và chỉ dành để đọc.',
               '[역할 가이드](#roles-overview)를 열고 표에서 내 역할을 찾으세요. 그런 다음 카드에서 **' + ui.roleSectionRole.ko + '**, **' + ui.roleSectionView.ko + '**, **' + ui.roleSectionResp.ko + '** 항목을 읽어 보세요. 이 모듈은 읽기 전용이며 선택 사항입니다.',
               'เปิด[คู่มือบทบาท](#roles-overview) แล้วหาบทบาทของคุณในตาราง จากนั้นอ่าน **' + ui.roleSectionRole.th + '**, **' + ui.roleSectionView.th + '** และ **' + ui.roleSectionResp.th + '** ในการ์ดของคุณ โมดูลนี้เป็นส่วนเสริมสำหรับอ่านเท่านั้น'
             )
@@ -623,13 +623,13 @@
             items: [
               T(
                 'Work in a **disposable practice folder** (you create `contoso-assistant` in module 3), never in a real project.',
-                'Làm việc trong một **thư mục thực hành dùng một lần** (bạn sẽ tạo `contoso-assistant` ở module 3), không bao giờ làm trong dự án thật.',
+                'Chỉ làm bài trong **thư mục thực hành có thể xóa sau khi dùng** (bạn sẽ tạo `contoso-assistant` ở module 3). Tuyệt đối không dùng dự án thật.',
                 '실제 프로젝트가 아닌 **쓰고 버려도 되는 연습용 폴더**에서 작업하세요. 모듈 3에서 `contoso-assistant`를 만듭니다.',
                 'ทำงานใน**โฟลเดอร์ฝึกที่ลบทิ้งได้**เท่านั้น (คุณจะสร้าง `contoso-assistant` ในโมดูล 3) ห้ามใช้โปรเจกต์จริง'
               ),
               T(
                 'Copilot may ask permission to run a command or edit a file. **Read each approval prompt before you accept it.** The practice folder is the right place to say yes.',
-                'Copilot có thể xin phép chạy một lệnh hoặc sửa một tệp. **Hãy đọc từng yêu cầu phê duyệt trước khi đồng ý.** Thư mục thực hành là nơi phù hợp để đồng ý.',
+                'Copilot có thể xin phép chạy lệnh hoặc sửa tệp. **Hãy đọc kỹ từng yêu cầu trước khi phê duyệt.** Chỉ đồng ý khi đang làm việc trong thư mục thực hành.',
                 'Copilot이 명령 실행이나 파일 수정 권한을 요청할 수 있습니다. **승인하기 전에 매번 요청 내용을 읽으세요.** 연습용 폴더에서만 승인하세요.',
                 'Copilot อาจขอสิทธิ์รันคำสั่งหรือแก้ไขไฟล์ **อ่านข้อความขออนุมัติทุกครั้งก่อนยอมรับ** ควรอนุมัติเมื่อทำงานในโฟลเดอร์ฝึก'
               ),
@@ -641,7 +641,7 @@
               ),
               T(
                 'Copilot usage limits apply to your plan. If you hit a limit, tell your facilitator and use **Skip this step** where it makes sense.',
-                'Giới hạn sử dụng Copilot áp dụng theo gói của bạn. Nếu chạm giới hạn, hãy báo facilitator và dùng **Bỏ qua bước này** khi hợp lý.',
+                'Mỗi gói Copilot có giới hạn sử dụng riêng. Nếu đạt giới hạn, hãy báo cho người hướng dẫn và dùng **Bỏ qua bước này** khi phù hợp.',
                 '요금제에 따라 Copilot 사용 한도가 적용됩니다. 한도에 도달하면 진행자에게 알리고 필요한 경우 **' + ui.skipStep.ko + '** 버튼을 누르세요.',
                 'การใช้ Copilot มีขีดจำกัดตามแผนของคุณ หากใช้ถึงขีดจำกัด ให้แจ้งผู้ดำเนินกิจกรรมและใช้ **' + ui.skipStep.th + '** เมื่อเหมาะสม'
               ),
@@ -658,7 +658,7 @@
             kind: 'warning',
             text: T(
               'HVE Core changes quickly, and client screens change too. This lab was checked against the HVE Core documentation. If something on your screen looks different, trust your screen and the HVE docs, and ask your facilitator.',
-              'HVE Core thay đổi rất nhanh, giao diện của các client cũng vậy. Bài lab này được đối chiếu với tài liệu HVE Core. Nếu màn hình của bạn khác đi, hãy tin vào màn hình của bạn và tài liệu HVE, rồi hỏi facilitator.',
+              'HVE Core thay đổi nhanh, giao diện các client cũng vậy. Bài lab này đã được đối chiếu với tài liệu HVE Core. Nếu giao diện khác với mô tả, hãy làm theo hướng dẫn trên màn hình và trong tài liệu HVE, rồi hỏi người hướng dẫn.',
               'HVE Core는 빠르게 바뀌며 클라이언트 화면도 달라집니다. 이 실습은 HVE Core 문서를 기준으로 확인했습니다. 화면이 다르다면 실제 화면과 HVE 문서를 기준으로 진행하고 진행자에게 문의하세요.',
               'HVE Core เปลี่ยนแปลงเร็ว หน้าจอไคลเอนต์ก็เช่นกัน เราตรวจสอบแล็บนี้เทียบกับเอกสาร HVE Core แล้ว หากหน้าจอของคุณต่างออกไป ให้ยึดหน้าจอที่เห็นกับเอกสาร HVE และสอบถามผู้ดำเนินกิจกรรม'
             )

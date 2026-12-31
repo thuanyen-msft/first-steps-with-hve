@@ -253,7 +253,7 @@
         screenshots: true,
         purpose: {
           en: 'Shows the session that `{{skill:rpi}} phase=full` is working on, one phase at a time, so you can read plans and research, answer decisions, and send your input to the chat.',
-          vi: 'Hiển thị phiên mà `{{skill:rpi}} phase=full` đang làm, từng phase một, để bạn đọc kế hoạch và nghiên cứu, trả lời các quyết định và gửi ý kiến của mình vào chat.',
+          vi: 'Theo dõi từng giai đoạn của phiên RPI khi chạy `{{skill:rpi}} phase=full` để đọc kế hoạch và kết quả nghiên cứu, đưa ra quyết định rồi gửi phản hồi vào chat.',
           ko: '`{{skill:rpi}} phase=full`이 작업 중인 세션을 한 단계씩 보여 줍니다. 계획과 조사 내용을 읽고, 결정 사항에 답하고, 의견을 채팅으로 보낼 수 있습니다.',
           th: 'แสดงเซสชันที่ `{{skill:rpi}} phase=full` กำลังทำงานอยู่ทีละขั้น เพื่อให้คุณอ่านแผนและผลการค้นคว้า ตอบประเด็นที่ต้องตัดสินใจ และส่งความคิดเห็นไปยังแชตได้'
         },
@@ -271,15 +271,15 @@
           { key: '5', label: { en: 'Research (optional)', vi: 'Research (tùy chọn)', ko: '조사(선택 사항)', th: 'ค้นคว้า (ไม่บังคับ)' } }
         ],
         actions: [
-          { en: 'Answer or override a decision (**Answer**, **Override**).', vi: 'Trả lời hoặc ghi đè một quyết định (**Answer**, **Override**).', ko: '결정 사항에 답하거나 기존 결정을 변경하세요(**Answer**, **Override**).', th: 'ตอบประเด็นที่ต้องตัดสินใจหรือเปลี่ยนคำตัดสินเดิม (**Answer**, **Override**)' },
+          { en: 'Answer or override a decision (**Answer**, **Override**).', vi: 'Đưa ra quyết định hoặc thay đổi quyết định của agent (**Answer**, **Override**).', ko: '결정 사항에 답하거나 기존 결정을 변경하세요(**Answer**, **Override**).', th: 'ตอบประเด็นที่ต้องตัดสินใจหรือเปลี่ยนคำตัดสินเดิม (**Answer**, **Override**)' },
           { en: 'Add a **Comment** or **Suggest an edit** on a row.', vi: 'Thêm **Comment** hoặc **Suggest an edit** cho một dòng.', ko: '행에 **Comment**로 댓글을 달거나 **Suggest an edit**로 수정을 제안하세요.', th: 'เพิ่มความคิดเห็นด้วย **Comment** หรือเสนอการแก้ไขด้วย **Suggest an edit** ในแถวนั้น' },
-          { en: 'Request, skip, or disable the optional phases Challenge, Research, Critique, and Refine.', vi: 'Yêu cầu, bỏ qua hoặc tắt các phase tùy chọn Challenge, Research, Critique và Refine.', ko: '선택 단계인 Challenge, Research, Critique, Refine을 요청하거나 건너뛰거나 비활성화하세요.', th: 'ขอให้ทำ ข้าม หรือปิดขั้นตอนเสริม Challenge, Research, Critique และ Refine' },
+          { en: 'Request, skip, or disable the optional phases Challenge, Research, Critique, and Refine.', vi: 'Yêu cầu, bỏ qua hoặc tắt các giai đoạn tùy chọn Challenge, Research, Critique và Refine.', ko: '선택 단계인 Challenge, Research, Critique, Refine을 요청하거나 건너뛰거나 비활성화하세요.', th: 'ขอให้ทำ ข้าม หรือปิดขั้นตอนเสริม Challenge, Research, Critique และ Refine' },
           { en: 'Check everything in **Review and send**, then choose **Send now** or **Queue**.', vi: 'Xem lại mọi thứ trong **Review and send**, rồi chọn **Send now** hoặc **Queue**.', ko: '**Review and send**에서 모든 내용을 확인한 뒤 **Send now** 또는 **Queue**를 선택하세요.', th: 'ตรวจสอบทุกอย่างใน **Review and send** แล้วเลือก **Send now** หรือ **Queue**' }
         ],
         neverDoes: [
           {
             en: 'It never changes the files in `.copilot-tracking/` directly. It shows them, collects your input, and passes the input to the chat session, which updates the files.',
-            vi: 'Nó không bao giờ sửa trực tiếp các tệp trong `.copilot-tracking/`. Nó hiển thị các tệp, thu thập ý kiến của bạn và chuyển cho phiên chat, nơi cập nhật các tệp đó.',
+            vi: 'Canvas không sửa trực tiếp các tệp trong `.copilot-tracking/`. Canvas hiển thị nội dung tệp và chuyển phản hồi của bạn đến phiên chat để cập nhật tệp.',
             ko: '캔버스는 `.copilot-tracking/`의 파일을 직접 변경하지 않습니다. 파일을 보여 주고 의견을 모아 채팅 세션으로 전달하면 채팅 세션이 파일을 업데이트합니다.',
             th: 'แคนวาสไม่แก้ไขไฟล์ใน `.copilot-tracking/` โดยตรง แต่จะแสดงไฟล์ รวบรวมความคิดเห็นของคุณ แล้วส่งให้เซสชันแชตอัปเดตไฟล์'
           }
@@ -292,7 +292,7 @@
         notConfirmed: [
           {
             en: 'The RPI skill loads its canvas instructions only for multi-phase runs (`phase=full` or a resumed session), so a single-phase run such as `{{skill:rpi}} phase=plan` does not open the canvas by itself. Whether a canvas you open yourself follows such a run is not stated in the docs.',
-            vi: 'Skill RPI chỉ nạp hướng dẫn về canvas cho các lần chạy nhiều phase (`phase=full` hoặc phiên được tiếp tục), nên một lần chạy một phase như `{{skill:rpi}} phase=plan` không tự mở canvas. Tài liệu không nói liệu canvas do bạn tự mở có theo dõi lần chạy như vậy hay không.',
+            vi: 'Skill RPI chỉ nạp hướng dẫn về canvas cho các lần chạy nhiều giai đoạn (`phase=full` hoặc phiên được tiếp tục), nên khi bạn chỉ chạy một giai đoạn như `{{skill:rpi}} phase=plan` thì canvas không tự mở. Tài liệu không nói liệu canvas do bạn tự mở có theo dõi lần chạy như vậy hay không.',
             ko: 'RPI 스킬은 여러 단계를 실행할 때만(`phase=full` 또는 재개한 세션) 캔버스 지침을 불러옵니다. 따라서 `{{skill:rpi}} phase=plan`처럼 한 단계만 실행하면 캔버스가 자동으로 열리지 않습니다. 직접 연 캔버스가 이러한 실행을 추적하는지는 문서에 나와 있지 않습니다.',
             th: 'สกิล RPI โหลดคำสั่งสำหรับแคนวาสเมื่อทำงานหลายขั้นตอนเท่านั้น (`phase=full` หรือเซสชันที่กลับมาทำต่อ) การทำงานขั้นตอนเดียว เช่น `{{skill:rpi}} phase=plan` จึงไม่เปิดแคนวาสเอง เอกสารไม่ได้ระบุว่าแคนวาสที่คุณเปิดเองจะติดตามการทำงานแบบนี้หรือไม่'
           }
@@ -329,9 +329,9 @@
         screenshots: false,
         purpose: {
           en: 'Shows one code review beside the chat: what changed and why, how the changed parts connect, what each reviewer has covered, the findings, and the pull request discussion.',
-          vi: 'Hiển thị một lần code review bên cạnh chat: điều gì đã thay đổi và vì sao, các phần thay đổi liên kết với nhau thế nào, mỗi reviewer đã bao phủ những gì, các phát hiện và phần thảo luận của pull request.',
-          ko: '채팅 옆에 코드 검토 한 건을 표시합니다. 변경 내용과 이유, 변경된 부분 간의 관계, 검토자별 검토 범위, 발견 사항, 끌어오기 요청의 논의를 볼 수 있습니다.',
-          th: 'แสดงการตรวจทานโค้ดหนึ่งรายการข้างแชต ทั้งสิ่งที่เปลี่ยนและเหตุผล ความเชื่อมโยงของส่วนที่เปลี่ยน ขอบเขตที่ผู้ตรวจแต่ละคนตรวจแล้ว ข้อค้นพบ และการสนทนาในคำขอดึงโค้ด'
+          vi: 'Hiển thị một lần code review bên cạnh chat: điều gì đã thay đổi và vì sao, các phần thay đổi liên kết với nhau thế nào, mỗi reviewer đã kiểm tra những phần nào, các phát hiện và phần thảo luận của pull request.',
+          ko: '채팅 옆에 코드 검토 한 건을 표시합니다. 변경 내용과 이유, 변경된 부분 간의 관계, 검토자별 검토 범위, 발견 사항, pull request의 논의 내용을 볼 수 있습니다.',
+          th: 'แสดงการตรวจทานโค้ดหนึ่งรายการข้างแชต ทั้งสิ่งที่เปลี่ยนและเหตุผล ความเชื่อมโยงของส่วนที่เปลี่ยน ขอบเขตที่ผู้ตรวจแต่ละคนตรวจแล้ว ข้อค้นพบ และการสนทนาใน pull request'
         },
         opens: {
           en: '`{{skill:code-review}}` opens it on the active review when your client offers canvases. To return to an earlier review, ask `{{skill:code-review}}` to reopen it from that review\'s `review-state.json`. The canvas is optional: without it, `{{skill:code-review}}` runs in chat with the same snapshot, evidence, and dispositions.',
@@ -353,13 +353,13 @@
           {
             en: 'It never edits source files, posts comments, submits or approves reviews, resolves threads, or merges pull requests, and it holds no provider credentials. It does record your feedback in `feedback.json` inside the review folder.',
             vi: 'Nó không bao giờ sửa tệp nguồn, đăng bình luận, gửi hoặc phê duyệt review, đóng thread hay merge pull request, và không giữ thông tin xác thực của nhà cung cấp. Nó có ghi phản hồi của bạn vào `feedback.json` trong thư mục review.',
-            ko: '캔버스는 소스 파일을 편집하거나 댓글을 게시하거나 검토를 제출·승인하거나 스레드를 해결 처리하거나 끌어오기 요청을 병합하지 않으며, 공급자 자격 증명도 보관하지 않습니다. 단, 의견은 검토 폴더의 `feedback.json`에 기록합니다.',
-            th: 'แคนวาสไม่แก้ไขไฟล์ต้นฉบับ ไม่โพสต์ความคิดเห็น ไม่ส่งหรืออนุมัติการตรวจทาน ไม่ปิดเธรด ไม่ผสานคำขอดึงโค้ด และไม่เก็บข้อมูลรับรองของผู้ให้บริการ แต่จะบันทึกความคิดเห็นของคุณใน `feedback.json` ในโฟลเดอร์การตรวจทาน'
+            ko: '캔버스는 소스 파일을 편집하거나 댓글을 게시하거나 검토를 제출·승인하거나 스레드를 해결 처리하거나 pull request를 병합하지 않으며, 공급자 자격 증명도 보관하지 않습니다. 단, 의견은 검토 폴더의 `feedback.json`에 기록합니다.',
+            th: 'แคนวาสไม่แก้ไขไฟล์ต้นฉบับ ไม่โพสต์ความคิดเห็น ไม่ส่งหรืออนุมัติการตรวจทาน ไม่ปิดเธรด ไม่รวมโค้ดจาก pull request และไม่เก็บข้อมูลรับรองของผู้ให้บริการ แต่จะบันทึกความคิดเห็นของคุณใน `feedback.json` ในโฟลเดอร์การตรวจทาน'
           }
         ],
         limits: [
           { en: 'It is a preview feature: a client update can change how it opens or renders.', vi: 'Đây là tính năng preview: bản cập nhật của client có thể thay đổi cách mở hoặc hiển thị.', ko: '미리 보기 기능이므로 클라이언트 업데이트에 따라 여는 방식이나 화면 표시가 달라질 수 있습니다.', th: 'นี่เป็นฟีเจอร์รุ่นตัวอย่าง วิธีเปิดหรือการแสดงผลอาจเปลี่ยนไปเมื่ออัปเดตไคลเอ็นต์' },
-          { en: '**Reviewed** means every required perspective finished its files. It is not human approval.', vi: '**Reviewed** nghĩa là mọi góc nhìn bắt buộc đã xem xong các tệp của mình. Đó không phải là sự phê duyệt của con người.', ko: '**Reviewed**는 필수 관점별로 해당 파일 검토를 모두 마쳤다는 뜻입니다. 사람이 승인했다는 뜻은 아닙니다.', th: '**Reviewed** หมายถึงตรวจไฟล์ที่เกี่ยวข้องครบทุกมุมมองที่กำหนดแล้ว ไม่ได้หมายความว่ามีผู้อนุมัติแล้ว' },
+          { en: '**Reviewed** means every required perspective finished its files. It is not human approval.', vi: '**Reviewed** nghĩa là các tệp liên quan đã được review theo đủ các góc độ bắt buộc. Trạng thái này không có nghĩa là người phụ trách đã phê duyệt.', ko: '**Reviewed**는 필수 관점별로 해당 파일 검토를 모두 마쳤다는 뜻입니다. 사람이 승인했다는 뜻은 아닙니다.', th: '**Reviewed** หมายถึงตรวจไฟล์ที่เกี่ยวข้องครบทุกมุมมองที่กำหนดแล้ว ไม่ได้หมายความว่ามีผู้อนุมัติแล้ว' },
           { en: 'Outcome shows a recommendation only for a completed review.', vi: 'Outcome chỉ hiển thị đề xuất khi lần review đã hoàn tất.', ko: 'Outcome에는 검토가 완료된 경우에만 권장 사항이 표시됩니다.', th: 'Outcome จะแสดงคำแนะนำเมื่อตรวจทานเสร็จแล้วเท่านั้น' }
         ],
         notConfirmed: [],
@@ -388,7 +388,7 @@
         screenshots: false,
         purpose: {
           en: 'Shows how Copilot used a session as a live, readable log: prompts, responses, tool calls and their results, subagents, and context use.',
-          vi: 'Hiển thị cách Copilot đã dùng một phiên dưới dạng nhật ký trực tiếp, dễ đọc: prompt, phản hồi, lệnh gọi tool và kết quả, subagent và mức dùng context.',
+          vi: 'Nhật ký cập nhật theo thời gian thực giúp bạn theo dõi hoạt động của Copilot trong phiên: prompt, phản hồi, các lần gọi công cụ và kết quả, subagent và lượng ngữ cảnh đã dùng.',
           ko: 'Copilot이 세션에서 수행한 작업을 읽기 쉬운 실시간 로그로 보여 줍니다. 프롬프트, 응답, 도구 호출과 결과, 하위 에이전트, 컨텍스트 사용량을 확인할 수 있습니다.',
           th: 'แสดงการทำงานของ Copilot ในเซสชันเป็นบันทึกสดที่อ่านง่าย ทั้งพรอมต์ คำตอบ การเรียกเครื่องมือและผลลัพธ์ เอเจนต์ย่อย และการใช้บริบท'
         },
@@ -410,7 +410,7 @@
         neverDoes: [],
         neverDoesNote: {
           en: 'The docs have no list of things this canvas never does. They only say it reads session folders, writes no files and calls only read-only session methods.',
-          vi: 'Tài liệu không có danh sách những việc canvas này không bao giờ làm. Tài liệu chỉ nói nó đọc thư mục phiên, không ghi file và chỉ gọi các phương thức phiên chỉ-đọc.',
+          vi: 'Tài liệu không liệt kê những việc canvas này tuyệt đối không làm. Tài liệu chỉ nêu rằng canvas đọc thư mục phiên, không ghi tệp và chỉ gọi các phương thức đọc dữ liệu phiên.',
           ko: '문서에는 이 캔버스가 절대 하지 않는 작업의 목록이 없습니다. 세션 폴더를 읽고, 파일을 쓰지 않으며, 읽기 전용 세션 메서드만 호출한다고만 명시되어 있습니다.',
           th: 'เอกสารไม่ได้แจกแจงสิ่งที่แคนวาสนี้จะไม่ทำ ระบุเพียงว่าแคนวาสอ่านโฟลเดอร์เซสชัน ไม่เขียนไฟล์ และเรียกเฉพาะเมธอดของเซสชันที่อ่านได้อย่างเดียว'
         },
@@ -495,7 +495,7 @@
     },
     {
       en: '"Do I need Azure?" says no Azure subscription is required and cites prerequisites.md.',
-      vi: '"Do I need Azure?" cho biết không cần đăng ký Azure và dẫn nguồn prerequisites.md.',
+      vi: '"Do I need Azure?" cho biết không cần có gói đăng ký Azure và dẫn nguồn prerequisites.md.',
       ko: '"Do I need Azure?"에는 Azure 구독이 필요 없다고 답하고 prerequisites.md를 인용합니다.',
       th: 'คำถาม "Do I need Azure?" ได้คำตอบว่าไม่ต้องมีการสมัครใช้งาน Azure และอ้างอิง prerequisites.md'
     },
@@ -507,19 +507,19 @@
     },
     {
       en: '"I missed the session. How can I catch up?" points to the lab guide and the 14:00 recap, citing faq.md.',
-      vi: '"I missed the session. How can I catch up?" chỉ đến hướng dẫn lab và buổi ôn lúc 14:00, dẫn nguồn faq.md.',
+      vi: '"I missed the session. How can I catch up?" hướng dẫn người học xem tài liệu thực hành và tham gia buổi ôn tập lúc 14:00, dẫn nguồn faq.md.',
       ko: '"I missed the session. How can I catch up?"에는 실습 가이드와 14:00 복습 시간을 안내하고 faq.md를 인용합니다.',
       th: 'คำถาม "I missed the session. How can I catch up?" ได้คำแนะนำให้ดูคู่มือแล็บและเข้าร่วมช่วงสรุปเวลา 14:00 โดยอ้างอิง faq.md'
     },
     {
       en: 'Empty or unsupported questions, including "Is parking free?" and "Where is Lab 2?", replace any previous answer with "Not in the workshop materials." and no citation.',
-      vi: 'Câu trống hoặc ngoài phạm vi như "Is parking free?" và "Where is Lab 2?" thay câu trả lời cũ bằng "Not in the workshop materials." và không dẫn nguồn.',
+      vi: 'Nếu người dùng để trống câu hỏi hoặc hỏi ngoài phạm vi, chẳng hạn "Is parking free?" hay "Where is Lab 2?", hãy thay câu trả lời trước đó bằng "Not in the workshop materials." và không dẫn nguồn.',
       ko: '질문을 비워 두거나 "Is parking free?", "Where is Lab 2?"처럼 지원하지 않는 질문을 하면 이전 답변을 "Not in the workshop materials."로 바꾸고 출처를 표시하지 않습니다.',
       th: 'หากเว้นคำถามว่างไว้หรือถามคำถามที่ไม่รองรับ เช่น "Is parking free?" และ "Where is Lab 2?" ให้แทนที่คำตอบเดิมด้วย "Not in the workshop materials." โดยไม่แสดงแหล่งอ้างอิง'
     },
     {
       en: 'Tab reaches the labelled question field and Ask button with visible focus. Enter submits. The page follows the system light or dark theme.',
-      vi: 'Tab đến ô câu hỏi có nhãn và nút Ask với viền focus rõ. Enter gửi câu hỏi. Trang theo giao diện sáng hoặc tối của hệ thống.',
+      vi: 'Nhấn Tab để lần lượt chuyển đến ô nhập câu hỏi có nhãn và nút Ask. Vị trí con trỏ bàn phím phải dễ nhận biết. Nhấn Enter để gửi câu hỏi. Trang tự chuyển giữa giao diện sáng và tối theo cài đặt hệ thống.',
       ko: 'Tab을 누르면 레이블이 있는 질문 입력란과 Ask 버튼으로 포커스가 이동하며 현재 위치가 눈에 보입니다. Enter로 제출합니다. 페이지는 시스템의 밝은 테마 또는 어두운 테마를 따릅니다.',
       th: 'กด Tab เพื่อไปยังช่องคำถามที่มีป้ายกำกับและปุ่ม Ask โดยเห็นตำแหน่งโฟกัสชัดเจน กด Enter เพื่อส่ง หน้าเว็บใช้ธีมสว่างหรือมืดตามระบบ'
     },
@@ -534,7 +534,7 @@
   var roomRequirements = [
     {
       en: 'Keep Room A in agenda.md. For the same lab and field, the latest explicit announcement overrides the agenda.',
-      vi: 'Giữ Room A trong agenda.md. Với cùng lab và cùng thông tin, ưu tiên thông báo mới nhất nêu rõ thay đổi.',
+      vi: 'Giữ Room A trong agenda.md. Nếu thông báo nêu rõ thay đổi cho một mục của bài lab, hãy ưu tiên thông báo mới nhất về mục đó thay cho lịch gốc.',
       ko: 'agenda.md에는 Room A를 그대로 두세요. 같은 실습의 같은 항목은 가장 최근에 명시된 공지 내용이 일정표보다 우선합니다.',
       th: 'คง Room A ไว้ใน agenda.md สำหรับแล็บและช่องข้อมูลเดียวกัน ให้ยึดประกาศล่าสุดที่ระบุข้อมูลนั้นชัดเจนแทนกำหนดการ'
     },
@@ -552,9 +552,9 @@
     },
     {
       en: 'After asking about Room B, parking and Lab 2 still get the unsupported answer with no citation.',
-      vi: 'Sau câu hỏi về phòng, câu hỏi bãi xe và Lab 2 vẫn báo thiếu thông tin, không dẫn nguồn.',
-      ko: 'Room B에 대해 질문한 뒤에도 주차와 Lab 2에 대해서는 출처 없이 지원하지 않는 질문이라는 답변이 나옵니다.',
-      th: 'หลังจากถามเรื่อง Room B แล้ว คำถามเรื่องที่จอดรถและ Lab 2 ยังคงได้คำตอบสำหรับคำถามที่ไม่รองรับโดยไม่มีแหล่งอ้างอิง'
+      vi: 'Sau khi hỏi về Room B, nếu hỏi tiếp về chỗ đỗ xe hoặc Lab 2, trợ lý vẫn phải báo rằng tài liệu không có thông tin và không dẫn nguồn.',
+      ko: 'Room B에 관해 물은 뒤 주차나 Lab 2에 대해 질문해도 여전히 자료에 없는 내용이라는 답변이 나오며 출처는 표시되지 않습니다.',
+      th: 'หลังจากถามเรื่อง Room B แล้ว หากถามต่อเรื่องที่จอดรถหรือ Lab 2 ผู้ช่วยยังต้องแจ้งว่าไม่มีข้อมูลในเอกสารเวิร์กช็อปโดยไม่แสดงแหล่งอ้างอิง'
     }
   ];
 
@@ -564,8 +564,8 @@
       sources: sources,
       brief: {
         en: 'Contoso trainers keep answering the same questions. Build Contoso Workshop Assistant, an English offline prototype in just index.html, styles.css and app.js. Embed these five fictional documents in app.js. Match supported questions deterministically, ignoring case and punctuation. Cite filenames and never guess. No model, backend, saved questions or external reads.\n\n' + sources,
-        vi: 'Giảng viên Contoso phải trả lời nhiều câu hỏi lặp lại. Xây dựng Contoso Workshop Assistant, bản mẫu ngoại tuyến bằng tiếng Anh chỉ gồm index.html, styles.css và app.js. Nhúng năm tài liệu giả lập sau vào app.js. Đối chiếu câu hỏi theo quy tắc cố định, bỏ qua hoa thường và dấu câu. Dẫn tên tệp, không đoán. Không lưu câu hỏi, không dùng model, backend hay đọc bên ngoài.\n\n' + sources,
-        ko: 'Contoso 강사들은 같은 질문에 반복해서 답하고 있습니다. index.html, styles.css, app.js만 사용해 영어로 작동하는 오프라인 프로토타입 Contoso Workshop Assistant를 만드세요. 가상의 문서 다섯 개를 app.js에 삽입하세요. 대소문자와 문장 부호를 무시하고 항상 같은 규칙으로 지원되는 질문을 찾아 매칭하세요. 파일 이름을 출처로 제시하고 절대 추측하지 마세요. 모델이나 백엔드를 사용하거나 질문을 저장하거나 외부 데이터를 읽지 마세요.\n\n' + sources,
+        vi: 'Giảng viên Contoso phải trả lời nhiều câu hỏi lặp lại. Xây dựng Contoso Workshop Assistant, bản mẫu ngoại tuyến bằng tiếng Anh chỉ gồm index.html, styles.css và app.js. Nhúng năm tài liệu giả lập sau vào app.js. Dùng quy tắc cố định để nhận diện các câu hỏi được hỗ trợ, không phân biệt chữ hoa, chữ thường và bỏ qua dấu câu. Ghi rõ tên tệp nguồn, không suy đoán. Không dùng model hay backend, không lưu câu hỏi và không đọc dữ liệu bên ngoài.\n\n' + sources,
+        ko: 'Contoso 강사들은 같은 질문에 반복해서 답하고 있습니다. index.html, styles.css, app.js만 사용해 영어로 작동하는 오프라인 프로토타입 Contoso Workshop Assistant를 만드세요. 가상의 문서 다섯 개를 app.js에 삽입하세요. 대소문자와 문장 부호를 무시하고 정해진 규칙에 따라 지원하는 질문을 판별하세요. 파일 이름을 출처로 제시하고 절대 추측하지 마세요. 모델이나 백엔드를 사용하거나 질문을 저장하거나 외부 데이터를 읽지 마세요.\n\n' + sources,
         th: 'ผู้สอนของ Contoso ต้องตอบคำถามเดิมซ้ำ ๆ สร้าง Contoso Workshop Assistant ต้นแบบภาษาอังกฤษที่ทำงานออฟไลน์โดยใช้เพียง index.html, styles.css และ app.js ฝังเอกสารสมมติทั้งห้าฉบับนี้ใน app.js จับคู่คำถามที่รองรับด้วยกฎตายตัวโดยไม่สนตัวพิมพ์เล็กใหญ่และเครื่องหมายวรรคตอน อ้างอิงชื่อไฟล์และห้ามเดา ห้ามใช้โมเดลหรือระบบหลังบ้าน ห้ามบันทึกคำถามหรืออ่านข้อมูลจากภายนอก\n\n' + sources
       },
       requirements: requirements,

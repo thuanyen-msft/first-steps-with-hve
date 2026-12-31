@@ -153,7 +153,7 @@
     'partner-hero': {
       alt: L(
         'Illustrative account brief: a renewal in 12 days and a request for a fee comparison lead to a suggestion for the manager to review.',
-        'Minh họa bản tin khách hàng: còn 12 ngày tới kỳ gia hạn và có yêu cầu so sánh phí. Đề xuất cần quản lý xem xét.'
+        'Bản tóm tắt hồ sơ khách hàng minh họa: còn 12 ngày đến kỳ gia hạn và khách hàng đã yêu cầu so sánh phí. Từ hai dữ kiện này, trợ lý đề xuất bước tiếp theo để chuyên viên quan hệ khách hàng xem xét.'
       ),
       draw: scene(480, 320, function (k) {
         return [
@@ -168,8 +168,8 @@
           k.tx(24, 186, L('Activity down · cause unknown', 'Giao dịch giảm · chưa rõ lý do')),
           chip(k, 355, 170, 'T1 · Data', true),
           region(k, 20, 210, 440, 90),
-          k.tx(36, 238, L('Suggested next action', 'Đề xuất tiếp theo'), 'sc-muted'),
-          k.tx(36, 274, L('Prepare a fee comparison', 'Chuẩn bị so sánh phí'), 'sc-title'),
+          k.tx(36, 238, L('Suggested next action', 'Bước tiếp theo được đề xuất'), 'sc-muted'),
+          k.tx(36, 274, L('Prepare a fee comparison', 'Lập bảng so sánh phí'), 'sc-title'),
           k.rect(342, 247, 104, 34, 'sc-chip-accent'),
           k.tx(394, 269, L('Draft', 'Bản nháp'), 'sc-on-accent sc-middle')
         ];
@@ -327,7 +327,7 @@
     'rpi-rail': {
       alt: {
         en: 'The RPI lifecycle: Plan, Implement, Review, and Follow-up in a row, with optional Challenge, Research, Critique, Refine, and Walkthrough branching off.',
-        vi: 'Vòng đời RPI: Plan, Implement, Review và Follow-up thành một hàng, cùng các pha tùy chọn Challenge, Research, Critique, Refine và Walkthrough rẽ nhánh.',
+        vi: 'Sơ đồ RPI có bốn giai đoạn chính trên cùng một hàng: Plan, Implement, Review và Follow-up. Các nhánh tùy chọn gồm Challenge, Research, Critique, Refine và Walkthrough.',
         ko: 'RPI 수명 주기: Plan, Implement, Review, Follow-up이 한 줄로 이어지고 선택 단계인 Challenge, Research, Critique, Refine, Walkthrough가 가지처럼 뻗어 있습니다.',
         th: 'วงจร RPI แสดง Plan, Implement, Review และ Follow-up เรียงกันเป็นแถว โดยมีขั้นตอนเสริม Challenge, Research, Critique, Refine และ Walkthrough แยกออกเป็นแขนง'
       },
@@ -425,7 +425,7 @@
       markers: [1, 2, 3, 4],
       alt: {
         en: 'The RPI Workflow canvas with four numbered regions. The simplified header shows the four core phases; optional Research and optional-phase controls are not pictured.',
-        vi: 'Canvas RPI Workflow với bốn vùng được đánh số. Header giản lược hiển thị bốn phase cốt lõi; không minh họa Research và các điều khiển phase tùy chọn.',
+        vi: 'Canvas RPI Workflow với bốn vùng được đánh số. Phần đầu chỉ hiển thị bốn giai đoạn cốt lõi, không minh họa Research hay các nút điều khiển giai đoạn tùy chọn.',
         ko: '네 영역에 번호를 매긴 RPI Workflow 캔버스입니다. 간략화한 머리글에 기본 단계 네 개가 표시되며 선택 단계인 Research와 선택 단계용 컨트롤은 그림에 없습니다.',
         th: 'แคนวาส RPI Workflow ที่แบ่งเป็นสี่ส่วนพร้อมหมายเลข ส่วนหัวแบบย่อแสดงสี่ขั้นตอนหลัก ภาพนี้ไม่แสดงขั้นตอนเสริม Research และตัวควบคุมขั้นตอนเสริม'
       },
@@ -486,7 +486,7 @@
       markers: [1, 2, 3, 4],
       alt: {
         en: 'The Plan view of the RPI Workflow canvas: a summary with its readiness, a decision waiting for you, the phases and tasks, and the change map.',
-        vi: 'Màn hình Plan của canvas RPI Workflow: phần tóm tắt cùng mức sẵn sàng, một quyết định đang chờ bạn, các phase và tác vụ, và sơ đồ thay đổi (change map).',
+        vi: 'Màn hình Plan của canvas RPI Workflow: phần tóm tắt và mức độ sẵn sàng, một vấn đề chờ bạn quyết định, các giai đoạn và tác vụ cùng sơ đồ thay đổi (change map).',
         ko: 'RPI Workflow 캔버스의 Plan 보기입니다. 요약과 준비 상태, 결정을 기다리는 항목, 단계와 작업, 변경 맵이 표시됩니다.',
         th: 'มุมมอง Plan ของแคนวาส RPI Workflow แสดงสรุปพร้อมสถานะความพร้อม ประเด็นที่รอคุณตัดสินใจ ขั้นตอนและงาน และแผนผังการเปลี่ยนแปลง'
       },
@@ -547,9 +547,9 @@
       markers: [1, 2, 3, 4],
       alt: {
         en: 'The optional Research view: a summary with its readiness, findings with evidence chips and confidence, the research lanes, and the Ask for more research button.',
-        vi: 'Màn hình Research (tùy chọn): phần tóm tắt cùng mức sẵn sàng, các phát hiện kèm chip bằng chứng và độ tin cậy, các nhánh nghiên cứu và nút Ask for more research.',
-        ko: '선택 단계인 Research 보기입니다. 요약과 준비 상태, 근거 칩과 신뢰도가 있는 발견 사항, 조사 진행 현황, Ask for more research 버튼이 표시됩니다.',
-        th: 'มุมมอง Research ซึ่งเป็นขั้นตอนเสริม แสดงสรุปพร้อมสถานะความพร้อม ข้อค้นพบพร้อมชิปหลักฐานและระดับความมั่นใจ ช่องสถานะการค้นคว้า และปุ่ม Ask for more research'
+        vi: 'Màn hình Research (tùy chọn): phần tóm tắt và mức độ sẵn sàng, các phát hiện kèm nhãn bằng chứng và độ tin cậy, tiến độ từng nhánh nghiên cứu và nút Ask for more research.',
+        ko: '선택 단계인 Research 화면에 요약과 준비 상태, 발견 사항별 근거 링크와 신뢰도, 조사 진행 현황, Ask for more research 버튼이 표시됩니다.',
+        th: 'หน้าจอ Research ซึ่งเป็นขั้นตอนเสริม แสดงข้อมูลสรุปและสถานะความพร้อม ข้อค้นพบพร้อมป้ายหลักฐานและระดับความมั่นใจ ความคืบหน้าของแต่ละงานวิจัย และปุ่ม Ask for more research'
       },
       draw: scene(480, 262, function (k) {
         var out = [
@@ -609,7 +609,7 @@
       markers: [1, 2, 3, 4],
       alt: {
         en: 'The Review view: the assessment summary with severity counts, a finding with Expected and Observed side by side, and the agent\'s decision card, where the work goes next, and the Question this decision button.',
-        vi: 'Màn hình Review: phần tóm tắt đánh giá cùng số lượng theo mức độ nghiêm trọng, một phát hiện với Expected và Observed đặt cạnh nhau, và thẻ quyết định của agent, nơi công việc đi tiếp, cùng nút Question this decision.',
+        vi: 'Màn hình Review: phần tóm tắt đánh giá cùng số lượng theo mức độ nghiêm trọng, một phát hiện với Expected và Observed đặt cạnh nhau, và thẻ cho biết quyết định của agent và bước xử lý tiếp theo, kèm nút Question this decision.',
         ko: 'Review 보기입니다. 심각도별 개수가 있는 평가 요약, Expected와 Observed가 나란히 표시된 발견 사항, 에이전트의 결정 카드, 다음 작업 단계, Question this decision 버튼이 표시됩니다.',
         th: 'มุมมอง Review แสดงสรุปการประเมินพร้อมจำนวนตามระดับความรุนแรง ข้อค้นพบที่แสดง Expected และ Observed คู่กัน การ์ดการตัดสินใจของเอเจนต์ ขั้นตอนถัดไปของงาน และปุ่ม Question this decision'
       },
@@ -697,7 +697,7 @@
       markers: [1, 2, 3, 4],
       alt: {
         en: 'Workflow preferences: the core phases Plan, Implement, Review, and Follow-up and the optional phases Challenge, Critique, Refine, and Research, the settings of the chosen phase with a Request button, the execution and subagent choices with Queue Plan preference, and the Save to AGENTS.md and Save to RPI skill buttons.',
-        vi: 'Workflow preferences: các phase cốt lõi Plan, Implement, Review, Follow-up và các phase tùy chọn Challenge, Critique, Refine, Research, phần cài đặt của phase đang chọn với nút Request, các lựa chọn nơi chạy và subagent cùng nút Queue Plan preference, và các nút Save to AGENTS.md, Save to RPI skill.',
+        vi: 'Workflow preferences: các giai đoạn cốt lõi Plan, Implement, Review, Follow-up và các giai đoạn tùy chọn Challenge, Critique, Refine, Research, phần cài đặt của giai đoạn đang chọn với nút Request, các lựa chọn nơi chạy và subagent cùng nút Queue Plan preference, và các nút Save to AGENTS.md, Save to RPI skill.',
         ko: 'Workflow preferences에는 기본 단계 Plan, Implement, Review, Follow-up과 선택 단계 Challenge, Critique, Refine, Research가 표시됩니다. 선택한 단계의 설정과 Request 버튼, 실행 및 하위 에이전트 옵션과 Queue Plan preference 버튼, Save to AGENTS.md와 Save to RPI skill 버튼도 있습니다.',
         th: 'Workflow preferences แสดงขั้นตอนหลัก Plan, Implement, Review และ Follow-up และขั้นตอนเสริม Challenge, Critique, Refine และ Research พร้อมการตั้งค่าของขั้นที่เลือกและปุ่ม Request ตัวเลือกการทำงานและเอเจนต์ย่อยพร้อม Queue Plan preference และปุ่ม Save to AGENTS.md กับ Save to RPI skill'
       },
@@ -739,7 +739,7 @@
       markers: [1, 2, 3, 4],
       alt: {
         en: 'The Code Review canvas: the Capture, Review, and Outcome stage rail, the Needs you counter, and the coverage board with the lanes Needs review, In progress, and Reviewed.',
-        vi: 'Canvas Code Review: thanh giai đoạn Capture, Review, Outcome, bộ đếm Needs you, và bảng độ bao phủ (coverage board) với các làn Needs review, In progress và Reviewed.',
+        vi: 'Canvas Code Review: thanh giai đoạn Capture, Review, Outcome, bộ đếm Needs you, và bảng theo dõi phạm vi review với các cột Needs review, In progress và Reviewed.',
         ko: 'Code Review 캔버스에는 Capture, Review, Outcome 단계 표시줄과 Needs you 카운터, Needs review, In progress, Reviewed 열이 있는 검토 범위 보드가 표시됩니다.',
         th: 'แคนวาส Code Review แสดงแถบขั้นตอน Capture, Review และ Outcome ตัวนับ Needs you และกระดานขอบเขตการตรวจทานที่มีคอลัมน์ Needs review, In progress และ Reviewed'
       },
@@ -770,9 +770,9 @@
       markers: [1, 2, 3, 4],
       alt: {
         en: 'Code Review findings: counts by severity and vector, a finding row with its vector pill, an expanded finding with evidence chips, and the Explain, Investigate, and Dispute actions.',
-        vi: 'Các phát hiện trong Code Review: số lượng theo mức độ nghiêm trọng và vector, một dòng phát hiện với pill vector, một phát hiện đã mở rộng cùng các chip bằng chứng, và các hành động Explain, Investigate, Dispute.',
-        ko: 'Code Review의 발견 사항입니다. 심각도와 검토 관점별 개수, 관점 태그가 있는 발견 사항 행, 근거 칩이 표시된 펼친 발견 사항, Explain, Investigate, Dispute 작업이 보입니다.',
-        th: 'ข้อค้นพบใน Code Review แสดงจำนวนตามความรุนแรงและด้านที่ตรวจ แถวข้อค้นพบพร้อมป้ายด้านที่ตรวจ ข้อค้นพบที่ขยายให้เห็นชิปหลักฐาน และคำสั่ง Explain, Investigate และ Dispute'
+        vi: 'Các phát hiện trong Code Review: thống kê theo mức độ nghiêm trọng và góc độ review, một dòng có nhãn chỉ góc độ review, một phát hiện đã mở rộng để xem các liên kết đến bằng chứng và các thao tác Explain, Investigate, Dispute.',
+        ko: 'Code Review 화면에 심각도와 검토 관점별 발견 사항 수, 검토 관점 태그가 붙은 항목, 근거 링크가 보이도록 펼친 항목과 Explain, Investigate, Dispute 작업이 표시됩니다.',
+        th: 'หน้าจอ Code Review แสดงจำนวนข้อค้นพบแยกตามระดับความรุนแรงและด้านที่ตรวจ แถวข้อค้นพบพร้อมป้ายบอกด้านที่ตรวจ รายการที่ขยายให้เห็นป้ายหลักฐาน และคำสั่ง Explain, Investigate และ Dispute'
       },
       draw: scene(480, 272, function (k) {
         return [

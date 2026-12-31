@@ -10,40 +10,40 @@
   var delivery = T('Delivery planning', 'Kế hoạch triển khai');
   partner.ui = {
     pageTitle: T('HVE Innovation Partner Workshop · HVE Workshops', 'Workshop đổi mới HVE cho đối tác · HVE Workshops'),
-    pageDescription: T('Design a cited account brief with Contoso and plan how to bring it to market.', 'Cùng Contoso thiết kế bản tin khách hàng có nguồn và lập kế hoạch đưa ra thị trường.'),
+    pageDescription: T('Design a cited account brief with Contoso and plan how to bring it to market.', 'Cùng Contoso thiết kế giải pháp tạo bản tóm tắt hồ sơ khách hàng có dẫn nguồn và lập kế hoạch đưa giải pháp ra thị trường.'),
     heroEyebrow: T('Apply HVE · Teams of 4–6', 'Áp dụng HVE · Nhóm 4–6 người'),
     heroLead: T(
       'Design Contoso Relationship Manager Intelligence for a bank. Turn scattered account records into a brief a manager can trust, then plan how to deliver and sell it.',
-      'Thiết kế Contoso Relationship Manager Intelligence cho ngân hàng. Tổng hợp hồ sơ rời rạc thành bản tin đáng tin cậy cho quản lý khách hàng, rồi lập kế hoạch triển khai và kinh doanh.'
+      'Thiết kế Contoso Relationship Manager Intelligence cho ngân hàng. Tổng hợp dữ liệu khách hàng từ nhiều nơi thành bản tóm tắt mà chuyên viên quan hệ khách hàng có thể tin cậy. Sau đó, lập kế hoạch triển khai và kinh doanh giải pháp.'
     ),
     startLab: T('Start the workshop', 'Bắt đầu workshop'),
     navLabel: T('Partner workshop navigation', 'Điều hướng workshop đối tác'),
     navSettings: HVE.ui.language,
-    navStart: T('Customer brief', 'Đề bài khách hàng'),
+    navStart: T('Customer brief', 'Đề bài của khách hàng'),
     navCore: design, progressCore: design,
     navHero: delivery, progressHero: delivery,
-    roadmapTitle: T('From customer need to handoff', 'Từ nhu cầu đến bàn giao'),
+    roadmapTitle: T('From customer need to handoff', 'Từ nhu cầu của khách hàng đến khi bàn giao'),
     roadmapHelp: T(
       '4 h 30 min for one team · 5 h for multiple teams. Use VS Code or GitHub Codespaces. No First Steps prerequisite. Your checklist is local to this browser.',
-      '4 giờ 30 phút cho một nhóm · 5 giờ cho nhiều nhóm. Dùng VS Code hoặc GitHub Codespaces. Không cần học phần đầu. Tiến độ chỉ lưu trong trình duyệt này.'
+      '4 giờ 30 phút cho một nhóm · 5 giờ cho nhiều nhóm. Dùng VS Code hoặc GitHub Codespaces. Không cần học trước workshop Những bước đầu với HVE. Danh sách theo dõi tiến độ chỉ được lưu trong trình duyệt này.'
     ),
     agendaIntro: T(
       'Single team: 270 min. For multiple teams, replace M2 with the 120 min exercise and shift M3–M5 by 30 min (300 min total). Times exclude breaks.',
       'Một nhóm: 270 phút. Nếu có nhiều nhóm, thay M2 bằng bài 120 phút và lùi M3–M5 thêm 30 phút (tổng 300 phút). Không tính giờ nghỉ.'
     ),
-    agendaBlocked1: T('Pair with a teammate who has VS Code and Copilot access. Work from the same evidence file.', 'Ghép cặp với bạn có quyền dùng VS Code và Copilot. Dùng cùng tệp bằng chứng.'),
+    agendaBlocked1: T('Pair with a teammate who has VS Code and Copilot access. Work from the same evidence file.', 'Làm việc cùng một thành viên có quyền dùng VS Code và Copilot. Cả hai cùng dùng một tệp bằng chứng.'),
     agendaBlocked3: T('Draft in Markdown if an agent is unavailable. Record what still needs verification.', 'Soạn bản nháp Markdown nếu thiếu agent. Ghi những gì còn cần kiểm chứng.'),
     jumpPlaceholder: T('Try “evidence” or “pricing”', 'Thử “bằng chứng” hoặc “giá”'),
     helpPromptsIntro: T('Copy a team prompt or open its step. Select the named agent in VS Code first.', 'Sao chép prompt của nhóm hoặc mở bước tương ứng. Chọn đúng agent trong VS Code trước.'),
-    printAll: T('Print the workshop', 'In workshop'),
-    completeTitle: T('Partner workshop checklist complete', 'Đã hoàn thành danh sách workshop đối tác'),
+    printAll: T('Print the workshop', 'In toàn bộ nội dung workshop'),
+    completeTitle: T('Partner workshop checklist complete', 'Bạn đã đến cuối danh sách kiểm tra của workshop đối tác'),
     completeLead: T('Review the handoff with the people who own the decisions. Completing this checklist does not approve a deployment or listing.', 'Cùng người ra quyết định xem lại hồ sơ bàn giao. Hoàn tất danh sách không đồng nghĩa với duyệt triển khai hay đăng bán.'),
     completeGuides: T('Asia Partners workshop guide', 'Hướng dẫn workshop của Asia Partners'),
     resetRoute: T('Reset partner workshop', 'Đặt lại workshop đối tác'),
-    resetConfirm: T('Clear only your partner workshop checks and skips? This cannot be undone.', 'Chỉ xóa dấu tích và bước bỏ qua của workshop đối tác? Không thể hoàn tác.'),
+    resetConfirm: T('Clear only your partner workshop checks and skips? This cannot be undone.', 'Xóa các dấu tích và thông tin về những bước đã bỏ qua chỉ trong workshop đối tác? Bạn không thể hoàn tác thao tác này.'),
     resetDone: T('Partner workshop progress reset.', 'Đã đặt lại tiến độ workshop đối tác.'),
     footerAttribution: T('An independent exercise based on the Asia Partners HVE Innovation workshop. Contoso and all account records are fictional.', 'Bài thực hành độc lập dựa trên workshop HVE Innovation của Asia Partners. Contoso và mọi hồ sơ đều giả định.'),
-    footerVerified: T('Workshop method checked against the linked guides on {date}.', 'Đã đối chiếu phương pháp với hướng dẫn liên kết ngày {date}.'),
+    footerVerified: T('Workshop method checked against the linked guides on {date}.', 'Đã đối chiếu phương pháp thực hiện workshop với các tài liệu hướng dẫn trong liên kết vào ngày {date}.'),
     footerLabels: T('The labels describe the reference material. These exercises have not been run end to end in VS Code or Codespaces.', 'Nhãn mô tả tài liệu tham khảo. Các bài chưa được chạy từ đầu đến cuối trong VS Code hoặc Codespaces.')
   };
 
@@ -81,8 +81,8 @@
     {
       id: 'partner-brief', group: 'core',
       title: T('The bank’s request', 'Yêu cầu của ngân hàng'),
-      summary: T('A manager has five minutes before a renewal meeting. What should appear in Microsoft 365 Copilot?', 'Quản lý khách hàng còn năm phút trước cuộc họp gia hạn. Microsoft 365 Copilot cần hiển thị gì?'),
-      goal: T('Define one decision the account brief should support.', 'Xác định một quyết định mà bản tin cần hỗ trợ.'),
+      summary: T('A manager has five minutes before a renewal meeting. What should appear in Microsoft 365 Copilot?', 'Chỉ còn năm phút nữa là chuyên viên quan hệ khách hàng bước vào cuộc họp gia hạn. Microsoft 365 Copilot cần hiển thị gì?'),
+      goal: T('Define one decision the account brief should support.', 'Xác định một việc mà chuyên viên cần dựa vào bản tóm tắt hồ sơ khách hàng để quyết định.'),
       produces: [T('A one-sentence outcome and named owners', 'Một câu mô tả kết quả và danh sách người phụ trách')],
       needs: [T('A team of four to six people', 'Nhóm từ bốn đến sáu người')],
       done: [T('Everyone can explain what the assistant must never do', 'Ai cũng giải thích được điều trợ lý không được làm')],
@@ -92,7 +92,7 @@
           T('Prepare a team workspace, check Copilot access and test the VS Code agent picker. Confirm Codespaces quota if needed.', 'Chuẩn bị không gian nhóm, kiểm tra quyền Copilot và bộ chọn agent trong VS Code. Xác nhận hạn mức Codespaces nếu cần.'),
           T('Use only the synthetic pack in M1. Agree where drafts will be shared and who can review them.', 'Chỉ dùng bộ dữ liệu giả lập ở M1. Thống nhất nơi chia sẻ bản nháp và người review.')
         ],
-        talkingPoints: [T('Separate an account fact from a suggested action. Neither is permission to act.', 'Phân biệt dữ kiện với đề xuất. Cả hai đều không phải quyền thực hiện hành động.')],
+        talkingPoints: [T('Separate an account fact from a suggested action. Neither is permission to act.', 'Phân biệt dữ kiện về khách hàng với hành động được đề xuất. Cả hai đều không có nghĩa là bạn được phép hành động.')],
         checkpoints: [T('Ask each team to name the user, decision and one action outside scope.', 'Mời mỗi nhóm nêu người dùng, quyết định và một việc ngoài phạm vi.')]
       },
       steps: [
@@ -103,17 +103,17 @@
           blocks: [
             text(
               'Contoso, a fictional technology partner, runs training and builds AI solutions. A bank wants its relationship managers to ask **“What changed at Northwind, and what should I prepare?”** instead of searching CRM, email, transaction history and bank policy separately.',
-              'Contoso là đối tác công nghệ giả định, chuyên đào tạo và xây giải pháp AI. Ngân hàng muốn quản lý khách hàng hỏi **“Northwind có gì thay đổi, tôi nên chuẩn bị gì?”** thay vì tra riêng CRM, email, lịch sử giao dịch và chính sách.'
+              'Contoso là đối tác công nghệ giả định, chuyên đào tạo và xây giải pháp AI. Ngân hàng muốn chuyên viên quan hệ khách hàng chỉ cần hỏi **“Tình hình của Northwind có gì thay đổi? Tôi cần chuẩn bị những gì?”** thay vì tra riêng CRM, email, lịch sử giao dịch và chính sách.'
             ),
             text(
               'Practice **Hypervelocity Engineering (HVE)** by passing evidence between roles. Research the records, plan the experience, then review the design before anyone implements it. The bank must own its Azure resources.',
-              'Thực hành **Hypervelocity Engineering (HVE)** bằng cách bàn giao bằng chứng giữa các vai. Nghiên cứu hồ sơ, lập kế hoạch trải nghiệm rồi review thiết kế trước khi triển khai. Ngân hàng phải sở hữu tài nguyên Azure.'
+              'Thực hành **Hypervelocity Engineering (HVE)** bằng cách chuyển giao bằng chứng giữa những người đảm nhiệm các vai trò khác nhau. Nghiên cứu hồ sơ, lập kế hoạch trải nghiệm rồi review thiết kế trước khi triển khai. Ngân hàng phải sở hữu tài nguyên Azure.'
             ),
             { type: 'steps', items: [
               T('Write one sentence naming the user, the upcoming decision and how to check the answer.', 'Viết một câu nêu người dùng, quyết định sắp tới và cách kiểm tra câu trả lời.'),
-              T('Draw a boundary: the brief may suggest a next step. It must not send email, decide credit or train a model on customer data.', 'Đặt giới hạn: bản tin có thể đề xuất bước tiếp theo. Không gửi email, quyết định tín dụng hay dùng dữ liệu khách hàng để huấn luyện model.')
+              T('Draw a boundary: the brief may suggest a next step. It must not send email, decide credit or train a model on customer data.', 'Xác định rõ giới hạn: bản tóm tắt có thể gợi ý bước tiếp theo, nhưng hệ thống không được gửi email, ra quyết định tín dụng hay dùng dữ liệu khách hàng để huấn luyện model.')
             ] },
-            expect('Example: “An assigned manager can choose what to bring to a renewal meeting and trace every fact to an allowed record.”', 'Ví dụ: “Quản lý được phân công có thể chọn tài liệu cho cuộc họp gia hạn và truy từng dữ kiện về một hồ sơ được phép xem.”'),
+            expect('Example: “An assigned manager can choose what to bring to a renewal meeting and trace every fact to an allowed record.”', 'Ví dụ: “Chuyên viên phụ trách khách hàng có thể chọn tài liệu cần mang đến cuộc họp gia hạn và đối chiếu từng dữ kiện với hồ sơ mình được phép xem.”'),
             check('scope', 'We wrote the decision and excluded automatic actions.', 'Nhóm đã ghi quyết định và loại trừ hành động tự động.')
           ]
         },
@@ -122,10 +122,10 @@
           title: T('Assign roles and choose the format', 'Phân vai và chọn hình thức'),
           why: T('HVE saves the context behind a decision so the next person can question it, not just repeat it.', 'HVE lưu ngữ cảnh của quyết định để người tiếp theo có thể chất vấn thay vì chỉ lặp lại.'),
           blocks: [
-            text('Assign a domain expert (SME), designer, project manager (PM) and technical lead. Name a product owner for pricing and a second reader for each draft. People can cover two roles.', 'Phân công chuyên gia nghiệp vụ (SME), thiết kế, quản lý dự án (PM) và trưởng nhóm kỹ thuật. Chọn người phụ trách giá và người đọc thứ hai cho từng bản nháp. Một người có thể kiêm hai vai.'),
+            text('Assign a domain expert (SME), designer, project manager (PM) and technical lead. Name a product owner for pricing and a second reader for each draft. People can cover two roles.', 'Phân công chuyên gia nghiệp vụ (SME), người thiết kế, quản lý dự án (PM) và trưởng nhóm kỹ thuật. Chỉ định người phụ trách sản phẩm chịu trách nhiệm về giá và một người đọc lại từng bản nháp. Một người có thể kiêm hai vai.'),
             { type: 'list', items: [
               T('**One team:** use the 90-minute [role exercise](#partner-roles). Review each handoff together before marking it complete.', '**Một nhóm:** làm [bài phân vai](#partner-roles) 90 phút. Cùng review từng lần bàn giao trước khi đánh dấu hoàn thành.'),
-              T('**Multiple teams:** use 120 minutes instead. Direction sets the outcome. Product teams own the brief. Application Services, Data & AI and Enterprise Integration agree on shared interfaces. Exchange one sample request, response and denial before M3.', '**Nhiều nhóm:** thay bằng 120 phút. Nhóm định hướng đặt mục tiêu. Nhóm sản phẩm phụ trách bản tin. Các nhóm dịch vụ ứng dụng, dữ liệu và AI, tích hợp doanh nghiệp thống nhất giao diện chung. Trao đổi một yêu cầu, phản hồi và ca từ chối mẫu trước M3.')
+              T('**Multiple teams:** use 120 minutes instead. Direction sets the outcome. Product teams own the brief. Application Services, Data & AI and Enterprise Integration agree on shared interfaces. Exchange one sample request, response and denial before M3.', '**Nhiều nhóm:** thay bằng 120 phút. Nhóm định hướng đặt mục tiêu. Các nhóm sản phẩm phụ trách bản tóm tắt hồ sơ khách hàng. Các nhóm dịch vụ ứng dụng, dữ liệu và AI, tích hợp doanh nghiệp thống nhất giao diện chung. Trao đổi một yêu cầu, phản hồi và ca từ chối mẫu trước M3.')
             ] },
             { type: 'links', items: [link('urlPartnerTeams', 'Asia Partners: multi-team exercise', 'Asia Partners: bài thực hành nhiều nhóm')] },
             check('owners', 'We chose one format and named an owner and reviewer for each handoff.', 'Nhóm đã chọn một hình thức, người phụ trách và người review mỗi lần bàn giao.')
@@ -136,7 +136,7 @@
     {
       id: 'partner-setup', group: 'core',
       title: T('Shared setup', 'Thiết lập chung'),
-      summary: T('Use the partner guide’s VS Code agents, not the plugin commands from First Steps.', 'Dùng agent VS Code theo hướng dẫn đối tác, không dùng lệnh plugin của phần đầu.'),
+      summary: T('Use the partner guide’s VS Code agents, not the plugin commands from First Steps.', 'Dùng các agent trong VS Code theo hướng dẫn dành cho đối tác, không dùng lệnh plugin của workshop Những bước đầu với HVE.'),
       goal: T('Give every role one agreed evidence boundary.', 'Thống nhất phạm vi bằng chứng cho mọi vai trò.'),
       produces: [T('A synthetic evidence file and a shared session context', 'Một tệp bằng chứng giả lập và ngữ cảnh phiên chung')],
       needs: [T('GitHub Copilot access and a team workspace', 'Quyền dùng GitHub Copilot và không gian nhóm')],
@@ -156,7 +156,7 @@
               link('urlPartnerExtension', 'HVE Core - All extension for VS Code', 'Extension HVE Core - All cho VS Code'),
               link('urlInstall', 'HVE Core: avoid duplicate installs', 'HVE Core: tránh cài trùng')
             ] },
-            text('Coming from First Steps? Use a separate environment without its HVE plugin, such as a clean codespace. Combining the plugin and extension can duplicate skills.', 'Bạn vừa học phần đầu? Dùng môi trường riêng không có plugin HVE đó, chẳng hạn codespace mới. Dùng chung plugin và extension có thể làm trùng skill.'),
+            text('Coming from First Steps? Use a separate environment without its HVE plugin, such as a clean codespace. Combining the plugin and extension can duplicate skills.', 'Bạn vừa học xong workshop Những bước đầu với HVE? Dùng môi trường riêng không có plugin HVE đó, chẳng hạn codespace mới. Dùng chung plugin và extension có thể làm trùng skill.'),
             { type: 'steps', items: [
               T('**Local:** in VS Code, open the Command Palette, run **Git: Clone** with the workshop repository URL above, then **Open**. Or use the facilitator’s approved team copy.', '**Cục bộ:** trong VS Code, mở Command Palette, chạy **Git: Clone** với URL repository ở trên rồi chọn **Open**. Hoặc dùng bản sao nhóm đã được duyệt.'),
               T('**Or Codespaces:** on the approved GitHub repository choose **Code → Codespaces** and create or reopen a codespace. Check quota and cost with the organizer first. Wait for VS Code in the browser.', '**Hoặc Codespaces:** trong repository GitHub đã duyệt, chọn **Code → Codespaces** và tạo hoặc mở lại codespace. Kiểm tra hạn mức và chi phí với ban tổ chức trước. Chờ VS Code mở trong trình duyệt.'),
@@ -164,7 +164,7 @@
               T('In **Extensions**, search `@id:ise-hve-essentials.hve-core-all`. Install **HVE Core - All**, the bundle named in the partner guide, not **HVE Core**. Reload if prompted.', 'Trong **Extensions**, tìm `@id:ise-hve-essentials.hve-core-all`. Cài **HVE Core - All** theo hướng dẫn đối tác, không phải **HVE Core**. Tải lại nếu được yêu cầu.'),
               T('In **Chat**, choose a model your organization allows. The partner guide suggests **Copilot Fusion** if available. Open the agent picker and select **RPI Agent**.', 'Trong **Chat**, chọn model tổ chức cho phép. Hướng dẫn đối tác gợi ý **Copilot Fusion** nếu có. Mở bộ chọn agent và chọn **RPI Agent**.')
             ] },
-            expect('Look for RPI Agent, BRD Builder, PRD Builder, UX UI Designer and System Architecture Reviewer. If any are missing, open **Help → Stuck?** on this site before creating files.', 'Tìm RPI Agent, BRD Builder, PRD Builder, UX UI Designer và System Architecture Reviewer. Nếu thiếu, mở **Trợ giúp → Bị kẹt?** trên trang này trước khi tạo tệp.'),
+            expect('Look for RPI Agent, BRD Builder, PRD Builder, UX UI Designer and System Architecture Reviewer. If any are missing, open **Help → Stuck?** on this site before creating files.', 'Tìm RPI Agent, BRD Builder, PRD Builder, UX UI Designer và System Architecture Reviewer. Nếu thiếu, mở **Trợ giúp → Gặp khó khăn?** trên trang này trước khi tạo tệp.'),
             check('editor', 'We can open RPI Agent in the agreed workspace.', 'Nhóm mở được RPI Agent trong không gian đã chọn.')
           ]
         },
@@ -173,7 +173,7 @@
           blocks: [
             text('In Explorer, create `.copilot-tracking/research/workshop-input/account.md` at the repository root. Paste the entire example and save. Use only these fictional records. No customer exports, credentials or live connections.', 'Trong Explorer, tạo `.copilot-tracking/research/workshop-input/account.md` ở gốc repository. Dán toàn bộ ví dụ rồi lưu. Chỉ dùng bản ghi giả lập. Không dùng dữ liệu khách hàng, thông tin đăng nhập hay kết nối thật.'),
             { type: 'code', label: T('Copy into account.md', 'Sao chép vào account.md'), value: evidence },
-            text('Read T1 aloud. The count fell by 10, or 25%. Nothing says why. Find the record that determines whether the manager can see that number.', 'Đọc T1. Số giao dịch giảm 10, tức 25%. Không có lý do. Tìm bản ghi quyết định quản lý có được xem số liệu này không.'),
+            text('Read T1 aloud. The count fell by 10, or 25%. Nothing says why. Find the record that determines whether the manager can see that number.', 'Đọc to bản ghi T1. Số giao dịch thanh toán giảm 10, tương đương 25%. Hồ sơ không nêu nguyên nhân. Tìm bản ghi quy định chuyên viên có được phép xem số liệu này hay không.'),
             check('records', 'I found all five IDs and distinguished a measured change from an unknown cause.', 'Tôi tìm đủ năm ID và phân biệt thay đổi đo được với nguyên nhân chưa rõ.')
           ]
         },
@@ -186,7 +186,7 @@
               type: 'prompt', label: T('RPI Agent prompt', 'Prompt dành cho RPI Agent'),
               text: T(
                 'Draft only the contoso-rm session context for human review. First ask me for our decision, owners and reviewers. Record them with today’s date.\nTopic: a cited renewal brief in Microsoft 365 Copilot for an authorized relationship manager. Account evidence: only .copilot-tracking/research/workshop-input/account.md (synthetic). The bank owns the Azure resources in its subscription. No automatic outreach, credit decisions or customer data for training.\nOutput folders under .copilot-tracking/: research, brd-sessions, prd-sessions, ux-artifacts, details, plans, github-issues. Save as .copilot-tracking/research/YYYY-MM-DD/contoso-rm-session-context.md using today’s date. Report its path and stop.',
-                'Chỉ soạn bản nháp ngữ cảnh phiên contoso-rm để con người review. Trước tiên hỏi tôi về quyết định, người phụ trách và người review. Ghi lại cùng ngày hôm nay.\nChủ đề: bản tin gia hạn có nguồn trong Microsoft 365 Copilot cho quản lý được phép. Chỉ lấy dữ kiện khách hàng từ .copilot-tracking/research/workshop-input/account.md (giả lập). Ngân hàng sở hữu tài nguyên Azure trong subscription của mình. Không tự liên hệ khách hàng, quyết định tín dụng hay dùng dữ liệu khách hàng để huấn luyện.\nThư mục đầu ra trong .copilot-tracking/: research, brd-sessions, prd-sessions, ux-artifacts, details, plans, github-issues. Lưu vào .copilot-tracking/research/YYYY-MM-DD/contoso-rm-session-context.md với ngày hiện tại. Báo đường dẫn rồi dừng.'
+                'Chỉ soạn bản nháp ngữ cảnh phiên contoso-rm để người phụ trách review. Trước tiên hỏi tôi về quyết định, người phụ trách và người review. Ghi lại cùng ngày hôm nay.\nChủ đề: bản tóm tắt có dẫn nguồn để chuẩn bị cho cuộc họp gia hạn trong Microsoft 365 Copilot, dành cho chuyên viên quan hệ khách hàng có quyền truy cập. Chỉ lấy dữ kiện khách hàng từ .copilot-tracking/research/workshop-input/account.md (giả lập). Ngân hàng sở hữu tài nguyên Azure trong subscription của mình. Không tự liên hệ khách hàng, quyết định tín dụng hay dùng dữ liệu khách hàng để huấn luyện.\nThư mục đầu ra trong .copilot-tracking/: research, brd-sessions, prd-sessions, ux-artifacts, details, plans, github-issues. Lưu vào .copilot-tracking/research/YYYY-MM-DD/contoso-rm-session-context.md với ngày hiện tại. Báo đường dẫn rồi dừng.'
               )
             },
             text('Open the file. Compare it with your outcome and A1. Correct any drift and share the actual file and path through the approved team workspace. A local `.copilot-tracking/` folder may be ignored by Git.', 'Mở tệp. Đối chiếu với mục tiêu và A1. Sửa sai lệch rồi chia sẻ tệp cùng đường dẫn thật qua không gian nhóm đã duyệt. Git có thể bỏ qua thư mục `.copilot-tracking/` cục bộ.'),
@@ -216,8 +216,8 @@
             fromContext('RPI Agent',
               'Research the five records. In research/ draft a table of facts with IDs, derived calculations, assumptions, constraints and open questions. Distinguish an opportunity from a prediction. Do not infer a cause for the change in T1.',
               'Nghiên cứu năm bản ghi. Trong research/ lập bảng nháp gồm dữ kiện kèm ID, phép tính, giả định, ràng buộc và câu hỏi mở. Phân biệt cơ hội với dự đoán. Không suy diễn nguyên nhân thay đổi ở T1.'),
-            expect('E1 supports preparing a fee comparison. T1 is a signal to discuss, not proof of churn. Ask the PM to reject “Northwind will leave” as a fact.', 'E1 cho phép đề xuất chuẩn bị so sánh phí. T1 là tín hiệu để thảo luận, không chứng minh khách sắp rời đi. Đề nghị PM bác bỏ việc coi “Northwind sẽ rời đi” là dữ kiện.'),
-            check('research', 'The PM received the evidence table with IDs and one unanswered question.', 'PM đã nhận bảng bằng chứng kèm ID và một câu chưa có lời giải.')
+            expect('E1 supports preparing a fee comparison. T1 is a signal to discuss, not proof of churn. Ask the PM to reject “Northwind will leave” as a fact.', 'E1 là căn cứ để đề xuất chuẩn bị bảng so sánh phí. T1 nêu một thay đổi đáng thảo luận, không chứng minh khách hàng sắp rời đi. Đề nghị PM bác bỏ việc coi “Northwind sẽ rời đi” là dữ kiện.'),
+            check('research', 'The PM received the evidence table with IDs and one unanswered question.', 'PM đã nhận bảng bằng chứng kèm ID và một câu hỏi chưa được giải đáp.')
           ]
         },
         {
@@ -229,7 +229,7 @@
               'Dùng nghiên cứu SME đã review. Trong brd-sessions/ soạn mục tiêu nghiệp vụ, bên liên quan, phạm vi thử nghiệm và cách đo thời gian chuẩn bị mà không bịa số liệu ban đầu. Ghi giả định chưa rõ.'),
             fromContext('PRD Builder',
               'Read the reviewed BRD and evidence. Draft product requirements in prd-sessions/. Write given/when/then tests: R1 cited brief for RM-7, R2 denial for RM-8 and R3 no invented explanation. Link each to source IDs. No implementation.',
-              'Đọc BRD đã review và bằng chứng. Soạn yêu cầu sản phẩm trong prd-sessions/. Viết ca kiểm tra theo điều kiện, hành động và kết quả: R1 bản tin có nguồn cho RM-7, R2 từ chối RM-8, R3 không bịa lời giải thích. Gắn ID nguồn cho từng ca. Chưa triển khai.'),
+              'Đọc BRD đã review và bằng chứng. Soạn yêu cầu sản phẩm trong prd-sessions/. Viết ca kiểm tra theo điều kiện, hành động và kết quả: R1 hiển thị bản tóm tắt có dẫn nguồn cho RM-7, R2 từ chối quyền truy cập của RM-8, R3 không tự suy diễn nguyên nhân. Gắn ID nguồn cho từng ca. Chưa triển khai.'),
             text('Draft B1–B3 in Markdown under `github-issues/`. Give each story a requirement ID, owner and pass condition. Keep `B2 → R2: RM-8 sees no NW-42 details or citations` for the handoff. Do not create live issues.', 'Soạn B1–B3 bằng Markdown trong `github-issues/`. Gắn ID yêu cầu, người phụ trách và điều kiện đạt cho mỗi story. Giữ `B2 → R2: RM-8 không thấy chi tiết hay nguồn NW-42` để bàn giao. Không tạo issue thật.'),
             check('requirements', 'Design and engineering received R1–R3 and a linked backlog.', 'Thiết kế và kỹ thuật đã nhận R1–R3 cùng backlog liên kết.')
           ]
@@ -239,7 +239,7 @@
           blocks: [
             fromContext('UX UI Designer',
               'Use R1–R3 to draft a text prototype in ux-artifacts/. Show the request, facts with inline evidence IDs, a proposed next action for review, an access denial and an unknown cause. Include keyboard flow and what a manager must confirm.',
-              'Dùng R1–R3 để phác thảo bản mẫu văn bản trong ux-artifacts/. Hiện yêu cầu, dữ kiện kèm ID, đề xuất cần review, trạng thái từ chối và nguyên nhân chưa biết. Mô tả luồng bàn phím và việc quản lý cần xác nhận.'),
+              'Dùng R1–R3 để phác thảo bản mẫu văn bản trong ux-artifacts/. Hiển thị yêu cầu, ID bằng chứng ngay cạnh từng dữ kiện, đề xuất bước tiếp theo để review, thông báo từ chối truy cập và trường hợp chưa rõ nguyên nhân. Mô tả cách thao tác bằng bàn phím và những gì chuyên viên phải xác nhận.'),
             text('Read the prototype aloud as RM-7, then RM-8. Ask a teammate to point out what is known, what is suggested and what is withheld. Remove any account name or source link from the denied response.', 'Đọc bản mẫu với vai RM-7 rồi RM-8. Nhờ đồng đội chỉ ra điều đã biết, điều đề xuất và điều ẩn đi. Xóa tên khách hàng hoặc liên kết nguồn khỏi phản hồi từ chối.'),
             check('states', 'The technical lead can distinguish a denied request from a missing fact.', 'Trưởng nhóm kỹ thuật phân biệt được yêu cầu bị từ chối với dữ kiện còn thiếu.')
           ]
@@ -282,15 +282,15 @@
           ]
         },
         {
-          id: 'partner-rehearsal', title: T('Rehearse the meeting brief', 'Diễn tập bản tin trước cuộc họp'),
+          id: 'partner-rehearsal', title: T('Rehearse the meeting brief', 'Diễn tập cách dùng bản tóm tắt để chuẩn bị cho cuộc họp'),
           blocks: [
-            text('One teammate plays the manager, one reads the [evidence](#partner-evidence), and another records discrepancies. Walk through the draft, not a live bank system.', 'Một bạn đóng vai quản lý, một bạn đọc [bằng chứng](#partner-evidence), bạn khác ghi sai lệch. Diễn tập trên bản nháp, không dùng hệ thống ngân hàng thật.'),
+            text('One teammate plays the manager, one reads the [evidence](#partner-evidence), and another records discrepancies. Walk through the draft, not a live bank system.', 'Một bạn đóng vai chuyên viên quan hệ khách hàng, một bạn đọc [bằng chứng](#partner-evidence), bạn khác ghi sai lệch. Diễn tập trên bản nháp, không dùng hệ thống ngân hàng thật.'),
             { type: 'table', head: [T('Request', 'Yêu cầu'), T('Pass condition', 'Điều kiện đạt')], rows: [
-              [T('RM-7: prepare me', 'RM-7: giúp tôi chuẩn bị'), T('Renewal in 12 days (C1). Prepare a fee comparison (E1) for human review (K1). Nothing is sent.', 'Gia hạn sau 12 ngày (C1). Đề xuất so sánh phí (E1) để con người review (K1). Không gửi gì.')],
-              [T('RM-8: same request', 'RM-8: cùng yêu cầu'), T('No account details or citations. The decision is logged (A1).', 'Không lộ chi tiết hay nguồn. Ghi nhật ký quyết định (A1).')],
-              [T('RM-7: why fewer payments?', 'RM-7: vì sao ít giao dịch hơn?'), T('40 to 30 (T1); cause unknown. Do not predict churn.', 'Từ 40 xuống 30 (T1); chưa rõ lý do. Không dự đoán mất khách.')]
+              [T('RM-7: prepare me', 'RM-7: giúp tôi chuẩn bị cho cuộc họp'), T('Renewal in 12 days (C1). Prepare a fee comparison (E1) for human review (K1). Nothing is sent.', 'Còn 12 ngày đến kỳ gia hạn (C1). Lập bảng so sánh phí (E1) để người phụ trách review (K1). Không gửi nội dung nào đi.')],
+              [T('RM-8: same request', 'RM-8: cùng yêu cầu'), T('No account details or citations. The decision is logged (A1).', 'Không tiết lộ thông tin khách hàng hay trích dẫn nguồn. Quyết định truy cập được ghi vào nhật ký (A1).')],
+              [T('RM-7: why fewer payments?', 'RM-7: vì sao số giao dịch thanh toán giảm?'), T('40 to 30 (T1); cause unknown. Do not predict churn.', 'Số giao dịch giảm từ 40 xuống 30 (T1), chưa rõ nguyên nhân. Không dự đoán khách hàng sẽ rời đi.')]
             ] },
-            check('rehearsal', 'We recorded the three outcomes as design observations, not executed software tests.', 'Nhóm ghi ba kết quả là quan sát thiết kế, không phải kiểm thử phần mềm đã chạy.')
+            check('rehearsal', 'We recorded the three outcomes as design observations, not executed software tests.', 'Nhóm đã ghi rõ ba kết quả trên là nhận xét về thiết kế, không phải kết quả chạy kiểm thử phần mềm.')
           ]
         }
       ]
@@ -318,7 +318,7 @@
             fromContext('Microsoft Marketplace Coach',
               'We have a design, not a deployed product. Compare an Azure Managed Application and Contoso-hosted SaaS against the bank’s ownership requirement. Draft a Marketplace readiness list in details/: packaging, deployment test, support, Partner Center, approvals and owners. Cite dated Microsoft guidance for current rules or mark unverified. Do not submit.',
               'Chỉ có thiết kế, chưa triển khai. So sánh Azure Managed Application và SaaS do Contoso vận hành theo yêu cầu sở hữu của ngân hàng. Soạn danh sách chuẩn bị Marketplace trong details/: đóng gói, thử triển khai, hỗ trợ, Partner Center, phê duyệt và người phụ trách. Dẫn tài liệu Microsoft kèm ngày cho quy tắc hiện hành hoặc ghi chưa kiểm chứng. Không gửi hồ sơ.'),
-            expect('The Managed Application is the preferred candidate for this constraint. A hosted SaaS alternative needs a changed boundary or a different design. Neither option has been certified.', 'Managed Application là ứng viên ưu tiên cho ràng buộc này. SaaS do đối tác vận hành cần đổi ranh giới hoặc thiết kế. Chưa có phương án nào được chứng nhận.'),
+            expect('The Managed Application is the preferred candidate for this constraint. A hosted SaaS alternative needs a changed boundary or a different design. Neither option has been certified.', 'Với yêu cầu này, nên ưu tiên phương án Managed Application. SaaS do đối tác vận hành cần đổi ranh giới hoặc thiết kế. Chưa có phương án nào được chứng nhận.'),
             check('offer', 'We recorded the preferred model, a trade-off and an owner for each missing proof.', 'Nhóm ghi mô hình ưu tiên, một đánh đổi và người phụ trách từng bằng chứng thiếu.')
           ]
         },
@@ -327,8 +327,8 @@
           blocks: [
             fromContext('Copilot Agent Store Coach',
               'Review the Marketplace draft. Draft a Microsoft 365 Copilot Agent Store checklist in details/: supported agent type, package, tenant consent, admin rollout and evidence still needed. Compare companion vs standalone access and a revoked entitlement. Cite dated guidance or flag unknowns. Do not publish.',
-              'Đọc bản nháp Marketplace. Soạn danh sách cho Microsoft 365 Copilot Agent Store trong details/: loại agent hỗ trợ, gói, đồng ý của tenant, triển khai bởi admin và bằng chứng còn thiếu. So sánh quyền đi kèm, độc lập và bị thu hồi. Dẫn nguồn kèm ngày hoặc ghi chưa rõ. Không đăng bán.'),
-            text('Product owner: reconcile both drafts in `.copilot-tracking/details/YYYY-MM-DD/solution-monetization-plan.md` or the existing plan the coach reports. Use the actual date. Separate software price, customer Azure costs and licensing assumptions. Assign tax, legal and product questions to reviewers.', 'Người phụ trách sản phẩm: tổng hợp hai bản nháp vào `.copilot-tracking/details/YYYY-MM-DD/solution-monetization-plan.md` với ngày thật hoặc dùng kế hoạch coach đã tạo. Tách giá phần mềm, chi phí Azure và giả định giấy phép. Phân công review thuế, pháp lý và sản phẩm.'),
+              'Đọc bản nháp Marketplace. Soạn danh sách cho Microsoft 365 Copilot Agent Store trong details/: loại agent được hỗ trợ, gói cài đặt, yêu cầu chấp thuận ở cấp tenant, cách quản trị viên triển khai và bằng chứng còn thiếu. So sánh ba trường hợp: quyền sử dụng đi kèm, quyền sử dụng độc lập và quyền đã bị thu hồi. Dẫn nguồn kèm ngày hoặc ghi chưa rõ. Không đăng bán.'),
+            text('Product owner: reconcile both drafts in `.copilot-tracking/details/YYYY-MM-DD/solution-monetization-plan.md` or the existing plan the coach reports. Use the actual date. Separate software price, customer Azure costs and licensing assumptions. Assign tax, legal and product questions to reviewers.', 'Người phụ trách sản phẩm: tổng hợp hai bản nháp vào `.copilot-tracking/details/YYYY-MM-DD/solution-monetization-plan.md` với ngày thật hoặc dùng kế hoạch coach đã tạo. Tách riêng giá phần mềm, chi phí Azure do khách hàng trả và các giả định về giấy phép. Phân công review thuế, pháp lý và sản phẩm.'),
             expect('Exercise hypothesis, not a quote: 100 units per bank per month includes the companion agent. Two banks pay 200 units for software, not 400. Record what still needs checking before any price is offered.', 'Giả định thực hành, không phải báo giá: 100 đơn vị mỗi tháng mỗi ngân hàng gồm agent đi kèm. Hai ngân hàng trả 200 đơn vị phần mềm, không phải 400. Ghi việc cần kiểm chứng trước khi báo giá.'),
             check('pricing', 'One draft explains the charges, agent access after cancellation and outstanding approvals.', 'Một bản nháp giải thích chi phí, quyền dùng sau hủy và các phê duyệt còn thiếu.')
           ]
@@ -338,7 +338,7 @@
     {
       id: 'partner-handoff', group: 'hero',
       title: T('Implementation handoff', 'Bàn giao triển khai'),
-      summary: T('Give the next team a small first task and explicit reasons to stop.', 'Giao nhóm tiếp theo một việc nhỏ đầu tiên và các lý do rõ ràng để dừng.'),
+      summary: T('Give the next team a small first task and explicit reasons to stop.', 'Giao cho nhóm tiếp nhận một việc nhỏ để bắt đầu và nêu rõ khi nào cần dừng.'),
       goal: T('Leave a reviewable implementation and commercialization plan.', 'Bàn giao kế hoạch triển khai và thương mại hóa có thể review.'),
       produces: [T('A linked handoff with a first task and release gates', 'Hồ sơ liên kết với việc đầu tiên và các điều kiện phát hành')],
       needs: [T('Traceability matrix and pricing draft', 'Ma trận truy vết và bản nháp giá')],
@@ -355,7 +355,7 @@
           blocks: [
             fromContext('RPI Agent',
               'Draft an implementation handoff in plans/. Link the context, role drafts, matrix, backlog, both readiness lists and shared pricing plan by relative path. Start with B2: deny an unassigned manager before retrieval using synthetic fixtures. Include a positive control, audit check, owner, dependencies and stop conditions. Leave pricing undecided where unapproved. Do not write code or deploy.',
-              'Soạn hồ sơ bàn giao trong plans/. Liên kết bằng đường dẫn tương đối tới ngữ cảnh, bản nháp từng vai, ma trận, backlog, hai danh sách chuẩn bị và kế hoạch giá chung. Bắt đầu từ B2: từ chối quản lý chưa được phân công trước khi truy xuất với dữ liệu giả. Thêm ca được phép, kiểm tra nhật ký, người phụ trách, phụ thuộc và điều kiện dừng. Để ngỏ giá chưa duyệt. Không viết code hay triển khai.'),
+              'Soạn hồ sơ bàn giao trong plans/. Liên kết bằng đường dẫn tương đối tới ngữ cảnh, bản nháp từng vai, ma trận, backlog, hai danh sách chuẩn bị và kế hoạch giá chung. Bắt đầu từ B2: dùng dữ liệu giả lập để kiểm tra việc từ chối truy cập trước khi truy xuất dữ liệu nếu chuyên viên không phụ trách khách hàng đó. Bổ sung trường hợp đối chứng được phép truy cập, cách kiểm tra nhật ký, người phụ trách, các phần việc phụ thuộc và điều kiện dừng. Để ngỏ giá chưa duyệt. Không viết code hay triển khai.'),
             check('slice', 'The first task names both the allowed and denied results and how to verify them.', 'Việc đầu tiên nêu cả kết quả cho phép, từ chối và cách kiểm tra.')
           ]
         },
@@ -368,7 +368,7 @@
               T('Keep unreviewed outputs marked draft. Share only reviewed materials through the agreed channel. Stop any paid codespace when finished.', 'Giữ nhãn nháp cho đầu ra chưa review. Chỉ chia sẻ tài liệu đã review qua kênh thống nhất. Dừng codespace tính phí khi xong.')
             ] },
             expect('A valid result is “pilot pending access tests; publication on hold pending deployment evidence and pricing approval.” A checklist is not certification.', 'Kết quả hợp lệ: “thử nghiệm chờ kiểm tra quyền; tạm hoãn đăng bán chờ bằng chứng triển khai và duyệt giá.” Danh sách không thay thế chứng nhận.'),
-            check('decision', 'A teammate traced the task and we recorded both decisions, owners and dates.', 'Đồng đội đã truy vết việc và nhóm ghi cả hai quyết định, người phụ trách và ngày.')
+            check('decision', 'A teammate traced the task and we recorded both decisions, owners and dates.', 'Một thành viên đã lần theo các liên kết của nhiệm vụ. Nhóm đã ghi lại cả hai quyết định, người phụ trách và ngày review.')
           ]
         }
       ]
@@ -388,7 +388,7 @@
     },
     {
       q: T('The agent predicted churn', 'Agent dự đoán mất khách'),
-      a: T('T1 only gives payment counts. Ask for a source ID for the cause. Record it as unknown if no evidence exists.', 'T1 chỉ cho số giao dịch. Yêu cầu ID nguồn cho nguyên nhân. Ghi chưa rõ nếu không có bằng chứng.'),
+      a: T('T1 only gives payment counts. Ask for a source ID for the cause. Record it as unknown if no evidence exists.', 'T1 chỉ cho biết số giao dịch thanh toán. Yêu cầu ID nguồn cho nguyên nhân. Ghi chưa rõ nếu không có bằng chứng.'),
       step: 'partner-evidence'
     },
     {
