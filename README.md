@@ -2,7 +2,7 @@
 
 **English** · [Tiếng Việt](#tiếng-việt)
 
-Learn Hypervelocity Engineering (HVE) with GitHub Copilot through two assignments at **Contoso**, a fictional technology partner that trains developers and builds enterprise AI solutions. Choose either workshop from the menu. Both are available in English and Vietnamese. First Steps also offers Korean (한국어) and Thai (ไทย).
+Learn Hypervelocity Engineering (HVE) with GitHub Copilot through two assignments at **Contoso**, a fictional technology partner that trains developers and builds enterprise AI solutions. First Steps is the default; links to the partner workshop are hidden until its pilot is complete. Both are available in English and Vietnamese. First Steps also offers Korean (한국어) and Thai (ไทย).
 
 | Workshop | Who and where | What you produce |
 |---|---|---|
@@ -11,7 +11,7 @@ Learn Hypervelocity Engineering (HVE) with GitHub Copilot through two assignment
 
 In **First Steps**, M0–M7 cover setup, RPI, planning, implementation and review. Compare Copilot's answers with the source pack, then build an offline, rule-based app in `contoso-assistant` without calling a model. In M8–M10, handle a 09:45 room change without rewriting the original agenda, use specialist skills and prepare for team use. Those modules count toward the full checklist. M11–M12 are optional canvas and role guides.
 
-You can start the **partner workshop** directly. To avoid duplicate skills, use a VS Code environment without the First Steps plugin. Select **RPI Agent** in the Chat agent picker. In six modules, turn synthetic records for Northwind Traders into a bank manager's meeting brief, review the evidence and access rules, then plan a Microsoft Marketplace offer and a companion Microsoft 365 Copilot agent. The exercise stops at human review. It does not deploy resources, publish an offer or require production customer data.
+To pilot the **partner workshop** locally, append `?workshop=partner` to the local preview URL. To avoid duplicate skills, use a VS Code environment without the First Steps plugin. Select **RPI Agent** in the Chat agent picker. In six modules, turn synthetic records for Northwind Traders into a bank manager's meeting brief, review the evidence and access rules, then plan a Microsoft Marketplace offer and a companion Microsoft 365 Copilot agent. The exercise stops at human review. It does not deploy resources, publish an offer or require production customer data.
 
 **Help** (`?`) collects the current workshop's prompts, troubleshooting and shortcuts. **Jump to** (`Ctrl+K` or `Cmd+K`) searches its modules and steps. **Evidence** notes show what each step was checked against, with a source link. **Alpha** labels flag preview behavior or gaps in the evidence. Most pictures are illustrations. The screenshots in M6, M8, M9 and M11 are screenshots from a First Steps practice run in the Copilot app on Windows on 2026-12-29 and 2026-12-30. The CLI and VS Code clients and the partner workshop have not been run end to end.
 
@@ -178,7 +178,7 @@ The site loads local assets only, has no analytics and does not send prompts to 
 
 [English](#hve-workshops) · **Tiếng Việt**
 
-Học Hypervelocity Engineering (HVE) với GitHub Copilot qua hai bài thực hành tại **Contoso**, đối tác công nghệ giả định chuyên đào tạo và xây dựng giải pháp AI cho doanh nghiệp. Bạn có thể chọn một trong hai workshop ngay từ menu. Cả hai đều có bản tiếng Anh và tiếng Việt. Những bước đầu còn có bản tiếng Hàn và tiếng Thái.
+Học Hypervelocity Engineering (HVE) với GitHub Copilot qua hai bài thực hành tại **Contoso**, đối tác công nghệ giả định chuyên đào tạo và xây dựng giải pháp AI cho doanh nghiệp. Trang mặc định mở Những bước đầu; liên kết đến workshop đối tác được ẩn cho đến khi hoàn tất đợt chạy thử. Cả hai đều có bản tiếng Anh và tiếng Việt. Những bước đầu còn có bản tiếng Hàn và tiếng Thái.
 
 | Workshop | Người học và môi trường | Kết quả |
 |---|---|---|
@@ -187,7 +187,7 @@ Học Hypervelocity Engineering (HVE) với GitHub Copilot qua hai bài thực h
 
 Trong **Những bước đầu**, M0–M7 hướng dẫn cài đặt, dùng RPI, lập kế hoạch, triển khai và review. Đối chiếu câu trả lời của Copilot với bộ tài liệu rồi xây ứng dụng ngoại tuyến trong `contoso-assistant` theo quy tắc cố định, không gọi model. M8–M10 xử lý thông báo đổi phòng lúc 09:45 mà không sửa lịch gốc, dùng skill chuyên biệt và chuẩn bị áp dụng cho nhóm. Ba module này tính vào tiến độ chung. M11–M12 là hướng dẫn tùy chọn về canvas và vai trò.
 
-Bạn có thể vào thẳng **workshop đối tác**. Để tránh trùng skill, dùng môi trường VS Code không có plugin của phần đầu. Chọn **RPI Agent** trong bộ chọn agent của Chat. Qua sáu module, nhóm dùng hồ sơ giả lập của Northwind Traders để thiết kế bản tin trước cuộc họp cho quản lý khách hàng tại ngân hàng, review bằng chứng và quyền truy cập, rồi lập kế hoạch cho gói Microsoft Marketplace và agent Microsoft 365 Copilot đi kèm. Bài dừng ở bước con người review, không triển khai tài nguyên, đăng bán hay yêu cầu dữ liệu khách hàng thật.
+Để chạy thử **workshop đối tác** trên máy, thêm `?workshop=partner` vào URL xem trước cục bộ. Để tránh trùng skill, dùng môi trường VS Code không có plugin của phần đầu. Chọn **RPI Agent** trong bộ chọn agent của Chat. Qua sáu module, nhóm dùng hồ sơ giả lập của Northwind Traders để thiết kế bản tin trước cuộc họp cho quản lý khách hàng tại ngân hàng, review bằng chứng và quyền truy cập, rồi lập kế hoạch cho gói Microsoft Marketplace và agent Microsoft 365 Copilot đi kèm. Bài dừng ở bước con người review, không triển khai tài nguyên, đăng bán hay yêu cầu dữ liệu khách hàng thật.
 
 **Trợ giúp** (`?`) tổng hợp prompt, cách xử lý sự cố và phím tắt. **Đi tới** (`Ctrl+K` hoặc `Cmd+K`) tìm module và bước trong workshop đang chọn. Ghi chú **Dẫn chứng** cho biết mỗi bước đã được đối chiếu với gì, kèm liên kết nguồn. Nhãn **Alpha** đánh dấu tính năng preview hoặc bằng chứng còn thiếu. Phần lớn hình là minh họa. Các ảnh chụp màn hình ở M6, M8, M9 và M11 lấy từ một lượt thực hành Những bước đầu trong Copilot App trên Windows ngày 2026-12-29 và 2026-12-30. Client CLI và VS Code, và workshop đối tác chưa được chạy từ đầu đến cuối.
 

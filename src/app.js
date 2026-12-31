@@ -25,6 +25,8 @@
   var contentIncomplete = false;
   var aids = null;
 
+  var SHOW_PARTNER_LINK = false; // Re-enable after the partner workshop pilot.
+
   var ROUTE_KEYS = {
     app: { name: 'routeApp', short: 'routeAppShort', tag: 'routeAppTag' },
     cli: { name: 'routeCli', short: 'routeCliShort', tag: 'routeCliTag' },
@@ -85,10 +87,11 @@
     return link;
   }
 
-  function workshopMenu() {
-    return R.el('div', { class: 'workshops no-print', role: 'group', 'aria-label': R.ui('workshopMenu') }, [
+  function appendWorkshopMenu(parent) {
+    if (!SHOW_PARTNER_LINK && !isPartner()) return;
+    parent.appendChild(R.el('div', { class: 'workshops no-print', role: 'group', 'aria-label': R.ui('workshopMenu') }, [
       workshopLink('first', '01'), workshopLink('partner', '02')
-    ]);
+    ]));
   }
 
   function buildIndex() {
@@ -381,7 +384,7 @@
     var closeBtn = R.el('button', { type: 'button', class: 'icon-btn nav-close', 'aria-label': R.ui('closeMenu') }, [R.el('span', { 'aria-hidden': 'true' }, '×')]);
     closeBtn.addEventListener('click', function () { closeDrawer(true); });
     nav.appendChild(closeBtn);
-    nav.appendChild(workshopMenu());
+    appendWorkshopMenu(nav);
     nav.appendChild(buildNavPrefs());
     nav.appendChild(aids.navTools());
 
@@ -447,7 +450,7 @@
       R.el('div', { class: 'complete-skipped', 'data-complete-skipped': '' }),
       R.el('h3', null, R.ui('completeNext')),
       R.el('ul', { class: 'links' }, [
-        R.el('li', null, workshopLink(isPartner() ? 'first' : 'partner')),
+        isPartner() || SHOW_PARTNER_LINK ? R.el('li', null, workshopLink(isPartner() ? 'first' : 'partner')) : null,
         R.el('li', null, sourceLink(false)),
         R.el('li', null, sourceLink(true))
       ])
@@ -456,7 +459,7 @@
 
   function buildMain() {
     var main = R.el('main', { id: 'main', tabindex: '-1' });
-    main.appendChild(workshopMenu());
+    appendWorkshopMenu(main);
     var facilitator = HVE.store.isFacilitator();
     if (facilitator) {
       main.appendChild(R.el('p', { class: 'facilitator-banner', role: 'note' }, [
